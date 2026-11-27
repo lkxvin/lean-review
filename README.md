@@ -26,6 +26,14 @@ To try it free (programs only, no AI, no cost; one file, no report), add `--free
 
     ./review.sh "PASTE PATHNAME HERE" --free
 
+To pick the Claude model (default `claude-opus-5-5`; a cheaper one is `claude-sonnet-5-5`), add
+`--model` and its name after the path:
+
+    ./review.sh "PASTE PATHNAME HERE" --model claude-sonnet-5-5
+
+The AI step uses the account the `claude` command is logged in to (`claude`, then `/status` to see
+it; `/login` to change it).
+
 A folder of many files takes hours (about 2 minutes per file). Start it inside `tmux` so it keeps
 running if the terminal closes (install it first if needed: `brew install tmux` on a Mac,
 `sudo apt install tmux` on Ubuntu): type `tmux`, then the two lines above; to leave it running, press
