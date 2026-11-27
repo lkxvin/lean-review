@@ -96,6 +96,15 @@ def lean_files(root, subdirs=("Mathlib",)):
 # ---------------------------------------------------------------- declarations
 
 
+class Written(dict):
+    """load_decls's result: {range: decls} of the written declarations, plus `nested`: the groups
+    nested inside a written declaration's range (structure fields, `@[to_dual]`/`to_additive`
+    copies named in the header, auxiliary definitions), which the written dict leaves out.
+    Added for the `nested` option of the decl program (C347) and checks.py (C752);
+    the dict itself is unchanged."""
+    nested = {}
+
+
 def load_decls(path):
     """Group exported declarations by source range; keep maximal ranges = written declarations."""
     groups = defaultdict(list)
@@ -112,14 +121,17 @@ def load_decls(path):
     by_file = defaultdict(list)
     for k, ds in groups.items():
         by_file[k[0]].append((k, ds))
-    written = {}
+    written = Written()
+    written.nested = {}
     for f, items in by_file.items():
         items.sort(key=lambda kd: (kd[0][1], kd[0][2], -kd[0][3], -kd[0][4]))
         last_end = (0, -1)
         for k, ds in items:
             start, end = (k[1], k[2]), (k[3], k[4])
             if start < last_end and end <= last_end:
-                continue  # nested inside an earlier declaration (projection, auxiliary def, ...)
+                # nested inside an earlier declaration (projection, auxiliary def, ...)
+                written.nested[k] = sorted(ds, key=lambda d: len(d["name"]))
+                continue
             # prefer the declaration whose name is shortest (the user-facing one, not a generated copy)
             written[k] = sorted(ds, key=lambda d: (d["kind"] == "def" and d["instance"], len(d["name"])))
             last_end = max(last_end, end)
@@ -165,12 +177,34 @@ def statement_part(src):
         i += 1
     return src[start:] if start is not None else ""
 
+def untyped_signature(src):
+    """True if the declaration's signature has no result type: scanning its text (comments blanked) with
+    bracket depth, the first top-level `:=` comes before any top-level `:`, `|` or `where`. Binders may
+    hold nested brackets (`(f : (Π i, α i) → β)`). Added for C660."""
+    depth, i, n = 0, 0, len(src)
+    while i < n:
+        c = src[i]
+        if c in "([{⦃⟨":
+            depth += 1
+        elif c in ")]}⦄⟩":
+            depth -= 1
+        elif depth == 0:
+            if src.startswith(":=", i):
+                return True
+            if c in ":|" or (src.startswith("where", i) and not (src[i - 1:i].isalnum() or src[i + 5:i + 6].isalnum())):
+                return False
+        i += 1
+    return False
+
+
 THEOREM_KINDS = {"theorem"}
 DEF_KINDS = {"def", "abbrev", "opaque"}
 
 
-def decl_match(ds, flt, src, raw=None):
-    """flt: dict of conditions, all must hold. ds: exported decls sharing one written declaration."""
+def decl_match(ds, flt, src, raw=None, adjacent_comment=None):
+    """flt: dict of conditions, all must hold. ds: exported decls sharing one written declaration.
+    adjacent_comment: whether a comment is on the line just above the declaration or on its first line
+    (computed by run_program, only when the filter asks for it)."""
     d = ds[0]
     for key, val in flt.items():
         if key == "kind":
@@ -238,6 +272,23 @@ def decl_match(ds, flt, src, raw=None):
         elif key == "name_regex":
             if not re.search(val, d["name"]):
                 return False
+        elif key in ("is_prop", "prop_valued", "eq_category"):
+            # fields added to ExportDecls.lean: the type is a proposition (C432); the
+            # statement's conclusion is `Prop` (C329); an equality between objects of a category (C539)
+            if d.get(key) != val:
+                return False
+        elif key == "binder_heads_all_any":
+            # (C543) the type of some binder anywhere in the statement has one of these heads
+            if not set(val) & set(d.get("binder_heads_all", [])):
+                return False
+        elif key == "adjacent_comment":
+            # (C405) a comment right above the declaration or on its first line
+            if adjacent_comment is None or adjacent_comment != val:
+                return False
+        elif key == "untyped_signature":
+            # (C660) no result type written after the binders
+            if src is None or untyped_signature(src) != val:
+                return False
         elif key == "module_regex":
             if not re.search(val, d["module"]):
                 return False
@@ -274,10 +325,15 @@ def run_program(spec, files, sources, idx, root):
         elif prog == "attribute":
             names = set(p["names"])
         path_rx = re.compile(p["path_regex"]) if p.get("path_regex") else None
+        # `skip_if_file_matches` (C743): skip a file whose code (comments blanked) matches this
+        # regex, e.g. a file that begins with `prelude`; the matches in other files keep their own places
+        skip_rx = re.compile(p["skip_if_file_matches"], re.M) if p.get("skip_if_file_matches") else None
         for f in files:
             if path_rx and not path_rx.search(f):
                 continue
             s = sources[f]
+            if skip_rx and skip_rx.search(s.code):
+                continue
             if prog == "attribute":
                 for m in ATTR_BLOCK.finditer(s.code):
                     body = m.group(1) if m.group(1) is not None else m.group(2)
@@ -295,21 +351,35 @@ def run_program(spec, files, sources, idx, root):
             else:
                 hay = s.comments if prog == "comment" else s.code
                 for m in rx.finditer(hay):
+                    # `blank_in_text` (C68): keep a match only if the file's own text there is
+                    # blank too. Code blanks comments (and string contents) to spaces, so a line that is
+                    # blank in code may hold a comment; this tells a truly blank line from a comment line.
+                    if p.get("blank_in_text") and s.text[m.start():m.end()].strip():
+                        continue
                     # report the first non-blank character, not leading whitespace a pattern like ^\s* consumed
                     g = m.group(0)
                     locs.add((f,) + s.pos(m.start() + (len(g) - len(g.lstrip()) if g.strip() else 0)))
     elif prog == "decl":
         fset = set(files)
-        for k, ds in idx.written.items():
+        # `nested: true` (C347): also the declarations nested inside a written one
+        # (structure fields, ...), each at its own position
+        items = list(idx.written.items())
+        if p.get("nested"):
+            items += list(getattr(idx.written, "nested", {}).items())
+        for k, ds in items:
             if k[0] not in fset:
                 continue
-            src = raw = None
+            src = raw = adj = None
             flt = p.get("filter", {})
-            if {"header_regex", "statement_regex", "docstring"} & set(flt):
+            if {"header_regex", "statement_regex", "docstring", "untyped_signature"} & set(flt):
                 s = sources[k[0]]
                 a, b = s.line_starts[k[1] - 1] + k[2], s.line_starts[k[3] - 1] + k[4]
                 src, raw = s.code[a:b], s.text[a:b]
-            if decl_match(ds, flt, src, raw):
+            if "adjacent_comment" in flt:
+                s = sources[k[0]]
+                ls = s.line_starts + [len(s.comments)]
+                adj = any(0 < ln < len(ls) and s.comments[ls[ln - 1]:ls[ln]].strip() for ln in (k[1] - 1, k[1]))
+            if decl_match(ds, flt, src, raw, adj):
                 locs.add(k[:3])
     elif prog == "file":
         rx = re.compile(p["regex"], re.M) if p.get("regex") else None

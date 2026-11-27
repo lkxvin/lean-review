@@ -7,11 +7,14 @@ from lean/InfoFacts.lean, which re-checks the file with Lean's info tree on:
   C18  B  `have` binding data, or `let` binding a proof          (type of each have/let)
   C26  B  `have` binding data (should be `let`)                   (type of each have)
   C559 A  `haveI`/`letI` whose type is not a class, or `have`/`let` whose type is a class
-  C272 A  a step introducing a name already in the local context  (shadowing)
+  C272 A  a step introducing a name already in the local context, or a name bound in a term
+          (`fun n =>`, `∀ n,`, a match pattern) inside a declaration's body while another `n`
+          is in scope  (shadowing)
   C283 A  a numeral elaborated with no expected type, typed `ℕ`   (the default instance);
           not an exponent, i.e. not directly after `^` (see sort_facts)
   C133 B  a `simp`/`dsimp`/`rw` step after which goals and hypotheses are unchanged
-  C354 B  a data (non-proof) structure field whose name has `_` or starts uppercase
+  C354 B  a data (non-proof) structure field whose name has `_` or starts uppercase (at the
+          field's line; a class's fields too)
   C263 full  a `have` introducing data, a `let` introducing a proof, or a `haveI`/`letI`
           introducing a non-class type; term and tactic forms (programs for the bin 1 slots
           the study left unsupported)
@@ -22,6 +25,9 @@ from lean/InfoFacts.lean, which re-checks the file with Lean's info tree on:
           (`Nonempty α`, `Fact p`) is not flagged
   C609 full  a structure or class declared in the file two of whose `extends` parents bring a
           field of the same name (same request)
+  C205 A  the last tactic step on a concrete numeral goal (`4 ^ 4 < 4 * centralBinom 4`, a
+          relation with numerals and no variable), when it is not a written `norm_num`; added to
+          the study's program (program_checks.py LINT_ADDS), which sees only goals written out
 Text checks (Python, no Lean):
   C238 B  `specialize h …` where `h` is used exactly once afterwards in the same declaration
   C309 B, C313 B  a structure literal setting a field `f := v.f` (the same-named field of
@@ -51,14 +57,15 @@ import sys
 
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-from trial_edits import RX_QUALIFIER, RX_QUALIFIER_SKIP, mask_code   # noqa: E402  (mask_code: the study's)
+from trial_edits import RX_QUALIFIER, RX_QUALIFIER_SKIP, decl_spans, mask_code   # noqa: E402  (mask_code: the study's)
 
 SCRIPT = HERE / "lean" / "InfoFacts.lean"
 SLOTS = {"C18": "B", "C26": "B", "C559": "A", "C272": "A", "C283": "A", "C133": "B",
          "C354": "B", "C238": "B", "C309": "B", "C313": "B", "C263": "full",
          "C770": "full",
          "C598": "full",
-         "C609": "full"}
+         "C609": "full",
+         "C205": "A"}
 TEXT_CHECKS = ("C238", "C309", "C313")     # Python text checks: they do not need Lean
 
 
@@ -70,7 +77,7 @@ def info_facts(repo, rel, timeout):
     return facts, r.stderr.strip().splitlines()[-1:] if r.stderr.strip() else []
 
 
-# InfoFacts.lean's last act is to print this line (lean/InfoFacts.lean:487)
+# InfoFacts.lean's last act is to print this line (lean/InfoFacts.lean, end of `main`)
 RX_DONE = re.compile(r"infofacts: (\d+) trees, (\d+) errors")
 
 
@@ -108,6 +115,33 @@ def text_checks(text):
     return hits
 
 
+def field_line(f, text):
+    """C354: the line of a structure field (InfoFacts.lean "field" fact). Lean gives the line of
+    the structure's or class's name (0 in facts from older versions: then it is looked up in the
+    text, `structure`/`class` + its last name part); the field's own line is the first line of
+    the structure's block below it that declares the field (`name : …`, `(name : …)`,
+    `a name : …`). A field the block does not write (inherited by `extends`) keeps the
+    structure's line; a structure not found gives 0 (the whole file)."""
+    code, _ = mask_code(text)
+    src = code.split("\n")
+    ln = f["line"]
+    if not ln:
+        short = f["structure"].split(".")[-1]
+        m = re.search(rf"(?m)^(?:\S+[ \t]+)*(?:structure|class)[ \t]+{re.escape(short)}(?![\w'])",
+                      code)
+        if not m:
+            return 0
+        ln = code.count("\n", 0, m.start()) + 1
+    name = re.escape(f["name"])
+    rx = re.compile(rf"[ \t]+[(\[{{⦃]?[ \t]*(?:[^\W\d][\w'₀-₉]*[ \t]+)*{name}(?![\w'₀-₉])[^\n:]*:")
+    for i in range(ln, len(src)):                 # the lines after the name's line, 0-based
+        if src[i][:1].strip():                   # the next command (a line at column 0)
+            break
+        if rx.match(src[i]):
+            return i + 1
+    return ln
+
+
 def sort_facts(facts, text):
     """InfoFacts.lean's facts -> ({convention: flagged lines}, refine).
     refine = locations Lean shows are NOT violations, for program_checks.py to remove from an A
@@ -119,6 +153,18 @@ def sort_facts(facts, text):
     bindings = {}        # have/let/haveI/letI position -> each name it introduces (C263)
     parents = {}         # (structure declared in the file, its line) -> fields of each parent (C609)
     src = text.split("\n")
+    starts = [0]
+    for row in src:
+        starts.append(starts[-1] + len(row) + 1)
+    bodies = [(ps, e) for _, _, _, ps, e, _ in decl_spans(mask_code(text)[0], text) if ps is not None]
+
+    def in_body(ln, col):
+        """Is line `ln`, column `col` inside a theorem/def/instance/abbrev body (after `:=`)?"""
+        if not 1 <= ln <= len(src):
+            return False
+        pos = starts[ln - 1] + col
+        return any(ps <= pos < e for ps, e in bodies)
+
     for f in facts:
         k, ln = f["kind"], f["line"]
         if k == "rewrite":
@@ -159,6 +205,12 @@ def sort_facts(facts, text):
             if f["class"] and not f["prop"]:
                 lines["C598"].add(ln)
         elif k == "shadow":
+            # a name bound in a term counts only inside a declaration's body (after its `:=`):
+            # in a header, `(C : Type u)` or `{s : Set α}` redeclares a section `variable`,
+            # which Mathlib does all the time (9 -> 131 C272 lines on 22 Mathlib
+            # files without this rule)
+            if f.get("term") and not in_body(ln, f["col"]):
+                continue
             lines["C272"].add(ln)
         elif k == "numeral":
             # A judgement, not a proof: an exponent (`x ^ 2`) is
@@ -170,12 +222,15 @@ def sort_facts(facts, text):
                 lines["C283"].add(ln)
         elif k == "noop":
             lines["C133"].add(ln)
+        elif k == "numgoal":
+            # C205 A: "every concrete-numeral arithmetic goal not closed by norm_num": the step
+            # that finishes such a goal, unless it is a written `norm_num` (InfoFacts.lean numGoals)
+            if not f["norm_num"]:
+                lines["C205"].add(ln)
         elif k == "field" and not f["prop"]:
             name = f["name"]
             if "_" in name or name[:1].isupper():
-                short = f["structure"].split(".")[-1]
-                m = re.search(rf"(?m)^(?:\S+[ \t]+)*structure[ \t]+{re.escape(short)}\b", text)
-                lines["C354"].add(text.count("\n", 0, m.start()) + 1 if m else 0)
+                lines["C354"].add(field_line(f, text))
     # C263: "every have introducing non-Prop data, let introducing a Prop, and letI/haveI
     # introducing a non-class type". A pattern (`let ⟨b, hb⟩ := h`) introduces several names; it
     # is flagged only when every one is the wrong kind, so a mix of data and proofs, which no

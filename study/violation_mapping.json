@@ -125,7 +125,7 @@
      {
       "program": "regex",
       "params": {
-       "regex": "(?<![\\w.'])simp(?:[ \\t]+(?:\\([^()\\n]*\\)|[+-][\\w.]+))*[ \\t]+only(?![\\w'])"
+       "regex": "(?<![\\w.'])(?:simp|simpa|simp_all|simp_arith)[?!]*(?:\\s+(?:\\([^()]*\\)|[+-][\\w.]+))*\\s+only(?![\\w'])"
       }
      }
     ]
@@ -289,7 +289,7 @@
          "abbrev",
          "instance"
         ],
-        "header_regex": ":=[ \\t\\n]*by(?![\\w'])"
+        "header_regex": "(?:[=(⟨$]|<\\|)[ \\t\\n]*by(?![\\w'])"
        }
       }
      },
@@ -323,7 +323,8 @@
      }
     ]
    },
-   "approx": "Does not check that the value is data, flags any `:= by` in the declaration text (e.g. proof fields), and any `Classical.` constant in the body."
+   "approx": "Does not check that the value is data, flags any `:= by` in the declaration text (e.g. proof fields), and any `Classical.` constant in the body.",
+   "note": "Revised (C64 bad_2): a `by` block opening an argument also counts (`⟨by …⟩`, `(by …)`, `<| by`, `$ by`), not only `:= by`."
   }
  },
  "66": {
@@ -334,7 +335,7 @@
      {
       "program": "regex",
       "params": {
-       "regex": "(?<![\\w.'])partial[ \\t]+def(?![\\w'])"
+       "regex": "(?<![\\w.'])partial\\s+(?:def|instance|abbrev)(?![\\w'])"
       }
      },
      {
@@ -355,9 +356,10 @@
   "full": {
    "program": "regex",
    "params": {
-    "regex": "^\\n(?=[ \\t]+\\S)"
+    "regex": "^[ \\t]*\\n(?=[ \\t]+\\S)",
+    "blank_in_text": true
    },
-   "approx": "Flags empty lines followed by an indented code line, which approximates being inside a proof block (may include indented `where`/syntax blocks)."
+   "approx": "Flags empty lines (also lines holding only spaces or tabs) followed by an indented code line, which approximates being inside a proof block (may include indented `where`/syntax blocks). A line blank in code but holding a comment is not empty (`blank_in_text`). An empty line followed by a comment line is not flagged."
   }
  },
  "78": {
@@ -431,10 +433,13 @@
    "program": "token",
    "params": {
     "tokens": [
-     "decide"
+     "decide",
+     "native_decide",
+     "of_decide_eq_true",
+     "of_decide_eq_false"
     ]
    },
-   "approx": "Flags every `decide`, including goal-closing tactic uses and the Bool function, not only proof arguments."
+   "approx": "Flags every `decide`, including goal-closing tactic uses and the Bool function, not only proof arguments; also `native_decide` and `of_decide_eq_true`/`of_decide_eq_false` (the term `by decide` elaborates to, e.g. `of_decide_eq_true rfl`)."
   }
  },
  "82": {
@@ -443,10 +448,14 @@
    "params": {
     "tokens": [
      "at",
-     "replace"
+     "replace",
+     "specialize",
+     "simp_all",
+     "contrapose",
+     "contrapose!"
     ]
    },
-   "approx": "Also flags `at ⊢` locations that only touch the goal."
+   "approx": "Also flags `at ⊢` locations that only touch the goal, and `contrapose` without a hypothesis argument (it reverts and reintroduces no named fact)."
   }
  },
  "83": {
@@ -516,19 +525,31 @@
         "header_regex": "(?<![\\w.'])0[ \\t]*<(?!=)|(?<![=\\-])>[ \\t]*0(?![\\w.'])"
        }
       }
+     },
+     {
+      "program": "decl",
+      "params": {
+       "filter": {
+        "type_consts_any": [
+         "instLENat",
+         "Nat.le"
+        ],
+        "header_regex": "(?<![\\w.'])1[ \\t]*≤|≥[ \\t]*1(?![\\w.'])"
+       }
+      }
      }
     ]
    },
-   "approx": "Flags whole declarations (and `0 <` anywhere in the text of declarations whose statement uses `<` on ℕ), and `bit0`/`bit1` anywhere in code."
+   "approx": "Flags whole declarations (and `0 <` anywhere in the text of declarations whose statement uses `<` on ℕ), and `bit0`/`bit1` anywhere in code. Since a revision (C84 bad_2): also `1 ≤ n` / `n ≥ 1` in declarations whose statement uses `≤` on ℕ (nonzeroness written another way)."
   }
  },
  "85": {
   "A": {
    "program": "regex",
    "params": {
-    "regex": "(?<![\\w.'])have(?![\\w'])(?:(?!:=)[^\\n])*?:(?!=)(?:(?!:=)[^\\n])*?[∀→]"
+    "regex": "(?<![\\w.'])have(?![\\w'])(?=(?:(?!:=)[^\\n])*?:(?!=)(?:(?!:=|(?<![\\w.'])(?:have|show|suffices|obtain|by|from|fun)(?![\\w'])|\\n[ \\t]*(?:·|\\n))[\\s\\S])*?[∀→])"
    },
-   "approx": "Flags `have` lines with ∀ or → anywhere in the type on the same line; misses types written on a following line."
+   "approx": "Flags `have` whose type (up to `:=`, or up to `have`/`show`/`by`/`fun`/a bullet/a blank line when no `:=` follows) contains ∀ or → anywhere, also when the type continues on following lines; binder types like `(f : α → β)` count too."
   }
  },
  "88": {
@@ -568,7 +589,7 @@
   "A": {
    "program": "regex",
    "params": {
-    "regex": "(?<![\\w.'])simp(?:[ \\t]+(?:\\([^()\\n]*\\)|[+-][\\w.]+))*[ \\t]+only(?![\\w'])"
+    "regex": "(?<![\\w.'])simp(?:\\s+(?:\\([^()]*\\)|[+-][\\w.]+))*\\s+only(?![\\w'])"
    },
    "approx": "Flags every `simp only`, including non-terminal ones, since terminality needs goal information."
   }
@@ -580,25 +601,38 @@
  },
  "98": {
   "A": {
-   "program": "token",
+   "program": "union",
    "params": {
-    "tokens": [
-     "unfold",
-     "delta",
-     "rw",
-     "rewrite",
-     "simp",
-     "dsimp",
-     "rwa",
-     "erw",
-     "nth_rw",
-     "nth_rewrite",
-     "simp_rw",
-     "simpa",
-     "simp_all"
+    "parts": [
+     {
+      "program": "token",
+      "params": {
+       "tokens": [
+        "unfold",
+        "delta",
+        "rw",
+        "rewrite",
+        "simp",
+        "dsimp",
+        "rwa",
+        "erw",
+        "nth_rw",
+        "nth_rewrite",
+        "simp_rw",
+        "simpa",
+        "simp_all"
+       ]
+      }
+     },
+     {
+      "program": "regex",
+      "params": {
+       "regex": "(?<![\\w.'])(?:[\\w']+\\.)*(?:eq_def|eq_\\d+|eq_unfold)(?![\\w'])"
+      }
+     }
     ]
    },
-   "approx": "Flags every `rw`/`simp`/`dsimp` (including the `simp` attribute word), since which names are definitions needs name resolution.",
+   "approx": "Flags every `rw`/`simp`/`dsimp` (including the `simp` attribute word), since which names are definitions needs name resolution. Also flags every generated equation lemma name (`foo.eq_def`, `foo.eq_1`, `foo.eq_unfold`) at the name itself: such a name unfolds the definition `foo`, and a flag at the name is not removed by info_checks.py's C98 refine step (which removes flags at the rw/simp word when Lean shows every rewrite term is a proof).",
    "note": "Revised: tokens `rwa`, `erw`, `nth_rw`, `nth_rewrite`, `simp_rw`, `simpa`, `simp_all` added. They are `rw`/`simp` under another name and were not flagged (the token `simp` does not match inside `simp_rw`), so the program missed violations (an (A) program must flag every one)."
   }
  },
@@ -626,9 +660,9 @@
   "full": {
    "program": "regex",
    "params": {
-    "regex": "^([ \\t]*)simp(?![\\w'?!])[^\\n]*\\n\\1exact(?![\\w'?!])|^([ \\t]*)·[ \\t]+simp(?![\\w'?!])[^\\n]*\\n\\2[ \\t]{2}exact(?![\\w'?!])|(?<![\\w.'])simp(?![\\w'?!])[^\\n;]*;[ \\t]*exact(?![\\w'?!])"
+    "regex": "^([ \\t]*)simp(?![\\w'?!])[^\\n]*(?:\\n\\1[ \\t][^\\n]*)*\\n\\1exact(?![\\w'?!])|^([ \\t]*)·[ \\t]+simp(?![\\w'?!])[^\\n]*(?:\\n\\2[ \\t]{3}[^\\n]*)*\\n\\2[ \\t]{2}exact(?![\\w'?!])|(?<![\\w.'])simp(?![\\w'?!])[^\\n;\\[]*(?:\\[[^\\]]*\\][^\\n;]*)?;[ \\t]*exact(?![\\w'?!])"
    },
-   "approx": "Only detects `simp` (single-line) directly followed by `exact` on the next line at the same block indentation or after `;`."
+   "approx": "Detects `simp` (its arguments may continue on more-indented lines) directly followed by `exact` on the next line at the same block indentation, or after `;`."
   }
  },
  "106": {
@@ -670,9 +704,9 @@
   "B": {
    "program": "regex",
    "params": {
-    "regex": "\\S[ \\t]*\\n[^\\n]*?(?<![\\w.'])nolint(?![\\w'])[^\\]\\n]*(?<![\\w.'])simpNF(?![\\w'])"
+    "regex": "(?<=\\S)[ \\t]*\\n[^\\n]*?(?<![\\w.'])nolint(?![\\w'])[^\\]\\n]*(?<![\\w.'])simpNF(?![\\w'])(?=[^\\n]*(?<=\\S)(?:\\n|$))"
    },
-   "approx": "Treats a `nolint simpNF` as uncommented when the preceding line is non-blank code; misses those preceded by a blank line or docstring and flags those with only a same-line comment."
+   "approx": "Treats a `nolint simpNF` as uncommented when the preceding line ends in non-blank code and its own line has no trailing comment (a comment is blanked to spaces, and Mathlib lines have no trailing spaces); misses those preceded by a blank line or docstring. The flag is on the `nolint` line (the match starts after the previous line's last character, and cov.py reports its first non-blank character)."
   }
  },
  "116": {
@@ -714,7 +748,7 @@
      {
       "program": "regex",
       "params": {
-       "regex": "(?<![\\w.'])(?:simp\\w*|dsimp)(?![\\w'?])[^\\n]*?\\[(?:[^\\]\\n]*,)?[ \\t]*\\*[ \\t]*[,\\]]"
+       "regex": "(?<![\\w.'])(?:simp\\w*|dsimp)(?![\\w'?])[^\\n\\[]*(?:\\n[ \\t]*)?\\[(?:[^\\]]*,)?\\s*\\*\\s*[,\\]]"
       }
      },
      {
@@ -726,7 +760,7 @@
      {
       "program": "regex",
       "params": {
-       "regex": "(?<![\\w.'])(?:simp\\w*|dsimp)(?![\\w'?])[^\\n]*?(?<![\\w.'])at[ \\t]+\\*"
+       "regex": "(?<![\\w.'])(?:simp\\w*|dsimp)(?![\\w'?])[^\\n\\[;]*?(?:\\[[^\\]]*\\][^\\n\\[;]*?)?(?<![\\w.'])at\\s*\\*"
       }
      }
     ]
@@ -751,7 +785,7 @@
   "full": {
    "program": "regex",
    "params": {
-    "regex": "(?<![\\w.'])at[ \\t]+\\*"
+    "regex": "(?<![\\w.'])at\\s*\\*"
    }
   }
  },
@@ -810,8 +844,9 @@
   "A": {
    "program": "regex",
    "params": {
-    "regex": "(?<![\\w.'])simp(?:[ \\t]+(?:\\([^()\\n]*\\)|[+-][\\w.]+))*[ \\t]+only(?![\\w'])[ \\t]*\\[[^\\],\\n]*\\]"
-   }
+    "regex": "(?<![\\w.'])simp(?:\\s+(?:\\([^()]*\\)|[+-][\\w.]+))*\\s+only(?![\\w'])\\s*\\[[^\\],]*\\]"
+   },
+   "approx": "`simp`, `only` and the one-lemma list may be split over lines."
   },
   "B": {
    "unsupported": "[trial-edit] Replace `simp only [h]` with `rw [h]` and check it compiles with an identical proof state."
@@ -882,9 +917,9 @@
   "B": {
    "program": "regex",
    "params": {
-    "regex": "^[ \\t]*(?:@\\[[^\\]\\n]*\\][ \\t]*)*(?:(?:private|protected|nonrec|noncomputable)[ \\t]+)*(?:theorem|lemma)\\b(?:[^\\n:]|:(?!=))*?(?:≥|(?<![-=<>|])>(?![>=]))(?:[^\\n:]|:(?!=))*:="
+    "regex": "^[ \\t]*(?:@\\[[^\\]\\n]*\\][ \\t]*)*(?:(?:private|protected|nonrec|noncomputable)[ \\t]+)*(?:theorem|lemma)\\b(?:[∀∃⋃⋂⨆⨅∑∏][^,\\n]*,|\\{[^|{}\\n]*\\||[^\\n:{∀∃⋃⋂⨆⨅∑∏]|\\{(?![^|{}\\n]*\\|)|:(?!=))*?(?<=\\s)(?<!· )[≥>](?=\\s)(?:[^\\n:]|:(?!=))*:="
    },
-   "approx": "Only statements written on the same line as the theorem/lemma keyword (before :=) are checked; multi-line statements are missed."
+   "approx": "Only statements written on the same line as the theorem/lemma keyword (before :=) are checked; multi-line statements are missed. Only a `>`/`≥` with a space on both sides counts (Mathlib spaces comparisons; this skips `<$>`, `<*>`, `~>`, `𝓝[>]`, `ℝ≥0`, `R<x>`). Skipped too: a `>`/`≥` inside a binder group (`∀ ε > 0,`, `∃ x ≥ a,`, `⋃ i > 0,`, ... up to its comma, and `{ n > 0 | ...}`; binder predicates are Mathlib's standard form there) and the relation `(· > ·)`/`(· ≥ ·)`."
   }
  },
  "160": {
@@ -909,7 +944,7 @@
      {
       "program": "regex",
       "params": {
-       "regex": "(?<![\\w.'])simp\\?"
+       "regex": "(?<![\\w.'])simp\\?(?![^\\n\\[]*(?:\\[[^\\]]*\\])?[^\\n]*?(?<![\\w.'])says(?![\\w']))|^[ \\t]*(?:·[ \\t]*)?(?:dsimp|simpa|simp_all|simp_arith)\\?!?(?![^\\n\\[]*(?:\\[[^\\]]*\\])?[^\\n]*?(?<![\\w.'])says(?![\\w']))"
       }
      },
      {
@@ -919,7 +954,8 @@
       }
      }
     ]
-   }
+   },
+   "approx": "A `simp?` whose call is followed on its line (after a `[...]` list that may span lines) by `says` is Mathlib's checked `says` form, not an exploratory call, and is not flagged. `dsimp?`/`simpa?`/`simp_all?` are flagged only as the first tactic of a line (so not in `register_hint` or syntax quotations)."
   }
  },
  "162": {
@@ -950,10 +986,12 @@
      "concl_in": [
       "Iff"
      ],
-     "header_regex": "↔\\s*¬[\\s\\S]*:=\\s*[\\w.']+\\.not\\s*\\Z"
+     "header_regex": "↔\\s*¬[\\s\\S]*:=\\s*[\\w.']+\\.not\\s*\\Z",
+     "statement_regex": "^\\s*(?:∀[^,]*,\\s*)?\\(?\\s*¬"
     }
    },
-   "approx": "Only recognizes proofs written as a single term `:= foo.not`; other spellings (e.g. `by exact foo.not`, `(foo _).not`) are missed."
+   "approx": "Only recognizes proofs written as a single term `:= foo.not`; other spellings (e.g. `by exact foo.not`, `(foo _).not`) are missed.",
+   "note": "Revised (C165 good_2): the statement's left side must start with `¬` too (¬a ↔ ¬b); `s.Infinite ↔ ¬p := h.not` is not of that form."
   }
  },
  "166": {
@@ -1186,18 +1224,19 @@
   "B": {
    "program": "regex",
    "params": {
-    "regex": "\\bby[ \\t]+(?:exact|apply)(?![\\w'?!])[^\\n;]*$"
+    "regex": "\\bby[ \\t]+(?:exact|apply)(?![\\w'?!])[^\\n;]*$",
+    "path_regex": "^(?!(?:MathlibTest|test|tests)/)"
    },
-   "approx": "Only single-line `by exact`/`by apply` wrappers with nothing chained after them; `by` followed by a newline is missed."
+   "approx": "Only single-line `by exact`/`by apply` wrappers with nothing chained after them; `by` followed by a newline is missed. Files in a test folder (MathlibTest/, test/, tests/) are skipped: there the code is the thing under test (usually checked by `#guard_msgs`), not proof code or debugging left in."
   }
  },
  "177": {
   "full": {
    "program": "regex",
    "params": {
-    "regex": "^([ \\t]*)(?:rw|rewrite)[ \\t]*\\[[^\\n]*\\][ \\t]*((?:at[ \\t]+[^\\n]*?)?)[ \\t]*\\n\\1(?:rw|rewrite)[ \\t]*\\[[^\\n]*\\][ \\t]*\\2[ \\t]*$"
+    "regex": "^([ \\t]*)(?:rw|rewrite)[ \\t]*\\[(?:(?!<;>)[^\\n])*(?:(?<!;)\\n\\1[ \\t](?:(?!<;>)[^\\n])*)*\\][ \\t]*((?:at[ \\t]+[^\\n]*?)?)[ \\t]*\\n(?=(?:[ \\t]*\\n)*\\1(?:rw|rewrite)[ \\t]*\\[(?:(?!<;>)[^\\n])*(?:(?<!;)\\n\\1[ \\t](?:(?!<;>)[^\\n])*)*\\][ \\t]*\\2[ \\t]*$)"
    },
-   "approx": "Only single-line rw calls on adjacent lines at the same indentation with textually identical locations."
+   "approx": "rw calls on consecutive lines at the same indentation with textually identical locations; a call's `[...]` list may continue on more-indented lines (not after a line ending in `;`), blank or comment-only lines may stand between the two calls, and a call with `<;>` is not a plain rw call. The second call is matched by a lookahead, so in a run of three rw calls both pairs are flagged."
   }
  },
  "180": {
@@ -1208,7 +1247,8 @@
      {
       "program": "regex",
       "params": {
-       "regex": "\\bset_option[ \\t]+(?:trace\\.|profiler\\b)"
+       "regex": "\\bset_option[ \\t]+(?:trace\\.|profiler\\b)",
+       "path_regex": "^(?!(?:MathlibTest|test|tests)/)"
       }
      },
      {
@@ -1216,11 +1256,13 @@
       "params": {
        "tokens": [
         "show_term"
-       ]
+       ],
+       "path_regex": "^(?!(?:MathlibTest|test|tests)/)"
       }
      }
     ]
-   }
+   },
+   "approx": "Files in a test folder (MathlibTest/, test/, tests/) are skipped: there the code is the thing under test (usually checked by `#guard_msgs`), not proof code or debugging left in."
   }
  },
  "181": {
@@ -1266,28 +1308,49 @@
       "params": {
        "regex": "(?<![\\w.'])(?:let|letI|haveI)[ \\t]+(?:[\\w']+[ \\t]*)?:(?!=)[^\\n:={(\\[]*?(?:(?<![:=<>≠!])=(?![=>])|[≤<↔≠¬∧∨∣⊆])(?:[^\\n:]|:(?!=))*:="
       }
+     },
+     {
+      "program": "regex",
+      "params": {
+       "regex": "(?<![\\w.'])have[ \\t]+(?:[\\w']+[ \\t]*)?:(?!=)(?:[^\\n:={}()\\[\\]]|\\{[^{}\\n]*\\}|\\([^()\\n]*\\)|\\[[^\\[\\]\\n]*\\])*?(?:≃|↪|≅|⟶|→(?=[+*ₗₐLᵃᵇoₙ]))(?:[^\\n:]|:(?!=))*:="
+      }
      }
     ]
    },
-   "approx": "Types are recognized syntactically: have with a written common data type, and let/letI/haveI whose written type contains a top-level relation symbol; untyped or other cases are missed."
+   "approx": "Types are recognized syntactically: have with a written common data type, and let/letI/haveI whose written type contains a top-level relation symbol; untyped or other cases are missed. Also a `have` whose written type has, outside brackets, a bundled map or equivalence arrow (`≃…`, `↪`, `≅`, `⟶`, `→+*`, `→ₗ[R]`, `→L[𝕜]`, ...): its type is a structure, so data."
   }
  },
  "186": {
   "A": {
    "program": "regex",
    "params": {
-    "regex": "(?<![\\w.'])(?:cases'|induction'|refine'|split|existsi|native_decide)(?![\\w'?!])"
-   }
+    "regex": "(?<![\\w.'])(?:cases'|induction'|refine'|split|existsi|native_decide)(?![\\w'?!])|(?<![\\w.'])decide(?:\\s+[+-][\\w.]+)*\\s+(?:\\+native(?![\\w'])|\\((?:config[ \\t]*:=[ \\t]*\\{[^}]*)?native[ \\t]*:=[ \\t]*true(?![\\w']))"
+   },
+   "approx": "Also flags `decide +native` and `decide (config := {native := true})`, which are `native_decide` written as `decide` options."
   }
  },
  "187": {
   "A": {
-   "program": "token",
+   "program": "union",
    "params": {
-    "tokens": [
-     "erw"
+    "parts": [
+     {
+      "program": "token",
+      "params": {
+       "tokens": [
+        "erw"
+       ]
+      }
+     },
+     {
+      "program": "regex",
+      "params": {
+       "regex": "(?<![\\w.'])(?:rw|rewrite|rwa|nth_rw|nth_rewrite|rw_mod_cast)[ \\t]*\\((?:config[ \\t]*:=[ \\t]*\\{[^}]*)?transparency[ \\t]*:=[ \\t]*(?:\\.|TransparencyMode\\.)?(?:default|all)(?![\\w'])"
+      }
+     }
     ]
-   }
+   },
+   "approx": "Also flags a rewrite with a `transparency := .default` (or `.all`) config, e.g. `rw (transparency := .default) [...]`, which is `erw` written out."
   }
  },
  "188": {
@@ -1310,9 +1373,9 @@
   "full": {
    "program": "regex",
    "params": {
-    "regex": "^([ \\t]*)intro[ \\t]+(?=[^\\n]*?(?<![\\w.'])([\\w']+)(?![\\w'.])[^\\n]*\\n\\1(?:(?:rcases|cases'?)[ \\t]+\\2(?![\\w'])|obtain[^\\n]*:=[ \\t]*\\2[ \\t]*$))"
+    "regex": "^([ \\t]*)intro[ \\t]+(?=[^\\n]*?(?<![\\w.'])([\\w']+)(?![\\w'.])[^\\n]*\\n\\1(?:(?:rcases|cases'?)[ \\t]+\\2(?![\\w'.])(?=[ \\t]*(?:(?:with|using)(?![\\w'])|$|;|<;>))|obtain[^\\n]*:=[ \\t]*\\2[ \\t]*$))|(?<![\\w.'])intro[ \\t]+(?=[^\\n;]*?(?<![\\w.'])([\\w']+)(?![\\w'.])[^\\n;]*;[ \\t]*(?:(?:rcases|cases'?)[ \\t]+\\3(?![\\w'.])(?=[ \\t]*(?:(?:with|using)(?![\\w'])|$|;|<;>))|obtain[^\\n;]*:=[ \\t]*\\3[ \\t]*(?:$|;)))"
    },
-   "approx": "Only an intro line immediately followed, at the same indentation, by rcases/cases on an introduced name or `obtain ... := name`."
+   "approx": "Only an intro line immediately followed, at the same indentation, by rcases/cases on an introduced name or `obtain ... := name`, or the same two steps on one line joined by `;`. The rcases/cases target must be the introduced name alone (followed by `with`, `using`, `;`, `<;>` or the line end), not a term built from it like `hd.1 U x`."
   }
  },
  "192": {
@@ -1326,7 +1389,12 @@
        "tokens": [
         "swap",
         "all_goals",
-        "focus"
+        "focus",
+        "rotate_left",
+        "rotate_right",
+        "pick_goal",
+        "on_goal",
+        "any_goals"
        ]
       }
      },
@@ -1350,7 +1418,7 @@
      }
     ]
    },
-   "approx": "Anonymous focus blocks are taken to be every · bullet, focus and next block."
+   "approx": "Anonymous focus blocks are taken to be every · bullet, focus and next block. The goal-reordering tactics `rotate_left`, `rotate_right`, `pick_goal`, `on_goal` (forms of `swap`) and `any_goals` (a form of `all_goals`) are flagged too."
   }
  },
  "193": {
@@ -1472,9 +1540,9 @@
   "A": {
    "program": "regex",
    "params": {
-    "regex": "(?<![\\w.'])cases'?(?![\\w'?!])"
+    "regex": "(?<![\\w.'])cases'?(?![\\w'?!])|(?<![\\w.'])induction(?![\\w'?!])(?=[^\\n]*?(?<![\\w.'])with[ \\t]*\\n?\\s*\\|[ \\t]*(?:intro|inl|inr|mk)(?![\\w']))|(?<![\\w.'])induction'(?![\\w'?!])"
    },
-   "approx": "Flags every cases, since the type of the destructured hypothesis is not visible."
+   "approx": "Flags every cases, since the type of the destructured hypothesis is not visible; also `induction ... with` whose first arm is a constructor of ∃/∧ (`intro`), ∨ (`inl`/`inr`) or a structure (`mk`), which is cases on a non-recursive type, and every `induction'`."
   }
  },
  "199": {
@@ -1582,10 +1650,10 @@
   "B": {
    "program": "regex",
    "params": {
-    "regex": "^(?![^\\n]*\\bin[ \\t]*$)[^\\n]*\\n(?=(?:#check|#print|#reduce|#synth)\\b)"
+    "regex": "(?<=\\S)(?<!\\bin)[ \\t]*\\n(?:[ \\t]*\\n)*(?:(?!#guard_msgs)(?=\\S)[^\\n]*(?:\\n[ \\t]+\\S[^\\n]*)*?\\bin[ \\t]*\\n(?:[ \\t]*\\n)*)*(?:#check|#print|#reduce|#synth)\\b"
    },
    "scope": "MathlibTest",
-   "approx": "Only #check/#print/#reduce/#synth commands not preceded by a line ending in `in`; other message-emitting commands are missed, and the location reported is the preceding line."
+   "approx": "Only #check/#print/#reduce/#synth commands at the start of a line; one is guarded when the chain of `... in` commands right above it (each may continue on indented lines; blank and comment lines skipped) has one starting with `#guard_msgs`. The flag is on the first line of that chain (the command itself when there is none). Other message-emitting commands are missed."
   }
  },
  "208": {
@@ -1630,9 +1698,9 @@
   "A": {
    "program": "regex",
    "params": {
-    "regex": "(?<![\\w.'])(?:by_contra|by_cases|contrapose)(?![\\w'!?])[^\\n]*?(?:\\n[ \\t]*(?:\\u00b7[ \\t]+)?|;[ \\t]*|<;>[ \\t]*)push_neg\\b"
+    "regex": "(?<![\\w.'])(?:by_contra|by_cases|contrapose)(?![\\w'!?])[^\\n]*?(?:\\n(?:[ \\t]*\\n)*[ \\t]*(?:\\u00b7[ \\t]+)?|;[ \\t]*|<;>[ \\t]*)push_neg\\b"
    },
-   "approx": "Only push_neg on the same or the next line is found, and its target is not checked."
+   "approx": "Only push_neg on the same or the next tactic line is found (blank and comment lines in between are skipped), and its target is not checked."
   },
   "B": {
    "program": "union",
@@ -1641,24 +1709,24 @@
      {
       "program": "regex",
       "params": {
-       "regex": "(?<![\\w.'])by_contra[ \\t]+([\\w']+)[ \\t]*(?:\\n[ \\t]*|;[ \\t]*)push_neg[ \\t]+at[ \\t]+\\1(?![\\w'])"
+       "regex": "(?<![\\w.'])by_contra[ \\t]+([\\w']+)[ \\t]*(?:\\n(?:[ \\t]*\\n)*[ \\t]*|;[ \\t]*)push_neg[ \\t]+at[ \\t]+\\1(?![\\w'])"
       }
      },
      {
       "program": "regex",
       "params": {
-       "regex": "(?<![\\w.'])by_cases[ \\t]+([\\w']+)[ \\t]*:[^\\n]*(?:\\n[ \\t]*(?:\\u00b7[ \\t]+)?|;[ \\t]*)push_neg[ \\t]+at[ \\t]+\\1(?![\\w'])"
+       "regex": "(?<![\\w.'])by_cases[ \\t]+([\\w']+)[ \\t]*:[^\\n]*(?:\\n(?:[ \\t]*\\n)*[ \\t]*(?:\\u00b7[ \\t]+)?|;[ \\t]*)push_neg[ \\t]+at[ \\t]+\\1(?![\\w'])"
       }
      },
      {
       "program": "regex",
       "params": {
-       "regex": "(?<![\\w.'])contrapose(?![\\w'!?])[^\\n;]*(?:\\n[ \\t]*|;[ \\t]*)push_neg\\b"
+       "regex": "(?<![\\w.'])contrapose(?![\\w'!?])[^\\n;]*(?:\\n(?:[ \\t]*\\n)*[ \\t]*|;[ \\t]*)push_neg\\b"
       }
      }
     ]
    },
-   "approx": "Only push_neg on the same or the next line; for contrapose any push_neg is taken as acting on the new goal."
+   "approx": "Only push_neg on the same or the next tactic line (blank and comment lines in between are skipped); for contrapose any push_neg is taken as acting on the new goal."
   }
  },
  "213": {
@@ -1692,9 +1760,9 @@
   "A": {
    "program": "regex",
    "params": {
-    "regex": "^(?![^\\n]*\\bpositivity\\b)[^\\n]*?(?<![\\w.'\\d])0[ \\t]*[≤<](?![=|;])"
+    "regex": "^(?![^\\n]*\\bpositivity\\b)[^\\n]*?(?:(?<![\\w.'\\d])0[ \\t]*[≤<](?![=|;])|(?<![-=<|>$*\\w'])[≥>](?![>=])[ \\t]*0(?![\\w.'\\d]))"
    },
-   "approx": "Goals are approximated by written `0 ≤`/`0 <` expressions on lines without positivity; side goals that are never written out are missed."
+   "approx": "Goals are approximated by written `0 ≤`/`0 <` expressions on lines without positivity; side goals that are never written out are missed. Also reads the reversed forms `_ ≥ 0` and `_ > 0`."
   },
   "B": {
    "unsupported": "[trial-edit] Replace the proof of each 0 ≤ _ / 0 < _ goal by positivity and check it compiles."
@@ -1742,20 +1810,25 @@
       "params": {
        "regex": "(?<![\\w.'])(?:rcases|obtain|cases'?)(?![\\w'])(?![^\\n]*\\brfl\\b)[^\\n]*\\b(?:eq_or_ne|ne_or_eq)\\w*"
       }
+     },
+     {
+      "program": "regex",
+      "params": {
+       "regex": "(?<![\\w.'])(?:rcases|obtain|cases'?)(?![\\w'])(?![^\\n]*\\brfl\\b)[^\\n]*?(?<![\\w'])(?:Classical\\.|Decidable\\.)?(?:em|dec_em)[ \\t]*\\([^()\\n]*(?<![:=<>≠!])=(?![=>])"
+      }
      }
     ]
    },
-   "approx": "Every by_cases on a written equality is included; only single-line rcases/obtain/cases are inspected for an rfl pattern."
+   "approx": "Every by_cases on a written equality is included; only single-line rcases/obtain/cases are inspected for an rfl pattern. `rcases em (x = y)` (also `Classical.em`, `Decidable.em`, `dec_em`) without an rfl pattern is flagged as an equality split too."
   }
  },
  "222": {
   "full": {
-   "program": "token",
+   "program": "regex",
    "params": {
-    "tokens": [
-     "native_decide"
-    ]
-   }
+    "regex": "(?<![\\w.'?!])native_decide(?![\\w'?!])|(?<![\\w.'])decide(?:\\s+[+-][\\w.]+)*\\s+(?:\\+native(?![\\w'])|\\((?:config[ \\t]*:=[ \\t]*\\{[^}]*)?native[ \\t]*:=[ \\t]*true(?![\\w']))"
+   },
+   "approx": "Flags `native_decide`, `decide +native` and `decide (config := {native := true})` (the same tactic written as `decide` options)."
   }
  },
  "223": {
@@ -1838,9 +1911,9 @@
   "A": {
    "program": "regex",
    "params": {
-    "regex": "(?:\\(|\\bhave[ \\t]+)[\\w' \\t]*:[ \\t]*(?:[\\w']+[ \\t]*(?<![:=<>≠!])=(?![=>])[^\\n)]*|[^\\n)=]*?(?<![:=<>≠!])=(?![=>])[ \\t]*[\\w']+[ \\t]*(?:\\)|:=))"
+    "regex": "(?:\\(|\\b(?:have|suffices|replace)[ \\t]+|\\bobtain[ \\t]+(?!rfl(?![\\w'])))[\\w' \\t]*:[ \\t]*(?:[\\w']+[ \\t]*(?<![:=<>≠!])=(?![=>])[^\\n)]*|[^\\n)=]*?(?<![:=<>≠!])=(?![=>])[ \\t]*[\\w']+[ \\t]*(?:\\)|:=))"
    },
-   "approx": "Flags written binders and have-statements of the form x = t / t = x with a bare identifier side, whether or not later eliminated; untyped hypotheses (intro/obtain) are missed."
+   "approx": "Flags written binders and have/suffices/replace/obtain statements of the form x = t / t = x with a bare identifier side, whether or not later eliminated (`obtain rfl : ...` is not flagged); untyped hypotheses (intro, obtain without a type) are missed."
   }
  },
  "231": {
@@ -1874,15 +1947,35 @@
  },
  "236": {
   "A": {
-   "program": "decl",
+   "program": "union",
    "params": {
-    "filter": {
-     "value_watched_any": [
-      "Nontrivial"
-     ]
-    }
+    "parts": [
+     {
+      "program": "decl",
+      "params": {
+       "filter": {
+        "value_watched_any": [
+         "Nontrivial"
+        ]
+       }
+      }
+     },
+     {
+      "program": "decl",
+      "params": {
+       "filter": {
+        "not_kind": [
+         "instance",
+         "class",
+         "structure"
+        ],
+        "header_regex": ":=[\\s\\S]*(?i:nontrivial)(?!ity)"
+       }
+      }
+     }
+    ]
    },
-   "approx": "Flags every declaration whose body uses any Nontrivial constant (declaration granularity), not only manual instance constructions."
+   "approx": "Flags every declaration whose body uses any Nontrivial constant (declaration granularity), not only manual instance constructions. Since a revision (C236 bad_2): also every declaration whose text after its first `:=` mentions `nontrivial`/`Nontrivial` (any spelling, e.g. `haveI := nontrivial_of_ne …`, whose elaborated body has no `Nontrivial…` constant), except the `nontriviality` tactic itself."
   }
  },
  "238": {
@@ -1898,10 +1991,10 @@
      "kind": [
       "theorem"
      ],
-     "header_regex": ":=\\s*(?:by\\s+)?(?:Iff\\.|HEq\\.)?rfl(?![\\w'])"
+     "header_regex": ":=\\s*(?:(?:Iff\\.|HEq\\.)?rfl(?![\\w'])|by\\s+(?:(?:exact\\s+)?(?:Iff\\.|HEq\\.)?rfl(?![\\w'])|d?simp(?![\\w'?!])[^\\n]*\\s*\\Z))"
     }
    },
-   "approx": "Flags every theorem proved by rfl, not only those stating a projection of a structure-valued definition."
+   "approx": "Flags every theorem proved by rfl, not only those stating a projection of a structure-valued definition. Since a revision (C240 bad_2): also theorems whose whole proof is one line `by simp …`/`by dsimp …` (a projection lemma proved by simp), and `by exact rfl`."
   }
  },
  "241": {
@@ -1916,9 +2009,9 @@
   "A": {
    "program": "regex",
    "params": {
-    "regex": "(?<![\\w'.])(?:obtain|rcases|rintro|cases'?|casesm|cases_type|match)(?![\\w'])|(?<![\\w'.])(?:fun|intro|have|haveI|let|letI)\\s+⟨"
+    "regex": "(?<![\\w'.])(?:obtain|rcases|rintro|cases'?|casesm|cases_type|match)(?![\\w'])|(?<![\\w'.])(?:fun|intro|have|haveI|let|letI)\\s+⟨|(?<![\\w'.])fun(?:\\s*\\||(?![\\w'])(?:(?!=>|↦)[^\\n⟨])*⟨)"
    },
-   "approx": "Flags every destructuring tactic/pattern site, including destructuring of non-conjunction, non-structure values."
+   "approx": "Flags every destructuring tactic/pattern site, including destructuring of non-conjunction, non-structure values. Also `fun | ⟨a, b⟩ => ...` and `fun x ⟨a, b⟩ => ...` (a pattern after a later binder)."
   }
  },
  "245": {
@@ -1939,10 +2032,10 @@
   "B": {
    "program": "regex",
    "params": {
-    "regex": "^[ \\t]+(?:(?:private|protected|noncomputable)\\s+)*(?:theorem|lemma|def|abbrev|structure|class|inductive|namespace|section|universe|variable)(?![\\w'])",
+    "regex": "^[ \\t]+(?:(?:private|protected|noncomputable)\\s+)*(?:theorem|lemma|def|abbrev|structure|class|inductive|namespace|section|universe|variable)(?![\\w'])(?![^\\n]*\\n(?:[ \\t]*\\n|[ \\t]+\\S[^\\n]*\\n)*?[ \\t]+\\)+[ \\t]*(?:\\n|$))",
     "path_regex": "^(?!Mathlib/(?:Tactic|Lean|Util)/)"
    },
-   "approx": "Only flags indented top-level command keywords (outside metaprogramming folders); proof-body indentation is not checked."
+   "approx": "Only flags indented top-level command keywords (outside metaprogramming folders); proof-body indentation is not checked. A command in an indented block that ends with a line of only closing parentheses is taken to be inside a quotation (`elabCommand (← `( ... ))`) and is not flagged."
   }
  },
  "248": {
@@ -1976,21 +2069,21 @@
      {
       "program": "regex",
       "params": {
-       "regex": "(?<=[^\\s\\\"])[ \\t]{2,}(?=[^\\s\\\"])"
+       "regex": "(?<=[^\\s\\\"])(?:[ \\t]{2,4}(?=[^\\s\\\"])|[ \\t]{5,}(?=:=|=>))"
       }
      }
     ]
    },
-   "approx": "Colon spacing only checked in single-line binder groups, operator spacing only for a fixed operator set between identifier-like tokens, rw lists only for missing space before `[` or after commas."
+   "approx": "Colon spacing only checked in single-line binder groups, operator spacing only for a fixed operator set between identifier-like tokens, rw lists only for missing space before `[` or after commas. Interior runs of spaces are flagged only when 2 to 4 long, or longer right before `:=`/`=>` (alignment): cov.py blanks comments to spaces, and a block comment inside a line (`@[to_dual /-- ... -/]`) is at least 5 characters, so longer runs may be a blanked comment."
   }
  },
  "251": {
   "B": {
    "program": "regex",
    "params": {
-    "regex": "(?<![$.])(?<!variable )(?<![)}\\]⦄] )\\(\\s*(?!_\\s*\\))[\\w'.₀-₉]+\\s*\\)"
+    "regex": "(?<!fun )(?<!∀ )(?<!∃ )(?<![$.])(?<!variable )(?<![)}\\]⦄] )\\(\\s*(?!_\\s*\\))[\\w'.₀-₉]+\\s*\\)(?!(?:\\s*(?:\\([^()\\n]*\\)|\\{[^{}\\n]*\\}|\\[[^\\[\\]\\n]*\\]|⦃[^⦃⦄\\n]*⦄))*\\s*:(?!=))"
    },
-   "approx": "Skips parentheses directly after another bracket group or `variable` (to avoid binder-update syntax), and may still flag untyped binders like `(x)`."
+   "approx": "Skips parentheses directly after another bracket group or `variable` (to avoid binder-update syntax), and may still flag untyped binders like `(x)`. Not flagged either, as binder syntax rather than grouping: `(x)` followed only by more binder groups and then `:` (an untyped binder in a signature, `def sortedUniv (α) [Fintype α] : ...`), and `fun (x)`, `∀ (x)`, `∃ (x)`."
   }
  },
  "252": {
@@ -2003,10 +2096,11 @@
    "program": "decl",
    "params": {
     "filter": {
-     "header_regex": "(?<![:=]):(?![:=])\\s*[∀Π]|→|->"
+     "header_regex": "(?<![:=]):(?![:=])\\s*(?:[∀Π]|forall(?![\\w']))|→|->"
     }
    },
-   "approx": "Flags every declaration whose source contains `: ∀`/`: Π` or any arrow anywhere, not only at the start of the type after the colon."
+   "approx": "Flags every declaration whose source contains `: ∀`/`: Π` or any arrow anywhere, not only at the start of the type after the colon.",
+   "note": "Revised (C254 bad_2): the ASCII spelling `forall` too."
   }
  },
  "257": {
@@ -2019,8 +2113,9 @@
   "B": {
    "program": "regex",
    "params": {
-    "regex": "(?<![\\w'])set_option\\s+maxHeartbeats\\s+0(?![\\w.])"
-   }
+    "regex": "^(?![^\\n]*`\\()[^\\n]*?(?<![\\w'])set_option\\s+maxHeartbeats\\s+0(?![\\w.])"
+   },
+   "approx": "Not flagged on a line holding a syntax quotation `` `( ``: there `set_option maxHeartbeats 0 in $cmd` is code a command builds (e.g. `#count_heartbeats`, which lifts the limit to measure), not an option set on a proof. The flag is on the line (its first non-blank character)."
   }
  },
  "258": {
@@ -2050,9 +2145,9 @@
   "full": {
    "program": "regex",
    "params": {
-    "regex": "(?<![\\w.'])(?:fun|λ)(?![\\w'])(?!\\s*\\|)[^↦\\n]*?=>"
+    "regex": "(?<![\\w.'])(?:fun|λ)(?![\\w'])(?!\\s*\\|)[^↦\\n]*?(?:\\n[^↦\\n]*?){0,2}=>"
    },
-   "approx": "Only detects `fun ... =>` when the binder and `=>` are on the same line."
+   "approx": "Detects `fun ... =>` when the `=>` is on the binder's line or up to two lines below, with no `↦` in between."
   }
  },
  "261": {
@@ -2178,9 +2273,9 @@
   "B": {
    "program": "regex",
    "params": {
-    "regex": "(?<![\\w'.])(?:DFunLike\\.coe|FunLike\\.coe|Nat\\.cast|Int\\.cast|Rat\\.cast|NNRat\\.cast|SetLike\\.coe|Coe\\.coe|CoeTC\\.coe|CoeFun\\.coe|CoeSort\\.coe|CoeTail\\.coe|CoeHead\\.coe|CoeOut\\.coe)(?![\\w'.])"
+    "regex": "^(?![^\\n]*(?<![\\w'.])(?:(?:WithTop|WithBot|Option|WithZero|WithOne)\\.some|algebraMap|Subtype\\.val|[\\w'.]*cast\\w*Hom)(?![\\w']))[^\\n]*?(?<![\\w'.])(?:DFunLike\\.coe|FunLike\\.coe|Nat\\.cast|Int\\.cast|Rat\\.cast|NNRat\\.cast|SetLike\\.coe|Coe\\.coe|CoeTC\\.coe|CoeFun\\.coe|CoeSort\\.coe|CoeTail\\.coe|CoeHead\\.coe|CoeOut\\.coe)(?![\\w'.])"
    },
-   "approx": "Uses a fixed list of coercion constants and also flags them where named as functions or unfolded in simp sets."
+   "approx": "Uses a fixed list of coercion constants and also flags them where named as functions or unfolded in simp sets. Not flagged on a line that also names another coercion function (`WithTop.some`, `WithBot.some`, `Option.some`, `algebraMap`, `Subtype.val`, `Nat.castRingHom`, ...): such a line states how two coercions relate and has to name them (e.g. `Nat.cast n = WithTop.some n`, where `↑n` would mean `WithTop.some`). The flag is on the line (its first non-blank character)."
   }
  },
  "269": {
@@ -2238,13 +2333,13 @@
      {
       "program": "regex",
       "params": {
-       "regex": "∃\\s*\\(?([\\w'₀-₉]+)\\s*(?::[^,\\n]*?)?\\)?\\s*,\\s*\\1\\s*∈[^\\n]*?∧"
+       "regex": "∃\\s*\\(?([\\w'₀-₉]+)\\s*(?::[^,\\n]*?)?\\)?\\s*,\\s*\\1\\s*∈[^\\n↔]*?∧"
       }
      },
      {
       "program": "regex",
       "params": {
-       "regex": "∀\\s*\\(?([\\w'₀-₉]+)\\s*(?::[^,\\n]*?)?\\)?\\s*,\\s*\\1\\s*∈[^\\n]*?→"
+       "regex": "∀\\s*\\(?([\\w'₀-₉]+)\\s*(?::[^,\\n]*?)?\\)?\\s*,\\s*\\1\\s*∈[^\\n↔]*?→"
       }
      },
      {
@@ -2252,10 +2347,16 @@
       "params": {
        "regex": "[∑∏]\\s+[^,∈\\n]*?\\s+in\\s"
       }
+     },
+     {
+      "program": "regex",
+      "params": {
+       "regex": "[∀∃]\\s*\\(?([\\w'₀-₉]+)\\)?\\s*\\(\\s*_\\s*:\\s*\\1\\s*∈"
+      }
      }
     ]
    },
-   "approx": "Only detects the three listed encodings on a single line."
+   "approx": "Only detects the listed encodings on a single line: `∃ x, x ∈ s ∧ ...` and `∀ x, x ∈ s → ...` (not when an `↔` comes first, as in `∀ x, x ∈ F ↔ ...`, which says when `x ∈ F` holds), `∑ x in s`, and the written-out binder `∀ (x) (_ : x ∈ s)` / `∃ (x) (_ : x ∈ s)`."
   }
  },
  "274": {
@@ -2283,8 +2384,9 @@
   "B": {
    "program": "regex",
    "params": {
-    "regex": "(?<![\\w.'])Type[ \\t]+_(?![\\w'])"
-   }
+    "regex": "^(?:(?!(?<![\\w'.])~?[qQ]\\(|`\\()[^\\n])*?(?<![\\w.'])Type[ \\t]+_(?![\\w'])"
+   },
+   "approx": "Flags `Type _` (the flag is on the line). Skips `Type _` that comes after `q(`, `~q(`, `Q(` or a syntax quotation `` `( `` on the same line: there it is a pattern or quoted term, not a binder of the declaration, and `Type*` (a new universe parameter of the declaration) would mean something else. A quotation that starts on an earlier line is not seen."
   }
  },
  "277": {
@@ -2301,12 +2403,12 @@
      {
       "program": "regex",
       "params": {
-       "regex": "(?<![\\w'])by[ \\t]*\\n([ \\t]+)\\S[^\\n]*\\n(?!\\1\\S)"
+       "regex": "(?<![\\w'])by(?=[ \\t]*\\n(?:[ \\t]*\\n)*([ \\t]+)\\S[^\\n]*\\n(?:[ \\t]*\\n)*(?![ \\t]*\\n)(?!\\1\\S))"
       }
      }
     ]
    },
-   "approx": "Multiline part flags any `by` block whose second line is not at the first tactic's indentation (includes multi-line single tactics and nested blocks)."
+   "approx": "Multiline part flags any `by` block whose second line is not at the first tactic's indentation (includes multi-line single tactics and nested blocks). Blank lines (and comment lines, which are blanked) before and after the first tactic are skipped."
   }
  },
  "279": {
@@ -2375,11 +2477,11 @@
  },
  "281": {
   "full": {
-   "program": "regex",
+   "program": "check",
    "params": {
-    "regex": "^[ \\t]+\\S[^\\n]*\\n(?=(?:@\\[|(?:(?:private|protected|noncomputable|nonrec|partial|unsafe)\\s+)*(?:theorem|lemma|def|abbrev|instance|structure|class|inductive|opaque|axiom|example)(?![\\w'])))"
+    "name": "blank_lines_between_decls"
    },
-   "approx": "Only flags zero-blank-line separation after a multi-line declaration; two-plus blank lines are not detected because blanked comments look like blank lines."
+   "approx": "Text only (checks.py blank_lines_between_decls): top-level declarations are found by their keyword at column 0 (theorem, lemma, def, abbrev, instance, structure, class, inductive, opaque, axiom, example, alias, irreducible_def, with attributes and modifiers); a declaration's first line is its doc comment, comments, attributes or `open ... in` right above. A pair with a command or a column-0 comment between is not consecutive and is skipped. Commands such as notation, macro or syntax are not counted as declarations."
   }
  },
  "282": {
@@ -2416,7 +2518,7 @@
      {
       "program": "comment",
       "params": {
-       "regex": "--[ \\t]*(?:@\\[[^\\]\\n]*\\][ \\t]*)?(?:theorem|lemma|def|instance|abbrev)\\s+[^\\s:]+[^\\n]*(?::=|\\bwhere\\b)"
+       "regex": "--[ \\t]*(?:@\\[[^\\]\\n]*\\][ \\t]*)?(?:theorem|lemma|def|instance|abbrev)\\s+[^\\s:]+(?:[^\\n]*\\n[ \\t]*--){0,6}?[^\\n]*?(?::=|\\bwhere\\b)(?!(?:(?!/-)[\\s\\S])*?-/)"
       }
      },
      {
@@ -2428,12 +2530,12 @@
      {
       "program": "comment",
       "params": {
-       "regex": "--[ \\t]*(?:rw|rwa|erw|simp_rw|nth_rw|simp only|simp)\\s*\\["
+       "regex": "--[ \\t]*(?:rw|rwa|erw|simp_rw|nth_rw|simp only|simp)\\s*\\[(?!(?:(?!/-)[\\s\\S])*?-/)"
       }
      }
     ]
    },
-   "approx": "Commented-out code is approximated by declaration/rewrite patterns in comments; duplicate-type declarations are not detected."
+   "approx": "Commented-out code is approximated by declaration/rewrite patterns in comments; duplicate-type declarations are not detected. A commented-out declaration may run over up to 7 `--` lines before its `:=`/`where`. No `--` line inside a block or doc comment `/- ... -/` is flagged (e.g. `-- def x := ...` showing `#print` output in a docstring example)."
   }
  },
  "286": {
@@ -2616,8 +2718,9 @@
   "A": {
    "program": "regex",
    "params": {
-    "regex": "≥|(?<![-=<|>$*])>(?!>)"
-   }
+    "regex": "≥|(?<![-=<|>$*])>(?!>)|(?<![\\w'.])(?:GE\\.ge|GT\\.gt)(?![\\w'])"
+   },
+   "approx": "Also flags `GE.ge`/`GT.gt` written as functions (`GE.ge a b` is `a ≥ b`)."
   }
  },
  "298": {
@@ -2628,7 +2731,7 @@
      {
       "program": "regex",
       "params": {
-       "regex": "(?:(?<=[^\\W\\d])|(?<=['₀-₉)⟩\\]}·])|(?<=\\.\\d))\\.\\d+(?!\\w)"
+       "regex": "(?:(?<=[^\\W\\d])|(?<=['₀-₉)⟩\\]}·»])|(?<=\\.\\d)|(?<=\\|>)|(?<=\\|>[ \\t]))\\.\\d+(?!\\w)"
       }
      },
      {
@@ -2639,7 +2742,7 @@
      }
     ]
    },
-   "approx": "The second regex catches a projection on a name ending in an ASCII digit (`h2.1`); it reports the start of the name, not the dot.",
+   "approx": "The second regex catches a projection on a name ending in an ASCII digit (`h2.1`); it reports the start of the name, not the dot. The first regex also reads the pipeline projection `x |>.2` and a projection after a «quoted» name.",
    "note": "Revised: C298 moved from (A) to fully mechanical, so the program is now side `full`. The first regex is the earlier A program unchanged; its approx was \"Misses projections on identifiers ending in an ASCII digit (e.g. `h2.1`).\" The second regex closes that gap, so that pass means satisfied."
   }
  },
@@ -2825,10 +2928,16 @@
         "deprecated"
        ]
       }
+     },
+     {
+      "program": "check",
+      "params": {
+       "name": "one_call_theorems"
+      }
      }
     ]
    },
-   "approx": "Flags all aliases and deprecations, not only those targeting core/upstream declarations."
+   "approx": "Flags all aliases and deprecations, not only those targeting core/upstream declarations; and (C318) every theorem/lemma whose whole proof is one application of a declaration not written in this file (`:= foo h`, `:= by exact foo h`), core/upstream or not (checks.py one_call_theorems)."
   },
   "B": {
    "unsupported": "[other] Determining whether an alias target comes from Lean core/Batteries needs the target's origin module, which no program exposes for alias targets."
@@ -2958,9 +3067,11 @@
    "params": {
     "filter": {
      "name_regex": "'"
-    }
+    },
+    "nested": true
    },
-   "approx": "Flags every declaration whose name contains `'`, not only new ones."
+   "approx": "Flags every declaration whose name contains `'`, not only new ones.",
+   "note": "Revised (C325 bad_2): `nested: true`: also the declarations nested inside a written one, such as a `to_additive`/`to_dual` copy whose name is written in the attribute (its range is that name, inside the original's range), each at its own line."
   }
  },
  "328": {
@@ -2975,7 +3086,7 @@
         "kind": [
          "theorem"
         ],
-        "name_regex": "(?:^|[._])iff(?:[._']|$)",
+        "name_regex": "^(?:(?!(?:^|[._])of_).)*?(?:^|[._])iff(?:[._']|$)",
         "concl_in": [
          "Eq",
          "Ne",
@@ -3012,7 +3123,8 @@
      }
     ]
    },
-   "approx": "`iff`-named theorems are flagged only when their conclusion head is in a fixed list of non-`↔` heads, since a negated conclusion filter is unavailable."
+   "approx": "`iff`-named theorems are flagged only when their conclusion head is in a fixed list of non-`↔` heads, since a negated conclusion filter is unavailable.",
+   "note": "Revised: the first part looks for an `iff` segment only before the first `of_` segment (`_of_`, `.of_` or a leading `of_`): after it the name describes the hypotheses (`eq_of_forall_le_iff`). The second part is unchanged."
   }
  },
  "329": {
@@ -3025,10 +3137,10 @@
       "class"
      ],
      "name_regex": "(?:^|\\.)Is[A-Z][^.]*$",
-     "header_regex": "^(?!(?:(?!\\bwhere\\b)[\\s\\S])*:\\s*Prop\\b)"
+     "prop_valued": false
     }
    },
-   "approx": "Prop-valuedness is read from the source (no `: Prop` before `where`), not from the compiled sort."
+   "approx": "Since a revision (C329 good_2): Prop-valuedness is read from the compiled type (exported field prop_valued: the type's conclusion is Prop); before, from the source (no `: Prop` before `where`), which missed classes Lean makes Prop because all fields are proofs."
   }
  },
  "330": {
@@ -3147,11 +3259,15 @@
    "params": {
     "filter": {
      "kind": [
-      "def"
+      "def",
+      "abbrev",
+      "opaque"
      ],
-     "name_regex": "(?:^|\\.)[^.]*_[^.]*$"
+     "name_regex": "(?:^|\\.)[^.]*_[^.]*$",
+     "header_regex": "^(?!\\s*(?:@\\[[^\\]]*\\]\\s*)*(?:(?:private|protected|scoped|local|public|meta|noncomputable)\\s+)*(?:notation3?|infix[lr]?|prefix|postfix|macro(?:_rules)?|syntax|elab(?:_rules)?|declare_syntax_cat|binder_predicate)(?![\\w\\x27]))"
     }
-   }
+   },
+   "note": "Revised: declarations made by a notation/syntax/macro/elab command (syntax node kinds, the _aux_ macro rules and unexpanders) are skipped: nobody writes those names as a def. Also abbrev and opaque (C333 bad_2): definitions too."
   }
  },
  "338": {
@@ -3236,11 +3352,12 @@
         "kind": [
          "theorem"
         ],
-        "name_regex": "(?:^|[._])injective$",
+        "name_regex": "^(?!.*(?:^|[._])(?:of|iff)_)(?:.*[._])?injective'*$",
         "concl_in": [
          "Iff",
          "Eq"
-        ]
+        ],
+        "statement_regex": "^(?![^↔]*\\b(?:Function\\.)?(?:Injective|Surjective)\\b[^↔]*↔)"
        }
       }
      },
@@ -3251,7 +3368,7 @@
         "kind": [
          "theorem"
         ],
-        "name_regex": "(?:^|[._])inj$",
+        "name_regex": "(?:^|[._])inj'*$",
         "concl_in": [
          "Function.Injective"
         ]
@@ -3265,11 +3382,12 @@
         "kind": [
          "theorem"
         ],
-        "name_regex": "(?:^|[._])surjective$",
+        "name_regex": "^(?!.*(?:^|[._])(?:of|iff)_)(?:.*[._])?surjective'*$",
         "concl_in": [
          "Iff",
          "Eq"
-        ]
+        ],
+        "statement_regex": "^(?![^↔]*\\b(?:Function\\.)?(?:Injective|Surjective)\\b[^↔]*↔)"
        }
       }
      },
@@ -3280,7 +3398,7 @@
         "kind": [
          "theorem"
         ],
-        "name_regex": "(?:^|[._])surj$",
+        "name_regex": "(?:^|[._])surj'*$",
         "concl_in": [
          "Function.Surjective"
         ]
@@ -3317,7 +3435,8 @@
      }
     ]
    },
-   "approx": "Mismatches are detected only via conclusion heads; `f a = f b ↔ a = b`-shaped lemmas lacking `_inj` are not detected, and Injective/Surjective lemmas are flagged only when the name has no `inj`/`surj` at all."
+   "approx": "Mismatches are detected only via conclusion heads; `f a = f b ↔ a = b`-shaped lemmas lacking `_inj` are not detected, and Injective/Surjective lemmas are flagged only when the name has no `inj`/`surj` at all.",
+   "note": "Revised: the `injective`/`surjective`-named Iff/Eq parts skip names with an `of_` or `iff_` segment (`foo_of_injective`, `lhs_iff_rhs`) and lemmas with Injective/Surjective left of the first `↔` (`foo_injective : Injective foo ↔ …`): neither has the two forms the text names. Names ending in primes (`foo_injective'`) count as the same suffix (C345 bad_2)."
   }
  },
  "346": {
@@ -3332,9 +3451,10 @@
       "Exists",
       "ExistsUnique"
      ],
-     "name_regex": "^(?!.*exists)"
+     "name_regex": "^(?!(?:.*\\.)?exists)"
     }
-   }
+   },
+   "note": "Revised (C346 bad_2): the last name component must start with `exists` (an `exists_...` name); before, `exists` anywhere in the name passed (`infinite_primes_exists`)."
   }
  },
  "347": {
@@ -3343,9 +3463,11 @@
    "params": {
     "filter": {
      "name_regex": "(?i)(?:^|\\.)([^.]+)\\.(?:[^.]*\\.)*[^.]*?\\1"
-    }
+    },
+    "nested": true
    },
-   "approx": "Uses the name prefix as the namespace and matches case-insensitively, so any later component containing an earlier component is flagged."
+   "approx": "Uses the name prefix as the namespace and matches case-insensitively, so any later component containing an earlier component is flagged.",
+   "note": "Revised (C347 bad_2): `nested: true`: also the declarations nested inside a written one, such as structure fields (`IsCompl.isCompl_codisjoint`), each at its own line (study/cov.py Written.nested)."
   }
  },
  "352": {
@@ -3357,8 +3479,8 @@
       "program": "decl",
       "params": {
        "filter": {
-        "header_regex": "^(?![\\s\\S]*(?:≅|\\bIso\\b|≃o|OrderIso))[\\s\\S]*≃",
-        "name_regex": "(?:^|[._])iso(?:[._A-Z]|$)|Iso(?![a-z])"
+        "header_regex": "^(?![\\s\\S]*(?:≅|\\bIso\\b|≃\\S|OrderIso|RelIso))[\\s\\S]*≃(?=\\s)",
+        "name_regex": "(?:^|\\.)(?:[^.]*_)?iso(?:[_A-Z][^.]*)?$|(?:^|\\.)[^.]*Iso(?![a-z])[^.]*$"
        }
       }
      },
@@ -3367,13 +3489,13 @@
       "params": {
        "filter": {
         "header_regex": "^(?![\\s\\S]*≃)[\\s\\S]*≅",
-        "name_regex": "(?:^|[._])equiv(?:[._A-Z]|$)|Equiv(?![a-z])"
+        "name_regex": "(?:^|\\.)(?:[^.]*_)?equiv(?:[_A-Z][^.]*)?$|(?:^|\\.)[^.]*Equiv(?![a-z])[^.]*$"
        }
       }
      }
     ]
    },
-   "approx": "`About ≃/≅` is read from the declaration's source text (only one of the two symbols present; order isomorphisms `≃o` excluded)."
+   "approx": "`About ≃/≅` is read from the declaration's source text (only one of the two symbols present; order isomorphisms `≃o` excluded). Since a revision (C352 good_2): `≃` must be the bare Equiv arrow (followed by a space; `≃r`, `≃o`, `≃*`, `≃ₗ[R]` … are other bundled isomorphisms and exclude the declaration), and the name is read in its last component only (not the namespace, e.g. `RelIso.symm`)."
   }
  },
  "353": {
@@ -3455,9 +3577,10 @@
    "program": "decl",
    "params": {
     "filter": {
-     "header_regex": "\\b(?:theorem|lemma|def|abbrev|instance|structure|class|inductive|opaque|axiom)\\s+_root_\\."
+     "header_regex": "\\b(?:theorem|lemma|def|abbrev|instance|structure|class|inductive|opaque|axiom|irreducible_def|alias)\\s+(?:\\([^()]*\\)\\s*)?(?:⟨\\s*(?:[^⟩]*?,\\s*)?)?_root_\\.|\\bto_(?:additive|dual)\\b[^\\]\\n]*?\\s_root_\\."
     }
-   }
+   },
+   "note": "Revised (C370 bad_2): also `alias _root_.…` (and `alias ⟨_root_.…, …⟩`), `irreducible_def`, `instance (priority := …) _root_.…`, and a `_root_.` name given to to_additive/to_dual."
   }
  },
  "371": {
@@ -3465,9 +3588,10 @@
    "program": "decl",
    "params": {
     "filter": {
-     "name_regex": "(?:^|[._])eq(?:[._]|$)"
+     "name_regex": "(?:^|[._])eq(?:[._'₀-₉]|$)"
     }
-   }
+   },
+   "note": "Revised (C371 bad_2): an `eq` segment followed by primes or subscript digits counts too (`div_right_comm_eq'`)."
   }
  },
  "372": {
@@ -3478,9 +3602,13 @@
      "kind": [
       "theorem"
      ],
-     "name_regex": "(?:^|\\.)[^.]*(?:[iI]nduction[A-Z]|[a-z]Induction|(?:^|(?<=[._]))rec[A-Z])[^.]*$"
+     "name_regex": "(?:^|\\.)[^.]*(?:[iI]nduction[A-Z]|[a-z]Induction|(?:^|(?<=[._]))rec[A-Z])[^.]*$",
+     "concl_in": [
+      ""
+     ]
     }
-   }
+   },
+   "note": "Revised (C372 good_2): only theorem-style induction principles: the conclusion is a bound predicate (the motive) applied to arguments (exported concl \"\"), not e.g. an equation about a data-valued recursor (`decreasingInduction_self`)."
   }
  },
  "374": {
@@ -3559,10 +3687,11 @@
       "class"
      ],
      "public": true,
-     "docstring": false
+     "docstring": false,
+     "header_regex": "^\\s*(?:@\\[(?:[^\\[\\]]|\\[[^\\[\\]]*\\])*\\]\\s*)*(?:(?:protected|noncomputable|partial|unsafe|nonrec|public|meta)\\s+)*(?:def|structure|class)\\b"
     }
    },
-   "approx": "Flags all (not only new) public defs/structures/classes without docstring; syntax and tactic declarations are not covered."
+   "approx": "Flags all (not only new) public defs/structures/classes without docstring; syntax and tactic declarations are not covered. Since a revision (C381 good_2): only declarations written with the keyword def/structure/class (an `alias`, which gets its docstring from Lean, or a notation's syntax definition is not one)."
   }
  },
  "385": {
@@ -3638,9 +3767,11 @@
      "concl_in": [
       "Bool",
       "Option"
-     ]
+     ],
+     "header_regex": "^\\s*(?:@\\[(?:[^\\[\\]]|\\[[^\\[\\]]*\\])*\\]\\s*)*(?:(?:protected|noncomputable|partial|unsafe|nonrec|public|meta)\\s+)*(?:def|abbrev|opaque)\\b"
     }
-   }
+   },
+   "note": "Revised (C398 good_2): only declarations written with def/abbrev/opaque; an `alias` gets a docstring from Lean (\"Alias of …\") and is not flagged."
   }
  },
  "399": {
@@ -3706,7 +3837,8 @@
         "kind": [
          "instance"
         ],
-        "docstring": false
+        "docstring": false,
+        "adjacent_comment": false
        }
       }
      },
@@ -3715,13 +3847,14 @@
       "params": {
        "filter": {
         "header_regex": "@\\[[^\\]]*\\bcoe\\b",
-        "docstring": false
+        "docstring": false,
+        "adjacent_comment": false
        }
       }
      }
     ]
    },
-   "approx": "Only the docstring is checked; instances with a non-doc adjacent comment are also flagged."
+   "approx": "Docstring and adjacent comment (since a revision, C405 good_2: a comment on the line right above the declaration or on its first line) are both checked."
   }
  },
  "406": {
@@ -3740,7 +3873,7 @@
     "name": "syntax_doc_without_example"
    },
    "set_by": "Claude",
-   "approx": "Only syntax/macro/elab declarations whose first line has category tactic, command or conv; a code example = a ``` block or the word 'example' in the docstring; undocumented ones flagged too."
+   "approx": "Only syntax/macro/elab declarations whose first line has category tactic, command or conv; a code example = a ``` block, the word 'example', or (since a revision, C409 good_2) an inline `…` span that starts with the syntax's leading atom and goes on, e.g. `rename' h => hnew`; undocumented ones flagged too."
   }
  },
  "410": {
@@ -3750,7 +3883,7 @@
     "name": "scoped_notation_no_section"
    },
    "set_by": "Claude",
-   "approx": "Notation section = a `#`-heading starting with Notation in any `/-!` comment of the file."
+   "approx": "Notation section = a `#`-heading with the word Notation (or Notations) in it, in any `/-!` comment of the file (since a revision, C410 good_2: also a title such as `# Set Notation`; before: a heading starting with Notation)."
   }
  },
  "411": {
@@ -3899,37 +4032,10 @@
       "def",
       "abbrev"
      ],
-     "concl_in": [
-      "Eq",
-      "Iff",
-      "Exists",
-      "ExistsUnique",
-      "And",
-      "Or",
-      "Not",
-      "Ne",
-      "True",
-      "False",
-      "LE.le",
-      "LT.lt",
-      "GE.ge",
-      "GT.gt",
-      "Membership.mem",
-      "HasSubset.Subset",
-      "HasSSubset.SSubset",
-      "Function.Injective",
-      "Function.Surjective",
-      "Function.Bijective",
-      "Filter.Eventually",
-      "Filter.Tendsto",
-      "Continuous",
-      "Disjoint",
-      "Nonempty",
-      "Set.Nonempty"
-     ]
+     "is_prop": true
     }
    },
-   "approx": "Detects a propositional type only through a fixed list of common proposition head constants, so defs whose type is a less common proposition are missed."
+   "approx": "Since a revision (C432 bad_2): exact: the exported field is_prop (Lean's isProp on the type); before, a fixed list of proposition heads, which missed e.g. `IsMin a`."
   }
  },
  "435": {
@@ -4011,7 +4117,7 @@
      {
       "program": "regex",
       "params": {
-       "regex": "^[ \\t]*(?:@\\[[^\\]\\n]*\\][ \\t]*)?(?:(?:private|protected|scoped|local|public|meta)[ \\t]+)*(?:syntax|macro|macro_rules|elab|elab_rules|declare_syntax_cat|simproc|dsimproc|initialize|builtin_initialize|register_option|register_linter_set)\\b",
+       "regex": "^[ \\t]*(?:(?:open|set_option)\\b[^\\n]*?[ \\t]in[ \\t\\n]+)*(?:@\\[[^\\]\\n]*\\][ \\t]*)?(?:(?:private|protected|scoped|local|public|meta)[ \\t]+)*(?:syntax|macro|macro_rules|elab|elab_rules|declare_syntax_cat|simproc|dsimproc|initialize|builtin_initialize|register_option|register_linter_set)\\b",
        "path_regex": "^(?!Mathlib/Tactic/)"
       }
      },
@@ -4034,7 +4140,8 @@
      }
     ]
    },
-   "approx": "Recognises tactic/metaprogramming code by command keywords and Lean.Elab/Meta/Syntax/Linter constants in statements, so it can include harmless mentions and miss unusual forms."
+   "approx": "Recognises tactic/metaprogramming code by command keywords and Lean.Elab/Meta/Syntax/Linter constants in statements, so it can include harmless mentions and miss unusual forms.",
+   "note": "Revised (C464 bad_2): the command may follow `open … in` / `set_option … in`."
   }
  },
  "465": {
@@ -4090,8 +4197,9 @@
   "B": {
    "program": "regex",
    "params": {
-    "regex": "^[ \\t]*(?:(?:noncomputable|public|meta)[ \\t]+)*section[ \\t]*$"
-   }
+    "regex": "^[ \\t]*(?:(?:(?:noncomputable|public)[ \\t]+)+section[ \\t]*$(?=[\\s\\S]*^[ \\t]*end[ \\t]*$)|section[ \\t]*$)"
+   },
+   "approx": "Skips every `meta section` (compile-time code, no assumptions) and a `public`/`noncomputable` section that no bare `end` after it can close (the file-wide idiom, left open); such a section is still flagged when the file has a bare `end` later, even if that `end` closes another section."
   }
  },
  "486": {
@@ -4183,10 +4291,13 @@
      "concl_in": [
       "Eq"
      ],
-     "header_regex": "(?:=\\s*\\([^()\\n]*(?:∧|∨|↔|¬|∃)[^()\\n]*\\)|=\\s*(?:True|False))\\s*:="
+     "header_regex": "(?:=\\s*\\([^()\\n]*(?:∧|∨|↔|¬|∃)[^()\\n]*\\)|=\\s*(?:True|False))\\s*:=",
+     "concl_eq_type_in": [
+      "Sort"
+     ]
     }
    },
-   "approx": "Only catches equalities whose right side is a parenthesised proposition built with ∧, ∨, ↔, ¬ or ∃, or is True/False."
+   "approx": "Only catches equalities whose right side is a parenthesised proposition built with ∧, ∨, ↔, ¬ or ∃, or is True/False. Since a revision (C507 good_2): the equality's type must be a sort (exported concl_eq_type \"Sort\"), so an equality of functions such as `(· ⊔ ·) = (· ∨ ·)` is not flagged."
   }
  },
  "508": {
@@ -4280,18 +4391,40 @@
  },
  "526": {
   "A": {
-   "program": "decl",
+   "program": "union",
    "params": {
-    "filter": {
-     "kind": [
-      "theorem"
-     ],
-     "concl_in": [
-      "And",
-      "ExistsUnique"
-     ]
-    }
-   }
+    "parts": [
+     {
+      "program": "decl",
+      "params": {
+       "filter": {
+        "kind": [
+         "theorem"
+        ],
+        "concl_in": [
+         "And",
+         "ExistsUnique"
+        ]
+       }
+      }
+     },
+     {
+      "program": "decl",
+      "params": {
+       "filter": {
+        "kind": [
+         "theorem"
+        ],
+        "concl_in": [
+         "Exists"
+        ],
+        "statement_regex": "∧[\\s\\S]*∀[\\s\\S]*="
+       }
+      }
+     }
+    ]
+   },
+   "note": "Revised (C526 bad_2): also unique existence written out, `∃ y, P y ∧ ∀ z, P z → z = y` (an ∃ conclusion whose statement has ∧, then ∀, then =)."
   }
  },
  "527": {
@@ -4315,16 +4448,31 @@
  },
  "539": {
   "A": {
-   "program": "decl",
+   "program": "union",
    "params": {
-    "filter": {
-     "type_consts_any": [
-      "CategoryTheory."
-     ],
-     "header_regex": "(?<![:<>≠!=])=(?![=>])"
-    }
+    "parts": [
+     {
+      "program": "decl",
+      "params": {
+       "filter": {
+        "type_consts_any": [
+         "CategoryTheory."
+        ],
+        "header_regex": "(?<![:<>≠!=])=(?![=>])"
+       }
+      }
+     },
+     {
+      "program": "decl",
+      "params": {
+       "filter": {
+        "eq_category": true
+       }
+      }
+     }
+    ]
    },
-   "approx": "Flags every declaration mentioning a CategoryTheory constant whose source contains an equality, whatever the type of its sides; misses concrete categories whose statements mention no CategoryTheory constant."
+   "approx": "Flags every declaration mentioning a CategoryTheory constant whose source contains an equality, whatever the type of its sides; misses concrete categories whose statements mention no CategoryTheory constant. Since a revision (C539 bad_2): also every declaration with an equality between objects of a category anywhere in its statement (exported field eq_category: Lean finds a Category instance for the equality's type, e.g. TopCat; equalities of types are not counted)."
   }
  },
  "542": {
@@ -4334,19 +4482,37 @@
  },
  "543": {
   "A": {
-   "program": "decl",
+   "program": "union",
    "params": {
-    "filter": {
-     "binder": {
-      "head_in": [
-       "Set.Elem",
-       "Subtype"
-      ],
-      "prop": false
+    "parts": [
+     {
+      "program": "decl",
+      "params": {
+       "filter": {
+        "binder": {
+         "head_in": [
+          "Set.Elem",
+          "Subtype"
+         ],
+         "prop": false
+        }
+       }
+      }
+     },
+     {
+      "program": "decl",
+      "params": {
+       "filter": {
+        "binder_heads_all_any": [
+         "Set.Elem",
+         "Subtype"
+        ]
+       }
+      }
      }
-    }
+    ]
    },
-   "approx": "Only checks the statement's outer binders, not subtype variables bound inside the statement."
+   "approx": "Since a revision (C543 bad_2): also binders inside the statement (`∀ i : s, …` in a hypothesis), from the exported field binder_heads_all; a binder over any subtype is flagged."
   }
  },
  "544": {
@@ -4626,20 +4792,50 @@
  },
  "595": {
   "A": {
-   "program": "decl",
+   "program": "union",
    "params": {
-    "filter": {
-     "kind": [
-      "instance"
-     ],
-     "concl_in": [
-      "CoeFun",
-      "DFunLike",
-      "FunLike"
-     ]
-    }
+    "parts": [
+     {
+      "program": "decl",
+      "params": {
+       "filter": {
+        "kind": [
+         "instance"
+        ],
+        "concl_in": [
+         "CoeFun",
+         "DFunLike",
+         "FunLike"
+        ]
+       }
+      }
+     },
+     {
+      "program": "decl",
+      "params": {
+       "filter": {
+        "kind": [
+         "instance"
+        ],
+        "concl_in": [
+         "Coe",
+         "CoeTail",
+         "CoeHead",
+         "CoeOut",
+         "CoeHTCT",
+         "CoeHTC",
+         "CoeOTC",
+         "CoeTC",
+         "CoeT",
+         "CoeDep"
+        ],
+        "statement_regex": "→(?=\\s)|->|∀|Π"
+       }
+      }
+     }
+    ]
    },
-   "approx": "Flags every CoeFun/FunLike instance declaration rather than the types that have several of them."
+   "approx": "Flags every CoeFun/FunLike instance declaration rather than the types that have several of them. Since a revision (C595 bad_2): also every Coe-family instance whose statement has a function arrow `→` followed by a space (a plain coercion into a function type; bundled-map arrows such as `→ₐ[R]` do not count)."
   },
   "B": {
    "unsupported": "[other] Grouping coercion-to-function instances by their source type is not available in any program."
@@ -4780,10 +4976,12 @@
      "type_consts_any": [
       "Classical.choose",
       "Quotient.out"
-     ]
+     ],
+     "name_regex": "^(?!(?:Classical|Quotient)\\.)"
     }
    },
-   "approx": "Prefix matching also catches constants such as `Quotient.out'` or `Classical.choose_spec` appearing in the statement."
+   "approx": "Prefix matching also catches constants such as `Quotient.out'` or `Classical.choose_spec` appearing in the statement.",
+   "note": "Revised (C618 good_2): lemmas in the namespaces Classical/Quotient are the characterization API of choose/out itself (e.g. Classical.some_spec₂) and are not flagged."
   }
  },
  "622": {
@@ -4842,10 +5040,11 @@
       "def"
      ],
      "public": true,
-     "header_regex": "^\\s*(?:@\\[[^\\]]*\\]\\s*)*(?:(?:noncomputable|protected|partial|unsafe|nonrec|public)\\s+)*def\\s+[^\\s:(\\[{⦃]+(?:\\s*(?:\\([^()]*\\)|\\{[^{}]*\\}|\\[[^\\[\\]]*\\]|⦃[^⦃⦄]*⦄))*\\s*:="
+     "header_regex": "^\\s*(?:@\\[(?:[^\\[\\]]|\\[[^\\[\\]]*\\])*\\]\\s*)*(?:(?:noncomputable|protected|partial|unsafe|nonrec|public|meta)\\s+)*def\\s",
+     "untyped_signature": true
     }
    },
-   "approx": "Only detects defs whose binders contain no nested brackets followed directly by `:=`; theorems/lemmas always have a type in Lean 4."
+   "approx": "Since a revision (C660 bad_2): binders may hold nested brackets (`untyped_signature` scans with bracket depth: the first top-level `:=` comes before any top-level `:`); theorems/lemmas always have a type in Lean 4. Before: only binders without nested brackets followed directly by `:=`."
   }
  },
  "661": {
@@ -4928,11 +5127,19 @@
       "Lean.PrettyPrinter.",
       "Lean.Server.",
       "Lean.Widget.",
-      "Mathlib.Tactic."
+      "Mathlib.Tactic.",
+      "Lean.MacroM",
+      "Lean.Macro.",
+      "Lean.Unhygienic",
+      "Lean.Core.",
+      "Lean.ImportM",
+      "ST",
+      "EST"
      ]
     }
    },
-   "approx": "Flags defs whose statement mentions one of the listed monads (or any constant under the listed meta namespaces) anywhere, not only as return type; effectful monads outside the list are missed."
+   "approx": "Flags defs whose statement mentions one of the listed monads (or any constant under the listed meta namespaces) anywhere, not only as return type; effectful monads outside the list are missed.",
+   "note": "Revised (C667 bad_2): also MacroM (Lean.MacroM, Lean.Macro.*), Unhygienic, Lean.Core.*, ImportM, ST/EST."
   }
  },
  "669": {
@@ -4962,11 +5169,12 @@
  },
  "681": {
   "B": {
-   "program": "regex",
+   "program": "check",
    "params": {
-    "regex": "^(?:(?![ \\t]*(?:@\\[[^\\n]*?\\][ \\t]*)?(?:(?:private|protected|scoped|local|noncomputable|nonrec|public)[ \\t]+)*instance\\b)|[ \\t]*(?:@\\[[^\\n]*?\\][ \\t]*)?(?:(?:private|protected|scoped|local|noncomputable|nonrec|public)[ \\t]+)*instance\\b[^\\n]*?(?<!priority)(?<!priority ):=)[^\\n]*?(?<![\\w\\'])(inst[A-Z][\\w\\']*)(?![\\w\\'])(?![\\s\\S]*\\binstance[ \\t]+(?:\\(priority[ \\t]*:=[^)\\n]*\\)[ \\t]*)?(?:[\\w\\'.«»]*\\.)?\\1(?![\\w\\']))"
+    "name": "refs_not_declared_in_file",
+    "regex": "^(?:(?![ \\t]*(?:@\\[[^\\n]*?\\][ \\t]*)?(?:(?:private|protected|scoped|local|noncomputable|nonrec|public)[ \\t]+)*instance\\b)|[ \\t]*(?:@\\[[^\\n]*?\\][ \\t]*)?(?:(?:private|protected|scoped|local|noncomputable|nonrec|public)[ \\t]+)*instance\\b[^\\n]*?(?<!priority)(?<!priority ):=)[^\\n]*?(?<![\\w\\'])(?!(?:DECLARED)(?![\\w\\']))(inst[A-Z][\\w\\']*)(?![\\w\\'])"
    },
-   "approx": "Flags lines referring to an `inst[A-Z]...` name, which may include manually named instances. On an `instance` declaration line only names after its `:=` count (the name before is declared, not referred to). Skips names declared by hand later in the same file (`instance Foo.instBar`, any prefix); a name declared by hand earlier in the file is still flagged (needs a check that sees the whole file). The trial-edit part (redundant instance declarations) is omitted."
+   "approx": "Flags lines referring to an `inst[A-Z]...` name, which may include instances named by hand in other files. On an `instance` declaration line only names after its `:=` count (the name before is declared, not referred to). Skips a name this file declares by hand anywhere, before or after the reference (`instance Foo.instBar`, any prefix, or a `def`/`abbrev`/`theorem`/`lemma` named `inst...`; checks.py refs_not_declared_in_file). The trial-edit part (redundant instance declarations) is omitted."
   }
  },
  "693": {
@@ -5106,9 +5314,10 @@
   "B": {
    "program": "regex",
    "params": {
-    "regex": "\\A(?![ \\t\\r\\n]*prelude\\b)(?:[^\\n]*\\n)*?[ \\t]*(?:(?:public|meta)[ \\t]+)*import[ \\t]+(?:all[ \\t]+)?Init\\b"
+    "regex": "^[ \\t]*(?:(?:public|meta)[ \\t]+)*import[ \\t]+Init\\b",
+    "skip_if_file_matches": "\\A\\s*(?:module\\s+)?prelude\\b"
    },
-   "approx": "Flags only the first `import Init...` per non-prelude file, with location at the file start."
+   "approx": "Flags every `import Init...` line in a file whose code does not begin with `prelude` (after an optional `module`). `import all Init...` is not flagged: it exposes private declarations, which the default import does not (Mathlib writes it only for that, e.g. Data/Nat/Bitwise.lean:18)."
   }
  },
  "744": {

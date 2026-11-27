@@ -54,9 +54,14 @@ MAP = {
     "C456": ("B", ["unusedSectionVars"]), "C515": ("B", ["unusedSectionVars"]),
     # uses of deprecated declarations
     "C675": ("B", ["deprecated"]),
-    # simpNF
-    "C152": ("B", ["simpNF"]), "C157": ("AB", ["simpNF"]), "C310": ("B", ["simpNF"]),
-    "C542": ("B", ["simpNF"]), "C643": ("B", ["simpNF-loop"]),
+    # simpNF (every report but a loop; "simpNF-lhs" is a part of "simpNF", see lhs_simplifies)
+    "C152": ("B", ["simpNF", "simpNF-lhs"]), "C157": ("AB", ["simpNF", "simpNF-lhs"]),
+    "C310": ("B", ["simpNF", "simpNF-lhs"]), "C542": ("B", ["simpNF", "simpNF-lhs"]),
+    "C643": ("B", ["simpNF-loop"]),
+    # "every @[simp] lemma whose left-hand side is simplified by existing simp lemmas": the simpNF
+    # reports that say so (lhs_simplifies); added to the study's `nolint simpNF` program
+    # (program_checks.py LINT_ADDS)
+    "C107": ("full", ["simpNF-lhs"]),
     # "run the linters and flag every warning"
     "C287": ("A", ["any"]),
     # "every @[simp] lemma whose left-hand side head is a variable": Lean's own warning
@@ -84,6 +89,32 @@ def classify(msg):
     if "linter.unusedVariables" in msg or "is not explicitly referenced" in msg or "unused variable" in msg:
         return "unusedVariables"
     return "other"
+
+
+RX_SIMP_ONLY = re.compile(r"\b(?:simp|dsimp)(?: \+contextual)? only \[([^\]]*)\]")
+
+
+def lhs_simplifies(msg):
+    """Does this simpNF report say the lemma's left-hand side is simplified by existing simp
+    lemmas (C107)? Batteries' simpNF (Batteries/Tactic/Lint/Simp.lean:128-223, Batteries 31a4910
+    as pinned by this Mathlib) simplifies the left-hand side `lhs` to `lhs'` with every simp lemma
+    but the lemma itself (a report where the lemma rewrites its own left-hand side is dropped,
+    :168-170), then reports:
+      - "Left-hand side simplifies from ... using simp only [...]" (:183-189): lhs' is not lhs;
+      - "simp can prove this: by simp only [...]" (:176-182): only when simplifying the left-hand
+        side gave a proof (`prf1.isNone` reports nothing, :177), i.e. it was rewritten; for a
+        `rfl` lemma there is never a proof (dsimp, :161-163), so never this report;
+      - "Left-hand side does not simplify, when using the simp lemma on itself" (:190-221): the
+        left-hand side is in simp-normal form; not C107.
+    The lemmas are listed as `simp only [*, a, b]`, `*` standing for the lemma's own hypotheses
+    (:119, :150-151): a report whose list names no lemma (only `*`) simplified the left-hand side
+    with the lemma's own hypotheses, not with existing simp lemmas, so it is not counted."""
+    if not (msg.startswith("Left-hand side simplifies from") or
+            re.match(r"d?simp can prove this", msg)):
+        return False
+    m = RX_SIMP_ONLY.search(msg)
+    used = [x.strip() for x in m.group(1).split(",")] if m else []
+    return any(x and x != "*" for x in used)
 
 
 def binder_spans(text):
@@ -153,14 +184,96 @@ def parse_lint(out):
     return found
 
 
+RX_DECL_NAME = re.compile(
+    r"(?m)^(?:@\[[^\]]*\]\s*)*(?:(?:private|protected|noncomputable|nonrec|unsafe|partial|public|"
+    r"meta)\s+)*(?:theorem|lemma|def|abbrev|instance|opaque|axiom|structure|class(?:\s+inductive)?|"
+    r"inductive|alias)\s+(⟨[^⟩]*⟩|[\w.'«»!?₀-₉]+)")
+RX_SCOPE = re.compile(r"(?m)^(?:@\[[^\]]*\]\s*)*(?:(?:public|noncomputable|meta)\s+)*"
+                      r"(namespace|section|mutual|end)\b[ \t]*([\w.'«»]*)")
+
+
 def decl_lines(repo, rel):
-    """name -> line, from the file text (`theorem foo`, `lemma foo`, `def foo`, ...)."""
+    """Where the file declares each name: (full name -> line, last part -> [lines]). Names are
+    read from the text (`theorem foo`, `@[simp] alias bar := …`, `alias ⟨a, b⟩ := …`,
+    `class Foo`, ...), with the enclosing `namespace`s put in front (`_root_.` taken off). The
+    line is where the declaration's text starts (an `@[...]` above it included, as before
+    revised; its docstring not). The fields of a `structure`/`class` written in the file are
+    names too (`Foo.bar` at the field's line). `short` keeps each full name with its line."""
     text = (pathlib.Path(repo) / rel).read_text()
-    out = {}
-    for m in re.finditer(r"(?m)^(?:@\[[^\]]*\]\s*)?(?:(?:private|protected|noncomputable)\s+)*"
-                         r"(?:theorem|lemma|def|abbrev|instance)\s+([\w.']+)", text):
-        out.setdefault(m.group(1), text.count("\n", 0, m.start()) + 1)
+    code, _ = mask_code(text)
+    events = sorted([(m.start(), "scope", m) for m in RX_SCOPE.finditer(code)]
+                    + [(m.start(), "decl", m) for m in RX_DECL_NAME.finditer(code)],
+                    key=lambda e: e[0])
+    stack, full, short = [], {}, {}       # stack: (kind, namespace parts it added)
+    for pos, kind, m in events:
+        if kind == "scope":
+            word, name = m.group(1), m.group(2)
+            parts = name.split(".") if name else []
+            if word == "end":
+                if stack:
+                    stack.pop()
+            else:
+                stack.append(parts if word == "namespace" else [])
+            continue
+        line = code.count("\n", 0, pos) + 1
+        written = m.group(1)
+        names = [n.strip() for n in written.strip("⟨⟩").split(",")] if written.startswith("⟨") \
+            else [written]
+        ns = [p for parts in stack for p in parts]
+        for n in names:
+            n = n.replace("«", "").replace("»", "").rstrip(".")
+            fn = n[len("_root_."):] if n.startswith("_root_.") else ".".join(ns + [n])
+            full.setdefault(fn, line)
+            short.setdefault(fn.split(".")[-1], []).append((fn, line))
+            if re.search(r"\b(?:structure|class)\s+$", code[m.start():m.start(1)]):
+                for fld, fline in field_lines(code, line):
+                    full.setdefault(f"{fn}.{fld}", fline)
+                    short.setdefault(fld, []).append((f"{fn}.{fld}", fline))
+    return full, short
+
+
+RX_FIELD = re.compile(r"([ \t]+)(?:(?:protected|private)[ \t]+)?([^\W\d][\w'₀-₉!?]*)[ \t]*"
+                      r"(?=[:({\[⦃]|$)")
+
+
+def field_lines(code, line):
+    """The fields a structure or class declared at `line` writes: [(name, line)]. Its block is
+    the lines below it up to the next line that starts at column 0; a field is a line indented
+    as little as any line of the block, starting with its name (`bar : …`, `bar {x} : …`,
+    `protected bar …`). Deeper lines (a field's type written over several lines) are not."""
+    rows = code.split("\n")
+    block = []
+    for i in range(line, len(rows)):          # 0-based index of the line below `line`
+        if rows[i][:1].strip():
+            break
+        if rows[i].strip():
+            block.append(i)
+    if not block:
+        return []
+    ind = min(len(rows[i]) - len(rows[i].lstrip()) for i in block)
+    out = []
+    for i in block:
+        m = RX_FIELD.match(rows[i])
+        if m and len(m.group(1)) == ind and m.group(2) not in ("where", "extends", "mk", "deriving"):
+            out.append((m.group(2), i + 1))
     return out
+
+
+def lint_line(where, decl):
+    """The line of `#lint`'s declaration `decl` in the file, or 0 (the whole file). Its full
+    name first; else the one declaration of the file with the same last part whose namespace is
+    the same once `Add`/`Mul` (any case) are taken out (`AddSubsemigroup.copy`, made by
+    `to_additive` from `Subsemigroup.copy`, lands on `Subsemigroup.copy`'s line); else 0 (none,
+    or more than one: a name made by `@[simps]` or `@[mk_iff]`, say)."""
+    full, short = where
+    d = re.sub(r"^_private\.[\w.']*\.0\.", "", decl)     # a private name as Lean prints it
+    if d in full:
+        return full[d]
+
+    def ns(name):
+        return re.sub(r"[Aa]dd|[Mm]ul", "", name.rpartition(".")[0])
+    lines = {ln for fn, ln in short.get(d.split(".")[-1], []) if ns(fn) == ns(d)}
+    return lines.pop() if len(lines) == 1 else 0
 
 
 def main():
@@ -201,11 +314,12 @@ def main():
         problem = problem or lint_problem(lint_out, lint)
         where = decl_lines(repo, rel)
         for linter, decl, msg in lint:
-            short = decl.split(".")[-1]
-            line = where.get(decl, where.get(short, 0))
+            line = lint_line(where, decl)
             k = linter
             if linter == "simpNF" and re.search(r"loop|maximum recursion|max.*steps", msg, re.I):
                 k = "simpNF-loop"
+            elif linter == "simpNF" and lhs_simplifies(msg):
+                k = "simpNF-lhs"
             if linter == "unusedArguments":
                 k = "binder"
             events.append((k, line, 0, f"#lint {linter}: {decl}: {msg}"[:200]))

@@ -124,7 +124,7 @@ and `ai_review.py --prompt-only` (the prompt). Then it reads the prompt back.
 
 ## Coverage
 
-302 conventions have test cases: bin 1, bin A (study bin 2), bin B (study bin 3) and bin C (study
+303 conventions have test cases: bin 1, bin A (study bin 2), bin B (study bin 3) and bin C (study
 bin 4), each at level 1 and, where a trickier form exists, level 2. `run_tests.py` prints and saves
 the current results; a FAIL is a program that breaks its bin's guarantee on that case.
 
@@ -134,10 +134,11 @@ The study left 8 bin 1 slots `unsupported`. Lean Review adds programs for C263 (
 Lean info tree; a destructuring pattern that mixes data and proofs is fine), C770 (`info_checks.py`,
 Lean info tree; a `Sort u` that may be a proposition or a type is not flagged), C598
 (`info_checks.py`, Lean info tree; classes that are propositions, like `Nonempty α`, are not
-flagged) and C609 (`info_checks.py`, Lean declaration data: each parent's field names). Not
-covered: C722 (no transitive imports; Mathlib itself relies on them, so plain Mathlib excerpts
-cannot be good cases), C235 (induction whose hypothesis is never used; needs the proof term),
-C747 (import notation providers before use; a violation never compiles) and C101.
+flagged) and C609 (`info_checks.py`, Lean declaration data: each parent's field names) and C101 (`trial_edits.py`:
+remove the lemma's `@[simp]` and check whether `simp` still proves it). Not covered: C722 (no
+transitive imports; Mathlib itself relies on them, so plain Mathlib excerpts cannot be good cases),
+C235 (induction whose hypothesis is never used; needs the proof term) and C747 (import notation
+providers before use; a violation never compiles).
 
 Declaration-data programs, what level 1 does not test (the study's own `approx` notes): C369 only
 checks the trailing `_`, not names that differ only by case; C605 flags an instance once, not each

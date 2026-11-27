@@ -7,7 +7,8 @@ Run from the project root (the file's imports must be built):
 Prints one JSON object per line:
   {"kind":"local", ...}     a name introduced by a tactic `have`/`let`/`haveI`/`letI`: is its type a
                             proposition? a class?                               (C18, C26, C559)
-  {"kind":"shadow", ...}    a tactic step introducing a name already in the local context (C272)
+  {"kind":"shadow", ...}    a tactic step introducing a name already in the local context, or a
+                            name bound in a term while another of that name is in scope (C272)
   {"kind":"noop", ...}      a `simp`/`dsimp`/`rw` step after which the goals are unchanged (C133)
   {"kind":"numeral", ...}   a numeral elaborated with no expected type whose type is `ℕ` (C283)
   {"kind":"rewrite", ...}   a `rw`/`simp`-family step: for each term of its rewrite list, is it a
@@ -26,6 +27,8 @@ Prints one JSON object per line:
                             every field it brings                                     (C609)
   {"kind":"split", ...}     a term split by `match`/`cases`/`rcases`/`obtain` (also `let ⟨x⟩ :=`,
                             `fun ⟨x⟩ =>`): was its type found? a class? a proposition? (C598)
+  {"kind":"numgoal", ...}   the last tactic step on a concrete numeral goal (`4 ^ 4 < 4 * f 4`):
+                            is it `norm_num`, or inside one?                         (C205)
 -/
 import Lean
 open Lean Elab Meta
@@ -321,6 +324,110 @@ def splitFacts (fm : FileMap) (seen : IO.Ref (Std.HashSet String)) (ci : Context
     emit [("kind", "split"), ("line", line), ("col", col), ("form", word),
           ("found", found), ("class", cls), ("prop", isP)]
 
+/-! ### Concrete numeral goals (C205) -/
+
+/-- Is goal `g` (read in `mctx`) a concrete numeral goal: `a = b`, `a ≠ b`, `a ≤ b`, `a < b`,
+`a ≥ b`, `a > b` or `a ∣ b` (also under `¬`) with no metavariable, no local variable other than
+types and instances (so no `n`, `x` or hypothesis), and a numeral of the type compared (`4` in
+`4 ^ 4 < 4 * f 4`; not the `0` of `derivedSeries G 0 = ⊤`)? A goal whose two sides are written
+the same (`0 = 0`, what `rw` leaves for its closing `rfl`) has nothing to compute: not counted.
+Otherwise wide on purpose (the A program may over-flag): `nth Prime 0 = 2` or `(2 : K) ≠ 0` in a
+field `K` count. -/
+def concreteNumGoal (ci : ContextInfo) (mctx : MetavarContext) (g : MVarId) : IO Bool := do
+  let some d := mctx.decls.find? g | return false
+  try
+    ({ ci with mctx := mctx } : ContextInfo).runMetaM d.lctx do
+      let mut t := (← instantiateMVars d.type).consumeMData
+      if let some p := t.not? then t := p.consumeMData
+      let rels := [``Eq, ``Ne, ``LE.le, ``LT.lt, ``GE.ge, ``GT.gt, ``Dvd.dvd]
+      unless rels.any (t.isAppOf ·) && t.getAppNumArgs ≥ 2 do return false
+      if t.hasExprMVar then return false
+      for fv in (collectFVars {} t).fvarIds do
+        let ty ← instantiateMVars (← fv.getType)
+        unless (← isClass? ty).isSome || (← whnf ty).isSort do return false
+      let args := t.getAppArgs
+      let (a, b) := (args[args.size - 2]!.consumeMData, args[args.size - 1]!.consumeMData)
+      -- written the same: equal, or printed the same (`0 = 0` whose two `0`s Lean reached by
+      -- different instances)
+      if a == b || toString (← ppExpr a) == toString (← ppExpr b) then return false
+      let α := args[0]!
+      return (t.find? fun e => (e.isAppOfArity ``OfNat.ofNat 3 && e.appFn!.appFn!.appArg! == α)
+                || (e.isAppOfArity ``OfScientific.ofScientific 5 && e.getArg! 0 == α)).isSome
+  catch _ => return false
+
+/-- The goals every tactic step below this node (at any depth) started from. -/
+partial def goalsBelow (acc : Array MVarId) : InfoTree → Array MVarId
+  | .context _ t => goalsBelow acc t
+  | .hole _ => acc
+  | .node info children =>
+    let acc := match info with
+      | .ofTacticInfo ti => acc ++ ti.goalsBefore.toArray
+      | _ => acc
+    children.foldl goalsBelow acc
+
+def isOriginal (stx : Syntax) : Bool :=
+  match stx.getHeadInfo with
+  | .original .. => true
+  | _ => false
+
+/-- `norm_num` / `norm_num1` written in the source (Mathlib's syntax starts with the word); not
+one another tactic runs inside (`linarith` does). -/
+def isNormNum (stx : Syntax) : Bool :=
+  isOriginal stx && match stx[0] with
+    | .atom _ w => w == "norm_num" || w == "norm_num1"
+    | _ => false
+
+/-- The goals of the proof as written: those a tactic step written in the source starts from (not
+the goals a tactic makes for its own work, like `linarith`'s). -/
+partial def writtenGoals (acc : Std.HashSet MVarId) : InfoTree → Std.HashSet MVarId
+  | .context _ t => writtenGoals acc t
+  | .hole _ => acc
+  | .node info children =>
+    let acc := match info with
+      | .ofTacticInfo ti => if isOriginal ti.stx then acc.insertMany ti.goalsBefore else acc
+      | _ => acc
+    children.foldl writtenGoals acc
+
+/-- C205: every tactic step that is the LAST step on a concrete numeral goal (concreteNumGoal):
+a step that changes the goal (it is assigned and not among the goals after) while no step below it works on
+that goal (so a `·`, a tactic sequence or `all_goals` is not the step; the tactic inside is),
+unless every new goal it leaves is again a concrete numeral goal (`rw` before `norm_num`: the new
+goal is checked on its own). One fact per such step and goal, with `norm_num` true when the step
+is a written `norm_num` or runs inside one that started from this goal. Only goals of the proof
+as written count (writtenGoals). A step a macro made has no
+position of its own: it gets the position of the nearest step above it that has one (the macro's
+word, `rfl`, `trivial`, ...). -/
+partial def numGoals (fm : FileMap) (written : Std.HashSet MVarId) (ci? : Option ContextInfo)
+    (pos? : Option (Nat × Nat)) (inNormNum : Array MVarId) : InfoTree → IO Unit
+  | .context pci t => numGoals fm written (pci.mergeIntoOuter? ci?) pos? inNormNum t
+  | .hole _ => pure ()
+  | .node info children => do
+    let mut pos? := pos?
+    let mut inNormNum := inNormNum
+    if let (some ci, .ofTacticInfo ti) := (ci?, info) then
+      pos? := (lineCol fm ti.stx).orElse fun _ => pos?
+      let nn := isNormNum ti.stx
+      if nn then inNormNum := inNormNum ++ ti.goalsBefore.toArray
+      -- worked on: gone from the goals AND assigned (a focusing step such as `·` only hides
+      -- the other goals; they are not assigned)
+      let changed := ti.goalsBefore.filter fun g => !ti.goalsAfter.contains g &&
+        (ti.mctxAfter.eAssignment.contains g || ti.mctxAfter.dAssignment.contains g)
+      if !changed.isEmpty then
+        let below := children.foldl goalsBelow #[]
+        let fresh := ti.goalsAfter.filter (!ti.goalsBefore.contains ·)
+        for g in changed do
+          if below.contains g || !written.contains g then continue
+          unless ← concreteNumGoal ci ti.mctxBefore g do continue
+          let mut allConcrete := !fresh.isEmpty
+          for h in fresh do
+            unless ← concreteNumGoal ci ti.mctxAfter h do allConcrete := false
+          if allConcrete then continue
+          if let some (line, col) := pos? then
+            emit [("kind", "numgoal"), ("line", line), ("col", col),
+                  ("norm_num", nn || inNormNum.contains g), ("tactic", toString ti.stx.getKind)]
+    for c in children do
+      numGoals fm written ci? pos? inNormNum c
+
 partial def walk (fm : FileMap) (seen : IO.Ref (Std.HashSet String))
     (ci? : Option ContextInfo) : InfoTree → IO Unit
   | .context pci t => walk fm seen (pci.mergeIntoOuter? ci?) t
@@ -407,6 +514,22 @@ partial def walk (fm : FileMap) (seen : IO.Ref (Std.HashSet String))
             if tys ti.mctxBefore ti.goalsBefore == tys ti.mctxAfter ti.goalsAfter then
               emit [("kind", "noop"), ("line", line), ("col", col), ("tactic", toString kind)]
       | .ofTermInfo ti =>
+        -- a name bound in a term (`fun n =>`, `∀ n,`, `∃ n,`, `let n :=`, a match pattern,
+        -- also inside `exact …`), written in the source, while an older local of the same name
+        -- is in the context: shadowing (C272; tactic steps are handled above). Lean records
+        -- each binder as a term with `isBinder`; its context already holds the new local.
+        if ti.isBinder && ti.expr.isFVar then
+          if let (.original .., some (line, col)) := (ti.stx.getHeadInfo, lineCol fm ti.stx) then
+            let fv := ti.expr.fvarId!
+            if let some d := ti.lctx.find? fv then
+              let nm := d.userName
+              if !nm.hasMacroScopes && nm != `this && !d.isImplementationDetail &&
+                  (userDecls ti.lctx).any (fun o => o.fvarId != fv && o.userName == nm) then
+                let key := s!"{line}:{col}:shadow"
+                unless (← seen.get).contains key do
+                  seen.modify (·.insert key)
+                  emit [("kind", "shadow"), ("line", line), ("col", col), ("name", toString nm),
+                        ("term", true)]
         if ti.stx.getKind == `num && ti.expectedType?.isNone then
           if let some (line, col) := lineCol fm ti.stx then
             let isNat ← ci.runMetaM ti.lctx do
@@ -459,25 +582,27 @@ unsafe def main (args : List String) : IO Unit := do
   let seen ← IO.mkRef ({} : Std.HashSet String)
   for t in s.commandState.infoState.trees do
     walk fm seen none t
+    numGoals fm (writtenGoals {} t) none none #[] t
     if let some stx := commandStx? t then
       byBlocks fm false stx
   -- structures declared in this file: their fields, and whether each is a proof
   let env := s.commandState.env
   for (n, _) in env.constants.map₂.toList do
     if isStructure env n then
+      -- line: where Lean recorded the structure's name (not its doc comment); 0 if unknown
+      let (ranges, _) ← (Meta.MetaM.run' (findDeclarationRanges? n)).toIO
+        { fileName := path, fileMap := fm } { env := env }
+      let declLine := (ranges.map (·.selectionRange.pos.line)).getD 0
       for f in getStructureFields env n do
         let some proj := getProjFnForField? env n f | continue
         let some pinfo := env.find? proj | continue
         let (isP, _) ← (Meta.MetaM.run' (forallTelescope pinfo.type fun _ b => isProp b)).toIO
           { fileName := path, fileMap := fm } { env := env }
-        -- line 0: the Python side finds the structure's line in the source
-        emit [("kind", "field"), ("line", 0), ("col", 0),
+        -- line: the structure's (or class's) name; the Python side looks for the field's own
+        -- line below it
+        emit [("kind", "field"), ("line", declLine), ("col", 0),
               ("structure", toString n), ("name", toString f), ("prop", isP)]
-      -- its direct parents (`extends A, B`) and the fields each brings, all levels down (C609);
-      -- line: where Lean recorded the structure's name (not its doc comment)
-      let (ranges, _) ← (Meta.MetaM.run' (findDeclarationRanges? n)).toIO
-        { fileName := path, fileMap := fm } { env := env }
-      let declLine := (ranges.map (·.selectionRange.pos.line)).getD 0
+      -- its direct parents (`extends A, B`) and the fields each brings, all levels down (C609)
       for par in getStructureParentInfo env n do
         let fs := getStructureFieldsFlattened env par.structName (includeSubobjectFields := false)
         emit [("kind", "parent"), ("line", declLine), ("col", 0), ("structure", toString n),

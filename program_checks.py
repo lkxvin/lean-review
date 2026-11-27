@@ -33,6 +33,8 @@ the study):
            (C26, C166, C98, C38; see apply_refine);
   --trial  trial_edits.py: fills unsupported slots (all bins); if the file did not compile for
            the trials (or `lake build` failed), those slots are "not run" with the reason;
+           TRIAL_ADDS: its flags are added to a slot another program fills (C157);
+  B_INTO_A: an A slot also gets its B program's flags (C544);
   then the five approximate B checks in APPROX_B_TO_A are moved to the A side.
 
 Time limit: each convention's programs on this file get TIME_LIMIT seconds
@@ -144,8 +146,20 @@ def timed_out(limit):
                                              f"convention)", "flagged": []}
 
 # Slots whose Lean linter result (lean_linters.py) is added to the study's program, not only used
-# when the study has none
-LINT_ADDS = {"C150": "B"}
+# when the study has none. C107 full: the study's program finds only `nolint simpNF`; Batteries'
+# simpNF reports find the left-hand sides that simplify (lean_linters.lhs_simplifies). C205 A:
+# the study's program sees only numeral goals written out; Lean's info tree sees every goal
+# (info_checks.py "numgoal").
+LINT_ADDS = {"C150": "B", "C107": "full", "C205": "A"}
+# Slots whose trial-edit result (trial_edits.py) is added to the program already there (Lean
+# linter or study), and why
+TRIAL_ADDS = {"C157": "AB"}
+TRIAL_ADDS_WHY = {"C157": "simp proves the lemma's statement without its @[simp] (Batteries' "
+                          "simpNF never reports a lemma proved by `rfl` as provable: "
+                          "Batteries/Tactic/Lint/Simp.lean:156-163, 177)"}
+# A slots that must flag everything their B program flags, and why
+B_INTO_A = {"C544": "a lemma whose two sides are written the same is a violation, also when its "
+                    "proof is already `rfl` (the A trial skips those) or `Iff.rfl`"}
 
 
 def underscore_names(root, rel, decls_path):
@@ -337,8 +351,17 @@ def main():
                     and res["status"] in ("pass", "flags"):
                 pts = sorted({(f["line"], f["col"]) for f in side["flagged"] + res["flagged"]})
                 side.update({"status": "flags" if pts else "pass", "new": True,
-                             "method": side["method"] + " + Lean linter",
+                             "method": side["method"] + " + " + res.get("method", "Lean linter"),
                              "flagged": [{"line": ln, "col": col} for ln, col in pts]})
+            # The Lean half did not run. A slot that must find every violation (bin 1 `full`,
+            # an A slot) has then not checked the file: no flag is not "pass". A `full` slot
+            # keeps its flags (each is a violation); an A slot with only some of its flags would
+            # send the AI only those lines, so it is "not run" too (the AI reviews the whole file).
+            elif side is not None and LINT_ADDS.get(cid) == s_ and s_ in ("full", "A") \
+                    and (side["status"] == "pass" or (s_ == "A" and side["status"] == "flags")):
+                out["conventions"][cid]["sides"][s_] = {
+                    **side, "status": "not run", "new": True,
+                    "reason": "the Lean part did not run: " + res.get("reason", res["status"])}
         # New (not in the study): single-file versions of PR programs (C623)
         s_ = SINGLE_FILE_PROGRAMS.get(cid)
         side = out["conventions"][cid]["sides"].get(s_) if s_ else None
@@ -382,7 +405,7 @@ def main():
                 continue
             apply_refine(side, places, refine[cid].get("why", "not violations"))
         # New (not in the study): trial edits for unsupported slots (e.g. C248; bin 1's `full`
-        # slot for C173, C204, C300, C568)
+        # slot for C173, C204, C300, C568, C101)
         # The file did not compile for the trials (or `lake build` failed): the trial-edit slots
         # have no result and say why, so the report names them
         if trial and not trial.get("baseline_ok") and cid in trial.get("conventions", {}):
@@ -448,6 +471,53 @@ def main():
                     "approx": f"{len(sure)} of the {len(by_line)} trial-edit lines: "
                               + confirm[cid]["why"],
                     "flagged": [{"line": ln, "col": 0} for ln in sure]}
+        # New (not in the study): trial-edit flags added to a slot another program already
+        # fills (TRIAL_ADDS; C157: Lean's simpNF linter + "simp proves it without @[simp]")
+        for s_ in TRIAL_ADDS.get(cid, "") if trial else "":
+            side = out["conventions"][cid]["sides"].get(s_)
+            if side is None or side["status"] not in ("pass", "flags"):
+                continue
+            tc = trial.get("conventions", {}).get(cid)
+            if not trial.get("baseline_ok") or tc is None or tc.get("too_many") \
+                    or tc.get("timed_out"):
+                # an A slot is complete only with every trial decided; a B slot keeps its flags
+                if s_ != "B":
+                    out["conventions"][cid]["sides"][s_] = {
+                        "status": "not run", "method": side.get("method", "") + " + trial edit",
+                        "new": True, "flagged": [],
+                        "reason": "its trial edits did not all run: " + (
+                            (trial.get("baseline_error") or "the file did not compile")
+                            if not trial.get("baseline_ok") or tc is None else
+                            "too many places, or a trial ran past its time limit")}
+                    continue
+                if not trial.get("baseline_ok") or tc is None:
+                    continue
+            pts = sorted({(f["line"], f["col"]) for f in side["flagged"]}
+                         | {(f["line"], 0) for f in tc["flagged"]})
+            side.update({"status": "flags" if pts else "pass", "new": True,
+                         "method": side.get("method", "") + " + trial edit",
+                         "approx": (side.get("approx", "") + "; + trial edit: "
+                                    + TRIAL_ADDS_WHY[cid]).strip("; "),
+                         "flagged": [{"line": ln, "col": col} for ln, col in pts]})
+        # New (not in the study): an A slot that must flag everything its B program flags gets
+        # the B flags too (B_INTO_A; C544)
+        if cid in B_INTO_A:
+            a_side = out["conventions"][cid]["sides"].get("A")
+            b_side = out["conventions"][cid]["sides"].get("B")
+            if a_side and b_side and a_side["status"] in ("pass", "flags") \
+                    and b_side["status"] not in ("pass", "flags"):
+                # without the B part the A program is not complete: no "pass"
+                out["conventions"][cid]["sides"]["A"] = {
+                    "status": "not run", "method": a_side.get("method", ""), "new": True,
+                    "flagged": [], "reason": "its B part gave no result ("
+                                             + b_side.get("reason", b_side["status"]) + ")"}
+            elif a_side and b_side and a_side["status"] in ("pass", "flags") \
+                    and b_side["status"] in ("pass", "flags") and b_side["flagged"]:
+                pts = sorted({(f["line"], f["col"]) for f in a_side["flagged"] + b_side["flagged"]})
+                a_side.update({"status": "flags", "new": True,
+                               "approx": (a_side.get("approx", "") + "; + the B program's flags: "
+                                          + B_INTO_A[cid]).strip("; "),
+                               "flagged": [{"line": ln, "col": col} for ln, col in pts]})
 
     # approximate new B checks: their flags join the A candidates; the B slot stays unsupported
     # (not when Lean confirmed the B flags, see "confirm" above)

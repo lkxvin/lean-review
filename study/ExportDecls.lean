@@ -57,6 +57,39 @@ def valueConst (ci : ConstantInfo) : String :=
     | _ => ""
   | none => ""
 
+/-- Head names of the types of every binder (∀, fun, let) anywhere in `e`, outer ones included,
+e.g. `Set.Elem` for `∀ i : s, …` inside a hypothesis. -/
+partial def binderHeads (e : Expr) (acc : Array String := #[]) : Array String :=
+  match e with
+  | .forallE _ d b _ | .lam _ d b _ =>
+    let acc := if acc.contains (headName d) then acc else acc.push (headName d)
+    binderHeads b (binderHeads d acc)
+  | .letE _ t v b _ => binderHeads b (binderHeads v (binderHeads t acc))
+  | .app f a => binderHeads a (binderHeads f acc)
+  | .mdata _ e | .proj _ _ e => binderHeads e acc
+  | _ => acc
+
+/-- The types `α` of every equality `@Eq α a b` in `e`. -/
+partial def eqTypes (e : Expr) (acc : Array Expr := #[]) : Array Expr :=
+  let acc := if e.isAppOfArity ``Eq 3 then acc.push e.appFn!.appFn!.appArg! else acc
+  match e with
+  | .forallE _ d b _ | .lam _ d b _ => eqTypes b (eqTypes d acc)
+  | .letE _ t v b _ => eqTypes b (eqTypes v (eqTypes t acc))
+  | .app f a => eqTypes a (eqTypes f acc)
+  | .mdata _ e | .proj _ _ e => eqTypes e acc
+  | _ => acc
+
+/-- Is `α` (a type without loose bound variables) the type of objects of a category, i.e. does
+Lean find an instance `CategoryTheory.Category α` (with the local instances in scope)? A universe
+`Type u` itself is skipped: an equality of types is not counted as one of objects of `Type u`. -/
+def isCatObjType (α : Expr) : MetaM Bool := do
+  if α.hasLooseBVars || α.isSort || !(← getEnv).contains `CategoryTheory.Category then return false
+  try
+    let .sort (.succ u) ← whnf (← inferType α) | return false
+    let inst := mkApp (.const `CategoryTheory.Category [← mkFreshLevelMVar, u]) α
+    return (← synthInstance? inst).isSome
+  catch _ => return false
+
 /-- `modNames` is `env.header.moduleNames`, read once by the caller: Lean rebuilds that array (one
 entry per imported module) on every use, which made the export slow when read per declaration. -/
 def declJson (simps : SimpTheorems) (modNames : Array Name) (n : Name) (ci : ConstantInfo) :
@@ -69,7 +102,7 @@ def declJson (simps : SimpTheorems) (modNames : Array Name) (n : Name) (ci : Con
   let kind := kindOf env n ci
   let isInst ← isInstance n
   -- binders and conclusion of the statement
-  let (binders, concl, conclEqType) ← forallTelescope ci.type fun xs body => do
+  let (binders, concl, conclEqType, propValued, eqCat) ← forallTelescope ci.type fun xs body => do
     let bs ← xs.mapM fun x => do
       let d ← x.fvarId!.getDecl
       let ty := d.type
@@ -82,7 +115,12 @@ def declJson (simps : SimpTheorems) (modNames : Array Name) (n : Name) (ci : Con
         ("class", toJson cls),
         ("prop", toJson (← (isProp ty <|> pure false)))]
     let eqTy := if body.isAppOfArity ``Eq 3 then headName body.appFn!.appFn!.appArg! else ""
-    return (bs, headName body, eqTy)
+    -- an equality between objects of a category anywhere in the statement (hypotheses included)
+    let mut eqCat := false
+    for t in (← xs.mapM fun x => inferType x).push body do
+      for α in eqTypes t do
+        if !eqCat && (← isCatObjType α) then eqCat := true
+    return (bs, headName body, eqTy, body.isProp, eqCat)
   let typeConsts := ci.type.getUsedConstants.map (fun (c : Name) => c.toString)
   let valConsts := match ci.value? (allowOpaque := true) with
     | some v => (v.getUsedConstants.filter watched).map (fun (c : Name) => c.toString)
@@ -105,7 +143,15 @@ def declJson (simps : SimpTheorems) (modNames : Array Name) (n : Name) (ci : Con
     ("type_consts", toJson typeConsts),
     ("value_watched", toJson valConsts),
     ("type_key", toJson (typeKey ci)),
-    ("value_const", toJson (valueConst ci))]
+    ("value_const", toJson (valueConst ci)),
+    -- added by Lean Review: the type is a proposition (the constant is a proof);
+    -- the statement's conclusion is `Prop` (a predicate or Prop-valued structure/class);
+    -- the head names of every binder type anywhere in the statement; an equality between
+    -- objects of a category somewhere in the statement
+    ("is_prop", toJson (← (isProp ci.type <|> pure false))),
+    ("prop_valued", toJson propValued),
+    ("binder_heads_all", toJson (binderHeads ci.type)),
+    ("eq_category", toJson eqCat)]
 
 #eval show MetaM Unit from do
   let out := (← IO.getEnv "EXPORT_OUT").getD "decls.jsonl"

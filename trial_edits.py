@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Trial-edit checks for 35 conventions (TITLES and SIDES below), on ONE Lean file.
+"""Trial-edit checks for 37 conventions (TITLES and SIDES below), on ONE Lean file.
 
 The convention study marked these program slots "[trial-edit]" (violation_mapping.json): no
 search program can decide them, but editing a copy of the code and recompiling can. For one file
-that is cheap. Four are fully mechanical (bin 1), the others fill an A or B slot of bins 2-4;
+that is cheap. Five are fully mechanical (bin 1; C101, see simp_without_it),
+the others fill an A or B slot of bins 2-4;
 `candidates` and `ab_candidates` hold one edit rule per convention. The first five, as examples:
 
   C300  Prefer `:= rfl` for definitional facts
@@ -104,6 +105,9 @@ TITLES = {
     "C269": "Avoid unnecessary `@` applications and underscore-heavy argument lists",
     "C567": "Avoid duplicate, overlapping, or looping instances",
     "C710": "Use `#synth` to check instance availability, and add only missing instances",
+    # new: one check for both, see simp_without_it
+    "C101": "Do not add redundant simp lemmas",
+    "C157": "Avoid redundant evaluation simp lemmas",
 }
 # Which program slot a trial fills, from violation_mapping.json (only slots it marks
 # "[trial-edit]"); bin-1 conventions fill `full`. C248 is new (study: [elaboration]).
@@ -112,25 +116,69 @@ SIDES = {"C300": "full", "C173": "full", "C204": "full", "C568": "full", "C248":
          "C163": "B", "C169": "B", "C181": "B", "C200": "B", "C217": "B", "C218": "AB",
          "C219": "AB", "C261": "AB", "C279": "B", "C282": "B", "C302": "B", "C447": "B",
          "C452": "B", "C495": "B", "C525": "B", "C544": "A", "C553": "B", "C613": "B",
-         "C656": "B", "C664": "B", "C223": "B", "C269": "B", "C567": "B", "C710": "B"}
+         "C656": "B", "C664": "B", "C223": "B", "C269": "B", "C567": "B", "C710": "B",
+         "C101": "full", "C157": "AB"}
 CAP = 80   # most trials per edit kind (a file can have hundreds of qualified names)
 
 # `open A B` / `open scoped A B` lines (not `open ... in`, which applies to one command only).
 RX_OPEN = re.compile(r"^(open(?:[ \t]+scoped)?)[ \t]+([^\n]*?)[ \t]*$", re.M)
 
-# `:= by rfl` where `rfl` is the whole proof (nothing else on the line after it).
-RX_BY_RFL = re.compile(r":=[ \t]*by[ \t]+rfl[ \t]*$", re.M)
-# A tactic `apply`/`refine` at the start of a tactic line (after indentation and an optional `·`).
-RX_APPLY = re.compile(r"^([ \t]*(?:·[ \t]+)?)(apply|refine)(?=[ \t])", re.M)
+# `:= by rfl` where `rfl` is the whole proof (nothing else on the line after it). `by` and `rfl`
+# may be on the next lines (`:= by` / `rfl`, or `:=` / `by rfl`).
+RX_BY_RFL = re.compile(r":=\s*by\s+rfl[ \t]*$", re.M)
+# A tactic `apply`/`refine` anywhere: at the start of a tactic line, or after `;`, `<;>`, `by`,
+# `=>`, `|`, `(` ... (`apply`/`refine` are keywords, so a word not after `.` is the tactic);
+# tactic_context_ok skips the places where a failing `exact` would not make the copy fail.
+RX_APPLY = re.compile(r"(?<![\w'.])(apply|refine)(?=[ \t])")
+# Tactic combinators that go on when the tactic inside them fails (`first` only to its next
+# alternative). A trial edit inside them can compile although the edited tactic fails.
+RX_FORGIVING = re.compile(r"(?<![\w'.])(try|any_goals|repeat'?|iterate|first)(?![\w'])")
+
+
+def line_bounds(code, a):
+    """(start, end) of the line holding offset `a` (end: the `\\n` or the end of the text)."""
+    e = code.find("\n", a)
+    return code.rfind("\n", 0, a) + 1, (len(code) if e < 0 else e)
+
+
+def tactic_context_ok(code, a, e):
+    """Can an edit of the tactic at code[a:e] be trusted to break the copy when the edited tactic
+    fails? Not inside a syntax quotation, nor under `try`/`any_goals`/`repeat`/`iterate` written
+    before it on its line, nor as an alternative of `first` (or `<|>`) that has another
+    alternative after it (on its line, or on the next line starting with `|`)."""
+    ls, le = line_bounds(code, a)
+    before, after = code[ls:a], code[e:le]
+    if "`(" in before:
+        return False
+    words = [m.group(1) for m in RX_FORGIVING.finditer(before)]
+    if any(w != "first" for w in words):
+        return False
+    depth, top = 0, ""                             # `after` outside brackets
+    for ch in after:
+        depth += ch in "([{⟨⦃"
+        depth -= ch in ")]}⟩⦄"
+        top += ch if depth <= 0 else " "
+    if "<|>" in re.split(r"(?<![\w'.])first(?![\w'])", top)[0]:   # `… <|> other` after it
+        return False
+    if words or before.rstrip().endswith("|"):     # an alternative of `first`: the last one only
+        if "|" in top or re.match(r"\n(?:[ \t]*\n)*[ \t]*\|", code[le:]):
+            return False
+    return True
+
+
 # Start of a declaration whose header may hold instance binders.
 RX_DECL = re.compile(r"^(?:@\[[^\]]*\][ \t]*)?(?:(?:private|protected|noncomputable)[ \t]+)*"
                      r"(theorem|lemma|def|instance|abbrev)\b", re.M)
 
 
-# C261: a namespace qualifier `X.` in front of a lower-case name (`Real.sqrt`), and the starts of
-# line after which it is not tried. Also read by info_checks.py (`redundant_qualifiers`).
-RX_QUALIFIER = re.compile(r"(?<![\w.'@`])([A-Z][\w']*)\.(?=[a-z_][\w']*)")
-RX_QUALIFIER_SKIP = re.compile(r"[ \t]*(import|open|namespace|end|theorem|lemma|def|instance)\b")
+# C261: a namespace qualifier `X.` in front of a name (`Real.sqrt`, `Function.Injective`), and
+# the starts of line after which it is not tried. Also read by info_checks.py
+# (`redundant_qualifiers`). Earlier, only lower-case names were tried, so a redundant
+# qualifier on a type or structure name (`Function.Injective` inside `namespace Function`) was
+# never flagged (C261 bad_2).
+RX_QUALIFIER = re.compile(r"(?<![\w.'@`])([A-Z][\w']*)\.(?=[^\W\d])")
+RX_QUALIFIER_SKIP = re.compile(r"[ \t]*(?:(?:public|meta)[ \t]+)*"
+                               r"(import|open|namespace|end|theorem|lemma|def|instance)\b")
 
 
 def not_run(why):
@@ -199,11 +247,14 @@ def candidates(text, too_many=None):
     trials = []
     for m in RX_BY_RFL.finditer(code):
         a = m.start()
+        # the line breaks of a `:= by` / `rfl` written over several lines are kept (line numbers)
         trials.append((["C300"], line_of(text, a), ":= by rfl  →  := rfl",
-                       text[:a] + ":= rfl" + text[m.end():]))
+                       text[:a] + ":= rfl" + "\n" * text.count("\n", a, m.end()) + text[m.end():]))
     for m in RX_APPLY.finditer(code):
-        kw = m.group(2)
-        a = m.start(2)
+        kw = m.group(1)
+        a = m.start(1)
+        if not tactic_context_ok(code, a, m.end()):
+            continue
         convs = ["C173", "C204", "C40"] if kw == "apply" else ["C173"]
         trials.append((convs, line_of(text, a), f"{kw}  →  exact",
                        text[:a] + "exact" + text[a + len(kw):]))
@@ -229,7 +280,6 @@ def candidates(text, too_many=None):
 
 # ---------------------------------------------------------------- [trial-edit] A/B programs
 
-TAC_LINE = r"^([ \t]*)((?:·[ \t]+)?)"          # indentation, optional bullet
 AUTO = r"(?:simp_all|simp|dsimp|norm_num|decide|aesop|ring_nf|ring|omega|linarith|nlinarith|" \
        r"positivity|field_simp|tauto|trivial|simpa)"
 
@@ -237,6 +287,100 @@ AUTO = r"(?:simp_all|simp|dsimp|norm_num|decide|aesop|ring_nf|ring|omega|linarit
 def blank_span(text, a, b):
     """Delete text[a:b] but keep its line breaks, so line numbers stay the same."""
     return text[:a] + "\n" * text.count("\n", a, b) + text[b:]
+
+
+def call_end(code, a):
+    """End of the tactic call that starts at `a` (`simp [a, b] at h`, `rw [h]`): the end of its
+    line, or a later line while a bracket opened in it is still open (`rw [a,` / `b]`); earlier at
+    a `;`, `<;>`, `|`, `<|>` or `,` outside brackets, or at a bracket closing one opened before
+    it (`(by simp)`, `⟨by simp, …⟩`). Blanks before that point are not part of the call."""
+    depth, i = 0, a
+    while i < len(code):
+        ch = code[i]
+        if ch in "([{⟨⦃":
+            depth += 1
+        elif ch in ")]}⟩⦄":
+            if depth == 0:
+                break
+            depth -= 1
+        elif depth == 0 and (ch in "\n;,|" or code.startswith("<;>", i) or code.startswith("<|>", i)):
+            break
+        i += 1
+    while i > a and code[i - 1] in " \t":
+        i -= 1
+    return i
+
+
+RX_SEP_BEFORE = re.compile(r"(<;>|;)[ \t]*$")
+RX_SEP_AFTER = re.compile(r"[ \t]*(<;>|;)[ \t]*")
+
+
+def tactic_steps(code, words):
+    """Every tactic step written with one of `words` (a regex) at a place where a tactic starts:
+    the start of a line (after indentation and an optional `·`), or after `by`, `=>`, `<;>` or
+    `;` on its line. Yields (word, start, end, where), `where` = "line", "bullet" or the
+    separator before it ("by", "=>", "<;>", ";"); `end` is call_end's."""
+    for m in re.finditer(r"(?<![\w'.])(" + words + r")(?![\w'])", code):
+        a = m.start(1)
+        ls, _ = line_bounds(code, a)
+        before = code[ls:a]
+        st = before.strip()
+        if not st:
+            where = "line"
+        elif st == "·":
+            where = "bullet"
+        elif re.search(r"(?<![\w'.])by$", st):
+            where = "by"
+        elif st.endswith(("=>", "<;>", ";")):
+            where = next(s for s in ("=>", "<;>", ";") if st.endswith(s))
+        else:
+            continue
+        yield m.group(1), a, call_end(code, a), where
+
+
+# A declaration with every `@[...]` block above or before it (on its own lines or the keyword's
+# line) and its modifiers; group 1 = the attribute blocks, group 2 = the keyword.
+RX_DECL_ATTRS = re.compile(r"^((?:@\[[^\]]*\]\s*)*)(?:(?:private|protected|noncomputable|nonrec|"
+                           r"unsafe|partial|public|meta)[ \t]+)*(theorem|lemma|def|instance|abbrev)\b",
+                           re.M)
+
+
+def simp_attr(attrs):
+    """Does this attribute text (`@[simp, norm_cast]`, `attribute [simp] …`'s list) add `simp`?
+    `simp` with options (`simp ←`, `simp 1100`, `scoped simp`) counts, and so does
+    `to_additive (attr := simp)`; `local simp` (one section's helper) and `-simp` (removal) do
+    not, nor `simps` (another attribute)."""
+    for block in re.findall(r"\[([^\]]*)\]", attrs):
+        for entry in re.split(r",(?![^()]*\))", block):
+            e = entry.strip()
+            if re.match(r"(?:scoped[ \t]+)?simp(?![\w'])", e) \
+                    or re.search(r"\battr[ \t]*:=[^)]*(?<![\w'.-])simp(?![\w'])", e):
+                return True
+    return False
+
+
+def decl_spans(code, text):
+    """Every declaration: (start incl. attributes, keyword start, keyword, proof `:=` offset or
+    None, end, attribute text)."""
+    out = []
+    for m in RX_DECL_ATTRS.finditer(code):
+        he = header_end(code, m.end())
+        end = decl_body_end(code, he, text) if he < len(code) else len(code)
+        ps = next((i for i in range(he, end - 1) if code.startswith(":=", i)
+                   and bracket_depth(code, he, i) == 0), None)
+        out.append((m.start(), m.start(2), m.group(2), ps, end, m.group(1)))
+    return out
+
+
+def bracket_depth(code, a, b):
+    """Brackets opened and not closed in code[a:b]."""
+    seg = code[a:b]
+    return sum(seg.count(c) for c in "([{⟨⦃") - sum(seg.count(c) for c in ")]}⟩⦄")
+
+
+def decl_is_simp(spans, pos):
+    """Is the declaration holding offset `pos` tagged `@[simp]` (see simp_attr)?"""
+    return any(s <= pos < e and simp_attr(attrs) for s, _, _, _, e, attrs in spans)
 
 
 def decl_body_end(code, a, text=None):
@@ -310,29 +454,62 @@ def ab_candidates(text, code, too_many=None):
         add(["C218"], m.start(), "instance body → inferInstance",
             text[:ps] + ":= inferInstance" + "\n" * text.count("\n", ps, pe) + text[pe:])
 
-    for m in re.finditer(TAC_LINE + r"(" + AUTO + r")\b([^\n]*)$", code, re.M):
-        ind, bullet, tac, rest = m.group(1), m.group(2), m.group(3), m.group(4)
-        a = m.start(3)
-        line_end = m.end()
-        # automation step closing a goal -> rfl (C219; C137 if it is a simp)
-        if " at " not in rest and tac != "simpa":
-            convs = ["C219"] + (["C137"] if tac.startswith("simp") else [])
-            add(convs, a, f"{tac} → rfl", text[:a] + "rfl" + text[line_end:])
-        # delete a simp/rw/dsimp step (C133; C163 if `simp … at` after a by_cases)
-        if tac in ("simp", "dsimp") and not bullet:
-            prev = code[max(0, a - 1500):a]
-            convs = ["C133"] + (["C163"] if " at " in rest and "by_cases" in prev else [])
-            add(convs, a, f"delete {tac}", blank_span(text, m.start(), line_end))
-        elif tac in ("simp", "dsimp") and " at " in rest and "by_cases" in code[max(0, a - 1500):a]:
-            # bulleted `· simp at h` after a by_cases (C163 only): keep the `·` and delete the
-            # tactic, so the branch's next lines become the bullet's block (Lean accepts `·` alone
-            # on a line). Only when the branch goes on below (next code line indented deeper).
-            nxt = re.match(r"\n(?:[ \t]*\n)*([ \t]*)\S", code[line_end:])
-            if nxt and len(nxt.group(1)) > len(ind):
-                add(["C163"], a, f"delete {tac}", text[:a] + text[line_end:])
-    for m in re.finditer(TAC_LINE + r"(rw|rewrite|simp_rw)\b[^\n]*$", code, re.M):
-        if not m.group(2):
-            add(["C133"], m.start(3), f"delete {m.group(3)}", blank_span(text, m.start(), m.end()))
+    spans = decl_spans(code, text)
+
+    def branch_goes_on(ls, le):
+        """Is the next code line after offset `le` indented deeper than the line starting at `ls`?
+        (Then a bullet whose tactic is deleted still has a block: Lean accepts `·` alone on a
+        line followed by the branch's lines.)"""
+        nxt = re.match(r"\n(?:[ \t]*\n)*([ \t]*)\S", code[le:])
+        ind = re.match(r"[ \t]*", code[ls:]).group(0)
+        return bool(nxt) and len(nxt.group(1)) > len(ind)
+
+    def delete_step(tac, a, e, where, convs):
+        """Trials deleting one simp/dsimp/rw step code[a:e] (C133 and `convs`). A step alone on its
+        line (after its indentation): the line, and every further line of a step written over
+        several lines, is blanked; on a bullet line (`· simp`), the `·` stays when the branch goes
+        on below (as A4 did for C163). A step with another tactic on its line
+        (`simp; ring`, `constructor <;> simp`): the step and the separator next to it."""
+        ls, _ = line_bounds(code, a)
+        _, le = line_bounds(code, e)
+        if where == "line":
+            add(convs, a, f"delete {tac}", blank_span(text, ls, le))
+        elif where == "bullet" and branch_goes_on(ls, le):
+            add(convs, a, f"delete {tac}", text[:a] + "\n" * text.count("\n", a, le) + text[le:])
+        if where in ("line", "bullet") and e == le:
+            return                                   # nothing else on its line: done above
+        sep = RX_SEP_AFTER.match(code, e)
+        if sep and code[sep.end():sep.end() + 1] not in ("", "\n"):
+            add(["C133"], a, f"delete {tac}", blank_span(text, a, sep.end()))
+        elif where in ("<;>", ";"):
+            b = RX_SEP_BEFORE.search(code, ls, a)
+            if b:
+                add(["C133"], a, f"delete {tac}", blank_span(text, b.start(), e))
+
+    for tac, a, e, where in tactic_steps(code, AUTO):
+        ls, _ = line_bounds(code, a)
+        _, le = line_bounds(code, e)
+        line_step = where in ("line", "bullet")
+        if not line_step and not tactic_context_ok(code, a, e):
+            continue
+        # automation step closing a goal -> rfl (C219; C137 if it is a simp). At the start of a
+        # line, everything after it on the line goes too (as before); elsewhere, the call only.
+        stop = le if line_step else e
+        if " at " not in code[a:stop] and tac != "simpa" \
+                and not (where == "=>" and tac in ("decide", "trivial")):   # also terms
+            # C137 B: "in declarations not tagged @[simp]" (only the new places check it)
+            convs = ["C219"] + (["C137"] if tac.startswith("simp")
+                                and (line_step or not decl_is_simp(spans, a)) else [])
+            add(convs, a, f"{tac} → rfl",
+                text[:a] + "rfl" + "\n" * text.count("\n", a, stop) + text[stop:])
+        # delete a simp/dsimp step (C133; C163 if `simp … at` after a by_cases)
+        if tac in ("simp", "dsimp"):
+            rest = code[a:le]
+            c163 = line_step and " at " in rest and "by_cases" in code[max(0, a - 1500):a]
+            delete_step(tac, a, e, where, ["C133"] + (["C163"] if c163 else []))
+    for tac, a, e, where in tactic_steps(code, r"rw|rewrite|simp_rw"):
+        if where in ("line", "bullet") or tactic_context_ok(code, a, e):
+            delete_step(tac, a, e, where, ["C133"])
 
     # simp only [h] -> rw [h] (C139)
     for m in re.finditer(r"\bsimp only \[([^\],\n]+)\]", code):
@@ -377,6 +554,11 @@ def ab_candidates(text, code, too_many=None):
         add(["C282", "C664"], m.start(), "drop noncomputable", text[:m.start()] + text[m.end():])
     for m in re.finditer(r"\bmeta[ \t]+(?=(?:def|instance|abbrev|theorem|lemma)\b)", code):
         add(["C495"], m.start(), "drop meta", text[:m.start()] + text[m.end():])
+    # a `meta section` (named or not; also `public meta section`) -> `section`: if the file still
+    # compiles, no declaration inside it needs `meta` (C495 B). Flagged at the
+    # `meta section` line.
+    for m in re.finditer(r"(?m)^(?:[ \t]*(?:public|@\[[^\]\n]*\])[ \t]+)*(meta[ \t]+)section\b", code):
+        add(["C495"], m.start(1), "drop meta (section)", text[:m.start(1)] + text[m.end(1):])
     # by exact t -> t (C302)
     for m in re.finditer(r"\bby[ \t]+exact[ \t]+", code):
         add(["C302"], m.start(), "by exact t → t", text[:m.start()] + text[m.end():])
@@ -422,12 +604,109 @@ def ab_candidates(text, code, too_many=None):
         new_text = text[:start] + f"#synth {typ}" + "\n" * nl + text[pe:]
         add(["C567", "C710"], d.start(), "delete instance, #synth its type", new_text)
 
-    # Measurable -> AEMeasurable in a declaration's hypotheses (C613)
+    # Measurable -> AEMeasurable in a declaration's hypotheses (C613). `AEMeasurable f μ` takes the
+    # measure (default `volume`), so besides `AEMeasurable f` the trial also writes each measure
+    # the declaration's header names, `AEMeasurable f μ`: a measure is a name the
+    # file declares `(μ : Measure …)` (also `{μ ν : Measure …}`, in a `variable` line too) that
+    # occurs in this declaration's header or statement.
+    measures = set()
+    for m in re.finditer(r"[({]([^:(){}\[\]]+?):[ \t]*(?:MeasureTheory\.)?Measure\b", code):
+        measures.update(n for n in m.group(1).split() if re.fullmatch(r"[^\W\d][\w'₀-₉]*", n))
     for d in RX_DECL.finditer(code):
         he = header_end(code, d.end())
+        ps = proof_start(code, d)
+        head = code[d.end():ps if ps is not None and ps > he else he]
+        mine = sorted(n for n in measures
+                      if re.search(r"(?<![\w.'])" + re.escape(n) + r"(?![\w'])", head))
         for m in re.finditer(r"(?<![\w.])Measurable\b", code[d.end():he]):
             a = d.end() + m.start()
             add(["C613"], a, "Measurable → AEMeasurable", text[:a] + "AE" + text[a:])
+            # the function: one name or one bracketed term right after `Measurable`
+            f = re.match(r"[ \t]+(?:[\w.'₀-₉]+|\((?:[^()]|\([^()]*\))*\))", code[a + 10:he])
+            if f:
+                b = a + 10 + f.end()
+                for mu in mine:
+                    add(["C613"], a, f"Measurable → AEMeasurable … {mu}",
+                        text[:a] + "AE" + text[a:b] + f" {mu}" + text[b:])
+
+    for convs, a, desc, new_text in simp_without_it(text, code, spans):
+        add(convs, a, desc, new_text)
+    return out
+
+
+# The tactic that asks `simp` to prove a statement: plain `simp`, or `simp [*]`, which also uses
+# the statement's hypotheses (as Batteries' simpNF linter does for conditional lemmas).
+SIMP_PROVES = "by intros; first | (simp; done) | simp [*]"
+# `namespace`/`section`/`mutual`/`end` commands and `open` lines (an `open … in` applies to one
+# command only and is not one of them)
+RX_SCOPE_OR_OPEN = re.compile(r"(?m)^(?:(?:@\[[^\]\n]*\][ \t]*)*(?:(?:public|noncomputable|meta)"
+                              r"[ \t]+)*(namespace|section|mutual|end)\b[ \t]*([^\s]*)|(open\b[^\n]*))")
+
+
+def scope_at(code, pos):
+    """(namespace, `open` lines) in effect at offset `pos` of the masked code."""
+    stack = [([], [])]                  # per scope: (namespace parts it adds, its `open` lines)
+    for m in RX_SCOPE_OR_OPEN.finditer(code, 0, pos):
+        if m.group(3):
+            if not re.search(r"(?<![\w'.])in[ \t]*$", m.group(3)):
+                stack[-1][1].append(m.group(3).strip())
+        elif m.group(1) == "end":
+            if len(stack) > 1:
+                stack.pop()
+        else:
+            parts = m.group(2).split(".") if m.group(1) == "namespace" and m.group(2) else []
+            stack.append((parts, []))
+    return ".".join(p for parts, _ in stack for p in parts), [o for _, os in stack for o in os]
+
+
+def simp_without_it(text, code, spans):
+    """C101 (bin 1) and C157 (A and B), one check: "take
+    away the lemma's @[simp], ask simp to prove the lemma's statement; if it can, flag the
+    lemma." Shortcut lemmas Mathlib keeps on purpose (`xor_self`) are flagged too (as written).
+
+    Each trial appends to the end of the file, where every simp lemma of the file exists (as for
+    Batteries' simpNF linter, which runs on the finished file):
+        namespace <the lemma's namespace>      (`section` when there is none)
+        <the `open` lines in effect at the lemma>
+        attribute [-simp] <lemma>
+        example : type_of% @<lemma> := <SIMP_PROVES>
+        end <namespace>
+    The copy compiles iff simp, with every simp lemma but this one, proves the lemma's
+    statement (`type_of% @foo`: the statement with all its hypotheses). Nothing before the end
+    of the file changes. Which lemmas:
+      - `@[simp] theorem/lemma foo …` (also `@[simp, …]`, `@[simp ←]`, `@[scoped simp]`,
+        `to_additive (attr := simp)`; not `local simp`), named `_root_.<full name>`, flagged
+        at the keyword's line;
+      - each name of an `attribute [simp] foo bar` line (not `local`, not `… in`), named as
+        written (the namespace and `open` lines make it mean what it meant there), flagged at
+        the attribute's line."""
+    out = []
+    end = text if text.endswith("\n") else text + "\n"
+
+    def trial(pos, ref, desc):
+        ns, opens = scope_at(code, pos)
+        block = ([f"namespace {ns}"] if ns else ["section"]) + opens + [
+            f"attribute [-simp] {ref}", f"example : type_of% @{ref} := {SIMP_PROVES}",
+            f"end {ns}" if ns else "end"]
+        out.append((["C101", "C157"], pos, desc, end + "\n" + "\n".join(block) + "\n"))
+
+    for s, kw_at, kw, ps, e, attrs in spans:
+        if kw not in ("theorem", "lemma") or not simp_attr(attrs):
+            continue
+        name = re.match(r"[ \t]+([^\s(\[{⦃:]+)", code[kw_at + len(kw):])
+        if not name:
+            continue
+        n = name.group(1).split(".{")[0]                    # `foo.{u}`: universe names dropped
+        ns, _ = scope_at(code, kw_at)
+        full = n[len("_root_."):] if n.startswith("_root_.") else (f"{ns}.{n}" if ns else n)
+        trial(kw_at, f"_root_.{full}", "simp proves it without @[simp]")
+    for m in re.finditer(r"(?m)^attribute[ \t]*(\[[^\]\n]*\])[ \t]*([^\n]*)$", code):
+        names = m.group(2).split()
+        if not simp_attr(m.group(1)) or "in" in names:
+            continue
+        for n in names:
+            if re.fullmatch(r"[\w.'₀-₉«»!?]+", n):
+                trial(m.start(), n, f"simp proves {n} without @[simp]")
     return out
 
 

@@ -257,6 +257,9 @@ def review_programs(folder):
                     d["module"] = module
             (out / "decls.jsonl").write_text("".join(json.dumps(d, ensure_ascii=False) + "\n"
                                                      for d in lines))
+        # the Lean steps are done with out/test.lean (compiled above); drop it so the folder holds
+        # the file once, at its real path, as a repo does (C623 searches the other files for uses)
+        (out / "test.lean").unlink()
         args = [py, str(HERE.parent / "program_checks.py"), str(out), real]
         export_ok = dict(done)["declaration export"] == 0   # as review_file.program_inputs
         if dict(done)["trial edits"] != 0 or not (out / "trial.json").exists():   # as review_file
@@ -409,6 +412,12 @@ def run_case(cid, spec, folder):
     return sorted({f["line"] for f in side["flagged"]})
 
 
+# FAILs that come from the test, not the program: shown as "FAIL (test only)",
+# not counted as FAIL. A row is relabeled only while it fails; if it passes it shows "ok".
+TEST_ONLY_FAILS = {
+    ("C107", "bad_2"): "bin 1 is graded on the text-only excerpt; C107's new check is a Lean "
+                       "linter (simpNF), which the runner never runs for bin 1",
+}
 SLOT = {1: "full", 2: "A", 3: "B", 4: "C"}
 # Bin C (study bin 4): one row per program; each side is graded as its own bin (A: no miss; B: no
 # false alarm). A side with no running program (11 of the 71 have no B program) gets no row.
@@ -440,6 +449,13 @@ def cases(only):
         case = json.loads(path.read_text())
         if not only or case["convention"] in only:
             yield path, case
+
+
+def test_only(case, result):
+    """result, or "FAIL (test only)" for a FAIL listed in TEST_ONLY_FAILS."""
+    if result == "FAIL" and (case["convention"], case["case"]) in TEST_ONLY_FAILS:
+        return "FAIL (test only)"
+    return result
 
 
 def main():
@@ -513,7 +529,7 @@ def main():
                          "expected_lines": " ".join(show_span(s) for s in spans),
                          "flagged_lines": " ".join(map(str, actual)),
                          "flagged_outside_excerpt": " ".join(map(str, outside)),
-                         "result": grade(spans, actual, side_name or "full"),
+                         "result": test_only(case, grade(spans, actual, side_name or "full")),
                          "told_ai": told if side_name else "never (bin 1)",
                          "handoff": handoff})
 
@@ -535,11 +551,12 @@ def main():
         cell.font = Font(bold=True)
     fail = PatternFill("solid", fgColor="F4CCCC")
     judge = PatternFill("solid", fgColor="FFF2CC")
+    test_gap = PatternFill("solid", fgColor="E7E6E6")
     for r in rows:
         ws.append([r[c] for c in COLUMNS])
-        if r["result"] in ("FAIL", "to judge"):
+        if r["result"] in ("FAIL", "to judge", "FAIL (test only)"):
             for cell in ws[ws.max_row]:
-                cell.fill = fail if r["result"] == "FAIL" else judge
+                cell.fill = {"FAIL": fail, "to judge": judge}.get(r["result"], test_gap)
     for col, width in zip("ABCDEFGHIJKLMN", [11, 7, 40, 10, 6, 6, 8, 40, 14, 14, 22, 9, 22, 30]):
         ws.column_dimensions[col].width = width
     ws.freeze_panes = "A2"
@@ -547,7 +564,9 @@ def main():
 
     n_fail = sum(r["result"] == "FAIL" for r in rows)
     n_judge = sum(r["result"] == "to judge" for r in rows)
-    print(f"{len(rows)} cases, {n_fail} FAIL, {n_judge} to judge; wrote results.csv and results.xlsx")
+    n_test = sum(r["result"] == "FAIL (test only)" for r in rows)
+    print(f"{len(rows)} cases, {n_fail} FAIL, {n_test} FAIL (test only), {n_judge} to judge; "
+          "wrote results.csv and results.xlsx")
 
 
 if __name__ == "__main__":

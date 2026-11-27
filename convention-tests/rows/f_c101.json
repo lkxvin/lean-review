@@ -1,0 +1,20 @@
+[
+ {
+  "conv": "C101",
+  "file": "Mathlib/Data/Prod/Basic.lean",
+  "lines": [
+   47,
+   68
+  ],
+  "lean": true,
+  "line": 68,
+  "frm": "theorem mk_inj",
+  "to": "@[simp] theorem mk_inj",
+  "expected": [
+   [
+    68,
+    68
+   ]
+  ]
+ }
+]

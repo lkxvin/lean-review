@@ -1,0 +1,37 @@
+{
+  "convention": "C101",
+  "checking_for": "Do not add redundant simp lemmas",
+  "case": "bad_1",
+  "level": 1,
+  "label": "bad",
+  "key_line": 68,
+  "changed": true,
+  "edit": {
+    "test_line": 68,
+    "mathlib_line": 68,
+    "what": "'theorem mk_inj' -> '@[simp] theorem mk_inj'",
+    "from": "theorem mk_inj",
+    "to": "@[simp] theorem mk_inj"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    47,
+    68
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        68,
+        68
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Data/Prod/Basic.lean",
+    "lines": [
+      47,
+      68
+    ]
+  }
+}
