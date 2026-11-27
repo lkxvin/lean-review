@@ -18,7 +18,7 @@ Replaces TauCeti's runner/cli.py for this use: no GitHub, no PR, no roadmap, no 
      --no-ai stops here (free; outputs stay in the workspace);
   4. the AI: the whole file with every line numbered (ai_review.number_lines), given to ai_review.py: one Claude call with the
      conventions rubric (it sends the prompt TauCeti's engine sent; no TauCeti code is run);
-  5. report folder reports/<file>_<date>[_n]/: every step's output (not ext_types.tsv), the AI's
+  5. report folder reports/<folders of the file>/<file>_<date>[_n]/: every step's output (not ext_types.tsv), the AI's
      answer (logs/conventions.json), reviewed.txt (seconds per step) and conventions.md
      (conventions_report.py).
 
@@ -249,8 +249,9 @@ def main():
     rc = subprocess.run(cmd).returncode
     step_done("AI review (ai_review.py)")
 
-    # 5. report folder: <file stem>_<date>[_n]
-    base = REPORTS / f"{f.stem}_{datetime.date.today().isoformat()}"
+    # 5. report folder: the file's folders inside the repo, then <file stem>_<date>[_n]
+    #    (PDE/Basics/Foo.lean -> reports/PDE/Basics/Foo_<date>/)
+    base = REPORTS / pathlib.PurePosixPath(rel).parent / f"{f.stem}_{datetime.date.today().isoformat()}"
     dest, n = base, 1
     while dest.exists():
         n += 1

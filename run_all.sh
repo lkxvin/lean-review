@@ -10,7 +10,7 @@
 #
 # Safe to stop (Ctrl-C) and run again with the same command: a file is written to runs/done.tsv
 # only when its review finished with exit code 0, and those files are skipped next time. A file
-# that failed is tried again. Each review's report folder is reports/<file>_<date>[_n]/; done.tsv
+# that failed is tried again. Each review's report folder is reports/<folders>/<file>_<date>[_n]/ (the file's folders in the repo); done.tsv
 # says which folder belongs to which file. Everything printed also goes to runs/run_all.log.
 # Only files that compile enter Lean Review: review_file.py stops with exit code 3 on a file that
 # does not compile (no copy, no AI call, no report). Such a file is listed in runs/not_compiled.tsv,
