@@ -1,0 +1,28 @@
+{
+  "convention": "C47",
+  "checking_for": "Introduce local instances explicitly with `letI`/`haveI`",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 143,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 143,
+    "mathlib_line": 143,
+    "what": "`have : Fintype.card Language.ring.Symbols = 5` starts with the class name `Fintype`, but its type is an equation (a proposition), not a class"
+  },
+  "graded_lines": [
+    141,
+    144
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/ModelTheory/Algebra/Ring/Basic.lean",
+    "lines": [
+      141,
+      144
+    ]
+  }
+}

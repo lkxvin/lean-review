@@ -1,0 +1,28 @@
+{
+  "convention": "C147",
+  "checking_for": "Combine adjacent simplification steps",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 498,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 498,
+    "mathlib_line": 498,
+    "what": "two `rw` lines follow each other, but each starts its own `·` bullet, so they act on two different goals and cannot be merged"
+  },
+  "graded_lines": [
+    494,
+    503
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/Hom/Lattice.lean",
+    "lines": [
+      494,
+      503
+    ]
+  }
+}

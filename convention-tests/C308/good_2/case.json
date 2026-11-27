@@ -1,0 +1,28 @@
+{
+  "convention": "C308",
+  "checking_for": "Use current Lean 4 / Mathlib syntax",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 93,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 93,
+    "mathlib_line": 93,
+    "what": "`λ_ f` is the left unitor notation of (bi)categories, not a Lean 3 `λ`"
+  },
+  "graded_lines": [
+    90,
+    93
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Tactic/CategoryTheory/BicategoricalComp.lean",
+    "lines": [
+      90,
+      93
+    ]
+  }
+}

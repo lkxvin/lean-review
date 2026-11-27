@@ -1,0 +1,28 @@
+{
+  "convention": "C64",
+  "checking_for": "Prefer direct construction for definitions and objects",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 634,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 634,
+    "mathlib_line": 634,
+    "what": "`map_one' := by` in a data definition, but the tactic block only proves a property field; the homomorphism itself is built directly"
+  },
+  "graded_lines": [
+    627,
+    636
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Algebra/Group/Prod.lean",
+    "lines": [
+      627,
+      636
+    ]
+  }
+}

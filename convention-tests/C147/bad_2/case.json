@@ -1,0 +1,41 @@
+{
+  "convention": "C147",
+  "checking_for": "Combine adjacent simplification steps",
+  "case": "bad_2",
+  "level": 2,
+  "label": "bad",
+  "key_line": 92,
+  "changed": true,
+  "edit": {
+    "test_line": 92,
+    "mathlib_line": 92,
+    "what": "'rw [leRecOn_succ hnm, leRecOn_succ hnm] at H' -> 'rw [leRecOn_succ hnm] at H\\n    rw [leRecOn_succ hnm] at H'",
+    "from": "rw [leRecOn_succ hnm, leRecOn_succ hnm] at H",
+    "to": "rw [leRecOn_succ hnm] at H\n    rw [leRecOn_succ hnm] at H"
+  },
+  "excerpt": {
+    "choice": "same file",
+    "why": "the level 1 excerpt (lines 60-61) has one `rw` on the goal and no hypothesis to rewrite at; lines 84-93 of the same file rewrite a hypothesis `H`"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    84,
+    94
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        92,
+        93
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Data/Nat/Basic.lean",
+    "lines": [
+      84,
+      93
+    ]
+  }
+}

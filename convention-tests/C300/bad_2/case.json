@@ -1,0 +1,37 @@
+{
+  "convention": "C300",
+  "checking_for": "Prefer `:= rfl` for definitional facts",
+  "case": "bad_2",
+  "level": 2,
+  "label": "bad",
+  "key_line": 223,
+  "changed": true,
+  "edit": {
+    "test_line": 223,
+    "mathlib_line": 223,
+    "what": "' :=' -> ' := by'",
+    "from": " :=",
+    "to": " := by"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    172,
+    224
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        223,
+        224
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/Types/Defs.lean",
+    "lines": [
+      172,
+      224
+    ]
+  }
+}

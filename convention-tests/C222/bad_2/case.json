@@ -1,0 +1,33 @@
+{
+  "convention": "C222",
+  "checking_for": "Prefer `decide` or `by decide` over `native_decide`",
+  "case": "bad_2",
+  "level": 2,
+  "label": "bad",
+  "key_line": 46,
+  "changed": true,
+  "edit": {
+    "test_line": 46,
+    "mathlib_line": 197,
+    "what": "'(by decide)' -> '(by decide +native)'",
+    "from": "(by decide)",
+    "to": "(by decide +native)"
+  },
+  "edit_compiles": true,
+  "expected_flags": [
+    {
+      "lines": [
+        46,
+        46
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Data/Nat/Prime/Defs.lean",
+    "lines": [
+      152,
+      197
+    ]
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "convention": "C362",
+  "checking_for": "Keep tactic, elaborator, syntax, and command names descriptive and non-conflicting",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 25,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 25,
+    "mathlib_line": 25,
+    "what": "`syntax renameArg := ...` is a syntax abbreviation: the identifier before `:=` is its name, so it needs no `(name := ...)`."
+  },
+  "graded_lines": [
+    23,
+    25
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Tactic/Rename.lean",
+    "lines": [
+      23,
+      25
+    ]
+  }
+}

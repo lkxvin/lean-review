@@ -1,0 +1,33 @@
+{
+  "convention": "C614",
+  "checking_for": "Prefer standard transitivity registration via `Trans`",
+  "case": "bad_2",
+  "level": 2,
+  "label": "bad",
+  "key_line": 9,
+  "changed": true,
+  "edit": {
+    "test_line": 9,
+    "mathlib_line": 188,
+    "what": "inserted 'attribute [trans] lt_of_lt_of_antisymmRel\\n' before this line",
+    "from": "",
+    "to": "attribute [trans] lt_of_lt_of_antisymmRel\n"
+  },
+  "edit_compiles": true,
+  "expected_flags": [
+    {
+      "lines": [
+        9,
+        9
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/Antisymmetrization.lean",
+    "lines": [
+      180,
+      217
+    ]
+  }
+}

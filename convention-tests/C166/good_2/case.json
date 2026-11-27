@@ -1,0 +1,28 @@
+{
+  "convention": "C166",
+  "checking_for": "Use `subst` for variable substitution",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 51,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 51,
+    "mathlib_line": 51,
+    "what": "`rw [..., ha, ...]` rewrites with a hypothesis `ha : f a = g b`, whose sides are not local variables, so `subst` cannot be used."
+  },
+  "graded_lines": [
+    42,
+    53
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Logic/Small/Basic.lean",
+    "lines": [
+      42,
+      53
+    ]
+  }
+}

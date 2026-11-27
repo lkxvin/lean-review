@@ -1,0 +1,40 @@
+{
+  "convention": "C257",
+  "checking_for": "Do not use broad option hacks to force proofs through",
+  "case": "bad_2",
+  "level": 2,
+  "label": "bad",
+  "key_line": 139,
+  "changed": true,
+  "edit": {
+    "test_line": 139,
+    "mathlib_line": 139,
+    "what": "'by_cases h' -> 'set_option maxHeartbeats 0 in\\n  by_cases h'",
+    "from": "by_cases h",
+    "to": "set_option maxHeartbeats 0 in\n  by_cases h"
+  },
+  "excerpt": {
+    "choice": "level 1"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    135,
+    140
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        139,
+        140
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Logic/Function/Defs.lean",
+    "lines": [
+      135,
+      139
+    ]
+  }
+}

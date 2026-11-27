@@ -1,0 +1,28 @@
+{
+  "convention": "C258",
+  "checking_for": "Localize options and lint suppressions",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 28,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 28,
+    "mathlib_line": 28,
+    "what": "`set_option linter.style.whitespace false in` is limited to the one definition whose pattern columns are deliberately aligned, and the reason is given in a comment."
+  },
+  "graded_lines": [
+    28,
+    32
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Logic/Function/FromTypes.lean",
+    "lines": [
+      28,
+      32
+    ]
+  }
+}

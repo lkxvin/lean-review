@@ -1,0 +1,37 @@
+{
+  "convention": "C204",
+  "checking_for": "Use `apply` only for backward reasoning that should create subgoals",
+  "case": "bad_1",
+  "level": 1,
+  "label": "bad",
+  "key_line": 237,
+  "changed": true,
+  "edit": {
+    "test_line": 237,
+    "mathlib_line": 237,
+    "what": "'exact h1' -> 'apply h1'",
+    "from": "exact h1",
+    "to": "apply h1"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    234,
+    239
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        237,
+        237
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/Defs/LinearOrder.lean",
+    "lines": [
+      234,
+      239
+    ]
+  }
+}

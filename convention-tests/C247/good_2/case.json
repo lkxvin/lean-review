@@ -1,0 +1,28 @@
+{
+  "convention": "C247",
+  "checking_for": "Keep top-level layout and indentation standard",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 38,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 38,
+    "mathlib_line": 38,
+    "what": "the indented `namespace`/`protected theorem` lines are inside a command quotation passed to `elabCommand` in a `run_cmd`, not top-level commands of the file"
+  },
+  "graded_lines": [
+    31,
+    74
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Data/UInt.lean",
+    "lines": [
+      31,
+      74
+    ]
+  }
+}

@@ -1,0 +1,424 @@
+[
+ {
+  "conv": "C210",
+  "level": 2,
+  "file": "Mathlib/Order/Antichain.lean",
+  "lines": [
+   205,
+   212
+  ],
+  "lean": true,
+  "line": 209,
+  "frm": "by_contra! hne",
+  "to": "by_contra hne\n  -- push the negation into `hne`\n  push_neg at hne",
+  "expected": [
+   [
+    209,
+    211
+   ]
+  ],
+  "excerpt": "level 1",
+  "good": {
+   "file": "Mathlib/Logic/Function/Defs.lean",
+   "lines": [
+    137,
+    139
+   ],
+   "near_miss_line": 139,
+   "near_miss": "`by_cases h : a == b <;> simp [h]` is a plain `by_cases` followed by a chained tactic, the shape A's pattern looks for, but the tactic is `simp`, not `push_neg`; the convention itself says to use plain `by_cases h : P` for ordinary splits"
+  },
+  "note": "a comment line sits between `by_contra hne` and `push_neg at hne`"
+ },
+ {
+  "conv": "C231",
+  "level": 2,
+  "file": "Mathlib/Order/Monotone/Basic.lean",
+  "lines": [
+   577,
+   581
+  ],
+  "lean": true,
+  "line": 580,
+  "frm": "choose g hg using fun x : α ↦ exists_gt x",
+  "to": "let g := fun x : α ↦ Classical.choose (exists_gt x)\n  have hg : ∀ x, x < g x := fun x ↦ Classical.choose_spec (exists_gt x)",
+  "expected": [
+   [
+    580,
+    581
+   ]
+  ],
+  "excerpt": "level 1",
+  "good": {
+   "file": "Mathlib/Order/Preorder/Chain.lean",
+   "lines": [
+    292,
+    301
+   ],
+   "near_miss_line": 296,
+   "near_miss": "`h.choose` and `h.choose_spec` take the witness of `h : ∃ t, ...`, a single existential with no `∀` in front, so there is no uniform family of witnesses for `choose` to build"
+  },
+  "note": "written `Classical.choose (h x)` / `Classical.choose_spec (h x)` (function application) instead of dot notation `(h x).choose`"
+ },
+ {
+  "conv": "C257",
+  "level": 2,
+  "file": "Mathlib/Logic/Function/Defs.lean",
+  "lines": [
+   135,
+   139
+  ],
+  "lean": true,
+  "line": 139,
+  "frm": "by_cases h",
+  "to": "set_option maxHeartbeats 0 in\n  by_cases h",
+  "expected": [
+   [
+    139,
+    140
+   ]
+  ],
+  "excerpt": "level 1",
+  "good": {
+   "file": "Mathlib/Util/CountHeartbeats.lean",
+   "lines": [
+    135,
+    156
+   ],
+   "near_miss_line": 138,
+   "near_miss": "`set_option maxHeartbeats 0 in $cmd` is inside a syntax quotation of the `#count_heartbeats` command, which lifts the limit so that it can measure how many heartbeats `cmd` uses; it is not set to push a proof through"
+  },
+  "note": "the option is set inside the proof, as a tactic (`set_option ... in` before `by_cases`), not as a command before the theorem"
+ },
+ {
+  "conv": "C265",
+  "level": 2,
+  "file": "Mathlib/Order/CompleteLatticeIntervals.lean",
+  "lines": [
+   37,
+   46
+  ],
+  "lean": true,
+  "line": 37,
+  "frm": "open scoped Classical in",
+  "to": "open Set Classical",
+  "expected": [
+   [
+    37,
+    37
+   ]
+  ],
+  "excerpt": "level 1",
+  "good": {
+   "file": "Mathlib/Analysis/SpecialFunctions/ContinuousFunctionalCalculus/ExpLog/Order.lean",
+   "lines": [
+    52,
+    61
+   ],
+   "near_miss_line": 52,
+   "near_miss": "`open Filter Classical Real in` opens `Classical` (not scoped) together with other namespaces, but `in` limits it to the next lemma, so it is not a global `open Classical`"
+  },
+  "note": "`Classical` is opened together with another namespace (`open Set Classical`), so the line does not start `open Classical`"
+ },
+ {
+  "conv": "C276",
+  "level": 2,
+  "file": "Mathlib/Logic/Function/Defs.lean",
+  "lines": [
+   168,
+   177
+  ],
+  "lean": true,
+  "line": 170,
+  "frm": "{α : Type u₁}",
+  "to": "{α : Type _}",
+  "expected": [
+   [
+    170,
+    170
+   ]
+  ],
+  "excerpt": "same file",
+  "excerpt_why": "the level 1 excerpt (lines 137-139) is one theorem with its own binders; this form, `Type _` in a `variable` command that every later declaration uses, needs the file's `variable` line 170",
+  "good": {
+   "file": "Mathlib/Tactic/Order/CollectFacts.lean",
+   "lines": [
+    100,
+    164
+   ],
+   "near_miss_line": 124,
+   "near_miss": "`~q(@Eq ($α : Type _) $x $y)` is a Qq match pattern inside a tactic's code, where `_` matches any universe; it is not a binder of a declaration, and `Type*` (which adds a universe parameter to the declaration) cannot be written there"
+  },
+  "note": "`Type _` in a `variable` command instead of a theorem's own binder"
+ },
+ {
+  "conv": "C286",
+  "level": 2,
+  "file": "Mathlib/Logic/Function/Basic.lean",
+  "lines": [
+   891,
+   896
+  ],
+  "lean": true,
+  "line": 892,
+  "frm": "intro g₁ g₂ hg",
+  "to": "intro _ _ _\n  rename_i g₁ g₂ hg",
+  "expected": [
+   [
+    892,
+    893
+   ]
+  ],
+  "excerpt": "level 1",
+  "good": {
+   "file": "Mathlib/Topology/Sheaves/Stalks.lean",
+   "lines": [
+    627,
+    643
+   ],
+   "near_miss_line": 636,
+   "near_miss": "`rename' hs₀ => hs₁` renames a hypothesis that already has a name (given by `obtain`), it is not `rename_i` naming inaccessible hypotheses"
+  },
+  "note": "all three introduced names come from one `rename_i` after anonymous `intro _ _ _`"
+ },
+ {
+  "conv": "C289",
+  "level": 2,
+  "file": "Mathlib/Logic/Function/Defs.lean",
+  "lines": [
+   182,
+   184
+  ],
+  "lean": true,
+  "line": 183,
+  "frm": "(x : α)",
+  "to": "x",
+  "expected": [
+   [
+    183,
+    183
+   ]
+  ],
+  "excerpt": "level 1",
+  "good": {
+   "file": "Mathlib/Order/BooleanAlgebra/Set.lean",
+   "lines": [
+    194,
+    198
+   ],
+   "near_miss_line": 198,
+   "near_miss": "`{a}ᶜ` right after the colon (and `{x}ᶜ`, `({b} : Set α)` above it) is the singleton set `{a}` in the statement, not a binder"
+  },
+  "note": "a bracketless binder `x` (no parentheses at all) instead of `(x)`"
+ },
+ {
+  "conv": "C291",
+  "level": 2,
+  "file": "Mathlib/Logic/Function/Defs.lean",
+  "lines": [
+   186,
+   188
+  ],
+  "lean": true,
+  "line": 188,
+  "frm": "rfl",
+  "to": "by\n  sorry",
+  "expected": [
+   [
+    188,
+    189
+   ]
+  ],
+  "excerpt": "level 1",
+  "good": {
+   "file": "Mathlib/CategoryTheory/Category/Basic.lean",
+   "lines": [
+    140,
+    149
+   ],
+   "near_miss_line": 141,
+   "near_miss": "`sorry_if_sorry` is a tactic whose name contains `sorry`; it closes a goal only when the goal already contains a `sorry`, so it adds no placeholder"
+  },
+  "note": "`sorry` as a tactic inside a `by` block on its own line, instead of a term-mode `sorry`"
+ },
+ {
+  "conv": "C296",
+  "level": 2,
+  "file": "Mathlib/Order/Defs/PartialOrder.lean",
+  "lines": [
+   66,
+   67
+  ],
+  "lean": true,
+  "line": 67,
+  "frm": "a ≤ a :=",
+  "to": "a >= a :=",
+  "expected": [
+   [
+    67,
+    67
+   ]
+  ],
+  "excerpt": "level 1",
+  "good": {
+   "file": "Mathlib/Order/WithBot.lean",
+   "lines": [
+    856,
+    860
+   ],
+   "near_miss_line": 859,
+   "near_miss": "`| ⊥ => ...` writes `=>` after `fun`, but these are the match alternatives of a pattern-matching `fun`, where Lean requires `=>` (`↦` is only for `fun x ↦`)"
+  },
+  "note": "the ASCII form of the other relation, `>=` for `≥`, instead of `<=`"
+ },
+ {
+  "conv": "C304",
+  "level": 2,
+  "file": "Mathlib/Logic/Equiv/Defs.lean",
+  "lines": [
+   909,
+   914
+  ],
+  "lean": true,
+  "line": 912,
+  "frm": "invFun b := bif b then 1 else 0",
+  "to": "invFun := (cond · 1 0)",
+  "expected": [
+   [
+    912,
+    912
+   ]
+  ],
+  "excerpt": "level 1",
+  "good": {
+   "file": "Mathlib/AlgebraicGeometry/Cover/Directed.lean",
+   "lines": [
+    122,
+    132
+   ],
+   "near_miss_line": 123,
+   "near_miss": "`cond {i j k} ... := by` defines the field `cond` of the class `IsLocallyDirected` (a condition), not a use of the Boolean `cond`"
+  },
+  "note": "`cond` partially applied with the `·` shorthand, as a function value"
+ },
+ {
+  "conv": "C430",
+  "level": 2,
+  "file": "Mathlib/Order/Interval/Set/Basic.lean",
+  "lines": [
+   156,
+   159
+  ],
+  "lean": true,
+  "line": 156,
+  "frm": "`Iic a`",
+  "to": "`(-∞, a]`",
+  "expected": [
+   [
+    156,
+    156
+   ]
+  ],
+  "excerpt": "level 1",
+  "good": {
+   "file": "Mathlib/Order/SaddlePoint.lean",
+   "lines": [
+    42,
+    47
+   ],
+   "near_miss_line": 42,
+   "near_miss": "`(a, b)` in the docstring is a pair (a point of `X × Y`), not an interval"
+  },
+  "note": "the other half-open form, `(-∞, a]` with a minus sign, in place of `Iic a`"
+ },
+ {
+  "conv": "C508",
+  "level": 2,
+  "file": "Mathlib/Logic/Function/Defs.lean",
+  "lines": [
+   16,
+   24
+  ],
+  "lean": true,
+  "line": 18,
+  "frm": "universe u₁ u₂ u₃ u₄ u₅",
+  "to": "universe u₁ u₂ u₃ u₄ u₅ v",
+  "expected": [
+   [
+    18,
+    18
+   ]
+  ],
+  "excerpt": "same file",
+  "excerpt_why": "the level 1 excerpt (lines 135-139) has no `universe` command; this form adds the unused name to the file's existing `universe` line 18, whose other names are used",
+  "good": {
+   "file": "Mathlib/Logic/Small/Defs.lean",
+   "lines": [
+    84,
+    86
+   ],
+   "near_miss_line": 84,
+   "near_miss": "`Small.{max v w} α` and `Equiv.ulift.{w}` name universes explicitly, but the lemma is about which universe a type is small in, so the universes are needed (and all are used)"
+  },
+  "note": "one unused name `v` added to a `universe` command whose other five names are used"
+ },
+ {
+  "conv": "C726",
+  "level": 2,
+  "file": "Mathlib/Order/Defs/PartialOrder.lean",
+  "lines": [
+   8,
+   11
+  ],
+  "lean": true,
+  "line": 8,
+  "frm": "public import Batteries.Tactic.Alias",
+  "to": "import Batteries.Tactic.Alias\n",
+  "expected": [
+   [
+    8,
+    10
+   ]
+  ],
+  "excerpt": "level 1",
+  "good": {
+   "file": "Mathlib/Logic/Function/Defs.lean",
+   "lines": [
+    6,
+    10
+   ],
+   "near_miss_line": 10,
+   "near_miss": "an ordinary `import Mathlib.Tactic.Attr.Register` next to a `public import`, but after it, which is the required order"
+  },
+  "note": "the ordinary import is the first import and stands in its own group, a blank line above the `public import`s"
+ },
+ {
+  "conv": "C743",
+  "level": 2,
+  "file": "Mathlib/Order/Defs/PartialOrder.lean",
+  "lines": [
+   6,
+   12
+  ],
+  "lean": true,
+  "line": 10,
+  "frm": "",
+  "to": "public import Init.Core\n",
+  "expected": [
+   [
+    10,
+    10
+   ]
+  ],
+  "excerpt": "level 1",
+  "good": {
+   "file": "Mathlib/Tactic/Observe.lean",
+   "lines": [
+    6,
+    11
+   ],
+   "near_miss_line": 8,
+   "near_miss": "`public import Mathlib.Init` imports Mathlib's own `Init` module, not Lean's `Init`"
+  },
+  "note": "a `public import Init.Core`, placed in sorted order among the other public imports"
+ }
+]

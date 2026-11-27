@@ -1,0 +1,40 @@
+{
+  "convention": "C157",
+  "checking_for": "Avoid redundant evaluation simp lemmas",
+  "case": "bad_2",
+  "level": 2,
+  "label": "bad",
+  "key_line": 276,
+  "changed": true,
+  "edit": {
+    "test_line": 276,
+    "mathlib_line": 276,
+    "what": "inserted 'attribute [simp] symm_trans_apply\\n' before this line",
+    "from": "",
+    "to": "attribute [simp] symm_trans_apply\n"
+  },
+  "excerpt": {
+    "choice": "level 1"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    274,
+    279
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        274,
+        276
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Logic/Equiv/Defs.lean",
+    "lines": [
+      274,
+      278
+    ]
+  }
+}

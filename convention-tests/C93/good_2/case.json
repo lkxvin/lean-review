@@ -1,0 +1,28 @@
+{
+  "convention": "C93",
+  "checking_for": "Avoid non-terminal `simp`",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 496,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 496,
+    "mathlib_line": 496,
+    "what": "`simp [...]` is not terminal but is immediately followed by `ring`, the exception the convention allows."
+  },
+  "graded_lines": [
+    489,
+    497
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Data/Nat/Choose/Multinomial.lean",
+    "lines": [
+      489,
+      497
+    ]
+  }
+}

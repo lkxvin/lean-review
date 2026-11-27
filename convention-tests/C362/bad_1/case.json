@@ -1,0 +1,37 @@
+{
+  "convention": "C362",
+  "checking_for": "Keep tactic, elaborator, syntax, and command names descriptive and non-conflicting",
+  "case": "bad_1",
+  "level": 1,
+  "label": "bad",
+  "key_line": 31,
+  "changed": true,
+  "edit": {
+    "test_line": 31,
+    "mathlib_line": 31,
+    "what": "'(name := byCases!) ' -> ''",
+    "from": "(name := byCases!) ",
+    "to": ""
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    23,
+    31
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        31,
+        31
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Tactic/ByCases.lean",
+    "lines": [
+      23,
+      31
+    ]
+  }
+}

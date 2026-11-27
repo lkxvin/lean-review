@@ -1,0 +1,28 @@
+{
+  "convention": "C313",
+  "checking_for": "Use explicit field names and standard record update syntax",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 148,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 148,
+    "mathlib_line": 148,
+    "what": "`toFun := e.invFun`, `invFun := e.toFun`, ...: named fields set from projections of `e`, but of different (swapped) fields, so no field is restated unchanged"
+  },
+  "graded_lines": [
+    145,
+    155
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Logic/Equiv/PartialEquiv.lean",
+    "lines": [
+      145,
+      155
+    ]
+  }
+}

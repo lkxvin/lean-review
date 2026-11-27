@@ -1,0 +1,28 @@
+{
+  "convention": "C88",
+  "checking_for": "Use `rintro` for structured introductions",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 55,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 55,
+    "mathlib_line": 55,
+    "what": "`intro a` is followed by `obtain ⟨b, hb, hb'⟩ := hs a`, but the destructured term is `hs a`, not the introduced name `a`, which is not taken apart"
+  },
+  "graded_lines": [
+    54,
+    57
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/Cofinal.lean",
+    "lines": [
+      54,
+      57
+    ]
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "convention": "C30",
+  "checking_for": "Destructure hypotheses and witnesses early",
+  "case": "bad_1",
+  "level": 1,
+  "label": "bad",
+  "key_line": 382,
+  "changed": true,
+  "edit": {
+    "test_line": 382,
+    "mathlib_line": 382,
+    "what": "'fun ⟨hf, hg⟩ ↦ bbdAbove_range_sup hf hg' -> 'fun h ↦ bbdAbove_range_sup h.1 h.2'",
+    "from": "fun ⟨hf, hg⟩ ↦ bbdAbove_range_sup hf hg",
+    "to": "fun h ↦ bbdAbove_range_sup h.1 h.2"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    378,
+    382
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        382,
+        382
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/Bounds/Basic.lean",
+    "lines": [
+      378,
+      382
+    ]
+  }
+}

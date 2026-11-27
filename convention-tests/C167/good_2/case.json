@@ -1,0 +1,28 @@
+{
+  "convention": "C167",
+  "checking_for": "Do not use implications as simp rules",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 74,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 74,
+    "mathlib_line": 74,
+    "what": "`@[simp] insert_eq_of_mem` has a hypothesis `(h : a ∈ s)`, so it looks like an implication, but its conclusion is an equation (`insert a s = s`): a conditional rewrite rule, which simp handles"
+  },
+  "graded_lines": [
+    73,
+    74
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Data/Set/Insert.lean",
+    "lines": [
+      73,
+      74
+    ]
+  }
+}

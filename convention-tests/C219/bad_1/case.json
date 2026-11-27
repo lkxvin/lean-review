@@ -1,0 +1,37 @@
+{
+  "convention": "C219",
+  "checking_for": "Prefer `rfl` for definitional equalities",
+  "case": "bad_1",
+  "level": 1,
+  "label": "bad",
+  "key_line": 122,
+  "changed": true,
+  "edit": {
+    "test_line": 122,
+    "mathlib_line": 122,
+    "what": "'rfl' -> 'omega'",
+    "from": "rfl",
+    "to": "omega"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    117,
+    125
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        122,
+        122
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Data/Nat/Factorial/Basic.lean",
+    "lines": [
+      117,
+      125
+    ]
+  }
+}

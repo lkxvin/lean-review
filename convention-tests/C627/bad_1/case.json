@@ -1,0 +1,37 @@
+{
+  "convention": "C627",
+  "checking_for": "Keep assumptions minimal and do not expose proof-only hypotheses",
+  "case": "bad_1",
+  "level": 1,
+  "label": "bad",
+  "key_line": 70,
+  "changed": true,
+  "edit": {
+    "test_line": 70,
+    "mathlib_line": 70,
+    "what": "'(ha : 2 ≤ a)' -> '(ha : 2 ≤ a) (N : ℕ)'",
+    "from": "(ha : 2 ≤ a)",
+    "to": "(ha : 2 ≤ a) (N : ℕ)"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    70,
+    71
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        70,
+        70
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Data/Nat/Basic.lean",
+    "lines": [
+      70,
+      71
+    ]
+  }
+}

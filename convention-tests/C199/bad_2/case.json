@@ -1,0 +1,33 @@
+{
+  "convention": "C199",
+  "checking_for": "Replace search tactics with explicit final code",
+  "case": "bad_2",
+  "level": 2,
+  "label": "bad",
+  "key_line": 21,
+  "changed": true,
+  "edit": {
+    "test_line": 21,
+    "mathlib_line": 77,
+    "what": "'simp only [' -> 'simp? only ['",
+    "from": "simp only [",
+    "to": "simp? only ["
+  },
+  "edit_compiles": true,
+  "expected_flags": [
+    {
+      "lines": [
+        21,
+        24
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Algebra/Homology/HomotopyCategory/Pretriangulated.lean",
+    "lines": [
+      57,
+      80
+    ]
+  }
+}

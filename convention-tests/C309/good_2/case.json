@@ -1,0 +1,28 @@
+{
+  "convention": "C309",
+  "checking_for": "Reuse existing structure data when constructing structures",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 148,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 148,
+    "mathlib_line": 148,
+    "what": "`toFun := e.invFun`, `invFun := e.toFun`, ...: every field is a projection of `e`, but of a different (swapped) field, so nothing is unchanged and `{ e with ... }` would not help"
+  },
+  "graded_lines": [
+    145,
+    155
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Logic/Equiv/PartialEquiv.lean",
+    "lines": [
+      145,
+      155
+    ]
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "convention": "C555",
+  "checking_for": "For proof-oriented fixed-size data, prefer `Fin n → α` over `Vector α n`",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 177,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 177,
+    "mathlib_line": 177,
+    "what": "`Equiv.vectorEquivFin : Vector α n ≃ (Fin n → α)` is the conversion between the two views, which the convention asks for."
+  },
+  "graded_lines": [
+    176,
+    178
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Data/Vector/Basic.lean",
+    "lines": [
+      176,
+      178
+    ]
+  }
+}

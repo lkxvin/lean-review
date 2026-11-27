@@ -1,0 +1,23 @@
+{
+  "convention": "C229",
+  "checking_for": "Use `generalizing` or specialized induction principles when needed",
+  "case": "good_1",
+  "level": 1,
+  "label": "good",
+  "key_line": 25,
+  "changed": false,
+  "edit": null,
+  "graded_lines": [
+    23,
+    25
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Data/List/Iterate.lean",
+    "lines": [
+      23,
+      25
+    ]
+  }
+}

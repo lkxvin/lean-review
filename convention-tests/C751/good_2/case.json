@@ -1,0 +1,28 @@
+{
+  "convention": "C751",
+  "checking_for": "Generalize first, then choose the file",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 1014,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 1014,
+    "mathlib_line": 1014,
+    "what": "the typeclass argument `[DenselyOrdered α]` (section variable, line 1009) is named nowhere in the lemma, but `exists_between` (line 1014) needs it"
+  },
+  "graded_lines": [
+    1011,
+    1015
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/Basic.lean",
+    "lines": [
+      1011,
+      1015
+    ]
+  }
+}

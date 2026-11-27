@@ -1,0 +1,37 @@
+{
+  "convention": "C605",
+  "checking_for": "Avoid `let` bindings inside `instance` definitions",
+  "case": "bad_1",
+  "level": 1,
+  "label": "bad",
+  "key_line": 511,
+  "changed": true,
+  "edit": {
+    "test_line": 511,
+    "mathlib_line": 511,
+    "what": "'⟨Not⟩' -> 'let c := Not\\n  ⟨c⟩'",
+    "from": "⟨Not⟩",
+    "to": "let c := Not\n  ⟨c⟩"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    510,
+    512
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        510,
+        512
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/Basic.lean",
+    "lines": [
+      510,
+      511
+    ]
+  }
+}

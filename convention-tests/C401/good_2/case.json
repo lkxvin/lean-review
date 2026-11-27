@@ -1,0 +1,28 @@
+{
+  "convention": "C401",
+  "checking_for": "Document tactics, commands, attributes, and tools at the user-facing entry point",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 33,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 33,
+    "mathlib_line": 33,
+    "what": "`local elab \"try_push_neg_at\"` has no docstring, but it is a `local` helper used only by the `by_cases!` macro in this file, not a user-facing tactic."
+  },
+  "graded_lines": [
+    33,
+    35
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Tactic/ByCases.lean",
+    "lines": [
+      33,
+      35
+    ]
+  }
+}

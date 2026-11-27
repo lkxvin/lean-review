@@ -1,0 +1,41 @@
+{
+  "convention": "C18",
+  "checking_for": "Use `have` for facts, `let` for data, and `letI`/`haveI` for local instances",
+  "case": "bad_2",
+  "level": 2,
+  "label": "bad",
+  "key_line": 498,
+  "changed": true,
+  "edit": {
+    "test_line": 498,
+    "mathlib_line": 498,
+    "what": "'have hpi' -> 'let hpi'",
+    "from": "have hpi",
+    "to": "let hpi"
+  },
+  "excerpt": {
+    "choice": "same file",
+    "why": "the level 1 excerpt is one tactic proof; this form (a `let` binding a proof inside a term-mode proof) needs a term-mode `have`, which the level 1 excerpt does not have"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    494,
+    507
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        498,
+        498
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Logic/Function/Basic.lean",
+    "lines": [
+      494,
+      507
+    ]
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "convention": "C115",
+  "checking_for": "Treat `simpNF` linter failures as real issues",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 43,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 43,
+    "mathlib_line": 43,
+    "what": "`@[simp, nolint simpNF]` is documented: three comment lines above explain why and the same line links the Mathlib issue, the convention's documented last resort"
+  },
+  "graded_lines": [
+    40,
+    44
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Topology/Specialization.lean",
+    "lines": [
+      40,
+      44
+    ]
+  }
+}

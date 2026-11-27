@@ -1,0 +1,40 @@
+{
+  "convention": "C8",
+  "checking_for": "Keep theorem hypotheses minimal",
+  "case": "bad_2",
+  "level": 2,
+  "label": "bad",
+  "key_line": 73,
+  "changed": true,
+  "edit": {
+    "test_line": 73,
+    "mathlib_line": 73,
+    "what": "'(ha : a ≠ 0)' -> '(ha : a ≠ 0) (_h1 : 1 < x)'",
+    "from": "(ha : a ≠ 0)",
+    "to": "(ha : a ≠ 0) (_h1 : 1 < x)"
+  },
+  "excerpt": {
+    "choice": "level 1"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    73,
+    75
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        73,
+        73
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Data/Nat/Basic.lean",
+    "lines": [
+      73,
+      75
+    ]
+  }
+}

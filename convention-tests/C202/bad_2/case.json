@@ -1,0 +1,40 @@
+{
+  "convention": "C202",
+  "checking_for": "Prefer `filter_upwards` for `∀ᶠ` and filter reasoning",
+  "case": "bad_2",
+  "level": 2,
+  "label": "bad",
+  "key_line": 37,
+  "changed": true,
+  "edit": {
+    "test_line": 37,
+    "mathlib_line": 37,
+    "what": "' by filter_upwards [hf, hg] with x using _root_.mul_nonneg' -> \"\\n  Filter.mp_mem hf (Filter.mp_mem hg (Filter.univ_mem' fun _ h₂ h₁ => _root_.mul_nonneg h₁ h₂))\"",
+    "from": " by filter_upwards [hf, hg] with x using _root_.mul_nonneg",
+    "to": "\n  Filter.mp_mem hf (Filter.mp_mem hg (Filter.univ_mem' fun _ h₂ h₁ => _root_.mul_nonneg h₁ h₂))"
+  },
+  "excerpt": {
+    "choice": "level 1"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    35,
+    38
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        35,
+        38
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/Filter/Ring.lean",
+    "lines": [
+      35,
+      37
+    ]
+  }
+}

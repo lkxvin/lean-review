@@ -1,0 +1,28 @@
+{
+  "convention": "C406",
+  "checking_for": "Keep docstrings concise and readable",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 54,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 54,
+    "mathlib_line": 54,
+    "what": "the `to_additive` docstring `/--` + newline + one text line + `-/` looks like a one-liner split up, but on one line at its column (14) it would be 107 characters, over the 100-character limit."
+  },
+  "graded_lines": [
+    53,
+    61
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Algebra/Group/WithOne/Basic.lean",
+    "lines": [
+      53,
+      61
+    ]
+  }
+}

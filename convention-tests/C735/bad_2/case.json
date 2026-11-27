@@ -1,0 +1,33 @@
+{
+  "convention": "C735",
+  "checking_for": "Use canonical import paths and exact casing",
+  "case": "bad_2",
+  "level": 2,
+  "label": "bad",
+  "key_line": 13,
+  "changed": true,
+  "edit": {
+    "test_line": 13,
+    "mathlib_line": 13,
+    "what": "inserted 'public import «Mathlib».Data.Set.Lattice\\n' before this line",
+    "from": "",
+    "to": "public import «Mathlib».Data.Set.Lattice\n"
+  },
+  "edit_compiles": true,
+  "expected_flags": [
+    {
+      "lines": [
+        10,
+        13
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Computability/Language.lean",
+    "lines": [
+      1,
+      25
+    ]
+  }
+}

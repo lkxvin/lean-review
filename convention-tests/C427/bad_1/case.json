@@ -1,0 +1,37 @@
+{
+  "convention": "C427",
+  "checking_for": "Keep author and copyright metadata minimal, standard, and accurate",
+  "case": "bad_1",
+  "level": 1,
+  "label": "bad",
+  "key_line": 4,
+  "changed": true,
+  "edit": {
+    "test_line": 4,
+    "mathlib_line": 4,
+    "what": "'Authors:' -> 'Author:'",
+    "from": "Authors:",
+    "to": "Author:"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    1,
+    39
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        1,
+        5
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Topology/Spectral/Basic.lean",
+    "lines": [
+      1,
+      39
+    ]
+  }
+}

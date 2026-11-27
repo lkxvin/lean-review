@@ -1,0 +1,28 @@
+{
+  "convention": "C347",
+  "checking_for": "Do not repeat the namespace inside the identifier",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 224,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 224,
+    "mathlib_line": 224,
+    "what": "`Set.subset_def` contains `set` inside the word `subset`, which names the relation ⊆, not the namespace `Set` repeated."
+  },
+  "graded_lines": [
+    223,
+    225
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Data/Set/Basic.lean",
+    "lines": [
+      223,
+      225
+    ]
+  }
+}

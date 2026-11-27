@@ -1,0 +1,40 @@
+{
+  "convention": "C88",
+  "checking_for": "Use `rintro` for structured introductions",
+  "case": "bad_2",
+  "level": 2,
+  "label": "bad",
+  "key_line": 262,
+  "changed": true,
+  "edit": {
+    "test_line": 262,
+    "mathlib_line": 262,
+    "what": "'rintro ⟨b, hb⟩' -> 'intro h\\n  -- `h` bounds the intersection; take its bound `b`\\n  obtain ⟨b, hb⟩ := h'",
+    "from": "rintro ⟨b, hb⟩",
+    "to": "intro h\n  -- `h` bounds the intersection; take its bound `b`\n  obtain ⟨b, hb⟩ := h"
+  },
+  "excerpt": {
+    "choice": "level 1"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    259,
+    266
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        262,
+        264
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/Bounded.lean",
+    "lines": [
+      259,
+      264
+    ]
+  }
+}

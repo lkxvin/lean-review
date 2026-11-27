@@ -1,0 +1,37 @@
+{
+  "convention": "C193",
+  "checking_for": "Avoid `convert` unless it clearly simplifies reuse",
+  "case": "bad_1",
+  "level": 1,
+  "label": "bad",
+  "key_line": 53,
+  "changed": true,
+  "edit": {
+    "test_line": 53,
+    "mathlib_line": 53,
+    "what": "'exact Nat.le_sub_one_of_lt h' -> 'convert Nat.le_sub_one_of_lt h'",
+    "from": "exact Nat.le_sub_one_of_lt h",
+    "to": "convert Nat.le_sub_one_of_lt h"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    48,
+    53
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        53,
+        53
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Data/List/Perm/Basic.lean",
+    "lines": [
+      48,
+      53
+    ]
+  }
+}

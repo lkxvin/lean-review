@@ -1,0 +1,28 @@
+{
+  "convention": "C83",
+  "checking_for": "Prefer `rw`/`simp` over `▸`, and avoid `erw`",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 165,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 165,
+    "mathlib_line": 165,
+    "what": "the comment names `erw [NatTrans.naturality]`, but only to say these lemmas were added so that `erw` is not needed; the code has no `erw` or `▸`"
+  },
+  "graded_lines": [
+    162,
+    171
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/CategoryTheory/Shift/CommShift.lean",
+    "lines": [
+      162,
+      171
+    ]
+  }
+}

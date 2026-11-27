@@ -1,0 +1,28 @@
+{
+  "convention": "C419",
+  "checking_for": "Explain every lint suppression or intentional exception",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 964,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 964,
+    "mathlib_line": 964,
+    "what": "`set_option linter.unusedVariables false in` with the reason in the comment on the line above."
+  },
+  "graded_lines": [
+    963,
+    968
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/LiminfLimsup.lean",
+    "lines": [
+      963,
+      968
+    ]
+  }
+}

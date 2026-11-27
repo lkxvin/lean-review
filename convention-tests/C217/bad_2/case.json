@@ -1,0 +1,40 @@
+{
+  "convention": "C217",
+  "checking_for": "Use `positivity` for positivity and nonnegativity side goals",
+  "case": "bad_2",
+  "level": 2,
+  "label": "bad",
+  "key_line": 32,
+  "changed": true,
+  "edit": {
+    "test_line": 32,
+    "mathlib_line": 32,
+    "what": "'have ha : 0 ≤ (z - y) / (z - x) := by positivity' -> 'have ha : (z - y) / (z - x) ≥ 0 := div_nonneg hyz.le hxz.le'",
+    "from": "have ha : 0 ≤ (z - y) / (z - x) := by positivity",
+    "to": "have ha : (z - y) / (z - x) ≥ 0 := div_nonneg hyz.le hxz.le"
+  },
+  "excerpt": {
+    "choice": "level 1"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    26,
+    38
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        32,
+        32
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Analysis/Convex/Slope.lean",
+    "lines": [
+      26,
+      38
+    ]
+  }
+}

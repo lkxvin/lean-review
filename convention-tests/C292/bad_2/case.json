@@ -1,0 +1,33 @@
+{
+  "convention": "C292",
+  "checking_for": "Prefer `<|` and `|>` over `$`",
+  "case": "bad_2",
+  "level": 2,
+  "label": "bad",
+  "key_line": 8,
+  "changed": true,
+  "edit": {
+    "test_line": 8,
+    "mathlib_line": 588,
+    "what": "'hf <| ' -> 'hf $\\n    '",
+    "from": "hf <| ",
+    "to": "hf $\n    "
+  },
+  "edit_compiles": true,
+  "expected_flags": [
+    {
+      "lines": [
+        8,
+        9
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/OmegaCompletePartialOrder.lean",
+    "lines": [
+      581,
+      588
+    ]
+  }
+}

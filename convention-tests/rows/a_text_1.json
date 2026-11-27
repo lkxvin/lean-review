@@ -1,0 +1,488 @@
+[
+ {
+  "conv": "C9",
+  "file": "Mathlib/Logic/Function/Defs.lean",
+  "lines": [
+   24,
+   24
+  ],
+  "lean": true,
+  "line": 24,
+  "frm": ":= rfl",
+  "to": ":= by\n  unfold flip\n  rfl",
+  "expected": [
+   [
+    24,
+    26
+   ]
+  ]
+ },
+ {
+  "conv": "C38",
+  "file": "Mathlib/Logic/Basic.lean",
+  "lines": [
+   732,
+   732
+  ],
+  "lean": true,
+  "line": 732,
+  "frm": ":= propext (iff_true_intro h)",
+  "to": ":= by\n  rw [eq_iff_iff]\n  exact iff_true_intro h",
+  "expected": [
+   [
+    732,
+    734
+   ]
+  ]
+ },
+ {
+  "conv": "C60",
+  "file": "Mathlib/Logic/Function/Defs.lean",
+  "lines": [
+   186,
+   188
+  ],
+  "lean": true,
+  "line": 187,
+  "frm": "theorem isFixedPt_id (x : α) : IsFixedPt id x :=",
+  "to": "theorem isFixedPt_id : ∀ x : α, IsFixedPt id x := fun _ =>",
+  "expected": [
+   [
+    187,
+    188
+   ]
+  ]
+ },
+ {
+  "conv": "C66",
+  "file": "Mathlib/Data/Nat/Bits.lean",
+  "lines": [
+   115,
+   120
+  ],
+  "lean": true,
+  "line": 120,
+  "frm": "bit b (shiftLeft' b m n)",
+  "to": "bit b (shiftLeft' b m n)\ntermination_by n => n",
+  "expected": [
+   [
+    118,
+    121
+   ]
+  ]
+ },
+ {
+  "conv": "C81",
+  "file": "Mathlib/Data/Nat/Basic.lean",
+  "lines": [
+   50,
+   50
+  ],
+  "lean": true,
+  "line": 50,
+  "frm": "Nat.zero_ne_one",
+  "to": "by decide",
+  "expected": [
+   [
+    50,
+    50
+   ]
+  ]
+ },
+ {
+  "conv": "C82",
+  "file": "Mathlib/Logic/Basic.lean",
+  "lines": [
+   174,
+   174
+  ],
+  "lean": true,
+  "line": 174,
+  "frm": ":= h.1",
+  "to": ":= by\n  replace h := h.1\n  exact h",
+  "expected": [
+   [
+    174,
+    176
+   ]
+  ]
+ },
+ {
+  "conv": "C85",
+  "file": "Mathlib/Algebra/Regular/Pi.lean",
+  "lines": [
+   23,
+   25
+  ],
+  "lean": true,
+  "line": 25,
+  "frm": "have (i : _) : Nonempty (R i) := ⟨a i⟩",
+  "to": "have : ∀ i, Nonempty (R i) := fun i ↦ ⟨a i⟩",
+  "expected": [
+   [
+    25,
+    25
+   ]
+  ]
+ },
+ {
+  "conv": "C93",
+  "file": "Mathlib/Logic/Basic.lean",
+  "lines": [
+   734,
+   734
+  ],
+  "lean": true,
+  "line": 734,
+  "frm": ":= propext (iff_false_intro h)",
+  "to": ":= by\n  simp\n  exact h",
+  "expected": [
+   [
+    734,
+    736
+   ]
+  ]
+ },
+ {
+  "conv": "C94",
+  "file": "Mathlib/Logic/Basic.lean",
+  "lines": [
+   732,
+   732
+  ],
+  "lean": true,
+  "line": 732,
+  "frm": ":= propext (iff_true_intro h)",
+  "to": ":= by simp only [h]",
+  "expected": [
+   [
+    732,
+    732
+   ]
+  ]
+ },
+ {
+  "conv": "C98",
+  "file": "Mathlib/Logic/Function/Defs.lean",
+  "lines": [
+   56,
+   56
+  ],
+  "lean": true,
+  "line": 56,
+  "frm": ":= rfl",
+  "to": ":= by\n  delta Function.prod\n  rfl",
+  "expected": [
+   [
+    56,
+    58
+   ]
+  ]
+ },
+ {
+  "conv": "C110",
+  "file": "Mathlib/Logic/Basic.lean",
+  "lines": [
+   732,
+   732
+  ],
+  "lean": true,
+  "line": 732,
+  "frm": ":= propext (iff_true_intro h)",
+  "to": ":= by simp_all",
+  "expected": [
+   [
+    732,
+    732
+   ]
+  ]
+ },
+ {
+  "conv": "C117",
+  "file": "Mathlib/Logic/Embedding/Basic.lean",
+  "lines": [
+   467,
+   474
+  ],
+  "lean": true,
+  "line": 473,
+  "frm": "dsimp only",
+  "to": "dsimp",
+  "expected": [
+   [
+    473,
+    473
+   ]
+  ]
+ },
+ {
+  "conv": "C124",
+  "file": "Mathlib/Logic/Basic.lean",
+  "lines": [
+   734,
+   734
+  ],
+  "lean": true,
+  "line": 734,
+  "frm": ":= propext (iff_false_intro h)",
+  "to": ":= by simp [*]",
+  "expected": [
+   [
+    734,
+    734
+   ]
+  ]
+ },
+ {
+  "conv": "C166",
+  "file": "Mathlib/Data/Nat/Dist.lean",
+  "lines": [
+   33,
+   33
+  ],
+  "lean": true,
+  "line": 33,
+  "frm": "by unfold Nat.dist; lia",
+  "to": "by rw [h]; unfold Nat.dist; lia",
+  "expected": [
+   [
+    33,
+    33
+   ]
+  ]
+ },
+ {
+  "conv": "C186",
+  "file": "Mathlib/Order/Partition/Equipartition.lean",
+  "lines": [
+   101,
+   122
+  ],
+  "lean": true,
+  "line": 119,
+  "frm": "use f.trans",
+  "to": "existsi f.trans",
+  "expected": [
+   [
+    119,
+    119
+   ]
+  ]
+ },
+ {
+  "conv": "C187",
+  "file": "Mathlib/Logic/Basic.lean",
+  "lines": [
+   35,
+   35
+  ],
+  "lean": true,
+  "line": 35,
+  "frm": "by rw [",
+  "to": "by erw [",
+  "expected": [
+   [
+    35,
+    35
+   ]
+  ]
+ },
+ {
+  "conv": "C192",
+  "file": "Mathlib/Order/Basic.lean",
+  "lines": [
+   219,
+   219
+  ],
+  "lean": true,
+  "line": 219,
+  "frm": ":= ⟨h.antisymm, Eq.ge⟩",
+  "to": ":= by all_goals exact ⟨h.antisymm, Eq.ge⟩",
+  "expected": [
+   [
+    219,
+    219
+   ]
+  ]
+ },
+ {
+  "conv": "C194",
+  "file": "Mathlib/Logic/Function/Defs.lean",
+  "lines": [
+   39,
+   39
+  ],
+  "lean": true,
+  "line": 39,
+  "frm": ":= rfl",
+  "to": ":= by\n  unfold dcomp\n  rfl",
+  "expected": [
+   [
+    39,
+    41
+   ]
+  ]
+ },
+ {
+  "conv": "C198",
+  "file": "Mathlib/Order/Defs/Unbundled.lean",
+  "lines": [
+   299,
+   299
+  ],
+  "lean": true,
+  "line": 299,
+  "frm": ":= h.1",
+  "to": ":= by\n  cases h with\n  | intro hp _ => exact hp",
+  "expected": [
+   [
+    299,
+    301
+   ]
+  ]
+ },
+ {
+  "conv": "C201",
+  "file": "Mathlib/Data/Nat/Bits.lean",
+  "lines": [
+   207,
+   208
+  ],
+  "lean": true,
+  "line": 208,
+  "frm": "<;> lia",
+  "to": "<;> omega",
+  "expected": [
+   [
+    208,
+    208
+   ]
+  ]
+ },
+ {
+  "conv": "C205",
+  "file": "Mathlib/Data/Nat/Choose/Central.lean",
+  "lines": [
+   89,
+   104
+  ],
+  "lean": true,
+  "line": 97,
+  "frm": "· norm_num [centralBinom, choose]",
+  "to": "· decide",
+  "expected": [
+   [
+    97,
+    97
+   ]
+  ]
+ },
+ {
+  "conv": "C206",
+  "file": "Mathlib/Logic/Function/Defs.lean",
+  "lines": [
+   41,
+   41
+  ],
+  "lean": true,
+  "line": 41,
+  "frm": ":= rfl",
+  "to": ":= by\n  change dcomp @f g i = f (g i)\n  rfl",
+  "expected": [
+   [
+    41,
+    43
+   ]
+  ]
+ },
+ {
+  "conv": "C208",
+  "file": "Mathlib/Order/Basic.lean",
+  "lines": [
+   219,
+   219
+  ],
+  "lean": true,
+  "line": 219,
+  "frm": ":= ⟨h.antisymm, Eq.ge⟩",
+  "to": ":= by grind",
+  "expected": [
+   [
+    219,
+    219
+   ]
+  ]
+ },
+ {
+  "conv": "C220",
+  "file": "Mathlib/Logic/Function/Basic.lean",
+  "lines": [
+   203,
+   204
+  ],
+  "lean": true,
+  "line": 204,
+  "frm": "I <| congr_arg f h",
+  "to": "I <| show f (g _) = f (g _) by congr",
+  "expected": [
+   [
+    204,
+    204
+   ]
+  ]
+ },
+ {
+  "conv": "C221",
+  "file": "Mathlib/Logic/Function/Basic.lean",
+  "lines": [
+   790,
+   796
+  ],
+  "lean": true,
+  "line": 796,
+  "frm": "obtain rfl | hij := eq_or_ne j i <;> simp [*]",
+  "to": "by_cases hij : j = i\n  · subst hij\n    simp\n  · simp [*]",
+  "expected": [
+   [
+    796,
+    799
+   ]
+  ]
+ },
+ {
+  "conv": "C226",
+  "file": "Mathlib/Logic/Function/Defs.lean",
+  "lines": [
+   182,
+   184
+  ],
+  "lean": true,
+  "line": 184,
+  "frm": "Subsingleton.elim _ _",
+  "to": "Subsingleton.elim (h := ‹Subsingleton α›) _ _",
+  "expected": [
+   [
+    184,
+    184
+   ]
+  ]
+ },
+ {
+  "conv": "C227",
+  "file": "Mathlib/Logic/Basic.lean",
+  "lines": [
+   453,
+   453
+  ],
+  "lean": true,
+  "line": 453,
+  "frm": ":= h₂ ▸ h₁",
+  "to": ":= by rwa [← h₂]",
+  "expected": [
+   [
+    453,
+    453
+   ]
+  ]
+ }
+]

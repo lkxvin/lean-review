@@ -1,0 +1,41 @@
+{
+  "convention": "C511",
+  "checking_for": "Remove unused, redundant, and proof-only hypotheses",
+  "case": "bad_2",
+  "level": 2,
+  "label": "bad",
+  "key_line": 46,
+  "changed": true,
+  "edit": {
+    "test_line": 46,
+    "mathlib_line": 46,
+    "what": "'[Nontrivial α] {f : α → β}' -> '[Nontrivial α] [DecidableEq β] {f : α → β}'",
+    "from": "[Nontrivial α] {f : α → β}",
+    "to": "[Nontrivial α] [DecidableEq β] {f : α → β}"
+  },
+  "excerpt": {
+    "choice": "other file",
+    "why": "Data/Nat/Basic.lean (the level 1 file) has no proof that decides anything (no by_cases, if, split_ifs, classical or Nat.find), so a decidability binder used only in the proof needs a proof that really decides something, here a `by_cases`"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    46,
+    51
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        46,
+        46
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Logic/Nontrivial/Defs.lean",
+    "lines": [
+      46,
+      51
+    ]
+  }
+}

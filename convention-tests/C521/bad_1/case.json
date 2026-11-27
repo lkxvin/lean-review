@@ -1,0 +1,37 @@
+{
+  "convention": "C521",
+  "checking_for": "For `iff` lemmas, keep arguments mostly implicit",
+  "case": "bad_1",
+  "level": 1,
+  "label": "bad",
+  "key_line": 127,
+  "changed": true,
+  "edit": {
+    "test_line": 127,
+    "mathlib_line": 127,
+    "what": "'{n m : ℕ}' -> '(n m : ℕ)'",
+    "from": "{n m : ℕ}",
+    "to": "(n m : ℕ)"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    126,
+    135
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        126,
+        135
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Data/Nat/Basic.lean",
+    "lines": [
+      126,
+      135
+    ]
+  }
+}

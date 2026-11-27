@@ -1,0 +1,28 @@
+{
+  "convention": "C471",
+  "checking_for": "Use `namespace` blocks instead of manual name prefixes",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 36,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 36,
+    "mathlib_line": 36,
+    "what": "`@Nat.le_refl` etc. inside `namespace Nat`: the qualification is needed, since root `le_refl`, `le_trans`, ... exist and these fields define them for ℕ."
+  },
+  "graded_lines": [
+    34,
+    44
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Data/Nat/Basic.lean",
+    "lines": [
+      34,
+      44
+    ]
+  }
+}

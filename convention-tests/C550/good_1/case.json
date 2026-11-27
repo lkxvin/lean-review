@@ -1,0 +1,23 @@
+{
+  "convention": "C550",
+  "checking_for": "Prefer direct, curried hypotheses over bundled existential or conjunctive assumptions",
+  "case": "good_1",
+  "level": 1,
+  "label": "good",
+  "key_line": 118,
+  "changed": false,
+  "edit": null,
+  "graded_lines": [
+    118,
+    118
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Data/Set/Operations.lean",
+    "lines": [
+      118,
+      118
+    ]
+  }
+}

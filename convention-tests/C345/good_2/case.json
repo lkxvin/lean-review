@@ -1,0 +1,23 @@
+{
+  "convention": "C345",
+  "checking_for": "Distinguish `_inj` from `_injective`, and similarly for surjectivity",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 274,
+  "changed": false,
+  "edit": null,
+  "graded_lines": [
+    266,
+    276
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/InitialSeg.lean",
+    "lines": [
+      266,
+      276
+    ]
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "convention": "C546",
+  "checking_for": "Avoid awkward `Nat` subtraction in statements",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 321,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 321,
+    "mathlib_line": 321,
+    "what": "`a ∣ c - b` is a subtraction in a statement, but on ℤ, which is not truncated."
+  },
+  "graded_lines": [
+    321,
+    322
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Data/Int/Init.lean",
+    "lines": [
+      321,
+      322
+    ]
+  }
+}

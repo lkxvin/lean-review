@@ -1,0 +1,28 @@
+{
+  "convention": "C405",
+  "checking_for": "Document instances and coercions by their mathematical meaning",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 74,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 74,
+    "mathlib_line": 74,
+    "what": "the `Decidable (ModEq n a b)` instance has no docstring, but the comment right above it explains it (why the instance is needed); the B sentence allows an adjacent comment"
+  },
+  "graded_lines": [
+    73,
+    74
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Data/Nat/ModEq.lean",
+    "lines": [
+      73,
+      74
+    ]
+  }
+}

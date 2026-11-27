@@ -1,0 +1,28 @@
+{
+  "convention": "C615",
+  "checking_for": "Reuse existing Mathlib abstractions and keep one canonical API",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 187,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 187,
+    "mathlib_line": 187,
+    "what": "`alias SBtw.sbtw.btw := btw_of_sbtw` gives an existing theorem a second name, which is the bridge the convention asks for"
+  },
+  "graded_lines": [
+    184,
+    187
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/Circular.lean",
+    "lines": [
+      184,
+      187
+    ]
+  }
+}

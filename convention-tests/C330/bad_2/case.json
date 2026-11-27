@@ -1,0 +1,40 @@
+{
+  "convention": "C330",
+  "checking_for": "Use theorem-name segmentation that preserves existing API chunks",
+  "case": "bad_2",
+  "level": 2,
+  "label": "bad",
+  "key_line": 80,
+  "changed": true,
+  "edit": {
+    "test_line": 80,
+    "mathlib_line": 80,
+    "what": "'theorem isChain_of_trichotomous' -> 'theorem isChain_of_Trichotomous'",
+    "from": "theorem isChain_of_trichotomous",
+    "to": "theorem isChain_of_Trichotomous"
+  },
+  "excerpt": {
+    "choice": "level 1"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    80,
+    81
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        80,
+        81
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/Preorder/Chain.lean",
+    "lines": [
+      80,
+      81
+    ]
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "convention": "C760",
+  "checking_for": "Separate declarations cleanly and use headings for major structure",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 165,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 165,
+    "mathlib_line": 165,
+    "what": "`noncomputable` alone on line 165 and `def` on line 166 are one declaration with its modifier on its own line, not two adjacent declarations."
+  },
+  "graded_lines": [
+    158,
+    170
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/BooleanAlgebra/Defs.lean",
+    "lines": [
+      158,
+      170
+    ]
+  }
+}

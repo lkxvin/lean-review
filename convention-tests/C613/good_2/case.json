@@ -1,0 +1,28 @@
+{
+  "convention": "C613",
+  "checking_for": "Prefer `AEMeasurable` when full measurability is unnecessary",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 306,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 306,
+    "mathlib_line": 306,
+    "what": "`(hf : Measurable f)` in `measurableSet_preimage` is needed: there is no measure, and the conclusion `MeasurableSet (f ⁻¹' t)` fails for an a.e.-measurable `f`"
+  },
+  "graded_lines": [
+    305,
+    308
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/MeasureTheory/MeasurableSpace/Basic.lean",
+    "lines": [
+      305,
+      308
+    ]
+  }
+}

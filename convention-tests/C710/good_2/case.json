@@ -1,0 +1,28 @@
+{
+  "convention": "C710",
+  "checking_for": "Use `#synth` to check instance availability, and add only genuinely missing instances",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 35,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 35,
+    "mathlib_line": 35,
+    "what": "an instance `SuccAddOrder ℕ` that looks derivable, but nothing else provides it"
+  },
+  "graded_lines": [
+    35,
+    35
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Data/Nat/SuccPred.lean",
+    "lines": [
+      35,
+      35
+    ]
+  }
+}

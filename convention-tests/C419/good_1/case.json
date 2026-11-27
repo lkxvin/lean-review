@@ -1,0 +1,23 @@
+{
+  "convention": "C419",
+  "checking_for": "Explain every lint suppression or intentional exception",
+  "case": "good_1",
+  "level": 1,
+  "label": "good",
+  "key_line": 27,
+  "changed": false,
+  "edit": null,
+  "graded_lines": [
+    27,
+    37
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Algebra/Star/RingQuot.lean",
+    "lines": [
+      27,
+      37
+    ]
+  }
+}

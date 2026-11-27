@@ -1,0 +1,28 @@
+{
+  "convention": "C294",
+  "checking_for": "Keep imports minimal but sufficient",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 68,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 68,
+    "mathlib_line": 68,
+    "what": "`import Mathlib` is a line of the usage example inside the `rify` doc comment, not an import of the file"
+  },
+  "graded_lines": [
+    46,
+    89
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Tactic/Rify.lean",
+    "lines": [
+      46,
+      89
+    ]
+  }
+}

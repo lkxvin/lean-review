@@ -1,0 +1,41 @@
+{
+  "convention": "C573",
+  "checking_for": "Prefer `Finite` to `Fintype` unless enumeration is required",
+  "case": "bad_2",
+  "level": 2,
+  "label": "bad",
+  "key_line": 349,
+  "changed": true,
+  "edit": {
+    "test_line": 349,
+    "mathlib_line": 349,
+    "what": "'theorem toEmbedding_equivOfFiniteSelfEmbedding [Finite α]' -> 'theorem toEmbedding_equivOfFiniteSelfEmbedding [Fintype α]'",
+    "from": "theorem toEmbedding_equivOfFiniteSelfEmbedding [Finite α]",
+    "to": "theorem toEmbedding_equivOfFiniteSelfEmbedding [Fintype α]"
+  },
+  "excerpt": {
+    "choice": "same file",
+    "why": "the level 1 excerpt (lines 344-346) holds only a definition; this form is a `@[simp]` theorem whose statement uses a definition that needs finiteness, `toEmbedding_equivOfFiniteSelfEmbedding` (lines 348-352)"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    344,
+    352
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        348,
+        352
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Data/Fintype/EquivFin.lean",
+    "lines": [
+      344,
+      352
+    ]
+  }
+}

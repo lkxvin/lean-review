@@ -1,0 +1,28 @@
+{
+  "convention": "C726",
+  "checking_for": "Order imports consistently",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 10,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 10,
+    "mathlib_line": 10,
+    "what": "an ordinary `import Mathlib.Tactic.Attr.Register` next to a `public import`, but after it, which is the required order"
+  },
+  "graded_lines": [
+    6,
+    10
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Logic/Function/Defs.lean",
+    "lines": [
+      6,
+      10
+    ]
+  }
+}

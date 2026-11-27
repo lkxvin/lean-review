@@ -1,0 +1,28 @@
+{
+  "convention": "C279",
+  "checking_for": "Use `_root_` or `nonrec` only to avoid real shadowing problems",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 225,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 225,
+    "mathlib_line": 225,
+    "what": "`protected nonrec theorem IsWF.union ... := hs.union ht`: the `nonrec` is needed, since `hs.union` would otherwise refer to `Set.IsWF.union` itself (the theorem being defined)"
+  },
+  "graded_lines": [
+    225,
+    225
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/WellFoundedSet.lean",
+    "lines": [
+      225,
+      225
+    ]
+  }
+}

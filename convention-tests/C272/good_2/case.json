@@ -1,0 +1,28 @@
+{
+  "convention": "C272",
+  "checking_for": "Avoid shadowing local names",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 147,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 147,
+    "mathlib_line": 147,
+    "what": "`obtain ⟨x, h⟩ := h` reuses the name `h`, but `obtain` consumes the old `h`, so no name is shadowed"
+  },
+  "graded_lines": [
+    145,
+    148
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/Cofinal.lean",
+    "lines": [
+      145,
+      148
+    ]
+  }
+}

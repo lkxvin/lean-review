@@ -1,0 +1,28 @@
+{
+  "convention": "C174",
+  "checking_for": "Keep tactic layout readable",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 906,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 906,
+    "mathlib_line": 906,
+    "what": "`by rw [← swap_lt_swap]; simp` has two tactics on one line, but the whole proof is that one line (the convention's short one-liner exception)"
+  },
+  "graded_lines": [
+    905,
+    906
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/Basic.lean",
+    "lines": [
+      905,
+      906
+    ]
+  }
+}

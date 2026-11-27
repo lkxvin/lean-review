@@ -1,0 +1,37 @@
+{
+  "convention": "C550",
+  "checking_for": "Prefer direct, curried hypotheses over bundled existential or conjunctive assumptions",
+  "case": "bad_1",
+  "level": 1,
+  "label": "bad",
+  "key_line": 118,
+  "changed": true,
+  "edit": {
+    "test_line": 118,
+    "mathlib_line": 118,
+    "what": "'(h1 : x ∈ s) (h2 : x ∉ t) : x ∈ s \\\\ t := ⟨h1, h2⟩' -> '(h : x ∈ s ∧ x ∉ t) : x ∈ s \\\\ t := h'",
+    "from": "(h1 : x ∈ s) (h2 : x ∉ t) : x ∈ s \\ t := ⟨h1, h2⟩",
+    "to": "(h : x ∈ s ∧ x ∉ t) : x ∈ s \\ t := h"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    118,
+    118
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        118,
+        118
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Data/Set/Operations.lean",
+    "lines": [
+      118,
+      118
+    ]
+  }
+}

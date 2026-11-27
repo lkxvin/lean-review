@@ -1,0 +1,40 @@
+{
+  "convention": "C374",
+  "checking_for": "Prefer American English and usually ASCII in identifiers",
+  "case": "bad_2",
+  "level": 2,
+  "label": "bad",
+  "key_line": 353,
+  "changed": true,
+  "edit": {
+    "test_line": 353,
+    "mathlib_line": 353,
+    "what": "'(Eq.symm hia).trans hib' -> '(Eq.symm hia).trans hib\\n\\nalias pairwiseDisjoint_fibre := pairwiseDisjoint_fiber'",
+    "from": "(Eq.symm hia).trans hib",
+    "to": "(Eq.symm hia).trans hib\n\nalias pairwiseDisjoint_fibre := pairwiseDisjoint_fiber"
+  },
+  "excerpt": {
+    "choice": "level 1"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    352,
+    355
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        355,
+        355
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Data/Set/Pairwise/Basic.lean",
+    "lines": [
+      352,
+      353
+    ]
+  }
+}

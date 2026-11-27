@@ -1,0 +1,37 @@
+{
+  "convention": "C252",
+  "checking_for": "Keep contexts minimal",
+  "case": "bad_1",
+  "level": 1,
+  "label": "bad",
+  "key_line": 75,
+  "changed": true,
+  "edit": {
+    "test_line": 75,
+    "mathlib_line": 75,
+    "what": "inserted \"  have hx' : 0 < x := Nat.pos_of_ne_zero hx\\n\" before this line",
+    "from": "",
+    "to": "  have hx' : 0 < x := Nat.pos_of_ne_zero hx\n"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    73,
+    76
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        75,
+        75
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Data/Nat/Basic.lean",
+    "lines": [
+      73,
+      75
+    ]
+  }
+}

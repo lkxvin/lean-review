@@ -1,0 +1,37 @@
+{
+  "convention": "C254",
+  "checking_for": "Put parameters and hypotheses in binder form before the colon",
+  "case": "bad_1",
+  "level": 1,
+  "label": "bad",
+  "key_line": 132,
+  "changed": true,
+  "edit": {
+    "test_line": 132,
+    "mathlib_line": 132,
+    "what": "'(h : n ≠ 0) : div2 n' -> ': n ≠ 0 → div2 n'",
+    "from": "(h : n ≠ 0) : div2 n",
+    "to": ": n ≠ 0 → div2 n"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    132,
+    132
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        132,
+        132
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Data/Nat/Bits.lean",
+    "lines": [
+      132,
+      132
+    ]
+  }
+}

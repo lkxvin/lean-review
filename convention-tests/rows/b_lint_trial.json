@@ -1,0 +1,550 @@
+[
+ {
+  "conv": "C8",
+  "file": "Mathlib/Data/Nat/Basic.lean",
+  "lines": [
+   73,
+   75
+  ],
+  "lean": true,
+  "line": 73,
+  "frm": "(ha : a ≠ 0)",
+  "to": "(ha : a ≠ 0) (h1 : 1 < x)",
+  "expected": [
+   [
+    73,
+    73
+   ]
+  ]
+ },
+ {
+  "conv": "C458",
+  "file": "Mathlib/Data/Nat/Basic.lean",
+  "lines": [
+   67,
+   68
+  ],
+  "lean": true,
+  "line": 67,
+  "frm": "(hn : n ≠ 0)",
+  "to": "(hn : n ≠ 0) (hn1 : 1 ≤ n)",
+  "expected": [
+   [
+    67,
+    67
+   ]
+  ]
+ },
+ {
+  "conv": "C499",
+  "file": "Mathlib/Order/SetIsMax.lean",
+  "lines": [
+   27,
+   29
+  ],
+  "lean": true,
+  "line": 27,
+  "frm": "(hm : ¬ IsMax m)",
+  "to": "(hm : ¬ IsMax m) (hS : S.Nonempty)",
+  "expected": [
+   [
+    27,
+    27
+   ]
+  ]
+ },
+ {
+  "conv": "C622",
+  "file": "Mathlib/Data/Nat/Basic.lean",
+  "lines": [
+   70,
+   71
+  ],
+  "lean": true,
+  "line": 70,
+  "frm": "(ha : 2 ≤ a)",
+  "to": "(ha : 2 ≤ a) (ha0 : a ≠ 0)",
+  "expected": [
+   [
+    70,
+    70
+   ]
+  ]
+ },
+ {
+  "conv": "C694",
+  "file": "Mathlib/Data/Nat/Basic.lean",
+  "lines": [
+   73,
+   75
+  ],
+  "lean": true,
+  "line": 73,
+  "frm": "(hx : x ≠ 0)",
+  "to": "(hx : x ≠ 0) (hx1 : 0 < x)",
+  "expected": [
+   [
+    73,
+    73
+   ]
+  ]
+ },
+ {
+  "conv": "C751",
+  "file": "Mathlib/Order/SetIsMax.lean",
+  "lines": [
+   31,
+   33
+  ],
+  "lean": true,
+  "line": 31,
+  "frm": "(hm : ¬ IsMin m)",
+  "to": "(hm : ¬ IsMin m) (hm' : ¬ IsMax m)",
+  "expected": [
+   [
+    31,
+    31
+   ]
+  ]
+ },
+ {
+  "conv": "C511",
+  "file": "Mathlib/Data/Nat/Basic.lean",
+  "lines": [
+   67,
+   68
+  ],
+  "lean": true,
+  "line": 67,
+  "frm": "(hn : n ≠ 0)",
+  "to": "(hn : n ≠ 0) (h2 : n < n + 1)",
+  "expected": [
+   [
+    67,
+    67
+   ]
+  ]
+ },
+ {
+  "conv": "C627",
+  "file": "Mathlib/Data/Nat/Basic.lean",
+  "lines": [
+   70,
+   71
+  ],
+  "lean": true,
+  "line": 70,
+  "frm": "(ha : 2 ≤ a)",
+  "to": "(ha : 2 ≤ a) (N : ℕ)",
+  "expected": [
+   [
+    70,
+    70
+   ]
+  ]
+ },
+ {
+  "conv": "C214",
+  "file": "Mathlib/Order/SetIsMax.lean",
+  "lines": [
+   27,
+   29
+  ],
+  "lean": true,
+  "line": 27,
+  "frm": "(hm : ¬ IsMax m)",
+  "to": "(hm : ¬ IsMax m) (j : J)",
+  "expected": [
+   [
+    27,
+    27
+   ]
+  ]
+ },
+ {
+  "conv": "C558",
+  "file": "Mathlib/Order/SetIsMax.lean",
+  "lines": [
+   31,
+   33
+  ],
+  "lean": true,
+  "line": 31,
+  "frm": "lemma not_isMin_coe ",
+  "to": "lemma not_isMin_coe [DecidableEq J] ",
+  "expected": [
+   [
+    31,
+    31
+   ]
+  ]
+ },
+ {
+  "conv": "C252",
+  "file": "Mathlib/Data/Nat/Basic.lean",
+  "lines": [
+   73,
+   75
+  ],
+  "lean": true,
+  "line": 75,
+  "frm": "",
+  "to": "  have hx' : 0 < x := Nat.pos_of_ne_zero hx\n",
+  "expected": [
+   [
+    75,
+    75
+   ]
+  ]
+ },
+ {
+  "conv": "C63",
+  "file": "Mathlib/Data/Nat/Basic.lean",
+  "lines": [
+   67,
+   68
+  ],
+  "lean": true,
+  "line": 68,
+  "frm": "",
+  "to": "  have hn' : 0 < n := Nat.pos_of_ne_zero hn\n",
+  "expected": [
+   [
+    68,
+    68
+   ]
+  ]
+ },
+ {
+  "conv": "C456",
+  "file": "Mathlib/Order/SetIsMax.lean",
+  "lines": [
+   25,
+   33
+  ],
+  "lean": true,
+  "line": 25,
+  "frm": "[Preorder J]",
+  "to": "[Preorder J] [DecidableEq J]",
+  "expected": [
+   [
+    25,
+    33
+   ]
+  ]
+ },
+ {
+  "conv": "C515",
+  "file": "Mathlib/Order/SetIsMax.lean",
+  "lines": [
+   25,
+   33
+  ],
+  "lean": true,
+  "line": 25,
+  "frm": "[Preorder J]",
+  "to": "[Preorder J] [Nonempty J]",
+  "expected": [
+   [
+    25,
+    33
+   ]
+  ]
+ },
+ {
+  "conv": "C675",
+  "file": "Mathlib/Logic/Basic.lean",
+  "lines": [
+   546,
+   549
+  ],
+  "lean": true,
+  "line": 549,
+  "frm": "forall_comm",
+  "to": "forall_swap",
+  "expected": [
+   [
+    549,
+    549
+   ]
+  ]
+ },
+ {
+  "conv": "C152",
+  "file": "Mathlib/Logic/Basic.lean",
+  "lines": [
+   654,
+   655
+  ],
+  "lean": true,
+  "line": 654,
+  "frm": "theorem",
+  "to": "@[simp] theorem",
+  "expected": [
+   [
+    654,
+    655
+   ]
+  ]
+ },
+ {
+  "conv": "C542",
+  "file": "Mathlib/Logic/Basic.lean",
+  "lines": [
+   657,
+   658
+  ],
+  "lean": true,
+  "line": 657,
+  "frm": "theorem",
+  "to": "@[simp] theorem",
+  "expected": [
+   [
+    657,
+    658
+   ]
+  ]
+ },
+ {
+  "conv": "C310",
+  "file": "Mathlib/Logic/Basic.lean",
+  "lines": [
+   263,
+   263
+  ],
+  "lean": true,
+  "line": 263,
+  "frm": "theorem",
+  "to": "@[simp] theorem",
+  "expected": [
+   [
+    263,
+    263
+   ]
+  ]
+ },
+ {
+  "conv": "C643",
+  "file": "Mathlib/Order/Defs/LinearOrder.lean",
+  "lines": [
+   116,
+   119
+  ],
+  "lean": true,
+  "line": 116,
+  "frm": "@[to_dual self]",
+  "to": "@[simp, to_dual self]",
+  "expected": [
+   [
+    116,
+    116
+   ],
+   [
+    118,
+    118
+   ],
+   [
+    119,
+    119
+   ]
+  ]
+ },
+ {
+  "conv": "C96",
+  "file": "Mathlib/Logic/Function/Defs.lean",
+  "lines": [
+   77,
+   78
+  ],
+  "lean": true,
+  "line": 77,
+  "frm": ":= rfl",
+  "to": ":= funext fun _ => rfl",
+  "expected": [
+   [
+    77,
+    77
+   ]
+  ]
+ },
+ {
+  "conv": "C163",
+  "file": "Mathlib/Data/DFinsupp/BigOperators.lean",
+  "lines": [
+   144,
+   151
+  ],
+  "lean": true,
+  "line": 148,
+  "frm": "· simp [DFinsupp.prod",
+  "to": "· simp at h\n    simp [DFinsupp.prod",
+  "expected": [
+   [
+    148,
+    148
+   ]
+  ]
+ },
+ {
+  "conv": "C169",
+  "file": "Mathlib/Order/Disjoint.lean",
+  "lines": [
+   184,
+   186
+  ],
+  "lean": true,
+  "line": 186,
+  "frm": "grind [disjoint_iff_inf_le]",
+  "to": "grind [disjoint_iff_inf_le, inf_comm]",
+  "expected": [
+   [
+    186,
+    186
+   ]
+  ]
+ },
+ {
+  "conv": "C200",
+  "file": "Mathlib/Topology/MetricSpace/HausdorffDistance.lean",
+  "lines": [
+   230,
+   234
+  ],
+  "lean": true,
+  "line": 232,
+  "frm": "by fun_prop",
+  "to": "continuous_const.edist continuous_id",
+  "expected": [
+   [
+    232,
+    232
+   ]
+  ]
+ },
+ {
+  "conv": "C248",
+  "file": "Mathlib/Logic/Equiv/Nat.lean",
+  "lines": [
+   22,
+   35
+  ],
+  "lean": true,
+  "line": 22,
+  "frm": "open Nat Function",
+  "to": "open Nat Function Option",
+  "expected": [
+   [
+    22,
+    22
+   ]
+  ]
+ },
+ {
+  "conv": "C447",
+  "file": "Mathlib/Order/SetIsMax.lean",
+  "lines": [
+   1,
+   35
+  ],
+  "lean": true,
+  "line": 9,
+  "frm": "",
+  "to": "public import Mathlib.Order.Basic\n",
+  "expected": [
+   [
+    9,
+    9
+   ]
+  ]
+ },
+ {
+  "conv": "C553",
+  "file": "Mathlib/Order/SetIsMax.lean",
+  "lines": [
+   1,
+   35
+  ],
+  "lean": true,
+  "line": 9,
+  "frm": "",
+  "to": "public import Mathlib.Logic.Basic\n",
+  "expected": [
+   [
+    9,
+    9
+   ]
+  ]
+ },
+ {
+  "conv": "C656",
+  "file": "Mathlib/Order/SetIsMax.lean",
+  "lines": [
+   1,
+   35
+  ],
+  "lean": true,
+  "line": 9,
+  "frm": "",
+  "to": "public import Mathlib.Order.Defs.PartialOrder\n",
+  "expected": [
+   [
+    9,
+    9
+   ]
+  ]
+ },
+ {
+  "conv": "C567",
+  "file": "Mathlib/Data/Nat/Basic.lean",
+  "lines": [
+   50,
+   50
+  ],
+  "lean": true,
+  "line": 50,
+  "frm": "⟩⟩",
+  "to": "⟩⟩\ninstance : Nonempty ℕ := ⟨0⟩",
+  "expected": [
+   [
+    51,
+    51
+   ]
+  ]
+ },
+ {
+  "conv": "C710",
+  "file": "Mathlib/Data/Nat/Basic.lean",
+  "lines": [
+   50,
+   50
+  ],
+  "lean": true,
+  "line": 50,
+  "frm": "⟩⟩",
+  "to": "⟩⟩\ninstance : Inhabited ℕ := ⟨0⟩",
+  "expected": [
+   [
+    51,
+    51
+   ]
+  ]
+ },
+ {
+  "conv": "C664",
+  "file": "Mathlib/Logic/Equiv/Nat.lean",
+  "lines": [
+   48,
+   51
+  ],
+  "lean": true,
+  "line": 50,
+  "frm": "def intEquivNat",
+  "to": "noncomputable def intEquivNat",
+  "expected": [
+   [
+    50,
+    50
+   ]
+  ]
+ }
+]

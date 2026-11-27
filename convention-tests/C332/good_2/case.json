@@ -1,0 +1,28 @@
+{
+  "convention": "C332",
+  "checking_for": "Name explicit instances with the `inst` prefix",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 1064,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 1064,
+    "mathlib_line": 1064,
+    "what": "`instance instLinearOrder` is a named instance, but its name starts with `inst`, and it is referenced by name (`PUnit.instLinearOrder` in Order/Heyting/Basic.lean)"
+  },
+  "graded_lines": [
+    1064,
+    1064
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/Basic.lean",
+    "lines": [
+      1064,
+      1064
+    ]
+  }
+}

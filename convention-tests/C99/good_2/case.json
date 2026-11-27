@@ -1,0 +1,28 @@
+{
+  "convention": "C99",
+  "checking_for": "Prefer `@[simps]` to generate projection simp lemmas",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 652,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 652,
+    "mathlib_line": 652,
+    "what": "no `@[simps]` in front of the homomorphism, but `simps` is given through `@[to_additive (attr := simps)]`, which applies it to both versions"
+  },
+  "graded_lines": [
+    651,
+    656
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Algebra/Group/Prod.lean",
+    "lines": [
+      651,
+      656
+    ]
+  }
+}

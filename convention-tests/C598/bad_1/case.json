@@ -1,0 +1,37 @@
+{
+  "convention": "C598",
+  "checking_for": "Avoid pattern matching on typeclass instances",
+  "case": "bad_1",
+  "level": 1,
+  "label": "bad",
+  "key_line": 93,
+  "changed": true,
+  "edit": {
+    "test_line": 93,
+    "mathlib_line": 93,
+    "what": "'⟨(default : α)⟩' -> '⟨match ‹Inhabited α› with | ⟨a⟩ => a⟩'",
+    "from": "⟨(default : α)⟩",
+    "to": "⟨match ‹Inhabited α› with | ⟨a⟩ => a⟩"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    92,
+    93
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        93,
+        93
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/Extension/Linear.lean",
+    "lines": [
+      92,
+      93
+    ]
+  }
+}

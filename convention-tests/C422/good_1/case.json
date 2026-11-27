@@ -1,0 +1,23 @@
+{
+  "convention": "C422",
+  "checking_for": "Give stable names to instances or generated declarations when docs must refer to them",
+  "case": "good_1",
+  "level": 1,
+  "label": "good",
+  "key_line": 82,
+  "changed": false,
+  "edit": null,
+  "graded_lines": [
+    82,
+    87
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/JordanHolder.lean",
+    "lines": [
+      82,
+      87
+    ]
+  }
+}

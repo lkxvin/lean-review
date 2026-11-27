@@ -1,0 +1,40 @@
+{
+  "convention": "C494",
+  "checking_for": "Use standard simplification and aliasing mechanisms",
+  "case": "bad_2",
+  "level": 2,
+  "label": "bad",
+  "key_line": 127,
+  "changed": true,
+  "edit": {
+    "test_line": 127,
+    "mathlib_line": 127,
+    "what": "inserted \"theorem forall_iff' {p : α → Prop} : (∀ a, p a) ↔ True := by exact IsEmpty.forall_iff\\n\\n\" before this line",
+    "from": "",
+    "to": "theorem forall_iff' {p : α → Prop} : (∀ a, p a) ↔ True := by exact IsEmpty.forall_iff\n\n"
+  },
+  "excerpt": {
+    "choice": "level 1"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    123,
+    131
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        127,
+        127
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Logic/IsEmpty/Defs.lean",
+    "lines": [
+      123,
+      129
+    ]
+  }
+}

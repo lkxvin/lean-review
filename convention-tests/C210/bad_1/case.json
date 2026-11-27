@@ -1,0 +1,37 @@
+{
+  "convention": "C210",
+  "checking_for": "Prefer `by_cases!`, `by_contra!`, and `contrapose!` when pushing negations helps",
+  "case": "bad_1",
+  "level": 1,
+  "label": "bad",
+  "key_line": 209,
+  "changed": true,
+  "edit": {
+    "test_line": 209,
+    "mathlib_line": 209,
+    "what": "'by_contra! hne' -> 'by_contra hne\\n  push_neg at hne'",
+    "from": "by_contra! hne",
+    "to": "by_contra hne\n  push_neg at hne"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    205,
+    213
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        209,
+        210
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/Antichain.lean",
+    "lines": [
+      205,
+      212
+    ]
+  }
+}

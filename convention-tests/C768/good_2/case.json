@@ -1,0 +1,28 @@
+{
+  "convention": "C768",
+  "checking_for": "Use scoped or otherwise disambiguated notation",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 59,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 59,
+    "mathlib_line": 59,
+    "what": "`postfix:1024 \"ᶜ\" => compl` is global notation for the operation of the notation class `Compl`, which is meant to be global."
+  },
+  "graded_lines": [
+    58,
+    59
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/Notation.lean",
+    "lines": [
+      58,
+      59
+    ]
+  }
+}

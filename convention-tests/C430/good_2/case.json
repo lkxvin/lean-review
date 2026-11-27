@@ -1,0 +1,28 @@
+{
+  "convention": "C430",
+  "checking_for": "Use Mathlib interval notation, not informal bracket notation",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 42,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 42,
+    "mathlib_line": 42,
+    "what": "`(a, b)` in the docstring is a pair (a point of `X × Y`), not an interval"
+  },
+  "graded_lines": [
+    42,
+    47
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/SaddlePoint.lean",
+    "lines": [
+      42,
+      47
+    ]
+  }
+}

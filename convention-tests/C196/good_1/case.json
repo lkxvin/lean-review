@@ -1,0 +1,26 @@
+{
+  "convention": "C196",
+  "checking_for": "Prefer `induction` over legacy induction variants",
+  "case": "good_1",
+  "level": 1,
+  "label": "good",
+  "key_line": 51,
+  "changed": false,
+  "edit": null,
+  "graded_lines": [
+    47,
+    52
+  ],
+  "untested_sides": {
+    "B": "B flags only induction', which no Mathlib excerpt can contain: it is defined in Mathlib.Tactic.Cases, imported only by Mathlib/Tactic.lean"
+  },
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/Quotient.lean",
+    "lines": [
+      47,
+      52
+    ]
+  }
+}

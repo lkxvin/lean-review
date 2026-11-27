@@ -1,0 +1,28 @@
+{
+  "convention": "C511",
+  "checking_for": "Remove unused, redundant, and proof-only hypotheses",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 66,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 66,
+    "mathlib_line": 66,
+    "what": "`x` and `y` appear only in the type of `h` (and the comment says they are explicit on purpose); every binder affects another binder's type"
+  },
+  "graded_lines": [
+    65,
+    67
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Logic/Nontrivial/Defs.lean",
+    "lines": [
+      65,
+      67
+    ]
+  }
+}

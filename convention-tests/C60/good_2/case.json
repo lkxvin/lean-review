@@ -1,0 +1,28 @@
+{
+  "convention": "C60",
+  "checking_for": "Put binders and hypotheses in the statement when natural",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 203,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 203,
+    "mathlib_line": 203,
+    "what": "The proof starts with `fun _ _ h ↦`, but the binders come from unfolding `Injective g`; stating the lemma as `Injective g` is the Mathlib form, so they cannot be moved before the colon."
+  },
+  "graded_lines": [
+    203,
+    204
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Logic/Function/Basic.lean",
+    "lines": [
+      203,
+      204
+    ]
+  }
+}

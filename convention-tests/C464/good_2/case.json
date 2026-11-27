@@ -1,0 +1,28 @@
+{
+  "convention": "C464",
+  "checking_for": "Place tactic and metaprogramming code in the proper hierarchy",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 69,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 69,
+    "mathlib_line": 69,
+    "what": "`syntax` and `macro_rules` defining the lattice notation `⊔`, `⊓`: user-facing mathematical notation kept with the order notation, not tactic or metaprogramming infrastructure."
+  },
+  "graded_lines": [
+    65,
+    79
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/Notation.lean",
+    "lines": [
+      65,
+      79
+    ]
+  }
+}

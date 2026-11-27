@@ -1,0 +1,40 @@
+{
+  "convention": "C196",
+  "checking_for": "Prefer `induction` over legacy induction variants",
+  "case": "bad_1",
+  "level": 1,
+  "label": "bad",
+  "key_line": 51,
+  "changed": true,
+  "edit": {
+    "test_line": 51,
+    "mathlib_line": 51,
+    "what": "'induction z using Quotient.inductionOn with | h z' -> 'induction z using Quotient.inductionOn'",
+    "from": "induction z using Quotient.inductionOn with | h z",
+    "to": "induction z using Quotient.inductionOn"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    47,
+    52
+  ],
+  "untested_sides": {
+    "B": "B flags only induction', which no Mathlib excerpt can contain: it is defined in Mathlib.Tactic.Cases, imported only by Mathlib/Tactic.lean"
+  },
+  "expected_flags": [
+    {
+      "lines": [
+        51,
+        51
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/Quotient.lean",
+    "lines": [
+      47,
+      52
+    ]
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "convention": "C472",
+  "checking_for": "Avoid unnecessary or fragmented sections",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 387,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 387,
+    "mathlib_line": 387,
+    "what": "`section DiscrTree` holds two declarations: a `syntax` command and the `def` that elaborates it."
+  },
+  "graded_lines": [
+    387,
+    414
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Tactic/Push.lean",
+    "lines": [
+      387,
+      414
+    ]
+  }
+}

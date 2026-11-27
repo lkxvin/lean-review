@@ -1,0 +1,40 @@
+{
+  "convention": "C241",
+  "checking_for": "Prefer `apply_fun` for transporting equalities through functions",
+  "case": "bad_2",
+  "level": 2,
+  "label": "bad",
+  "key_line": 51,
+  "changed": true,
+  "edit": {
+    "test_line": 51,
+    "mathlib_line": 51,
+    "what": "'h ▸ rfl' -> 'by\\n    have := congr_arg (const α) h\\n    exact this'",
+    "from": "h ▸ rfl",
+    "to": "by\n    have := congr_arg (const α) h\n    exact this"
+  },
+  "excerpt": {
+    "choice": "level 1"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    49,
+    53
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        51,
+        53
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Logic/Function/Basic.lean",
+    "lines": [
+      49,
+      51
+    ]
+  }
+}

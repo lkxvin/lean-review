@@ -1,0 +1,37 @@
+{
+  "convention": "C618",
+  "checking_for": "Hide implementation details behind user-facing lemmas",
+  "case": "bad_1",
+  "level": 1,
+  "label": "bad",
+  "key_line": 122,
+  "changed": true,
+  "edit": {
+    "test_line": 122,
+    "mathlib_line": 122,
+    "what": "'H.min s h ∈ s' -> 'Classical.choose (H.has_min s h) ∈ s'",
+    "from": "H.min s h ∈ s",
+    "to": "Classical.choose (H.has_min s h) ∈ s"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    121,
+    124
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        121,
+        124
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/WellFounded.lean",
+    "lines": [
+      121,
+      124
+    ]
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "convention": "C333",
+  "checking_for": "Do not use underscores in definition names",
+  "case": "bad_2",
+  "level": 2,
+  "label": "bad",
+  "key_line": 98,
+  "changed": true,
+  "edit": {
+    "test_line": 98,
+    "mathlib_line": 98,
+    "what": "'abbrev bot (x' -> 'abbrev bot_set (x'",
+    "from": "abbrev bot (x",
+    "to": "abbrev bot_set (x"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    87,
+    98
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        97,
+        98
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/BourbakiWitt.lean",
+    "lines": [
+      87,
+      98
+    ]
+  }
+}

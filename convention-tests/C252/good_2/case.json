@@ -1,0 +1,28 @@
+{
+  "convention": "C252",
+  "checking_for": "Keep contexts minimal",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 128,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 128,
+    "mathlib_line": 128,
+    "what": "`h1` and `h2` are never named again, but `grind` uses them"
+  },
+  "graded_lines": [
+    124,
+    129
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Data/Nat/Sqrt.lean",
+    "lines": [
+      124,
+      129
+    ]
+  }
+}

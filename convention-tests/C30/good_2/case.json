@@ -1,0 +1,28 @@
+{
+  "convention": "C30",
+  "checking_for": "Destructure hypotheses and witnesses early",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 872,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 872,
+    "mathlib_line": 872,
+    "what": "`le p q := p.1 ≤ q.1 ∧ p.2 ≤ q.2` repeats `.1`/`.2`, but `p` and `q` are pairs of data (`α × β`), not hypotheses of an ∃/∧/↔ type"
+  },
+  "graded_lines": [
+    872,
+    872
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/Basic.lean",
+    "lines": [
+      872,
+      872
+    ]
+  }
+}

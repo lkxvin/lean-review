@@ -1,0 +1,40 @@
+{
+  "convention": "C370",
+  "checking_for": "Avoid `_root_` unless it is genuinely needed",
+  "case": "bad_2",
+  "level": 2,
+  "label": "bad",
+  "key_line": 71,
+  "changed": true,
+  "edit": {
+    "test_line": 71,
+    "mathlib_line": 71,
+    "what": "'Nat.pow_le_pow_iff_right ha]' -> \"Nat.pow_le_pow_iff_right ha]\\n\\nalias _root_.Nat.pow_right_injective' := Nat.pow_right_injective\"",
+    "from": "Nat.pow_le_pow_iff_right ha]",
+    "to": "Nat.pow_le_pow_iff_right ha]\n\nalias _root_.Nat.pow_right_injective' := Nat.pow_right_injective"
+  },
+  "excerpt": {
+    "choice": "level 1"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    70,
+    73
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        73,
+        73
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Data/Nat/Basic.lean",
+    "lines": [
+      70,
+      71
+    ]
+  }
+}

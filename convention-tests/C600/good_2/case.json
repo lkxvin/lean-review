@@ -1,0 +1,28 @@
+{
+  "convention": "C600",
+  "checking_for": "Prefer `Nonempty` over `Inhabited` for mere existence",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 122,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 122,
+    "mathlib_line": 122,
+    "what": "`instance : Inhabited (X ≅ X) := ⟨Iso.refl X⟩`: an `Inhabited` instance whose default, the identity isomorphism, is a distinguished element."
+  },
+  "graded_lines": [
+    122,
+    122
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/CategoryTheory/Iso.lean",
+    "lines": [
+      122,
+      122
+    ]
+  }
+}

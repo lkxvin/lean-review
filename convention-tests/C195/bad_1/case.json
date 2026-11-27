@@ -1,0 +1,37 @@
+{
+  "convention": "C195",
+  "checking_for": "Prefer local `classical` and narrowly scoped options",
+  "case": "bad_1",
+  "level": 1,
+  "label": "bad",
+  "key_line": 50,
+  "changed": true,
+  "edit": {
+    "test_line": 50,
+    "mathlib_line": 50,
+    "what": "'set_option genInjectivity false in' -> 'set_option genInjectivity false'",
+    "from": "set_option genInjectivity false in",
+    "to": "set_option genInjectivity false"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    49,
+    58
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        50,
+        50
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Logic/Unique.lean",
+    "lines": [
+      49,
+      58
+    ]
+  }
+}

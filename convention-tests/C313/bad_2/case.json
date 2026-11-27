@@ -1,0 +1,40 @@
+{
+  "convention": "C313",
+  "checking_for": "Use explicit field names and standard record update syntax",
+  "case": "bad_2",
+  "level": 2,
+  "label": "bad",
+  "key_line": 543,
+  "changed": true,
+  "edit": {
+    "test_line": 543,
+    "mathlib_line": 543,
+    "what": "'{ T with head := b }' -> '{ head := b\\n    left := T.left\\n    right := T.right }'",
+    "from": "{ T with head := b }",
+    "to": "{ head := b\n    left := T.left\n    right := T.right }"
+  },
+  "excerpt": {
+    "choice": "level 1"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    541,
+    545
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        543,
+        545
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Computability/TuringMachine/Tape.lean",
+    "lines": [
+      541,
+      543
+    ]
+  }
+}

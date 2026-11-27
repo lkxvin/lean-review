@@ -1,0 +1,28 @@
+{
+  "convention": "C227",
+  "checking_for": "Use `rwa` only when the combined rewrite-and-close step is clearly better",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 465,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 465,
+    "mathlib_line": 465,
+    "what": "`rwa [← hc, ...]` appears only inside a commented-out block of old Lean 3 code (lines 414-594), not in Lean code."
+  },
+  "graded_lines": [
+    404,
+    594
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Data/Nat/Squarefree.lean",
+    "lines": [
+      404,
+      594
+    ]
+  }
+}

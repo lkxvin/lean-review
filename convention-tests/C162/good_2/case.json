@@ -1,0 +1,28 @@
+{
+  "convention": "C162",
+  "checking_for": "Use public coercion syntax in simp lemmas",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 38,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 38,
+    "mathlib_line": 38,
+    "what": "a simp lemma written with `.1`/`.2`, but it is an eta lemma for pairs, and `Prod.fst`/`Prod.snd` are the public API (no coercion exists)"
+  },
+  "graded_lines": [
+    37,
+    39
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Data/Prod/Basic.lean",
+    "lines": [
+      37,
+      39
+    ]
+  }
+}

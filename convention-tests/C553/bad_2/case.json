@@ -1,0 +1,40 @@
+{
+  "convention": "C553",
+  "checking_for": "Keep imports, parsing, and dependency footprint tidy",
+  "case": "bad_2",
+  "level": 2,
+  "label": "bad",
+  "key_line": 9,
+  "changed": true,
+  "edit": {
+    "test_line": 9,
+    "mathlib_line": 9,
+    "what": "inserted 'public import Mathlib.Order.Max\\n' before this line",
+    "from": "",
+    "to": "public import Mathlib.Order.Max\n"
+  },
+  "excerpt": {
+    "choice": "level 1"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    1,
+    36
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        8,
+        9
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/SetIsMax.lean",
+    "lines": [
+      1,
+      35
+    ]
+  }
+}

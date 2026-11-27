@@ -1,0 +1,28 @@
+{
+  "convention": "C18",
+  "checking_for": "Use `have` for facts, `let` for data, and `letI`/`haveI` for local instances",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 68,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 68,
+    "mathlib_line": 68,
+    "what": "`have : Nonempty { t // t ⊆ s ∧ IsChain r t }` names a subtype of data, but `Nonempty ...` is a proposition, so `have` is the right keyword"
+  },
+  "graded_lines": [
+    66,
+    70
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/Height.lean",
+    "lines": [
+      66,
+      70
+    ]
+  }
+}

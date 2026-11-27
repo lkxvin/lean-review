@@ -1,0 +1,40 @@
+{
+  "convention": "C214",
+  "checking_for": "Keep theorem statements and local contexts minimal",
+  "case": "bad_2",
+  "level": 2,
+  "label": "bad",
+  "key_line": 29,
+  "changed": true,
+  "edit": {
+    "test_line": 29,
+    "mathlib_line": 29,
+    "what": "'fun h ↦ hm (fun _ hb ↦ h hb)' -> 'by\\n    classical\\n    exact fun h ↦ hm (fun _ hb ↦ h hb)'",
+    "from": "fun h ↦ hm (fun _ hb ↦ h hb)",
+    "to": "by\n    classical\n    exact fun h ↦ hm (fun _ hb ↦ h hb)"
+  },
+  "excerpt": {
+    "choice": "level 1"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    27,
+    31
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        30,
+        30
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/SetIsMax.lean",
+    "lines": [
+      27,
+      29
+    ]
+  }
+}

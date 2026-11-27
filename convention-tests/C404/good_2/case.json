@@ -1,0 +1,28 @@
+{
+  "convention": "C404",
+  "checking_for": "Record TODOs and temporary workarounds clearly",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 154,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 154,
+    "mathlib_line": 154,
+    "what": "`-- TODO:` alone on its line, but its text follows on the next three comment lines."
+  },
+  "graded_lines": [
+    153,
+    163
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Topology/ContinuousMap/Polynomial.lean",
+    "lines": [
+      153,
+      163
+    ]
+  }
+}

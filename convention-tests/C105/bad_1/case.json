@@ -1,0 +1,33 @@
+{
+  "convention": "C105",
+  "checking_for": "Prefer `simpa ... using ...` for direct simplification",
+  "case": "bad_1",
+  "level": 1,
+  "label": "bad",
+  "key_line": 2,
+  "changed": true,
+  "edit": {
+    "test_line": 2,
+    "mathlib_line": 59,
+    "what": "'simpa using h' -> 'simp at h\\n  exact h'",
+    "from": "simpa using h",
+    "to": "simp at h\n  exact h"
+  },
+  "edit_compiles": true,
+  "expected_flags": [
+    {
+      "lines": [
+        2,
+        3
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Logic/Denumerable.lean",
+    "lines": [
+      58,
+      59
+    ]
+  }
+}

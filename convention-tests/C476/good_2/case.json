@@ -1,0 +1,28 @@
+{
+  "convention": "C476",
+  "checking_for": "Use `public import` or `export` only for intentional re-exports",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 48,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 48,
+    "mathlib_line": 48,
+    "what": "`export Compl (compl)` right after the class is the intentional re-export of the class's operation, part of the module's API."
+  },
+  "graded_lines": [
+    42,
+    48
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/Notation.lean",
+    "lines": [
+      42,
+      48
+    ]
+  }
+}

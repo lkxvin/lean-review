@@ -1,0 +1,40 @@
+{
+  "convention": "C726",
+  "checking_for": "Order imports consistently",
+  "case": "bad_2",
+  "level": 2,
+  "label": "bad",
+  "key_line": 8,
+  "changed": true,
+  "edit": {
+    "test_line": 8,
+    "mathlib_line": 8,
+    "what": "'public import Batteries.Tactic.Alias' -> 'import Batteries.Tactic.Alias\\n'",
+    "from": "public import Batteries.Tactic.Alias",
+    "to": "import Batteries.Tactic.Alias\n"
+  },
+  "excerpt": {
+    "choice": "level 1"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    8,
+    12
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        8,
+        10
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/Defs/PartialOrder.lean",
+    "lines": [
+      8,
+      11
+    ]
+  }
+}

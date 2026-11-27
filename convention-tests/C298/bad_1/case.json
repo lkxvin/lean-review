@@ -1,0 +1,33 @@
+{
+  "convention": "C298",
+  "checking_for": "Prefer named projections over numeric projections",
+  "case": "bad_1",
+  "level": 1,
+  "label": "bad",
+  "key_line": 7,
+  "changed": true,
+  "edit": {
+    "test_line": 7,
+    "mathlib_line": 664,
+    "what": "'h.left j' -> 'h.1 j'",
+    "from": "h.left j",
+    "to": "h.1 j"
+  },
+  "edit_compiles": true,
+  "expected_flags": [
+    {
+      "lines": [
+        7,
+        7
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/Cover.lean",
+    "lines": [
+      658,
+      664
+    ]
+  }
+}

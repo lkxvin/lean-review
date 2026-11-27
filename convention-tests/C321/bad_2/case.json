@@ -1,0 +1,40 @@
+{
+  "convention": "C321",
+  "checking_for": "Follow Mathlib casing conventions",
+  "case": "bad_2",
+  "level": 2,
+  "label": "bad",
+  "key_line": 967,
+  "changed": true,
+  "edit": {
+    "test_line": 967,
+    "mathlib_line": 967,
+    "what": "'class DenselyOrdered' -> 'class Order.denselyOrdered'",
+    "from": "class DenselyOrdered",
+    "to": "class Order.denselyOrdered"
+  },
+  "excerpt": {
+    "choice": "level 1"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    966,
+    969
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        966,
+        969
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/Basic.lean",
+    "lines": [
+      966,
+      969
+    ]
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "convention": "C80",
+  "checking_for": "Prefer `Finite` over `Fintype` in statements when possible",
+  "case": "bad_1",
+  "level": 1,
+  "label": "bad",
+  "key_line": 587,
+  "changed": true,
+  "edit": {
+    "test_line": 587,
+    "mathlib_line": 587,
+    "what": "'[Finite β]' -> '[Fintype β]'",
+    "from": "[Finite β]",
+    "to": "[Fintype β]"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    587,
+    588
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        587,
+        588
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Data/Fintype/EquivFin.lean",
+    "lines": [
+      587,
+      588
+    ]
+  }
+}

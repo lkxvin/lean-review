@@ -1,0 +1,37 @@
+{
+  "convention": "C601",
+  "checking_for": "Prefer concrete bundled morphism types in APIs",
+  "case": "bad_1",
+  "level": 1,
+  "label": "bad",
+  "key_line": 123,
+  "changed": true,
+  "edit": {
+    "test_line": 123,
+    "mathlib_line": 123,
+    "what": "'(f : R →+* S)' -> '{F : Type*} [FunLike F R S] [RingHomClass F R S] (f : F)'",
+    "from": "(f : R →+* S)",
+    "to": "{F : Type*} [FunLike F R S] [RingHomClass F R S] (f : F)"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    123,
+    124
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        123,
+        123
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Algebra/Ring/GeomSum.lean",
+    "lines": [
+      123,
+      124
+    ]
+  }
+}

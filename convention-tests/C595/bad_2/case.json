@@ -1,0 +1,40 @@
+{
+  "convention": "C595",
+  "checking_for": "Avoid overlapping coercions to functions",
+  "case": "bad_2",
+  "level": 2,
+  "label": "bad",
+  "key_line": 40,
+  "changed": true,
+  "edit": {
+    "test_line": 40,
+    "mathlib_line": 40,
+    "what": "inserted '\\n/-- Coercion of an embedding to its underlying function. -/\\ninstance {α β : Sort*} : Coe (α ↪ β) (α → β) := ⟨Embedding.toFun⟩\\n' before this line",
+    "from": "",
+    "to": "\n/-- Coercion of an embedding to its underlying function. -/\ninstance {α β : Sort*} : Coe (α ↪ β) (α → β) := ⟨Embedding.toFun⟩\n"
+  },
+  "excerpt": {
+    "choice": "level 1"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    38,
+    43
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        41,
+        42
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Logic/Embedding/Basic.lean",
+    "lines": [
+      38,
+      40
+    ]
+  }
+}

@@ -1,0 +1,380 @@
+[
+ {
+  "conv": "C272",
+  "file": "Mathlib/Combinatorics/Enumerative/Composition.lean",
+  "lines": [
+   322,
+   333
+  ],
+  "line": 331,
+  "frm": "have i₁_succ",
+  "to": "have i_pos",
+  "expected": [
+   [
+    331,
+    331
+   ]
+  ],
+  "lean": true
+ },
+ {
+  "conv": "C283",
+  "file": "Mathlib/Analysis/SpecialFunctions/ExpDeriv.lean",
+  "lines": [
+   87,
+   94
+  ],
+  "line": 90,
+  "frm": "have : (1 : ℕ) < 2",
+  "to": "have : 1 < 2",
+  "expected": [
+   [
+    90,
+    90
+   ]
+  ],
+  "lean": true
+ },
+ {
+  "conv": "C287",
+  "file": "Mathlib/Order/Filter/Ring.lean",
+  "lines": [
+   39,
+   42
+  ],
+  "line": 42,
+  "frm": "fun _ =>",
+  "to": "fun x =>",
+  "expected": [
+   [
+    42,
+    42
+   ]
+  ],
+  "lean": true
+ },
+ {
+  "conv": "C36",
+  "file": "Mathlib/Data/Nat/Prime/Infinite.lean",
+  "lines": [
+   44,
+   49
+  ],
+  "line": 49,
+  "frm": "exact ⟨p, hp, hi⟩",
+  "to": "exact ⟨p, hp, by assumption⟩",
+  "expected": [
+   [
+    49,
+    49
+   ]
+  ],
+  "lean": true
+ },
+ {
+  "conv": "C64",
+  "file": "Mathlib/Order/PFilter.lean",
+  "lines": [
+   95,
+   97
+  ],
+  "line": 97,
+  "frm": "⟨Ideal.principal (toDual p)⟩",
+  "to": "by\n    constructor\n    exact Ideal.principal (toDual p)",
+  "expected": [
+   [
+    95,
+    99
+   ]
+  ],
+  "lean": true
+ },
+ {
+  "conv": "C78",
+  "file": "Mathlib/Order/PFilter.lean",
+  "lines": [
+   140,
+   142
+  ],
+  "line": 141,
+  "frm": "(hx : x ∈ F) (hy : y ∈ F) : x ⊓ y ∈ F :=",
+  "to": "(h : x ∈ F ∧ y ∈ F) : x ⊓ y ∈ F :=\n  have hx := h.1\n  have hy := h.2",
+  "expected": [
+   [
+    140,
+    144
+   ]
+  ],
+  "lean": true
+ },
+ {
+  "conv": "C84",
+  "file": "Mathlib/Data/Nat/Bits.lean",
+  "lines": [
+   207,
+   208
+  ],
+  "line": 207,
+  "frm": "(h : n ≠ 0)",
+  "to": "(h : 0 < n)",
+  "expected": [
+   [
+    207,
+    208
+   ]
+  ],
+  "lean": true
+ },
+ {
+  "conv": "C99",
+  "file": "Mathlib/Data/Int/NatAbs.lean",
+  "lines": [
+   27,
+   33
+  ],
+  "line": 28,
+  "frm": "@[simps]\n",
+  "to": "",
+  "expected": [
+   [
+    27,
+    32
+   ]
+  ],
+  "lean": true
+ },
+ {
+  "conv": "C125",
+  "file": "Mathlib/Order/PFilter.lean",
+  "lines": [
+   95,
+   97
+  ],
+  "line": 96,
+  "frm": "",
+  "to": "@[simp]\n",
+  "expected": [
+   [
+    95,
+    98
+   ]
+  ],
+  "lean": true
+ },
+ {
+  "conv": "C128",
+  "file": "Mathlib/Algebra/Regular/Pi.lean",
+  "lines": [
+   23,
+   25
+  ],
+  "line": 23,
+  "frm": "@[to_additive (attr := simp)]",
+  "to": "@[simp, to_additive]",
+  "expected": [
+   [
+    23,
+    25
+   ]
+  ],
+  "lean": true
+ },
+ {
+  "conv": "C162",
+  "file": "Mathlib/Order/CompleteSublattice.lean",
+  "lines": [
+   89,
+   89
+  ],
+  "line": 89,
+  "frm": "(↑(⊥ : L) : α)",
+  "to": "(⊥ : L).val",
+  "expected": [
+   [
+    89,
+    89
+   ]
+  ],
+  "lean": true
+ },
+ {
+  "conv": "C202",
+  "file": "Mathlib/Order/Filter/Ring.lean",
+  "lines": [
+   35,
+   37
+  ],
+  "line": 37,
+  "frm": " by filter_upwards [hf, hg] with x using _root_.mul_nonneg",
+  "to": "\n  Filter.mem_of_superset (Filter.inter_mem hf hg) fun _ hx => _root_.mul_nonneg hx.1 hx.2",
+  "expected": [
+   [
+    35,
+    38
+   ]
+  ],
+  "lean": true
+ },
+ {
+  "conv": "C236",
+  "file": "Mathlib/Algebra/Polynomial/Degree/Defs.lean",
+  "lines": [
+   457,
+   459
+  ],
+  "line": 458,
+  "frm": "nontriviality R",
+  "to": "haveI : Nontrivial R := ⟨⟨0, 1, h⟩⟩",
+  "expected": [
+   [
+    457,
+    459
+   ]
+  ],
+  "lean": true
+ },
+ {
+  "conv": "C240",
+  "file": "Mathlib/Data/Int/NatAbs.lean",
+  "lines": [
+   27,
+   33
+  ],
+  "line": 33,
+  "frm": "  map_zero' := Int.natAbs_zero",
+  "to": "  map_zero' := Int.natAbs_zero\n\ntheorem coe_natAbsHom : ⇑natAbsHom = Int.natAbs := rfl",
+  "expected": [
+   [
+    35,
+    35
+   ]
+  ],
+  "lean": true
+ },
+ {
+  "conv": "C254",
+  "file": "Mathlib/Data/Nat/Bits.lean",
+  "lines": [
+   132,
+   132
+  ],
+  "line": 132,
+  "frm": "(h : n ≠ 0) : div2 n",
+  "to": ": n ≠ 0 → div2 n",
+  "expected": [
+   [
+    132,
+    132
+   ]
+  ],
+  "lean": true
+ },
+ {
+  "conv": "C271",
+  "file": "Mathlib/Data/Prod/Lex.lean",
+  "lines": [
+   53,
+   54
+  ],
+  "line": 54,
+  "frm": "where le := Prod.Lex (· < ·) (· ≤ ·)",
+  "to": ":= ⟨Prod.Lex (· < ·) (· ≤ ·)⟩",
+  "expected": [
+   [
+    53,
+    54
+   ]
+  ],
+  "lean": true
+ },
+ {
+  "conv": "C290",
+  "file": "Mathlib/Order/PFilter.lean",
+  "lines": [
+   59,
+   62
+  ],
+  "line": 62,
+  "frm": "⟨h.toIdeal⟩",
+  "to": "by\n    constructor\n    exact h.toIdeal",
+  "expected": [
+   [
+    59,
+    64
+   ]
+  ],
+  "lean": true
+ },
+ {
+  "conv": "C325",
+  "file": "Mathlib/Data/Nat/Bits.lean",
+  "lines": [
+   57,
+   57
+  ],
+  "line": 57,
+  "frm": "bodd_two",
+  "to": "bodd_two'",
+  "expected": [
+   [
+    57,
+    57
+   ]
+  ],
+  "lean": true
+ },
+ {
+  "conv": "C338",
+  "file": "Mathlib/Data/Int/NatAbs.lean",
+  "lines": [
+   35,
+   36
+  ],
+  "line": 35,
+  "frm": "natAbs_natCast_sub_natCast_of_ge",
+  "to": "natAbs_natCast_sub_natCast_of_b_le_a",
+  "expected": [
+   [
+    35,
+    36
+   ]
+  ],
+  "lean": true
+ },
+ {
+  "conv": "C342",
+  "file": "Mathlib/Algebra/Group/TransferInstance.lean",
+  "lines": [
+   109,
+   110
+  ],
+  "line": 110,
+  "frm": "mulEquiv_apply",
+  "to": "mulEquiv_eval",
+  "expected": [
+   [
+    109,
+    110
+   ]
+  ],
+  "lean": true
+ },
+ {
+  "conv": "C346",
+  "file": "Mathlib/Data/Nat/Prime/Infinite.lean",
+  "lines": [
+   31,
+   42
+  ],
+  "line": 33,
+  "frm": "exists_infinite_primes",
+  "to": "infinite_primes",
+  "expected": [
+   [
+    31,
+    42
+   ]
+  ],
+  "lean": true
+ }
+]

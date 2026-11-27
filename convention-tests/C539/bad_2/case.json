@@ -1,0 +1,41 @@
+{
+  "convention": "C539",
+  "checking_for": "In category theory, prefer isomorphism over equality of objects",
+  "case": "bad_2",
+  "level": 2,
+  "label": "bad",
+  "key_line": 209,
+  "changed": true,
+  "edit": {
+    "test_line": 209,
+    "mathlib_line": 209,
+    "what": "'continuous_invFun := f.inv.hom.continuous' -> 'continuous_invFun := f.inv.hom.continuous\\n\\nlemma nonempty_homeomorph_of_eq {X Y : TopCat.{u}} (h : X = Y) : Nonempty (X ≃ₜ Y) := by\\n  subst h\\n  exact ⟨Homeomorph.refl X⟩'",
+    "from": "continuous_invFun := f.inv.hom.continuous",
+    "to": "continuous_invFun := f.inv.hom.continuous\n\nlemma nonempty_homeomorph_of_eq {X Y : TopCat.{u}} (h : X = Y) : Nonempty (X ≃ₜ Y) := by\n  subst h\n  exact ⟨Homeomorph.refl X⟩"
+  },
+  "excerpt": {
+    "choice": "other file",
+    "why": "This form needs a concrete category (`TopCat`), whose statement mentions no `CategoryTheory` constant; Iso.lean is about abstract categories."
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    201,
+    213
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        211,
+        213
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Topology/Category/TopCat/Basic.lean",
+    "lines": [
+      201,
+      209
+    ]
+  }
+}

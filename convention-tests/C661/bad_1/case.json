@@ -1,0 +1,37 @@
+{
+  "convention": "C661",
+  "checking_for": "Use `def` for data and `theorem` for propositions",
+  "case": "bad_1",
+  "level": 1,
+  "label": "bad",
+  "key_line": 118,
+  "changed": true,
+  "edit": {
+    "test_line": 118,
+    "mathlib_line": 118,
+    "what": "'protected theorem prop_iff' -> 'protected def prop_iff'",
+    "from": "protected theorem prop_iff",
+    "to": "protected def prop_iff"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    118,
+    119
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        118,
+        119
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Logic/IsEmpty/Defs.lean",
+    "lines": [
+      118,
+      119
+    ]
+  }
+}

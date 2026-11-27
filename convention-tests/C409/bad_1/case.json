@@ -1,0 +1,37 @@
+{
+  "convention": "C409",
+  "checking_for": "Add examples to tactic, command, syntax, and notation docs",
+  "case": "bad_1",
+  "level": 1,
+  "label": "bad",
+  "key_line": 83,
+  "changed": true,
+  "edit": {
+    "test_line": 83,
+    "mathlib_line": 83,
+    "what": "': for example, `simp? [X] says simp only [X, Y, Z]`.' -> '.'",
+    "from": ": for example, `simp? [X] says simp only [X, Y, Z]`.",
+    "to": "."
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    77,
+    88
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        88,
+        88
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Tactic/Says.lean",
+    "lines": [
+      77,
+      88
+    ]
+  }
+}

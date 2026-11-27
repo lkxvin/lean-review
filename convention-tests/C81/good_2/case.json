@@ -1,0 +1,28 @@
+{
+  "convention": "C81",
+  "checking_for": "Prefer explicit proof terms for proof arguments",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 298,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 298,
+    "mathlib_line": 298,
+    "what": "`decide (i < n)` is the Bool-valued function in the statement, not `decide` used as a proof argument."
+  },
+  "graded_lines": [
+    297,
+    301
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Logic/Equiv/Fin/Basic.lean",
+    "lines": [
+      297,
+      301
+    ]
+  }
+}

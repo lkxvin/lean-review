@@ -1,0 +1,28 @@
+{
+  "convention": "C152",
+  "checking_for": "Avoid overlapping or competing simp lemmas",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 648,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 648,
+    "mathlib_line": 648,
+    "what": "a `@[simp]` lemma next to a near-identical one (642); neither is provable by simp from the other (Mathlib's simpNF passes)"
+  },
+  "graded_lines": [
+    642,
+    652
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Logic/Basic.lean",
+    "lines": [
+      642,
+      652
+    ]
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "convention": "C760",
+  "checking_for": "Separate declarations cleanly and use headings for major structure",
+  "case": "bad_2",
+  "level": 2,
+  "label": "bad",
+  "key_line": 41,
+  "changed": true,
+  "edit": {
+    "test_line": 41,
+    "mathlib_line": 41,
+    "what": "'\\n' -> \"/-- The quotient map commutes with `star'`. -/\\n\"",
+    "from": "\n",
+    "to": "/-- The quotient map commutes with `star'`. -/\n"
+  },
+  "excerpt": {
+    "choice": "level 1"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    39,
+    43
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        40,
+        42
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Algebra/Star/RingQuot.lean",
+    "lines": [
+      39,
+      43
+    ]
+  }
+}

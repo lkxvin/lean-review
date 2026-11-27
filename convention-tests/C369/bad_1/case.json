@@ -1,0 +1,37 @@
+{
+  "convention": "C369",
+  "checking_for": "Do not distinguish public names only by case or a trailing underscore",
+  "case": "bad_1",
+  "level": 1,
+  "label": "bad",
+  "key_line": 70,
+  "changed": true,
+  "edit": {
+    "test_line": 70,
+    "mathlib_line": 70,
+    "what": "'pow_right_injective' -> 'pow_right_injective_'",
+    "from": "pow_right_injective",
+    "to": "pow_right_injective_"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    70,
+    71
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        70,
+        71
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Data/Nat/Basic.lean",
+    "lines": [
+      70,
+      71
+    ]
+  }
+}

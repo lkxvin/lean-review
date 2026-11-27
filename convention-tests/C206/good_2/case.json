@@ -1,0 +1,28 @@
+{
+  "convention": "C206",
+  "checking_for": "Avoid `change` unless definitional reshaping is genuinely the point",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 52,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 52,
+    "mathlib_line": 52,
+    "what": "`(tactic| change $dstx)` builds the syntax of `change` for the `change?` suggestion; no proof uses `change`."
+  },
+  "graded_lines": [
+    38,
+    52
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Tactic/Change.lean",
+    "lines": [
+      38,
+      52
+    ]
+  }
+}

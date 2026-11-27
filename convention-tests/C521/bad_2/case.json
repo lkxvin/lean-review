@@ -1,0 +1,41 @@
+{
+  "convention": "C521",
+  "checking_for": "For `iff` lemmas, keep arguments mostly implicit",
+  "case": "bad_2",
+  "level": 2,
+  "label": "bad",
+  "key_line": 196,
+  "changed": true,
+  "edit": {
+    "test_line": 196,
+    "mathlib_line": 196,
+    "what": "inserted 'variable (a b) in\\n' before this line",
+    "from": "",
+    "to": "variable (a b) in\n"
+  },
+  "excerpt": {
+    "choice": "other file",
+    "why": "This form makes the variables explicit with `variable (a b) in`; the level 1 file's iff lemmas bind `n m` themselves, so this needs an iff lemma that uses section variables."
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    196,
+    199
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        196,
+        199
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/Defs/PartialOrder.lean",
+    "lines": [
+      196,
+      198
+    ]
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "convention": "C578",
+  "checking_for": "Keep `Classical` and `noncomputable` as local as possible",
+  "case": "bad_2",
+  "level": 2,
+  "label": "bad",
+  "key_line": 194,
+  "changed": true,
+  "edit": {
+    "test_line": 194,
+    "mathlib_line": 194,
+    "what": "'instance : Nonempty (Flag α) :=' -> 'noncomputable def nonempty : Nonempty (Flag α) :='",
+    "from": "instance : Nonempty (Flag α) :=",
+    "to": "noncomputable def nonempty : Nonempty (Flag α) :="
+  },
+  "excerpt": {
+    "choice": "level 1"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    194,
+    194
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        194,
+        194
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/Zorn.lean",
+    "lines": [
+      194,
+      194
+    ]
+  }
+}

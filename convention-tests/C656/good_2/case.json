@@ -1,0 +1,28 @@
+{
+  "convention": "C656",
+  "checking_for": "Put declarations in the file and module where users will look for them",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 9,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 9,
+    "mathlib_line": 9,
+    "what": "`Mathlib.Data.Nat.Nth` is named nowhere in the file but `nth` comes from it"
+  },
+  "graded_lines": [
+    1,
+    34
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Data/Nat/Prime/Nth.lean",
+    "lines": [
+      1,
+      34
+    ]
+  }
+}

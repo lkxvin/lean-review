@@ -1,0 +1,23 @@
+{
+  "convention": "C308",
+  "checking_for": "Use current Lean 4 / Mathlib syntax",
+  "case": "good_1",
+  "level": 1,
+  "label": "good",
+  "key_line": 192,
+  "changed": false,
+  "edit": null,
+  "graded_lines": [
+    190,
+    192
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Logic/Function/Defs.lean",
+    "lines": [
+      190,
+      192
+    ]
+  }
+}

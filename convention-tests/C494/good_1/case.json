@@ -1,0 +1,23 @@
+{
+  "convention": "C494",
+  "checking_for": "Use standard simplification and aliasing mechanisms",
+  "case": "good_1",
+  "level": 1,
+  "label": "good",
+  "key_line": 127,
+  "changed": false,
+  "edit": null,
+  "graded_lines": [
+    123,
+    129
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Logic/IsEmpty/Defs.lean",
+    "lines": [
+      123,
+      129
+    ]
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "convention": "C271",
+  "checking_for": "Use `where` blocks and named fields for structures and instances",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 258,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 258,
+    "mathlib_line": 258,
+    "what": "an anonymous constructor pattern `⟨c, h⟩` inside an instance, but it destructs an existential in a proof; the instance itself uses `where`"
+  },
+  "graded_lines": [
+    253,
+    260
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Data/Prod/Lex.lean",
+    "lines": [
+      253,
+      260
+    ]
+  }
+}

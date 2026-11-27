@@ -1,0 +1,40 @@
+{
+  "convention": "C139",
+  "checking_for": "Use `rw` for a single targeted rewrite",
+  "case": "bad_2",
+  "level": 2,
+  "label": "bad",
+  "key_line": 101,
+  "changed": true,
+  "edit": {
+    "test_line": 101,
+    "mathlib_line": 101,
+    "what": "'rw [leRecOn_self]' -> 'simp only\\n      [leRecOn_self]'",
+    "from": "rw [leRecOn_self]",
+    "to": "simp only\n      [leRecOn_self]"
+  },
+  "excerpt": {
+    "choice": "level 1"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    95,
+    108
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        101,
+        102
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Data/Nat/Basic.lean",
+    "lines": [
+      95,
+      107
+    ]
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "convention": "C591",
+  "checking_for": "Use `Fact` sparingly and usually locally",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 469,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 469,
+    "mathlib_line": 469,
+    "what": "`instance fact_prime_two : Fact (Prime 2)`: a global `Fact` instance, but an extremely safe and canonical one, as the convention allows."
+  },
+  "graded_lines": [
+    469,
+    470
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Data/Nat/Prime/Defs.lean",
+    "lines": [
+      469,
+      470
+    ]
+  }
+}

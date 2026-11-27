@@ -1,0 +1,28 @@
+{
+  "convention": "C274",
+  "checking_for": "Mark file-local implementation helpers `private`",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 519,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 519,
+    "mathlib_line": 519,
+    "what": "`private theorem collapseF_lt`: a helper hidden the right way; Lean's internal name for it starts with `_private.`, which looks like a leading underscore"
+  },
+  "graded_lines": [
+    519,
+    524
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/InitialSeg.lean",
+    "lines": [
+      519,
+      524
+    ]
+  }
+}

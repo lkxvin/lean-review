@@ -1,0 +1,98 @@
+/-
+Copyright (c) 2020 Mathieu Guay-Paquet. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Mathieu Guay-Paquet
+-/
+module
+
+public import Mathlib.Order.Ideal
+
+/-!
+# Order filters
+
+## Main definitions
+
+Throughout this file, `P` is at least a preorder, but some sections require more structure,
+such as a bottom element, a top element, or a join-semilattice structure.
+
+- `Order.PFilter P`: The type of nonempty, downward directed, upward closed subsets of `P`.
+               This is dual to `Order.Ideal`, so it simply wraps `Order.Ideal Pᵒᵈ`.
+- `Order.IsPFilter P`: a predicate for when a `Set P` is a filter.
+
+Note the relation between `Order/Filter` and `Order/PFilter`: for any type `α`,
+`Filter α` represents the same mathematical object as `PFilter (Set α)`.
+
+## References
+
+- <https://en.wikipedia.org/wiki/Filter_(mathematics)>
+
+## Tags
+
+pfilter, filter, ideal, dual
+
+-/
+
+@[expose] public section
+
+open OrderDual
+
+namespace Order
+
+/-- A filter on a preorder `P` is a subset of `P` that is
+  - nonempty
+  - downward directed
+  - upward closed. -/
+structure PFilter (P : Type*) [Preorder P] where
+  dual : Ideal Pᵒᵈ
+
+variable {P : Type*}
+
+/-- A predicate for when a subset of `P` is a filter. -/
+def IsPFilter [Preorder P] (F : Set P) : Prop :=
+  IsIdeal (OrderDual.ofDual ⁻¹' F)
+
+theorem IsPFilter.of_def [Preorder P] {F : Set P} (nonempty : F.Nonempty)
+    (directed : DirectedOn (· ≥ ·) F) (mem_of_le : ∀ {x y : P}, x ≤ y → x ∈ F → y ∈ F) :
+    IsPFilter F :=
+  ⟨fun _ _ _ _ => mem_of_le ‹_› ‹_›, nonempty, directed⟩
+
+/-- Create an element of type `Order.PFilter` from a set satisfying the predicate
+`Order.IsPFilter`. -/
+def IsPFilter.toPFilter [Preorder P] {F : Set P} (h : IsPFilter F) : PFilter P :=
+  ⟨h.toIdeal⟩
+
+namespace PFilter
+
+section Preorder
+
+variable [Preorder P] {x y : P} (F s t : PFilter P)
+
+instance [Inhabited P] : Inhabited (PFilter P) := ⟨⟨default⟩⟩
+
+/-- A filter on `P` is a subset of `P`. -/
+instance : SetLike (PFilter P) P where
+  coe F := toDual ⁻¹' F.dual.carrier
+  coe_injective := fun ⟨_⟩ ⟨_⟩ h => congr_arg mk <| Ideal.ext h
+
+instance : PartialOrder (PFilter P) := .ofSetLike (PFilter P) P
+
+theorem isPFilter : IsPFilter (F : Set P) := F.dual.isIdeal
+
+protected theorem nonempty : (F : Set P).Nonempty := F.dual.nonempty
+
+theorem directed : DirectedOn (· ≥ ·) (F : Set P) := F.dual.directed
+
+theorem mem_of_le {F : PFilter P} : x ≤ y → x ∈ F → y ∈ F := fun h => F.dual.lower h
+
+/-- Two filters are equal when their underlying sets are equal. -/
+@[ext]
+theorem ext (h : (s : Set P) = t) : s = t := SetLike.ext' h
+
+@[trans]
+theorem mem_of_mem_of_le {F G : PFilter P} (hx : x ∈ F) (hle : F ≤ G) : x ∈ G :=
+  hle hx
+
+/-- The smallest filter containing a given element. -/
+@[simp]
+def principal (p : P) : PFilter P :=
+  ⟨Ideal.principal (toDual p)⟩

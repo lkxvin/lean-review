@@ -1,0 +1,37 @@
+{
+  "convention": "C273",
+  "checking_for": "Use standard mathematical notation and statement forms",
+  "case": "bad_1",
+  "level": 1,
+  "label": "bad",
+  "key_line": 28,
+  "changed": true,
+  "edit": {
+    "test_line": 28,
+    "mathlib_line": 28,
+    "what": "'∀ s ∈ c, s.Pairwise r' -> '∀ s, s ∈ c → s.Pairwise r'",
+    "from": "∀ s ∈ c, s.Pairwise r",
+    "to": "∀ s, s ∈ c → s.Pairwise r"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    28,
+    29
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        28,
+        28
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Data/Set/Pairwise/Chain.lean",
+    "lines": [
+      28,
+      29
+    ]
+  }
+}

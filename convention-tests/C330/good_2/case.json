@@ -1,0 +1,28 @@
+{
+  "convention": "C330",
+  "checking_for": "Use theorem-name segmentation that preserves existing API chunks",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 66,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 66,
+    "mathlib_line": 66,
+    "what": "`Set.Subsingleton.isChain` contains the CamelCase names `Subsingleton` and `IsChain`; the uppercase ones are namespaces, and in the theorem's own name `IsChain` is kept whole with only its first letter lowered"
+  },
+  "graded_lines": [
+    66,
+    67
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/Preorder/Chain.lean",
+    "lines": [
+      66,
+      67
+    ]
+  }
+}

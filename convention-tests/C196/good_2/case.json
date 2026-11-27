@@ -1,0 +1,31 @@
+{
+  "convention": "C196",
+  "checking_for": "Prefer `induction` over legacy induction variants",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 24,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 24,
+    "mathlib_line": 24,
+    "what": "`induction f using Polynomial.induction_on' with` uses a primed principle (`induction_on'`), but the tactic is plain `induction` with structured `| add ... | monomial ...` alternatives"
+  },
+  "graded_lines": [
+    21,
+    26
+  ],
+  "untested_sides": {
+    "B": "B flags only induction', which no Mathlib excerpt can contain: it is defined in Mathlib.Tactic.Cases, imported only by Mathlib/Tactic.lean"
+  },
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Analysis/Calculus/ContDiff/Polynomial.lean",
+    "lines": [
+      21,
+      26
+    ]
+  }
+}

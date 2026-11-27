@@ -1,0 +1,28 @@
+{
+  "convention": "C671",
+  "checking_for": "Search for existing API before adding anything new",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 56,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 56,
+    "mathlib_line": 56,
+    "what": "`CompRel.of_rel` restates `SymmGen.of_rel` for an old name, but it is `@[deprecated]`, the allowed way to keep an old name"
+  },
+  "graded_lines": [
+    55,
+    57
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/Comparable.lean",
+    "lines": [
+      55,
+      57
+    ]
+  }
+}

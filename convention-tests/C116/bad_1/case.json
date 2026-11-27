@@ -1,0 +1,33 @@
+{
+  "convention": "C116",
+  "checking_for": "Avoid `erw`",
+  "case": "bad_1",
+  "level": 1,
+  "label": "bad",
+  "key_line": 3,
+  "changed": true,
+  "edit": {
+    "test_line": 3,
+    "mathlib_line": 117,
+    "what": "'rw [' -> 'erw ['",
+    "from": "rw [",
+    "to": "erw ["
+  },
+  "edit_compiles": true,
+  "expected_flags": [
+    {
+      "lines": [
+        3,
+        3
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Algebra/Group/Basic.lean",
+    "lines": [
+      115,
+      117
+    ]
+  }
+}

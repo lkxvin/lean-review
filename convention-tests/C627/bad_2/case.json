@@ -1,0 +1,41 @@
+{
+  "convention": "C627",
+  "checking_for": "Keep assumptions minimal and do not expose proof-only hypotheses",
+  "case": "bad_2",
+  "level": 2,
+  "label": "bad",
+  "key_line": 551,
+  "changed": true,
+  "edit": {
+    "test_line": 551,
+    "mathlib_line": 551,
+    "what": "'(A : Prop) (B : A → Prop)' -> '(A : Prop) [hA : Decidable A] (B : A → Prop)'",
+    "from": "(A : Prop) (B : A → Prop)",
+    "to": "(A : Prop) [hA : Decidable A] (B : A → Prop)"
+  },
+  "excerpt": {
+    "choice": "other file",
+    "why": "Data/Nat/Basic.lean (the level 1 file) has no proof that decides anything (no by_cases, if, split_ifs, classical or Nat.find), so a decidability binder used only in the proof needs a proof that really decides something, here a `by_cases`"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    551,
+    552
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        551,
+        551
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Logic/Basic.lean",
+    "lines": [
+      551,
+      552
+    ]
+  }
+}

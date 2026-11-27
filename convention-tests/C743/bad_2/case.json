@@ -1,0 +1,40 @@
+{
+  "convention": "C743",
+  "checking_for": "Avoid explicit `Init` imports unless genuinely needed",
+  "case": "bad_2",
+  "level": 2,
+  "label": "bad",
+  "key_line": 10,
+  "changed": true,
+  "edit": {
+    "test_line": 10,
+    "mathlib_line": 10,
+    "what": "inserted 'public import Init.Core\\n' before this line",
+    "from": "",
+    "to": "public import Init.Core\n"
+  },
+  "excerpt": {
+    "choice": "level 1"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    6,
+    13
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        10,
+        10
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/Defs/PartialOrder.lean",
+    "lines": [
+      6,
+      12
+    ]
+  }
+}

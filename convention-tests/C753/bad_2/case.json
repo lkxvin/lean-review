@@ -1,0 +1,33 @@
+{
+  "convention": "C753",
+  "checking_for": "Keep imports at the top in standard order",
+  "case": "bad_2",
+  "level": 2,
+  "label": "bad",
+  "key_line": 12,
+  "changed": true,
+  "edit": {
+    "test_line": 12,
+    "mathlib_line": 12,
+    "what": "inserted 'set_option autoImplicit false\\n' before this line",
+    "from": "",
+    "to": "set_option autoImplicit false\n"
+  },
+  "edit_compiles": true,
+  "expected_flags": [
+    {
+      "lines": [
+        0,
+        0
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Lean/ContextInfo.lean",
+    "lines": [
+      1,
+      25
+    ]
+  }
+}

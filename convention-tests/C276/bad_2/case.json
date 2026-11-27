@@ -1,0 +1,41 @@
+{
+  "convention": "C276",
+  "checking_for": "Prefer `Type*` unless explicit universe control is needed",
+  "case": "bad_2",
+  "level": 2,
+  "label": "bad",
+  "key_line": 170,
+  "changed": true,
+  "edit": {
+    "test_line": 170,
+    "mathlib_line": 170,
+    "what": "'{α : Type u₁}' -> '{α : Type _}'",
+    "from": "{α : Type u₁}",
+    "to": "{α : Type _}"
+  },
+  "excerpt": {
+    "choice": "same file",
+    "why": "the level 1 excerpt (lines 137-139) is one theorem with its own binders; this form, `Type _` in a `variable` command that every later declaration uses, needs the file's `variable` line 170"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    168,
+    177
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        170,
+        170
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Logic/Function/Defs.lean",
+    "lines": [
+      168,
+      177
+    ]
+  }
+}

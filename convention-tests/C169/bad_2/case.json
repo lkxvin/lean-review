@@ -1,0 +1,40 @@
+{
+  "convention": "C169",
+  "checking_for": "Keep automation focused and curated",
+  "case": "bad_2",
+  "level": 2,
+  "label": "bad",
+  "key_line": 186,
+  "changed": true,
+  "edit": {
+    "test_line": 186,
+    "mathlib_line": 186,
+    "what": "'grind [disjoint_iff_inf_le]' -> 'grind [disjoint_iff_inf_le,\\n    inf_comm]'",
+    "from": "grind [disjoint_iff_inf_le]",
+    "to": "grind [disjoint_iff_inf_le,\n    inf_comm]"
+  },
+  "excerpt": {
+    "choice": "level 1"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    184,
+    187
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        186,
+        187
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/Disjoint.lean",
+    "lines": [
+      184,
+      186
+    ]
+  }
+}

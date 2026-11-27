@@ -1,0 +1,19 @@
+{
+  "convention": "C116",
+  "checking_for": "Avoid `erw`",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 22,
+  "changed": false,
+  "edit": null,
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/CategoryTheory/Shift/CommShift.lean",
+    "lines": [
+      162,
+      183
+    ]
+  }
+}

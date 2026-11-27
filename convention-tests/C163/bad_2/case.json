@@ -1,0 +1,40 @@
+{
+  "convention": "C163",
+  "checking_for": "Use `simp [h]` after `by_cases`",
+  "case": "bad_2",
+  "level": 2,
+  "label": "bad",
+  "key_line": 148,
+  "changed": true,
+  "edit": {
+    "test_line": 148,
+    "mathlib_line": 148,
+    "what": "'· simp [DFinsupp.prod' -> '· simp only [ne_eq]\\n        at h\\n    simp [DFinsupp.prod'",
+    "from": "· simp [DFinsupp.prod",
+    "to": "· simp only [ne_eq]\n        at h\n    simp [DFinsupp.prod"
+  },
+  "excerpt": {
+    "choice": "level 1"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    144,
+    153
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        148,
+        149
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Data/DFinsupp/BigOperators.lean",
+    "lines": [
+      144,
+      151
+    ]
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "convention": "C238",
+  "checking_for": "Prefer direct application of hypotheses and iff projections",
+  "case": "bad_2",
+  "level": 2,
+  "label": "bad",
+  "key_line": 89,
+  "changed": true,
+  "edit": {
+    "test_line": 89,
+    "mathlib_line": 89,
+    "what": "'exact h hne hd' -> 'specialize h hne hd\\n  assumption'",
+    "from": "exact h hne hd",
+    "to": "specialize h hne hd\n  assumption"
+  },
+  "excerpt": {
+    "choice": "level 1"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    83,
+    90
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        89,
+        90
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/CompletePartialOrder.lean",
+    "lines": [
+      83,
+      89
+    ]
+  }
+}

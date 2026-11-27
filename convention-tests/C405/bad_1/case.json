@@ -1,0 +1,37 @@
+{
+  "convention": "C405",
+  "checking_for": "Document instances and coercions by their mathematical meaning",
+  "case": "bad_1",
+  "level": 1,
+  "label": "bad",
+  "key_line": 103,
+  "changed": true,
+  "edit": {
+    "test_line": 103,
+    "mathlib_line": 103,
+    "what": "'/-- A sublattice of a lattice inherits a lattice structure. -/' -> ''",
+    "from": "/-- A sublattice of a lattice inherits a lattice structure. -/",
+    "to": ""
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    103,
+    105
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        103,
+        105
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/Sublattice.lean",
+    "lines": [
+      103,
+      105
+    ]
+  }
+}

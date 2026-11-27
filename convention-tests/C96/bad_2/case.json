@@ -1,0 +1,40 @@
+{
+  "convention": "C96",
+  "checking_for": "Mark genuinely useful canonical lemmas with `@[simp]`",
+  "case": "bad_2",
+  "level": 2,
+  "label": "bad",
+  "key_line": 77,
+  "changed": true,
+  "edit": {
+    "test_line": 77,
+    "mathlib_line": 77,
+    "what": "'@[simp] theorem fst_comp_prod : Prod.fst ∘ Function.prod f g = f := rfl' -> '@[simp]\\ntheorem fst_comp_prod : Prod.fst ∘ Function.prod f g = f := funext fun _ => rfl'",
+    "from": "@[simp] theorem fst_comp_prod : Prod.fst ∘ Function.prod f g = f := rfl",
+    "to": "@[simp]\ntheorem fst_comp_prod : Prod.fst ∘ Function.prod f g = f := funext fun _ => rfl"
+  },
+  "excerpt": {
+    "choice": "level 1"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    77,
+    79
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        77,
+        78
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Logic/Function/Defs.lean",
+    "lines": [
+      77,
+      78
+    ]
+  }
+}

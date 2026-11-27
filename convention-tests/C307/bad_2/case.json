@@ -1,0 +1,40 @@
+{
+  "convention": "C307",
+  "checking_for": "Keep lines within project limits",
+  "case": "bad_2",
+  "level": 2,
+  "label": "bad",
+  "key_line": 77,
+  "changed": true,
+  "edit": {
+    "test_line": 77,
+    "mathlib_line": 77,
+    "what": "'antisymm_of r hab hba' -> 'antisymm_of r hab hba -- `hinj : f a = f b → a = b` pulls back to α'",
+    "from": "antisymm_of r hab hba",
+    "to": "antisymm_of r hab hba -- `hinj : f a = f b → a = b` pulls back to α"
+  },
+  "excerpt": {
+    "choice": "level 1"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    75,
+    77
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        77,
+        77
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Logic/Function/Basic.lean",
+    "lines": [
+      75,
+      77
+    ]
+  }
+}

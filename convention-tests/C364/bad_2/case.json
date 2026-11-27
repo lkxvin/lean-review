@@ -1,0 +1,41 @@
+{
+  "convention": "C364",
+  "checking_for": "Reserve `ext` for genuine extensionality lemmas",
+  "case": "bad_2",
+  "level": 2,
+  "label": "bad",
+  "key_line": 96,
+  "changed": true,
+  "edit": {
+    "test_line": 96,
+    "mathlib_line": 96,
+    "what": "'theorem ext {α β}' -> 'theorem _root_.embedding_ext {α β}'",
+    "from": "theorem ext {α β}",
+    "to": "theorem _root_.embedding_ext {α β}"
+  },
+  "excerpt": {
+    "choice": "other file",
+    "why": "Logic/Small/Defs.lean has no `namespace`, so a lemma placed in `_root_` from inside a namespace cannot be written there; Logic/Embedding/Basic.lean has `Function.Embedding.ext` inside `namespace Function`/`namespace Embedding`"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    95,
+    97
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        95,
+        97
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Logic/Embedding/Basic.lean",
+    "lines": [
+      95,
+      97
+    ]
+  }
+}

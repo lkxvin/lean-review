@@ -1,0 +1,33 @@
+{
+  "convention": "C388",
+  "checking_for": "Use the correct doc comment form and placement",
+  "case": "bad_1",
+  "level": 1,
+  "label": "bad",
+  "key_line": 1,
+  "changed": true,
+  "edit": {
+    "test_line": 1,
+    "mathlib_line": 110,
+    "what": "'/-- ' -> '/-! '",
+    "from": "/-- ",
+    "to": "/-! "
+  },
+  "edit_compiles": true,
+  "expected_flags": [
+    {
+      "lines": [
+        1,
+        1
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Data/Nat/Basic.lean",
+    "lines": [
+      110,
+      113
+    ]
+  }
+}

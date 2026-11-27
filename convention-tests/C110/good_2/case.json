@@ -1,0 +1,28 @@
+{
+  "convention": "C110",
+  "checking_for": "Avoid `simp_all` unless necessary",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 508,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 508,
+    "mathlib_line": 508,
+    "what": "`(tactic| simp_all)` builds the syntax of `simp_all` inside a linter; no proof runs `simp_all` here."
+  },
+  "graded_lines": [
+    501,
+    508
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Tactic/TacticAnalysis/Declarations.lean",
+    "lines": [
+      501,
+      508
+    ]
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "convention": "C63",
+  "checking_for": "Remove unused hypotheses and unnecessary intermediate facts",
+  "case": "bad_1",
+  "level": 1,
+  "label": "bad",
+  "key_line": 68,
+  "changed": true,
+  "edit": {
+    "test_line": 68,
+    "mathlib_line": 68,
+    "what": "inserted \"  have hn' : 0 < n := Nat.pos_of_ne_zero hn\\n\" before this line",
+    "from": "",
+    "to": "  have hn' : 0 < n := Nat.pos_of_ne_zero hn\n"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    67,
+    69
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        68,
+        68
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Data/Nat/Basic.lean",
+    "lines": [
+      67,
+      68
+    ]
+  }
+}

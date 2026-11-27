@@ -1,0 +1,28 @@
+{
+  "convention": "C8",
+  "checking_for": "Keep theorem hypotheses minimal",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 132,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 132,
+    "mathlib_line": 132,
+    "what": "`h : n ≠ 0` is never named in the proof `by grind`, but grind uses it (for n = 0 the statement is false)"
+  },
+  "graded_lines": [
+    132,
+    132
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Data/Nat/Bits.lean",
+    "lines": [
+      132,
+      132
+    ]
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "convention": "C352",
+  "checking_for": "Distinguish equivalences from categorical isomorphisms",
+  "case": "bad_1",
+  "level": 1,
+  "label": "bad",
+  "key_line": 84,
+  "changed": true,
+  "edit": {
+    "test_line": 84,
+    "mathlib_line": 84,
+    "what": "'def equivFixedPoints' -> 'def isoFixedPoints'",
+    "from": "def equivFixedPoints",
+    "to": "def isoFixedPoints"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    82,
+    88
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        82,
+        88
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/Rel/GaloisConnection.lean",
+    "lines": [
+      82,
+      88
+    ]
+  }
+}

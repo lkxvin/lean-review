@@ -1,0 +1,40 @@
+{
+  "convention": "C167",
+  "checking_for": "Do not use implications as simp rules",
+  "case": "bad_2",
+  "level": 2,
+  "label": "bad",
+  "key_line": 658,
+  "changed": true,
+  "edit": {
+    "test_line": 658,
+    "mathlib_line": 658,
+    "what": "'theorem subset_union_of_subset_left {s t : Set α} (h : s ⊆ t) (u : Set α) : s ⊆ t ∪ u :=' -> '@[simp]\\ntheorem subset_union_of_subset_left {s t : Set α} :\\n    s ⊆ t → ∀ u : Set α, s ⊆ t ∪ u := fun h _ =>'",
+    "from": "theorem subset_union_of_subset_left {s t : Set α} (h : s ⊆ t) (u : Set α) : s ⊆ t ∪ u :=",
+    "to": "@[simp]\ntheorem subset_union_of_subset_left {s t : Set α} :\n    s ⊆ t → ∀ u : Set α, s ⊆ t ∪ u := fun h _ =>"
+  },
+  "excerpt": {
+    "choice": "level 1"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    658,
+    661
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        658,
+        661
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Data/Set/Basic.lean",
+    "lines": [
+      658,
+      659
+    ]
+  }
+}

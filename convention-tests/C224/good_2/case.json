@@ -1,0 +1,28 @@
+{
+  "convention": "C224",
+  "checking_for": "Use `field_simp` or `field` only when denominators are the issue",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 82,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 82,
+    "mathlib_line": 82,
+    "what": "`field_simp` followed by `ring_nf` clears denominators as preprocessing; also `simp [field, ...]` (line 78) uses `field` as a simp set, not the `field` tactic"
+  },
+  "graded_lines": [
+    67,
+    83
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Geometry/Euclidean/Triangle.lean",
+    "lines": [
+      67,
+      83
+    ]
+  }
+}

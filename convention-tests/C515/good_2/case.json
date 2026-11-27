@@ -1,0 +1,28 @@
+{
+  "convention": "C515",
+  "checking_for": "Scope `variable` declarations and assumptions tightly",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 27,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 27,
+    "mathlib_line": 27,
+    "what": "`variable [LE α]` is never written in the two lemmas, but both use it (`IsUpperSet`, `IsRelUpperSet` need `≤`)"
+  },
+  "graded_lines": [
+    27,
+    35
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/UpperLower/Relative.lean",
+    "lines": [
+      27,
+      35
+    ]
+  }
+}

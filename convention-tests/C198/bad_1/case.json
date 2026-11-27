@@ -1,0 +1,37 @@
+{
+  "convention": "C198",
+  "checking_for": "Prefer structured destructuring tactics",
+  "case": "bad_1",
+  "level": 1,
+  "label": "bad",
+  "key_line": 299,
+  "changed": true,
+  "edit": {
+    "test_line": 299,
+    "mathlib_line": 299,
+    "what": "':= h.1' -> ':= by\\n  cases h with\\n  | intro hp _ => exact hp'",
+    "from": ":= h.1",
+    "to": ":= by\n  cases h with\n  | intro hp _ => exact hp"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    299,
+    301
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        299,
+        301
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/Defs/Unbundled.lean",
+    "lines": [
+      299,
+      299
+    ]
+  }
+}

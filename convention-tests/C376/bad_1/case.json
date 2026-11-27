@@ -1,0 +1,37 @@
+{
+  "convention": "C376",
+  "checking_for": "Use `map_...` for homomorphism-preservation lemmas",
+  "case": "bad_1",
+  "level": 1,
+  "label": "bad",
+  "key_line": 679,
+  "changed": true,
+  "edit": {
+    "test_line": 679,
+    "mathlib_line": 679,
+    "what": "'MulHom.map_mul [Mul M] [Mul N] (f : M →ₙ* N) (a b : M) : f (a * b)' -> 'MulHom.apply_mul [Mul M] [Mul N] (f : M →ₙ* N) (a b : M) :\\n    f (a * b)'",
+    "from": "MulHom.map_mul [Mul M] [Mul N] (f : M →ₙ* N) (a b : M) : f (a * b)",
+    "to": "MulHom.apply_mul [Mul M] [Mul N] (f : M →ₙ* N) (a b : M) :\n    f (a * b)"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    678,
+    681
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        678,
+        681
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Algebra/Group/Hom/Defs.lean",
+    "lines": [
+      678,
+      680
+    ]
+  }
+}

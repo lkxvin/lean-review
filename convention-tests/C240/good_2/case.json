@@ -1,0 +1,28 @@
+{
+  "convention": "C240",
+  "checking_for": "Prefer `@[simps]` and `simps` for projection lemmas",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 48,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 48,
+    "mathlib_line": 48,
+    "what": "a hand-written `rfl` lemma about a definition, but `div2` is a function to ℕ, not a structure, so there is no projection for `simps`"
+  },
+  "graded_lines": [
+    48,
+    48
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Data/Nat/Bits.lean",
+    "lines": [
+      48,
+      48
+    ]
+  }
+}

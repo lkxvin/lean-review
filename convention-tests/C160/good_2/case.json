@@ -1,0 +1,28 @@
+{
+  "convention": "C160",
+  "checking_for": "Formulate propositional and boolean simp lemmas in direct rewrite form",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 65,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 65,
+    "mathlib_line": 65,
+    "what": "`coe_true : ↑true = True` has the `= True` shape, but it is not a `@[simp]` lemma, and the convention is about simp lemmas"
+  },
+  "graded_lines": [
+    65,
+    65
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Data/Bool/Basic.lean",
+    "lines": [
+      65,
+      65
+    ]
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "convention": "C165",
+  "checking_for": "Use `.not` on existing iff lemmas for negated rewrites",
+  "case": "bad_2",
+  "level": 2,
+  "label": "bad",
+  "key_line": 214,
+  "changed": true,
+  "edit": {
+    "test_line": 214,
+    "mathlib_line": 214,
+    "what": "inserted '\\ntheorem not_lt_iff_not_ne (h : a ≤ b) : ¬a < b ↔ ¬a ≠ b := Iff.not h.lt_iff_ne\\n' before this line",
+    "from": "",
+    "to": "\ntheorem not_lt_iff_not_ne (h : a ≤ b) : ¬a < b ↔ ¬a ≠ b := Iff.not h.lt_iff_ne\n"
+  },
+  "excerpt": {
+    "choice": "level 1"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    212,
+    218
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        215,
+        215
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/Basic.lean",
+    "lines": [
+      212,
+      216
+    ]
+  }
+}

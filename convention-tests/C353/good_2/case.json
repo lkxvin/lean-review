@@ -1,0 +1,28 @@
+{
+  "convention": "C353",
+  "checking_for": "Use words like `zero`, `one`, `top`, and `bot` in names",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 331,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 331,
+    "mathlib_line": 331,
+    "what": "`mem_image2` has the digit 2 from `Set.image2`, an established family (binary image), which the convention allows."
+  },
+  "graded_lines": [
+    331,
+    331
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Data/Set/Operations.lean",
+    "lines": [
+      331,
+      331
+    ]
+  }
+}

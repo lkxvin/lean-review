@@ -1,0 +1,28 @@
+{
+  "convention": "C370",
+  "checking_for": "Avoid `_root_` unless it is genuinely needed",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 224,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 224,
+    "mathlib_line": 224,
+    "what": "`_root_.IsCoatom.isProper` inside namespace `Order.Ideal`: `_root_` is needed to put the lemma in namespace `IsCoatom`, so `hI.isProper` works."
+  },
+  "graded_lines": [
+    224,
+    225
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/Ideal.lean",
+    "lines": [
+      224,
+      225
+    ]
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "convention": "C542",
+  "checking_for": "Shape simp lemmas to be canonical and composable",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 312,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 312,
+    "mathlib_line": 312,
+    "what": "a specialized `@[simp]` lemma (`Xor a a`) proved by grind; simp cannot prove it from the other simp lemmas"
+  },
+  "graded_lines": [
+    312,
+    312
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Logic/Basic.lean",
+    "lines": [
+      312,
+      312
+    ]
+  }
+}

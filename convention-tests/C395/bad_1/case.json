@@ -1,0 +1,37 @@
+{
+  "convention": "C395",
+  "checking_for": "Prefer fully qualified names in docstring references",
+  "case": "bad_1",
+  "level": 1,
+  "label": "bad",
+  "key_line": 22,
+  "changed": true,
+  "edit": {
+    "test_line": 22,
+    "mathlib_line": 22,
+    "what": "'between natural numbers. -/' -> 'between natural numbers, symmetric by `dist_comm`. -/'",
+    "from": "between natural numbers. -/",
+    "to": "between natural numbers, symmetric by `dist_comm`. -/"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    22,
+    24
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        22,
+        22
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Data/Nat/Dist.lean",
+    "lines": [
+      22,
+      24
+    ]
+  }
+}

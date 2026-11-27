@@ -1,0 +1,37 @@
+{
+  "convention": "C286",
+  "checking_for": "Avoid `rename_i`; name binders directly",
+  "case": "bad_1",
+  "level": 1,
+  "label": "bad",
+  "key_line": 892,
+  "changed": true,
+  "edit": {
+    "test_line": 892,
+    "mathlib_line": 892,
+    "what": "'intro g₁ g₂ hg' -> 'intro g₁ g₂ _\\n  rename_i hg'",
+    "from": "intro g₁ g₂ hg",
+    "to": "intro g₁ g₂ _\n  rename_i hg"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    891,
+    897
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        892,
+        893
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Logic/Function/Basic.lean",
+    "lines": [
+      891,
+      896
+    ]
+  }
+}

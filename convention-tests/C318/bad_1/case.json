@@ -1,0 +1,37 @@
+{
+  "convention": "C318",
+  "checking_for": "Preserve upstream and core names unless there is a compelling reason not to",
+  "case": "bad_1",
+  "level": 1,
+  "label": "bad",
+  "key_line": 83,
+  "changed": true,
+  "edit": {
+    "test_line": 83,
+    "mathlib_line": 83,
+    "what": "inserted 'alias exists_add_eq_of_le := le.dest\\n\\n' before this line",
+    "from": "",
+    "to": "alias exists_add_eq_of_le := le.dest\n\n"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    81,
+    85
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        83,
+        83
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Data/Nat/Init.lean",
+    "lines": [
+      81,
+      83
+    ]
+  }
+}

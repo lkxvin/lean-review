@@ -1,0 +1,23 @@
+{
+  "convention": "C159",
+  "checking_for": "Prefer canonical notation and normal forms in statements",
+  "case": "good_1",
+  "level": 1,
+  "label": "good",
+  "key_line": 33,
+  "changed": false,
+  "edit": null,
+  "graded_lines": [
+    31,
+    42
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Data/Nat/Prime/Infinite.lean",
+    "lines": [
+      31,
+      42
+    ]
+  }
+}

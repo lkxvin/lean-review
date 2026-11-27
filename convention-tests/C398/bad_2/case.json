@@ -1,0 +1,41 @@
+{
+  "convention": "C398",
+  "checking_for": "Explain non-obvious parameters, fields, and return values",
+  "case": "bad_2",
+  "level": 2,
+  "label": "bad",
+  "key_line": 72,
+  "changed": true,
+  "edit": {
+    "test_line": 72,
+    "mathlib_line": 72,
+    "what": "'  /-- If `true` (default `false`), rewrite `¬ (p ∧ q)` into `¬ p ∨ ¬ q` instead of `p → ¬ q`. -/\\n' -> ''",
+    "from": "  /-- If `true` (default `false`), rewrite `¬ (p ∧ q)` into `¬ p ∨ ¬ q` instead of `p → ¬ q`. -/\n",
+    "to": ""
+  },
+  "excerpt": {
+    "choice": "other file",
+    "why": "Data/UInt.lean has no structure; this form is a `Bool` structure field (`Push.Config.distrib`), whose docstring is deleted"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    70,
+    72
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        70,
+        72
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Tactic/Push.lean",
+    "lines": [
+      70,
+      73
+    ]
+  }
+}

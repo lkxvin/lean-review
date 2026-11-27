@@ -1,0 +1,40 @@
+{
+  "convention": "C280",
+  "checking_for": "Use `alias` for pure renamings and standard deprecation attributes",
+  "case": "bad_2",
+  "level": 2,
+  "label": "bad",
+  "key_line": 298,
+  "changed": true,
+  "edit": {
+    "test_line": 298,
+    "mathlib_line": 298,
+    "what": "'@[deprecated (since := \"2026-04-27\")] alias Xor\\' := Xor' -> \"alias Xor' := Xor\\nattribute [deprecated Xor] Xor'\"",
+    "from": "@[deprecated (since := \"2026-04-27\")] alias Xor' := Xor",
+    "to": "alias Xor' := Xor\nattribute [deprecated Xor] Xor'"
+  },
+  "excerpt": {
+    "choice": "level 1"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    298,
+    299
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        298,
+        299
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Logic/Basic.lean",
+    "lines": [
+      298,
+      298
+    ]
+  }
+}

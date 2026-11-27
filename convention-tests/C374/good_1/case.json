@@ -1,0 +1,23 @@
+{
+  "convention": "C374",
+  "checking_for": "Prefer American English and usually ASCII in identifiers",
+  "case": "good_1",
+  "level": 1,
+  "label": "good",
+  "key_line": 352,
+  "changed": false,
+  "edit": null,
+  "graded_lines": [
+    352,
+    353
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Data/Set/Pairwise/Basic.lean",
+    "lines": [
+      352,
+      353
+    ]
+  }
+}

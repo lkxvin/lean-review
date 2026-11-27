@@ -1,0 +1,37 @@
+{
+  "convention": "C302",
+  "checking_for": "Prefer direct terms over redundant wrapper syntax",
+  "case": "bad_1",
+  "level": 1,
+  "label": "bad",
+  "key_line": 89,
+  "changed": true,
+  "edit": {
+    "test_line": 89,
+    "mathlib_line": 89,
+    "what": "':= fun h' -> ':= by exact fun h'",
+    "from": ":= fun h",
+    "to": ":= by exact fun h"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    89,
+    89
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        89,
+        89
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/Defs/PartialOrder.lean",
+    "lines": [
+      89,
+      89
+    ]
+  }
+}

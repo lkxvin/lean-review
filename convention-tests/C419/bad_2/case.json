@@ -1,0 +1,40 @@
+{
+  "convention": "C419",
+  "checking_for": "Explain every lint suppression or intentional exception",
+  "case": "bad_2",
+  "level": 2,
+  "label": "bad",
+  "key_line": 27,
+  "changed": true,
+  "edit": {
+    "test_line": 27,
+    "mathlib_line": 27,
+    "what": "'set_option linter.style.whitespace false in -- manual alignment is not recognised' -> 'set_option linter.style.whitespace false\\n'",
+    "from": "set_option linter.style.whitespace false in -- manual alignment is not recognised",
+    "to": "set_option linter.style.whitespace false\n"
+  },
+  "excerpt": {
+    "choice": "level 1"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    27,
+    38
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        27,
+        27
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Algebra/Star/RingQuot.lean",
+    "lines": [
+      27,
+      37
+    ]
+  }
+}

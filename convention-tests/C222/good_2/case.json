@@ -1,0 +1,19 @@
+{
+  "convention": "C222",
+  "checking_for": "Prefer `decide` or `by decide` over `native_decide`",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 46,
+  "changed": false,
+  "edit": null,
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Data/Nat/Prime/Defs.lean",
+    "lines": [
+      152,
+      197
+    ]
+  }
+}

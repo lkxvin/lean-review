@@ -1,0 +1,40 @@
+{
+  "convention": "C271",
+  "checking_for": "Use `where` blocks and named fields for structures and instances",
+  "case": "bad_2",
+  "level": 2,
+  "label": "bad",
+  "key_line": 54,
+  "changed": true,
+  "edit": {
+    "test_line": 54,
+    "mathlib_line": 54,
+    "what": "'where le := Prod.Lex (· < ·) (· ≤ ·)' -> ':= LE.mk (Prod.Lex (· < ·) (· ≤ ·))'",
+    "from": "where le := Prod.Lex (· < ·) (· ≤ ·)",
+    "to": ":= LE.mk (Prod.Lex (· < ·) (· ≤ ·))"
+  },
+  "excerpt": {
+    "choice": "level 1"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    53,
+    54
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        53,
+        54
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Data/Prod/Lex.lean",
+    "lines": [
+      53,
+      54
+    ]
+  }
+}

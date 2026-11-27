@@ -1,0 +1,19 @@
+{
+  "convention": "C264",
+  "checking_for": "Keep `:=`, `by`, and infix operators at the end of the previous line",
+  "case": "good_1",
+  "level": 1,
+  "label": "good",
+  "key_line": 2,
+  "changed": false,
+  "edit": null,
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/Basic.lean",
+    "lines": [
+      237,
+      239
+    ]
+  }
+}

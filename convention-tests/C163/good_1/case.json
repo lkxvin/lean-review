@@ -1,0 +1,23 @@
+{
+  "convention": "C163",
+  "checking_for": "Use `simp [h]` after `by_cases`",
+  "case": "good_1",
+  "level": 1,
+  "label": "good",
+  "key_line": 148,
+  "changed": false,
+  "edit": null,
+  "graded_lines": [
+    144,
+    151
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Data/DFinsupp/BigOperators.lean",
+    "lines": [
+      144,
+      151
+    ]
+  }
+}

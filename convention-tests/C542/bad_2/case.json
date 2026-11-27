@@ -1,0 +1,40 @@
+{
+  "convention": "C542",
+  "checking_for": "Shape simp lemmas to be canonical and composable",
+  "case": "bad_2",
+  "level": 2,
+  "label": "bad",
+  "key_line": 658,
+  "changed": true,
+  "edit": {
+    "test_line": 658,
+    "mathlib_line": 658,
+    "what": "':= by simp' -> \":= by simp\\n\\nattribute [simp] forall_eq_apply_imp_iff'\"",
+    "from": ":= by simp",
+    "to": ":= by simp\n\nattribute [simp] forall_eq_apply_imp_iff'"
+  },
+  "excerpt": {
+    "choice": "level 1"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    657,
+    660
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        657,
+        660
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Logic/Basic.lean",
+    "lines": [
+      657,
+      658
+    ]
+  }
+}

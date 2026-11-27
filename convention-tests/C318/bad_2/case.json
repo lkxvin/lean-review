@@ -1,0 +1,40 @@
+{
+  "convention": "C318",
+  "checking_for": "Preserve upstream and core names unless there is a compelling reason not to",
+  "case": "bad_2",
+  "level": 2,
+  "label": "bad",
+  "key_line": 83,
+  "changed": true,
+  "edit": {
+    "test_line": 83,
+    "mathlib_line": 83,
+    "what": "inserted 'theorem exists_add_eq_of_le (h : n ≤ m) : ∃ k, n + k = m := le.dest h\\n\\n' before this line",
+    "from": "",
+    "to": "theorem exists_add_eq_of_le (h : n ≤ m) : ∃ k, n + k = m := le.dest h\n\n"
+  },
+  "excerpt": {
+    "choice": "level 1"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    81,
+    85
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        83,
+        83
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Data/Nat/Init.lean",
+    "lines": [
+      81,
+      83
+    ]
+  }
+}

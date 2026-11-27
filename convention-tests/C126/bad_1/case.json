@@ -1,0 +1,33 @@
+{
+  "convention": "C126",
+  "checking_for": "Rewrite hypotheses and goals precisely",
+  "case": "bad_1",
+  "level": 1,
+  "label": "bad",
+  "key_line": 4,
+  "changed": true,
+  "edit": {
+    "test_line": 4,
+    "mathlib_line": 388,
+    "what": "'at h ⊢' -> 'at *'",
+    "from": "at h ⊢",
+    "to": "at *"
+  },
+  "edit_compiles": true,
+  "expected_flags": [
+    {
+      "lines": [
+        4,
+        4
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/SupIndep.lean",
+    "lines": [
+      385,
+      389
+    ]
+  }
+}

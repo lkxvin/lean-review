@@ -1,0 +1,33 @@
+{
+  "convention": "C177",
+  "checking_for": "Combine consecutive rewrites",
+  "case": "bad_2",
+  "level": 2,
+  "label": "bad",
+  "key_line": 10,
+  "changed": true,
+  "edit": {
+    "test_line": 10,
+    "mathlib_line": 1018,
+    "what": "'rw [← one_mul (f a c), ← hf_swap pab, mul_assoc]' -> 'rw [← one_mul (f a c)]\\n    -- then cancel with the swap identity\\n    rw [← hf_swap pab, mul_assoc]'",
+    "from": "rw [← one_mul (f a c), ← hf_swap pab, mul_assoc]",
+    "to": "rw [← one_mul (f a c)]\n    -- then cancel with the swap identity\n    rw [← hf_swap pab, mul_assoc]"
+  },
+  "edit_compiles": true,
+  "expected_flags": [
+    {
+      "lines": [
+        10,
+        12
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Algebra/Group/Basic.lean",
+    "lines": [
+      1009,
+      1024
+    ]
+  }
+}

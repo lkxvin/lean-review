@@ -1,0 +1,23 @@
+{
+  "convention": "C299",
+  "checking_for": "Give top-level `def`s explicit return types",
+  "case": "good_1",
+  "level": 1,
+  "label": "good",
+  "key_line": 581,
+  "changed": false,
+  "edit": null,
+  "graded_lines": [
+    579,
+    582
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/Basic.lean",
+    "lines": [
+      579,
+      582
+    ]
+  }
+}

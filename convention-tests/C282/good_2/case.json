@@ -1,0 +1,28 @@
+{
+  "convention": "C282",
+  "checking_for": "Keep definitions computable when possible",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 42,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 42,
+    "mathlib_line": 42,
+    "what": "`noncomputable def subsetSupSet` really needs it: its `if ht : t.Nonempty ∧ ...` decides a proposition with classical logic (`open scoped Classical in`)"
+  },
+  "graded_lines": [
+    37,
+    46
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/CompleteLatticeIntervals.lean",
+    "lines": [
+      37,
+      46
+    ]
+  }
+}

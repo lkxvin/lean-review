@@ -1,0 +1,33 @@
+{
+  "convention": "C68",
+  "checking_for": "Avoid blank lines inside proofs",
+  "case": "bad_2",
+  "level": 2,
+  "label": "bad",
+  "key_line": 7,
+  "changed": true,
+  "edit": {
+    "test_line": 7,
+    "mathlib_line": 261,
+    "what": "inserted '  \\n' before this line",
+    "from": "",
+    "to": "  \n"
+  },
+  "edit_compiles": true,
+  "expected_flags": [
+    {
+      "lines": [
+        7,
+        7
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/WellFounded.lean",
+    "lines": [
+      255,
+      262
+    ]
+  }
+}

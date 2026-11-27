@@ -1,0 +1,40 @@
+{
+  "convention": "C465",
+  "checking_for": "Use `public section` and `@[expose]` only when genuinely needed",
+  "case": "bad_2",
+  "level": 2,
+  "label": "bad",
+  "key_line": 43,
+  "changed": true,
+  "edit": {
+    "test_line": 43,
+    "mathlib_line": 43,
+    "what": "inserted 'public noncomputable section\\n\\n' before this line",
+    "from": "",
+    "to": "public noncomputable section\n\n"
+  },
+  "excerpt": {
+    "choice": "level 1"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    43,
+    48
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        43,
+        43
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/Preorder/Finsupp.lean",
+    "lines": [
+      43,
+      46
+    ]
+  }
+}

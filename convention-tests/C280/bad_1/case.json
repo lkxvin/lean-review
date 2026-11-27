@@ -1,0 +1,37 @@
+{
+  "convention": "C280",
+  "checking_for": "Use `alias` for pure renamings and standard deprecation attributes",
+  "case": "bad_1",
+  "level": 1,
+  "label": "bad",
+  "key_line": 298,
+  "changed": true,
+  "edit": {
+    "test_line": 298,
+    "mathlib_line": 298,
+    "what": "'(since := \"2026-04-27\")' -> 'Xor'",
+    "from": "(since := \"2026-04-27\")",
+    "to": "Xor"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    298,
+    298
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        298,
+        298
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Logic/Basic.lean",
+    "lines": [
+      298,
+      298
+    ]
+  }
+}

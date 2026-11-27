@@ -1,0 +1,23 @@
+{
+  "convention": "C325",
+  "checking_for": "Distinguish variants with descriptive suffixes, not primes",
+  "case": "good_1",
+  "level": 1,
+  "label": "good",
+  "key_line": 57,
+  "changed": false,
+  "edit": null,
+  "graded_lines": [
+    57,
+    57
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Data/Nat/Bits.lean",
+    "lines": [
+      57,
+      57
+    ]
+  }
+}

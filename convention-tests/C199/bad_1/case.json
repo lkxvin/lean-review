@@ -1,0 +1,33 @@
+{
+  "convention": "C199",
+  "checking_for": "Replace search tactics with explicit final code",
+  "case": "bad_1",
+  "level": 1,
+  "label": "bad",
+  "key_line": 2,
+  "changed": true,
+  "edit": {
+    "test_line": 2,
+    "mathlib_line": 68,
+    "what": "'simp [' -> 'simp? ['",
+    "from": "simp [",
+    "to": "simp? ["
+  },
+  "edit_compiles": true,
+  "expected_flags": [
+    {
+      "lines": [
+        2,
+        2
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Data/Nat/Basic.lean",
+    "lines": [
+      67,
+      68
+    ]
+  }
+}

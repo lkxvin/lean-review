@@ -1,0 +1,28 @@
+{
+  "convention": "C9",
+  "checking_for": "Prefer rewriting lemmas over `unfold`",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 32,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 32,
+    "mathlib_line": 32,
+    "what": "`attribute [aesop norm unfold] IsUpperSet IsLowerSet` tells Aesop to unfold these definitions; it is a rule setting, not the `unfold` tactic in a proof."
+  },
+  "graded_lines": [
+    32,
+    32
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/UpperLower/Basic.lean",
+    "lines": [
+      32,
+      32
+    ]
+  }
+}

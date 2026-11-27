@@ -1,0 +1,37 @@
+{
+  "convention": "C472",
+  "checking_for": "Avoid unnecessary or fragmented sections",
+  "case": "bad_1",
+  "level": 1,
+  "label": "bad",
+  "key_line": 19,
+  "changed": true,
+  "edit": {
+    "test_line": 19,
+    "mathlib_line": 19,
+    "what": "'instance : IsStrictOrderedRing ℚ≥0 := Nonneg.isStrictOrderedRing' -> 'section StrictOrderedRing\\n\\ninstance : IsStrictOrderedRing ℚ≥0 := Nonneg.isStrictOrderedRing\\n\\nend StrictOrderedRing'",
+    "from": "instance : IsStrictOrderedRing ℚ≥0 := Nonneg.isStrictOrderedRing",
+    "to": "section StrictOrderedRing\n\ninstance : IsStrictOrderedRing ℚ≥0 := Nonneg.isStrictOrderedRing\n\nend StrictOrderedRing"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    19,
+    27
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        19,
+        23
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Data/NNRat/Order.lean",
+    "lines": [
+      19,
+      23
+    ]
+  }
+}

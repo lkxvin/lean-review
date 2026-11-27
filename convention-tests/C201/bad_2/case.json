@@ -1,0 +1,40 @@
+{
+  "convention": "C201",
+  "checking_for": "Use `lia` for linear arithmetic over `Nat` and `Int`",
+  "case": "bad_2",
+  "level": 2,
+  "label": "bad",
+  "key_line": 208,
+  "changed": true,
+  "edit": {
+    "test_line": 208,
+    "mathlib_line": 208,
+    "what": "'<;> lia' -> '<;> exact Nat.pos_iff_ne_zero.mp (by omega)'",
+    "from": "<;> lia",
+    "to": "<;> exact Nat.pos_iff_ne_zero.mp (by omega)"
+  },
+  "excerpt": {
+    "choice": "level 1"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    207,
+    208
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        208,
+        208
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Data/Nat/Bits.lean",
+    "lines": [
+      207,
+      208
+    ]
+  }
+}

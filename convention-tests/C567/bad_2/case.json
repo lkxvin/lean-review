@@ -1,0 +1,40 @@
+{
+  "convention": "C567",
+  "checking_for": "Avoid duplicate, overlapping, or looping instances",
+  "case": "bad_2",
+  "level": 2,
+  "label": "bad",
+  "key_line": 50,
+  "changed": true,
+  "edit": {
+    "test_line": 50,
+    "mathlib_line": 50,
+    "what": "'⟩⟩' -> '⟩⟩\\ninstance (priority := 100) : Nonempty ℕ := ⟨0⟩'",
+    "from": "⟩⟩",
+    "to": "⟩⟩\ninstance (priority := 100) : Nonempty ℕ := ⟨0⟩"
+  },
+  "excerpt": {
+    "choice": "level 1"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    50,
+    51
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        51,
+        51
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Data/Nat/Basic.lean",
+    "lines": [
+      50,
+      50
+    ]
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "convention": "C78",
+  "checking_for": "Prefer separate assumptions over conjunction-packed hypotheses",
+  "case": "bad_1",
+  "level": 1,
+  "label": "bad",
+  "key_line": 141,
+  "changed": true,
+  "edit": {
+    "test_line": 141,
+    "mathlib_line": 141,
+    "what": "'(hx : x ∈ F) (hy : y ∈ F) : x ⊓ y ∈ F :=' -> '(h : x ∈ F ∧ y ∈ F) : x ⊓ y ∈ F :=\\n  have hx := h.1\\n  have hy := h.2'",
+    "from": "(hx : x ∈ F) (hy : y ∈ F) : x ⊓ y ∈ F :=",
+    "to": "(h : x ∈ F ∧ y ∈ F) : x ⊓ y ∈ F :=\n  have hx := h.1\n  have hy := h.2"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    140,
+    144
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        140,
+        144
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/PFilter.lean",
+    "lines": [
+      140,
+      142
+    ]
+  }
+}

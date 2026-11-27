@@ -1,0 +1,28 @@
+{
+  "convention": "C368",
+  "checking_for": "Use `congr` only for congruence lemmas",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 211,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 211,
+    "mathlib_line": 211,
+    "what": "`image_congr` is a real congruence lemma (functions equal on `s` give equal images), tagged `@[congr]`."
+  },
+  "graded_lines": [
+    210,
+    212
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Data/Set/Image.lean",
+    "lines": [
+      210,
+      212
+    ]
+  }
+}

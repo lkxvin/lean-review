@@ -1,0 +1,37 @@
+{
+  "convention": "C265",
+  "checking_for": "Scope `noncomputable` and classical reasoning locally",
+  "case": "bad_1",
+  "level": 1,
+  "label": "bad",
+  "key_line": 37,
+  "changed": true,
+  "edit": {
+    "test_line": 37,
+    "mathlib_line": 37,
+    "what": "'open scoped Classical in' -> 'open Classical'",
+    "from": "open scoped Classical in",
+    "to": "open Classical"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    37,
+    46
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        37,
+        37
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/CompleteLatticeIntervals.lean",
+    "lines": [
+      37,
+      46
+    ]
+  }
+}

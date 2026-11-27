@@ -1,0 +1,37 @@
+{
+  "convention": "C47",
+  "checking_for": "Introduce local instances explicitly with `letI`/`haveI`",
+  "case": "bad_1",
+  "level": 1,
+  "label": "bad",
+  "key_line": 53,
+  "changed": true,
+  "edit": {
+    "test_line": 53,
+    "mathlib_line": 53,
+    "what": "'haveI :' -> 'have :'",
+    "from": "haveI :",
+    "to": "have :"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    51,
+    55
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        53,
+        53
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Logic/Equiv/Finset.lean",
+    "lines": [
+      51,
+      55
+    ]
+  }
+}

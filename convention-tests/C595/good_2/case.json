@@ -1,0 +1,28 @@
+{
+  "convention": "C595",
+  "checking_for": "Avoid overlapping coercions to functions",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 83,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 83,
+    "mathlib_line": 83,
+    "what": "`instance coeEmbedding : Coe (α ≃ β) (α ↪ β)` is a second coercion from a structure, but to another structure (embeddings), not to a function type"
+  },
+  "graded_lines": [
+    83,
+    84
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Logic/Embedding/Basic.lean",
+    "lines": [
+      83,
+      84
+    ]
+  }
+}

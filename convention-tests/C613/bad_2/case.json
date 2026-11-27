@@ -1,0 +1,40 @@
+{
+  "convention": "C613",
+  "checking_for": "Prefer `AEMeasurable` when full measurability is unnecessary",
+  "case": "bad_2",
+  "level": 2,
+  "label": "bad",
+  "key_line": 74,
+  "changed": true,
+  "edit": {
+    "test_line": 74,
+    "mathlib_line": 74,
+    "what": "'(hX : AEMeasurable X μ) (h : ¬ Integrable (fun ω ↦ rexp (z.re * X ω)) μ) :' -> '(h : ¬ Integrable (fun ω ↦ rexp (z.re * X ω)) μ)\\n    (hX : Measurable X) :'",
+    "from": "(hX : AEMeasurable X μ) (h : ¬ Integrable (fun ω ↦ rexp (z.re * X ω)) μ) :",
+    "to": "(h : ¬ Integrable (fun ω ↦ rexp (z.re * X ω)) μ)\n    (hX : Measurable X) :"
+  },
+  "excerpt": {
+    "choice": "level 1"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    74,
+    79
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        74,
+        79
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Probability/Moments/ComplexMGF.lean",
+    "lines": [
+      74,
+      78
+    ]
+  }
+}

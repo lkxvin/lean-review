@@ -1,0 +1,41 @@
+{
+  "convention": "C526",
+  "checking_for": "Split conjunctions and independent conclusions into separate lemmas",
+  "case": "bad_2",
+  "level": 2,
+  "label": "bad",
+  "key_line": 215,
+  "changed": true,
+  "edit": {
+    "test_line": 215,
+    "mathlib_line": 215,
+    "what": "'∃! y ∈ Q, x ≤ y' -> '∃ y, (y ∈ Q ∧ x ≤ y) ∧ ∀ z, z ∈ Q ∧ x ≤ z → z = y'",
+    "from": "∃! y ∈ Q, x ≤ y",
+    "to": "∃ y, (y ∈ Q ∧ x ≤ y) ∧ ∀ z, z ∈ Q ∧ x ≤ z → z = y"
+  },
+  "excerpt": {
+    "choice": "other file",
+    "why": "This form is a unique-existence statement; the level 1 file (Order/Defs/PartialOrder.lean) has no existence lemma to state it in."
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    215,
+    220
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        215,
+        220
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/Partition/Basic.lean",
+    "lines": [
+      215,
+      220
+    ]
+  }
+}

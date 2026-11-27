@@ -1,0 +1,37 @@
+{
+  "convention": "C173",
+  "checking_for": "Close solved goals with `exact`",
+  "case": "bad_2",
+  "level": 2,
+  "label": "bad",
+  "key_line": 449,
+  "changed": true,
+  "edit": {
+    "test_line": 449,
+    "mathlib_line": 449,
+    "what": "'exact h_mon h₂' -> 'refine h_mon h₂'",
+    "from": "exact h_mon h₂",
+    "to": "refine h_mon h₂"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    445,
+    450
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        449,
+        449
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/Monotone/Basic.lean",
+    "lines": [
+      445,
+      450
+    ]
+  }
+}

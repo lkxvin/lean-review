@@ -1,0 +1,28 @@
+{
+  "convention": "C567",
+  "checking_for": "Avoid duplicate, overlapping, or looping instances",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 32,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 32,
+    "mathlib_line": 32,
+    "what": "an instance `Nontrivial ℤ` that looks like it should already exist, but nothing else provides it"
+  },
+  "graded_lines": [
+    32,
+    32
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Data/Int/Basic.lean",
+    "lines": [
+      32,
+      32
+    ]
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "convention": "C231",
+  "checking_for": "Prefer `choose` for uniform existential witnesses",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 296,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 296,
+    "mathlib_line": 296,
+    "what": "`h.choose` and `h.choose_spec` take the witness of `h : ∃ t, ...`, a single existential with no `∀` in front, so there is no uniform family of witnesses for `choose` to build"
+  },
+  "graded_lines": [
+    292,
+    301
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/Preorder/Chain.lean",
+    "lines": [
+      292,
+      301
+    ]
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "convention": "C681",
+  "checking_for": "Reuse existing typeclass instances via inference",
+  "case": "bad_2",
+  "level": 2,
+  "label": "bad",
+  "key_line": 34,
+  "changed": true,
+  "edit": {
+    "test_line": 34,
+    "mathlib_line": 34,
+    "what": "'toDecidableEq := inferInstance' -> 'toDecidableEq := fun a b =>\\n    instDecidableEqChar a b'",
+    "from": "toDecidableEq := inferInstance",
+    "to": "toDecidableEq := fun a b =>\n    instDecidableEqChar a b"
+  },
+  "excerpt": {
+    "choice": "level 1"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    21,
+    36
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        34,
+        35
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Data/Char.lean",
+    "lines": [
+      21,
+      35
+    ]
+  }
+}

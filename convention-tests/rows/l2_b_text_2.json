@@ -1,0 +1,663 @@
+[
+ {
+  "conv": "C362",
+  "level": 2,
+  "file": "Mathlib/Tactic/ByCases.lean",
+  "lines": [
+   23,
+   31
+  ],
+  "lean": true,
+  "line": 31,
+  "frm": "(name := byCases!) \"by_cases! \"",
+  "to": "(priority := high)\n    \"by_cases! \"",
+  "expected": [
+   [
+    31,
+    32
+   ]
+  ],
+  "excerpt": "level 1",
+  "good": {
+   "file": "Mathlib/Tactic/Rename.lean",
+   "lines": [
+    23,
+    25
+   ],
+   "near_miss_line": 25,
+   "near_miss": "`syntax renameArg := ...` is a syntax abbreviation: the identifier before `:=` is its name, so it needs no `(name := ...)`."
+  },
+  "note": "bad_2: the syntax keeps an options block `(priority := high)` but no `(name := ...)`, and its pattern moves to the next line."
+ },
+ {
+  "conv": "C385",
+  "level": 2,
+  "file": "Mathlib/Topology/Spectral/Basic.lean",
+  "lines": [
+   1,
+   39
+  ],
+  "lean": true,
+  "line": 12,
+  "frm": "# Spectral spaces",
+  "to": "This file is about spectral spaces.\n\n# Spectral spaces",
+  "expected": [
+   [
+    1,
+    14
+   ]
+  ],
+  "excerpt": "level 1",
+  "good": {
+   "file": "Mathlib/Data/Bool/Basic.lean",
+   "lines": [
+    1,
+    33
+   ],
+   "near_miss_line": 28,
+   "near_miss": "a later `/-!` comment (line 28) with no `#` heading is a section note, not the module docstring; the module docstring (line 11) begins with `# Booleans`."
+  },
+  "note": "bad_2: the `#` title is still there but comes after a lead sentence, so the module docstring does not begin with it. The B program flags at line 1 (its regex is anchored at the file start)."
+ },
+ {
+  "conv": "C387",
+  "level": 2,
+  "file": "Mathlib/Data/Fin/Pigeonhole.lean",
+  "lines": [
+   46,
+   51
+  ],
+  "lean": true,
+  "line": 47,
+  "frm": "If we have",
+  "to": "\n  if we have",
+  "expected": [
+   [
+    46,
+    48
+   ]
+  ],
+  "excerpt": "level 1",
+  "good": {
+   "file": "Mathlib/Logic/Function/FiberPartition.lean",
+   "lines": [
+    46,
+    47
+   ],
+   "near_miss_line": 46,
+   "near_miss": "the docstring begins with the code span `y : Y`; the lowercase `y` is a Lean variable in backticks, which cannot be capitalized."
+  },
+  "note": "bad_2: lowercase first word after a blank line and indentation inside the docstring."
+ },
+ {
+  "conv": "C394",
+  "level": 2,
+  "file": "Mathlib/Data/Fin/Pigeonhole.lean",
+  "lines": [
+   37,
+   44
+  ],
+  "lean": true,
+  "line": 39,
+  "frm": "then `m < n`.",
+  "to": "then $m < n.",
+  "expected": [
+   [
+    37,
+    41
+   ]
+  ],
+  "excerpt": "level 1",
+  "good": {
+   "file": "Mathlib/Data/Erased.lean",
+   "lines": [
+    106,
+    112
+   ],
+   "near_miss_line": 106,
+   "near_miss": "the docstring has one `$`, but it is inside the code span `(<$>)` (the functor-map operator), not a math delimiter; it renders correctly."
+  },
+  "note": "bad_2: an unclosed `$` math delimiter instead of a missing backtick."
+ },
+ {
+  "conv": "C401",
+  "level": 2,
+  "file": "Mathlib/Tactic/Substs.lean",
+  "lines": [
+   21,
+   22
+  ],
+  "lean": true,
+  "line": 21,
+  "frm": "/-- Deprecated:",
+  "to": "/- Deprecated:",
+  "expected": [
+   [
+    21,
+    22
+   ]
+  ],
+  "excerpt": "level 1",
+  "good": {
+   "file": "Mathlib/Tactic/ByCases.lean",
+   "lines": [
+    33,
+    35
+   ],
+   "near_miss_line": 33,
+   "near_miss": "`local elab \"try_push_neg_at\"` has no docstring, but it is a `local` helper used only by the `by_cases!` macro in this file, not a user-facing tactic."
+  },
+  "note": "bad_2: the doc text is still above the syntax but written as a plain comment `/- ... -/`, which is not a docstring (not shown on hover or in the docs)."
+ },
+ {
+  "conv": "C402",
+  "level": 2,
+  "file": "Mathlib/Order/Bounds/Lattice.lean",
+  "lines": [
+   45,
+   49
+  ],
+  "lean": true,
+  "line": 45,
+  "frm": "isGLB_iUnion_iff_of_isGLB (since",
+  "to": "\n    (since",
+  "expected": [
+   [
+    45,
+    46
+   ]
+  ],
+  "excerpt": "level 1",
+  "good": {
+   "file": "Mathlib/Order/Antichain.lean",
+   "lines": [
+    110,
+    111
+   ],
+   "near_miss_line": 110,
+   "near_miss": "`@[deprecated (since := ...)]` names no replacement, but it is on a deprecated `alias` (next line) whose target is the replacement: Mathlib's standard form."
+  },
+  "note": "bad_2: the attribute is split over two lines, `@[deprecated` then `(since := ...)]`, as Mathlib itself writes long deprecated attributes (e.g. Topology/MetricSpace/Closeds.lean:273)."
+ },
+ {
+  "conv": "C404",
+  "level": 2,
+  "file": "Mathlib/Data/NNRat/Order.lean",
+  "lines": [
+   21,
+   22
+  ],
+  "lean": true,
+  "line": 21,
+  "frm": "-- TODO: `deriving instance OrderedSub for NNRat` doesn't work yet, so we add the instance manually",
+  "to": "/-\nTODO:\n-/",
+  "expected": [
+   [
+    21,
+    23
+   ]
+  ],
+  "excerpt": "level 1",
+  "good": {
+   "file": "Mathlib/Topology/ContinuousMap/Polynomial.lean",
+   "lines": [
+    153,
+    163
+   ],
+   "near_miss_line": 154,
+   "near_miss": "`-- TODO:` alone on its line, but its text follows on the next three comment lines."
+  },
+  "note": "bad_2: an empty TODO in a block comment spread over three lines."
+ },
+ {
+  "conv": "C406",
+  "level": 2,
+  "file": "Mathlib/LinearAlgebra/Matrix/ProjectiveSpecialLinearGroup.lean",
+  "lines": [
+   36,
+   37
+  ],
+  "lean": true,
+  "line": 36,
+  "frm": "/-- `PSL(n, R)` is the projective special linear group `SL(n, R)/Z(SL(n, R))`. -/",
+  "to": "/-- `PSL(n, R)` is the projective special linear group\n`SL(n, R)/Z(SL(n, R))`. -/",
+  "expected": [
+   [
+    36,
+    37
+   ]
+  ],
+  "excerpt": "level 1",
+  "good": {
+   "file": "Mathlib/Algebra/Group/WithOne/Basic.lean",
+   "lines": [
+    53,
+    61
+   ],
+   "near_miss_line": 54,
+   "near_miss": "the `to_additive` docstring `/--` + newline + one text line + `-/` looks like a one-liner split up, but on one line at its column (14) it would be 107 characters, over the 100-character limit."
+  },
+  "note": "bad_2: the docstring that fits on one line (Mathlib has it on one line) is split over two text lines."
+ },
+ {
+  "conv": "C409",
+  "level": 2,
+  "file": "Mathlib/Tactic/Says.lean",
+  "lines": [
+   77,
+   88
+  ],
+  "lean": true,
+  "line": 83,
+  "frm": ": for example, `simp? [X] says simp only [X, Y, Z]`.",
+  "to": ", for example when `tac₁` searches a large set of lemmas.",
+  "expected": [
+   [
+    77,
+    88
+   ]
+  ],
+  "excerpt": "level 1",
+  "good": {
+   "file": "Mathlib/Tactic/Rename.lean",
+   "lines": [
+    27,
+    30
+   ],
+   "near_miss_line": 27,
+   "near_miss": "the `rename'` docstring has no ``` block and no word 'example', but gives concrete usage inline: `rename' h => hnew` and `rename' a => b, b => a`."
+  },
+  "note": "bad_2: the docstring says 'for example' in prose but gives no code example (the schematic `tac₁ says tac₂` stays, read as not concrete, as at level 1). Label doubt on good_2: inline usage is counted as a concrete example (a judgement call)."
+ },
+ {
+  "conv": "C410",
+  "level": 2,
+  "file": "Mathlib/Order/Heyting/Boundary.lean",
+  "lines": [
+   1,
+   43
+  ],
+  "lean": true,
+  "line": 22,
+  "frm": "## Notation\n",
+  "to": "",
+  "expected": [
+   [
+    0,
+    0
+   ]
+  ],
+  "excerpt": "other file",
+  "excerpt_why": "the level 1 file (39 lines) declares its notation with `notation` and one edit there cannot both remove the Notation heading and change the declaration; this form needs a file whose scoped notation is a `prefix`.",
+  "good": {
+   "file": "Mathlib/Data/Set/Notation.lean",
+   "lines": [
+    1,
+    38
+   ],
+   "near_miss_line": 13,
+   "near_miss": "the module docstring has no `## Notation` heading, but the whole file and its title `# Set Notation` are about the two scoped notations, which the docstring describes."
+  },
+  "note": "bad_2: scoped `prefix` (not `notation`); after the heading is removed the sentence about `∂ a` stays in the docstring under 'Main declarations', so the notation is mentioned but there is no Notation section."
+ },
+ {
+  "conv": "C416",
+  "level": 2,
+  "file": "Mathlib/Data/Fintype/CardEmbedding.lean",
+  "lines": [
+   36,
+   53
+  ],
+  "lean": true,
+  "line": 37,
+  "frm": "-- Porting note:",
+  "to": "-- Porting Note (Lean 4):",
+  "expected": [
+   [
+    37,
+    37
+   ]
+  ],
+  "excerpt": "level 1",
+  "good": {
+   "file": "Mathlib/Tactic/NormNum/BigOperators.lean",
+   "lines": [
+    11,
+    56
+   ],
+   "near_miss_line": 25,
+   "near_miss": "`## Porting notes` is a heading in the module docstring that documents the port as a whole, not a porting-note comment next to a divergence."
+  },
+  "note": "bad_2: capital N and a parenthetical before the colon."
+ },
+ {
+  "conv": "C419",
+  "level": 2,
+  "file": "Mathlib/Algebra/Star/RingQuot.lean",
+  "lines": [
+   27,
+   37
+  ],
+  "lean": true,
+  "line": 27,
+  "frm": "set_option linter.style.whitespace false in -- manual alignment is not recognised",
+  "to": "set_option linter.style.whitespace false\n",
+  "expected": [
+   [
+    27,
+    27
+   ]
+  ],
+  "excerpt": "level 1",
+  "good": {
+   "file": "Mathlib/Order/LiminfLimsup.lean",
+   "lines": [
+    963,
+    968
+   ],
+   "near_miss_line": 964,
+   "near_miss": "`set_option linter.unusedVariables false in` with the reason in the comment on the line above."
+  },
+  "note": "bad_2: the suppression without `in`, so it holds until `end StarRing`, with no comment."
+ },
+ {
+  "conv": "C424",
+  "level": 2,
+  "file": "Mathlib/Tactic/GuardGoalNums.lean",
+  "lines": [
+   21,
+   25
+  ],
+  "lean": true,
+  "line": 25,
+  "frm": "throwError \"expected {n.getNat} goals but found {numGoals}\"",
+  "to": "throwErrorAt n \"failed\"",
+  "expected": [
+   [
+    25,
+    25
+   ]
+  ],
+  "excerpt": "level 1",
+  "good": {
+   "file": "Mathlib/Tactic/CancelDenoms/Core.lean",
+   "lines": [
+    339,
+    341
+   ],
+   "near_miss_line": 341,
+   "near_miss": "`throwError \"Failed to cancel any denominators\"` starts with 'Failed' but says what failed."
+  },
+  "note": "bad_2: `throwErrorAt` (error at a syntax position) instead of `throwError`."
+ },
+ {
+  "conv": "C426",
+  "level": 2,
+  "file": "Mathlib/Topology/Spectral/Basic.lean",
+  "lines": [
+   33,
+   39
+  ],
+  "lean": true,
+  "line": 37,
+  "frm": "08YG",
+  "to": "O8YG",
+  "expected": [
+   [
+    37,
+    37
+   ]
+  ],
+  "excerpt": "level 1",
+  "good": {
+   "file": "Mathlib/Topology/Sober.lean",
+   "lines": [
+    37,
+    40
+   ],
+   "near_miss_line": 38,
+   "near_miss": "`@[stacks 004X \"(1)\"]` has a quoted string after the tag; it is the attribute's optional comment, not the tag."
+  },
+  "note": "bad_2: letter O in place of zero. Stacks Project tags page (stacks.math.columbia.edu/tags, read 2026-11-26): the letter O stopped being used after tag 04DO, so O8YG is not a valid tag; Mathlib's parser accepts it (4 characters, digits and capitals)."
+ },
+ {
+  "conv": "C427",
+  "level": 2,
+  "file": "Mathlib/Topology/Spectral/Basic.lean",
+  "lines": [
+   1,
+   39
+  ],
+  "lean": true,
+  "line": 4,
+  "frm": "Fangming Li, Panagiotis",
+  "to": "Fangming Li and Panagiotis",
+  "expected": [
+   [
+    1,
+    5
+   ]
+  ],
+  "excerpt": "level 1",
+  "good": {
+   "file": "Mathlib/Algebra/Group/Hom/End.lean",
+   "lines": [
+    1,
+    34
+   ],
+   "near_miss_line": 5,
+   "near_miss": "the authors list continues on a second, indented line; the standard header allows a wrapped authors line."
+  },
+  "note": "bad_2: authors joined by ' and '; Mathlib's header linter rejects it (Mathlib/Tactic/Linter/Header.lean:154, \"Please, do not use 'and'; use ',' instead.\")."
+ },
+ {
+  "conv": "C448",
+  "level": 2,
+  "file": "Mathlib/LinearAlgebra/Matrix/ProjectiveSpecialLinearGroup.lean",
+  "lines": [
+   22,
+   39
+  ],
+  "lean": true,
+  "line": 39,
+  "frm": "end Matrix",
+  "to": "-- end Matrix",
+  "expected": [
+   [
+    22,
+    22
+   ]
+  ],
+  "excerpt": "level 1",
+  "good": {
+   "file": "Mathlib/Tactic/Substs.lean",
+   "lines": [
+    1,
+    35
+   ],
+   "near_miss_line": 33,
+   "near_miss": "`namespace Mathlib.Tactic.Substs` is closed in two steps, `end Substs` then `end Mathlib.Tactic`; both match."
+  },
+  "note": "bad_2: the `end` is there but commented out."
+ },
+ {
+  "conv": "C472",
+  "level": 2,
+  "file": "Mathlib/Data/NNRat/Order.lean",
+  "lines": [
+   19,
+   23
+  ],
+  "lean": true,
+  "line": 22,
+  "frm": "instance NNRat.instOrderedSub : OrderedSub ℚ≥0 := Nonneg.orderedSub",
+  "to": "section OrderedSub\n\nnamespace NNRat\n\ninstance instOrderedSub : OrderedSub ℚ≥0 := Nonneg.orderedSub\n\nend NNRat\n\nend OrderedSub",
+  "expected": [
+   [
+    22,
+    30
+   ]
+  ],
+  "excerpt": "level 1",
+  "good": {
+   "file": "Mathlib/Tactic/Push.lean",
+   "lines": [
+    387,
+    414
+   ],
+   "near_miss_line": 387,
+   "near_miss": "`section DiscrTree` holds two declarations: a `syntax` command and the `def` that elaborates it."
+  },
+  "note": "bad_2: the one-declaration section also holds a `namespace` around the declaration (same name NNRat.instOrderedSub)."
+ },
+ {
+  "conv": "C479",
+  "level": 2,
+  "file": "Mathlib/Algebra/Star/RingQuot.lean",
+  "lines": [
+   23,
+   37
+  ],
+  "lean": true,
+  "line": 23,
+  "frm": "section StarRing",
+  "to": "section -- StarRing",
+  "expected": [
+   [
+    23,
+    23
+   ]
+  ],
+  "excerpt": "level 1",
+  "good": {
+   "file": "Mathlib/Data/NNRat/Order.lean",
+   "lines": [
+    17,
+    19
+   ],
+   "near_miss_line": 17,
+   "near_miss": "unnamed `public section` at the top of the file, left open: the module system's file-wide idiom, not a section that introduces assumptions."
+  },
+  "note": "bad_2: the name is only in a comment after `section`."
+ },
+ {
+  "conv": "C681",
+  "level": 2,
+  "file": "Mathlib/Data/Char.lean",
+  "lines": [
+   21,
+   35
+  ],
+  "lean": true,
+  "line": 34,
+  "frm": "toDecidableEq := inferInstance",
+  "to": "toDecidableEq := fun a b =>\n    instDecidableEqChar a b",
+  "expected": [
+   [
+    34,
+    35
+   ]
+  ],
+  "excerpt": "level 1",
+  "good": {
+   "file": "Mathlib/Order/Sublocale.lean",
+   "lines": [
+    87,
+    105
+   ],
+   "near_miss_line": 103,
+   "near_miss": "`__ := instSemilatticeInf` refers to `carrier.instSemilatticeInf`, an instance named by hand at line 87, not an autogenerated name."
+  },
+  "note": "bad_2: the autogenerated name inside a lambda, on the next line. Label doubt on good_2: whether a hand-chosen `inst...` name counts is a judgement call on 'autogenerated'."
+ },
+ {
+  "conv": "C704",
+  "level": 2,
+  "file": "Mathlib/Data/Fin/Pigeonhole.lean",
+  "lines": [
+   46,
+   51
+  ],
+  "lean": true,
+  "line": 50,
+  "frm": "Function.Surjective f",
+  "to": "∀ y : Fin n,\n    ∃ x : Fin m, f x = y",
+  "expected": [
+   [
+    50,
+    51
+   ]
+  ],
+  "excerpt": "level 1",
+  "good": {
+   "file": "Mathlib/Logic/Denumerable.lean",
+   "lines": [
+    32,
+    35
+   ],
+   "near_miss_line": 35,
+   "near_miss": "the field `decode_inv : ∀ n, ∃ a ∈ decode n, encode a = n` has the shape `∀ y, ∃ x, f x = y`, but `a ∈ decode n` makes it stronger than surjectivity of `encode`."
+  },
+  "note": "bad_2: with type ascriptions and a line break."
+ },
+ {
+  "conv": "C760",
+  "level": 2,
+  "file": "Mathlib/Algebra/Star/RingQuot.lean",
+  "lines": [
+   39,
+   43
+  ],
+  "lean": true,
+  "line": 41,
+  "frm": "\n",
+  "to": "/-- The quotient map commutes with `star'`. -/\n",
+  "expected": [
+   [
+    40,
+    42
+   ]
+  ],
+  "excerpt": "level 1",
+  "good": {
+   "file": "Mathlib/Order/BooleanAlgebra/Defs.lean",
+   "lines": [
+    158,
+    170
+   ],
+   "near_miss_line": 165,
+   "near_miss": "`noncomputable` alone on line 165 and `def` on line 166 are one declaration with its modifier on its own line, not two adjacent declarations."
+  },
+  "note": "bad_2: the second declaration starts with a docstring right after the first one's last line."
+ },
+ {
+  "conv": "C238",
+  "level": 2,
+  "file": "Mathlib/Order/CompletePartialOrder.lean",
+  "lines": [
+   83,
+   89
+  ],
+  "lean": true,
+  "line": 89,
+  "frm": "exact h hne hd",
+  "to": "specialize h hne hd\n  assumption",
+  "expected": [
+   [
+    89,
+    90
+   ]
+  ],
+  "excerpt": "level 1",
+  "good": {
+   "file": "Mathlib/Order/FixedPoints.lean",
+   "lines": [
+    89,
+    97
+   ],
+   "near_miss_line": 92,
+   "near_miss": "`specialize hSup s ...` whose result is used twice (lines 93 and 95), so the specialize saves repeating the arguments."
+  },
+  "note": "bad_2: the specialised hypothesis is used once, by `assumption`, not by name."
+ }
+]

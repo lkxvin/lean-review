@@ -1,0 +1,470 @@
+[
+ {
+  "conv": "C230",
+  "file": "Mathlib/Data/Fin/SuccPredOrder.lean",
+  "lines": [
+   24,
+   34
+  ],
+  "lean": true,
+  "line": 33,
+  "frm": "obtain rfl : i = Fin.last n := by simpa using! hi",
+  "to": "have h : i = Fin.last n := by simpa using! hi\n        rw [h]",
+  "expected": [
+   [
+    33,
+    33
+   ]
+  ]
+ },
+ {
+  "conv": "C232",
+  "file": "Mathlib/Order/Partition/Equipartition.lean",
+  "lines": [
+   101,
+   122
+  ],
+  "lean": true,
+  "line": 122,
+  "frm": "by_cases hc",
+  "to": "wlog hc",
+  "expected": [
+   [
+    122,
+    122
+   ]
+  ]
+ },
+ {
+  "conv": "C241",
+  "file": "Mathlib/Logic/Function/Basic.lean",
+  "lines": [
+   49,
+   51
+  ],
+  "lean": true,
+  "line": 51,
+  "frm": "h ▸ rfl",
+  "to": "congrArg (const α) h",
+  "expected": [
+   [
+    51,
+    51
+   ]
+  ]
+ },
+ {
+  "conv": "C242",
+  "file": "Mathlib/Order/SupClosed.lean",
+  "lines": [
+   188,
+   189
+  ],
+  "lean": true,
+  "line": 189,
+  "frm": "fun h ↦ ⟨h.2, h.1⟩",
+  "to": "fun ⟨h₁, h₂⟩ ↦ ⟨h₂, h₁⟩",
+  "expected": [
+   [
+    189,
+    189
+   ]
+  ]
+ },
+ {
+  "conv": "C258",
+  "file": "Mathlib/Order/PropInstances.lean",
+  "lines": [
+   39,
+   41
+  ],
+  "lean": true,
+  "line": 39,
+  "frm": "",
+  "to": "set_option linter.unusedVariables false -- some binders below are kept for the statement\n",
+  "expected": [
+   [
+    39,
+    39
+   ]
+  ]
+ },
+ {
+  "conv": "C277",
+  "file": "Mathlib/Tactic/PNatToNat.lean",
+  "lines": [
+   49,
+   50
+  ],
+  "lean": true,
+  "line": 50,
+  "frm": ":= by simp",
+  "to": ":= by\n  simp",
+  "expected": [
+   [
+    50,
+    51
+   ]
+  ]
+ },
+ {
+  "conv": "C288",
+  "file": "Mathlib/Logic/Function/Basic.lean",
+  "lines": [
+   39,
+   40
+  ],
+  "lean": true,
+  "line": 39,
+  "frm": "(f : ∀ x, β x)",
+  "to": "(f : (x : α) → β x)",
+  "expected": [
+   [
+    39,
+    39
+   ]
+  ]
+ },
+ {
+  "conv": "C297",
+  "file": "Mathlib/Order/Preorder/Finsupp.lean",
+  "lines": [
+   32,
+   32
+  ],
+  "lean": true,
+  "line": 32,
+  "frm": "f i ≤ g i",
+  "to": "g i ≥ f i",
+  "expected": [
+   [
+    32,
+    32
+   ]
+  ]
+ },
+ {
+  "conv": "C301",
+  "file": "Mathlib/Tactic/PNatToNat.lean",
+  "lines": [
+   49,
+   50
+  ],
+  "lean": true,
+  "line": 50,
+  "frm": ":= by simp",
+  "to": ":= by simp only [PNat.coe_inj]",
+  "expected": [
+   [
+    50,
+    50
+   ]
+  ]
+ },
+ {
+  "conv": "C307",
+  "file": "Mathlib/Logic/Function/Basic.lean",
+  "lines": [
+   75,
+   77
+  ],
+  "lean": true,
+  "line": 76,
+  "frm": "(hinj : f.Injective)",
+  "to": "(hinj : Function.Injective f)",
+  "expected": [
+   [
+    76,
+    76
+   ]
+  ]
+ },
+ {
+  "conv": "C395",
+  "file": "Mathlib/Data/Nat/Dist.lean",
+  "lines": [
+   22,
+   24
+  ],
+  "lean": true,
+  "line": 22,
+  "frm": "between natural numbers. -/",
+  "to": "between natural numbers, symmetric by `dist_comm`. -/",
+  "expected": [
+   [
+    22,
+    22
+   ]
+  ]
+ },
+ {
+  "conv": "C411",
+  "file": "Mathlib/Order/Preorder/Finsupp.lean",
+  "lines": [
+   43,
+   46
+  ],
+  "lean": true,
+  "line": 43,
+  "frm": "/-- `equivFunOnFinite` as an order isomorphism. -/",
+  "to": "@[nolint docBlame]",
+  "expected": [
+   [
+    43,
+    43
+   ]
+  ]
+ },
+ {
+  "conv": "C420",
+  "file": "Mathlib/Order/PropInstances.lean",
+  "lines": [
+   47,
+   48
+  ],
+  "lean": true,
+  "line": 47,
+  "frm": "",
+  "to": "library_note «Prop le_total» /--\nTotality of `≤` on `Prop` is proved by case analysis on the second proposition. -/\n\n",
+  "expected": [
+   [
+    47,
+    47
+   ]
+  ]
+ },
+ {
+  "conv": "C429",
+  "file": "Mathlib/Order/PropInstances.lean",
+  "lines": [
+   76,
+   78
+  ],
+  "lean": true,
+  "line": 76,
+  "frm": "theorem codisjoint_iff",
+  "to": "example",
+  "expected": [
+   [
+    76,
+    76
+   ]
+  ]
+ },
+ {
+  "conv": "C465",
+  "file": "Mathlib/Order/Preorder/Finsupp.lean",
+  "lines": [
+   43,
+   46
+  ],
+  "lean": true,
+  "line": 44,
+  "frm": "def orderIsoFunOnFinite",
+  "to": "@[expose] def orderIsoFunOnFinite",
+  "expected": [
+   [
+    44,
+    44
+   ]
+  ]
+ },
+ {
+  "conv": "C476",
+  "file": "Mathlib/Order/PropInstances.lean",
+  "lines": [
+   63,
+   74
+  ],
+  "lean": true,
+  "line": 63,
+  "frm": "",
+  "to": "export Function (Injective)\n\n",
+  "expected": [
+   [
+    63,
+    63
+   ]
+  ]
+ },
+ {
+  "conv": "C490",
+  "file": "Mathlib/Tactic/ProdAssoc.lean",
+  "lines": [
+   45,
+   48
+  ],
+  "lean": true,
+  "line": 45,
+  "frm": "",
+  "to": "initialize prodTreeSizeCache : IO.Ref (Array Nat) ← IO.mkRef #[]\n\n",
+  "expected": [
+   [
+    45,
+    45
+   ]
+  ]
+ },
+ {
+  "conv": "C491",
+  "file": "Mathlib/Order/Preorder/Finsupp.lean",
+  "lines": [
+   43,
+   46
+  ],
+  "lean": true,
+  "line": 44,
+  "frm": "def orderIsoFunOnFinite",
+  "to": "noncomputable def orderIsoFunOnFinite",
+  "expected": [
+   [
+    44,
+    44
+   ]
+  ]
+ },
+ {
+  "conv": "C537",
+  "file": "Mathlib/Analysis/RCLike/Basic.lean",
+  "lines": [
+   268,
+   270
+  ],
+  "lean": true,
+  "line": 269,
+  "frm": "{ι : Type*} [Fintype ι] (f : ι → ℝ) (i : ι)",
+  "to": "{n : ℕ} (f : Fin n → ℝ) (i : Fin n)",
+  "expected": [
+   [
+    269,
+    269
+   ]
+  ]
+ },
+ {
+  "conv": "C590",
+  "file": "Mathlib/Logic/Function/Basic.lean",
+  "lines": [
+   66,
+   67
+  ],
+  "lean": true,
+  "line": 66,
+  "frm": "instance [Std.Refl r]",
+  "to": "instance instReflOnFun [Std.Refl r]",
+  "expected": [
+   [
+    66,
+    66
+   ]
+  ]
+ },
+ {
+  "conv": "C601",
+  "file": "Mathlib/Algebra/Ring/GeomSum.lean",
+  "lines": [
+   123,
+   124
+  ],
+  "lean": true,
+  "line": 123,
+  "frm": "(f : R →+* S)",
+  "to": "{F : Type*} [FunLike F R S] [RingHomClass F R S] (f : F)",
+  "expected": [
+   [
+    123,
+    123
+   ]
+  ]
+ },
+ {
+  "conv": "C665",
+  "file": "Mathlib/Data/Nat/Dist.lean",
+  "lines": [
+   22,
+   24
+  ],
+  "lean": true,
+  "line": 23,
+  "frm": "def dist",
+  "to": "@[implemented_by Nat.lcm] def dist",
+  "expected": [
+   [
+    23,
+    23
+   ]
+  ]
+ },
+ {
+  "conv": "C729",
+  "file": "Mathlib/Order/PropInstances.lean",
+  "lines": [
+   1,
+   30
+  ],
+  "lean": true,
+  "line": 9,
+  "frm": "",
+  "to": "import Lean\n",
+  "expected": [
+   [
+    9,
+    9
+   ]
+  ]
+ },
+ {
+  "conv": "C768",
+  "file": "Mathlib/Order/Filter/Defs.lean",
+  "lines": [
+   154,
+   157
+  ],
+  "lean": true,
+  "line": 155,
+  "frm": "scoped notation",
+  "to": "notation",
+  "expected": [
+   [
+    155,
+    155
+   ]
+  ]
+ },
+ {
+  "conv": "C786",
+  "file": "Mathlib/Tactic/ProdAssoc.lean",
+  "lines": [
+   62,
+   73
+  ],
+  "lean": true,
+  "line": 71,
+  "frm": "mkAppN (.const ``Prod.fst [u,v]) #[fst.getType, snd.getType, t]",
+  "to": "(← mkAppM ``Prod.fst #[t])",
+  "expected": [
+   [
+    71,
+    71
+   ]
+  ]
+ },
+ {
+  "conv": "C555",
+  "file": "Mathlib/Data/Fin/VecNotation.lean",
+  "lines": [
+   222,
+   224
+  ],
+  "lean": true,
+  "line": 222,
+  "frm": "",
+  "to": "theorem vector_map_id' {β : Type*} {k : ℕ} (v : Vector β k) :\n    v.map id = v := by\n  simp\n\n",
+  "expected": [
+   [
+    222,
+    224
+   ]
+  ]
+ }
+]

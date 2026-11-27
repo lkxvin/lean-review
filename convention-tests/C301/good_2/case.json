@@ -1,0 +1,28 @@
+{
+  "convention": "C301",
+  "checking_for": "Avoid `simp only` unless there is a reason",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 888,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 888,
+    "mathlib_line": 888,
+    "what": "`simp only [exists_prop]` is not terminal (an `exact` follows), and Mathlib asks for non-terminal simps to be `simp only`."
+  },
+  "graded_lines": [
+    886,
+    889
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Logic/Basic.lean",
+    "lines": [
+      886,
+      889
+    ]
+  }
+}

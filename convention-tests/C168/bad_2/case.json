@@ -1,0 +1,40 @@
+{
+  "convention": "C168",
+  "checking_for": "Avoid broad `simp` steps in `calc` blocks",
+  "case": "bad_2",
+  "level": 2,
+  "label": "bad",
+  "key_line": 502,
+  "changed": true,
+  "edit": {
+    "test_line": 502,
+    "mathlib_line": 502,
+    "what": "'by rw [zero_mul]' -> 'by\\n      simp'",
+    "from": "by rw [zero_mul]",
+    "to": "by\n      simp"
+  },
+  "excerpt": {
+    "choice": "level 1"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    496,
+    503
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        502,
+        503
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Data/Nat/ModEq.lean",
+    "lines": [
+      496,
+      502
+    ]
+  }
+}

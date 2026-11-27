@@ -1,0 +1,37 @@
+{
+  "convention": "C174",
+  "checking_for": "Keep tactic layout readable",
+  "case": "bad_1",
+  "level": 1,
+  "label": "bad",
+  "key_line": 139,
+  "changed": true,
+  "edit": {
+    "test_line": 139,
+    "mathlib_line": 139,
+    "what": "'exact fun h ↦ hPQ h.prop' -> 'intro h; exact hPQ h.prop'",
+    "from": "exact fun h ↦ hPQ h.prop",
+    "to": "intro h; exact hPQ h.prop"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    135,
+    139
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        139,
+        139
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/Minimal.lean",
+    "lines": [
+      135,
+      139
+    ]
+  }
+}

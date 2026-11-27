@@ -1,0 +1,23 @@
+{
+  "convention": "C297",
+  "checking_for": "Prefer `≤` and `<` over `≥` and `>`",
+  "case": "good_1",
+  "level": 1,
+  "label": "good",
+  "key_line": 32,
+  "changed": false,
+  "edit": null,
+  "graded_lines": [
+    32,
+    32
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/Preorder/Finsupp.lean",
+    "lines": [
+      32,
+      32
+    ]
+  }
+}

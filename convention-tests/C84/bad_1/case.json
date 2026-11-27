@@ -1,0 +1,37 @@
+{
+  "convention": "C84",
+  "checking_for": "Prefer canonical numeral and arithmetic formulations",
+  "case": "bad_1",
+  "level": 1,
+  "label": "bad",
+  "key_line": 207,
+  "changed": true,
+  "edit": {
+    "test_line": 207,
+    "mathlib_line": 207,
+    "what": "'(h : n ≠ 0)' -> '(h : 0 < n)'",
+    "from": "(h : n ≠ 0)",
+    "to": "(h : 0 < n)"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    207,
+    208
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        207,
+        208
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Data/Nat/Bits.lean",
+    "lines": [
+      207,
+      208
+    ]
+  }
+}

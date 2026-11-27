@@ -1,0 +1,23 @@
+{
+  "convention": "C328",
+  "checking_for": "Use `_iff` only for actual `↔` lemmas",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 284,
+  "changed": false,
+  "edit": null,
+  "graded_lines": [
+    274,
+    285
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/BooleanAlgebra/Basic.lean",
+    "lines": [
+      274,
+      285
+    ]
+  }
+}

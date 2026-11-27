@@ -1,0 +1,37 @@
+{
+  "convention": "C760",
+  "checking_for": "Separate declarations cleanly and use headings for major structure",
+  "case": "bad_1",
+  "level": 1,
+  "label": "bad",
+  "key_line": 41,
+  "changed": true,
+  "edit": {
+    "test_line": 41,
+    "mathlib_line": 41,
+    "what": "deleted this blank line",
+    "from": "\n",
+    "to": ""
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    39,
+    42
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        40,
+        41
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Algebra/Star/RingQuot.lean",
+    "lines": [
+      39,
+      43
+    ]
+  }
+}

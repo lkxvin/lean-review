@@ -1,0 +1,37 @@
+{
+  "convention": "C181",
+  "checking_for": "Prefer `simpa` when simplification closes the goal",
+  "case": "bad_1",
+  "level": 1,
+  "label": "bad",
+  "key_line": 80,
+  "changed": true,
+  "edit": {
+    "test_line": 80,
+    "mathlib_line": 80,
+    "what": "'exact hab' -> 'simpa using hab'",
+    "from": "exact hab",
+    "to": "simpa using hab"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    76,
+    81
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        80,
+        80
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/Antichain.lean",
+    "lines": [
+      76,
+      81
+    ]
+  }
+}

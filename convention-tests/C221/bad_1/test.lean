@@ -1,0 +1,799 @@
+/-
+Copyright (c) 2016 Johannes Hölzl. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Johannes Hölzl, Mario Carneiro
+-/
+module
+
+public import Mathlib.Data.Set.Defs
+public import Mathlib.Logic.Basic
+public import Mathlib.Logic.Function.Defs
+public import Mathlib.Logic.ExistsUnique
+public import Mathlib.Logic.Nonempty
+public import Mathlib.Logic.Nontrivial.Defs
+public import Batteries.Tactic.Init
+public import Mathlib.Order.Defs.Unbundled
+
+import Mathlib.Tactic.Attr.Register
+
+/-!
+# Miscellaneous function constructions and lemmas
+-/
+
+@[expose] public section
+
+open Function
+
+universe u v w x
+
+namespace Function
+
+section
+
+variable {α β γ : Sort*} {f : α → β}
+
+/-- Evaluate a function at an argument. Useful if you want to talk about the partially applied
+  `Function.eval x : (∀ x, β x) → β x`. -/
+@[reducible, simp] def eval {β : α → Sort*} (x : α) (f : ∀ x, β x) : β x := f x
+
+theorem eval_apply {β : α → Sort*} (x : α) (f : ∀ x, β x) : eval x f = f x :=
+  rfl
+
+theorem const_def {y : β} : (fun _ : α ↦ y) = const α y :=
+  rfl
+
+theorem const_injective [Nonempty α] : Injective (const α : β → α → β) := fun _ _ h ↦
+  let ⟨x⟩ := ‹Nonempty α›
+  congr_fun h x
+
+@[simp]
+theorem const_inj [Nonempty α] {y₁ y₂ : β} : const α y₁ = const α y₂ ↔ y₁ = y₂ :=
+  ⟨fun h ↦ const_injective h, fun h ↦ h ▸ rfl⟩
+
+section onFun
+
+theorem onFun_apply (f : β → β → γ) (g : α → β) (a b : α) : onFun f g a b = f (g a) (g b) :=
+  rfl
+
+theorem onFun_onFun_eq {δ : Sort*} (f : α → α → γ) (g : β → α) (h : δ → β) :
+    (f.onFun g).onFun h = f.onFun (g ∘ h) := rfl
+
+theorem onFun_comp_eq {δ : Sort*} (f : α → α → γ) (g : β → α) (h : δ → β) :
+    f.onFun (g ∘ h) = (f.onFun g).onFun h := rfl
+
+variable (r : β → β → Prop) (f : α → β)
+
+instance [Std.Refl r] : Std.Refl (r on f) where
+  refl _ := refl_of r _
+
+instance [Std.Irrefl r] : Std.Irrefl (r on f) where
+  irrefl _ := irrefl_of r _
+
+instance [Std.Symm r] : Std.Symm (r on f) where
+  symm _ _ := symm_of r
+
+variable {f} in
+theorem Injective.antisymm_onFun (hinj : f.Injective) [Std.Antisymm r] : Std.Antisymm (r on f) where
+  antisymm _ _ hab hba := hinj <| antisymm_of r hab hba
+
+instance [Std.Asymm r] : Std.Asymm (r on f) where
+  asymm _ _ := asymm_of r
+
+instance [IsTrans β r] : IsTrans α (r on f) where
+  trans _ _ _ := trans_of r
+
+instance [Std.Total r] : Std.Total (r on f) where
+  total _ _ := total_of r _ _
+
+variable {f} in
+theorem Injective.trichotomous_onFun (hinj : f.Injective) [Std.Trichotomous r] :
+    Std.Trichotomous (r on f) where
+  trichotomous a b hab hba := hinj <| Std.Trichotomous.trichotomous (f a) (f b) hab hba
+
+instance [IsEquiv β r] : IsEquiv α (r on f) where
+
+instance [IsPreorder β r] : IsPreorder α (r on f) where
+
+variable {f} in
+theorem Injective.isPartialOrder_onFun (hinj : f.Injective) [IsPartialOrder β r] :
+    IsPartialOrder α (r on f) :=
+  { hinj.antisymm_onFun r with }
+
+variable {f} in
+theorem Injective.isLinearOrder_onFun (hinj : f.Injective) [IsLinearOrder β r] :
+    IsLinearOrder α (r on f) :=
+  { hinj.isPartialOrder_onFun r with }
+
+instance [IsStrictOrder β r] : IsStrictOrder α (r on f) where
+
+instance [IsStrictWeakOrder β r] : IsStrictWeakOrder α (r on f) where
+  incomp_trans _ _ _ := IsStrictWeakOrder.incomp_trans (lt := r) _ _ _
+
+variable {f} in
+theorem Injective.isStrictTotalOrder_onFun (hinj : f.Injective) [IsStrictTotalOrder β r] :
+    IsStrictTotalOrder α (r on f) :=
+  { hinj.trichotomous_onFun r with }
+
+end onFun
+
+lemma hfunext {α α' : Sort u} {β : α → Sort v} {β' : α' → Sort v} {f : ∀ a, β a} {f' : ∀ a, β' a}
+    (hα : α = α') (h : ∀ a a', a ≍ a' → f a ≍ f' a') : f ≍ f' := by
+  subst hα
+  have : ∀ a, f a ≍ f' a := fun a ↦ h a a (HEq.refl a)
+  have : β = β' := by funext a; exact type_eq_of_heq (this a)
+  subst this
+  grind
+
+theorem ne_iff {β : α → Sort*} {f₁ f₂ : ∀ a, β a} : f₁ ≠ f₂ ↔ ∃ a, f₁ a ≠ f₂ a :=
+  funext_iff.not.trans not_forall
+
+lemma funext_iff_of_subsingleton [Subsingleton α] {g : α → β} (x y : α) :
+    f x = g y ↔ f = g := by
+  refine ⟨fun h ↦ funext fun z ↦ ?_, fun h ↦ ?_⟩
+  · rwa [Subsingleton.elim x z, Subsingleton.elim y z] at h
+  · rw [h, Subsingleton.elim x y]
+
+section swap
+
+theorem swap_lt {α} [LT α] : swap (· < · : α → α → _) = (· > ·) := rfl
+theorem swap_le {α} [LE α] : swap (· ≤ · : α → α → _) = (· ≥ ·) := rfl
+theorem swap_gt {α} [LT α] : swap (· > · : α → α → _) = (· < ·) := rfl
+theorem swap_ge {α} [LE α] : swap (· ≥ · : α → α → _) = (· ≤ ·) := rfl
+
+variable (r : α → α → Prop)
+
+instance [Std.Refl r] : Std.Refl (swap r) where
+  refl := refl_of r
+
+instance [Std.Irrefl r] : Std.Irrefl (swap r) where
+  irrefl := irrefl_of r
+
+instance [Std.Symm r] : Std.Symm (swap r) where
+  symm _ _ := symm_of r
+
+instance [Std.Antisymm r] : Std.Antisymm (swap r) where
+  antisymm _ _ hab hba := antisymm_of r hab hba |>.symm
+
+instance [Std.Asymm r] : Std.Asymm (swap r) where
+  asymm _ _ := asymm_of r
+
+instance [IsTrans α r] : IsTrans α (swap r) where
+  trans _ _ _ hab hbc := trans_of r hbc hab
+
+instance [Std.Total r] : Std.Total (swap r) where
+  total _ _ := total_of r _ _
+
+instance [Std.Trichotomous r] : Std.Trichotomous (swap r) where
+  trichotomous a b hab hba := Std.Trichotomous.trichotomous a b hba hab
+
+instance [IsEquiv α r] : IsEquiv α (swap r) where
+
+instance [IsPreorder α r] : IsPreorder α (swap r) where
+
+instance [IsPartialOrder α r] : IsPartialOrder α (swap r) where
+
+instance [IsLinearOrder α r] : IsLinearOrder α (swap r) where
+
+instance [IsStrictOrder α r] : IsStrictOrder α (swap r) where
+
+instance [IsStrictWeakOrder α r] : IsStrictWeakOrder α (swap r) where
+  incomp_trans a b c hab hbc := IsStrictWeakOrder.incomp_trans a b c hab.symm hbc.symm |>.symm
+
+instance [IsStrictTotalOrder α r] : IsStrictTotalOrder α (swap r) where
+
+end swap
+
+protected theorem Bijective.injective {f : α → β} (hf : Bijective f) : Injective f := hf.1
+protected theorem Bijective.surjective {f : α → β} (hf : Bijective f) : Surjective f := hf.2
+
+theorem not_injective_iff : ¬ Injective f ↔ ∃ a b, f a = f b ∧ a ≠ b := by
+  simp only [Injective, not_forall, exists_prop]
+
+@[simp] lemma not_injective_const {α β : Type*} [Nontrivial α] {b : β} :
+    ¬ Injective (fun _ : α ↦ b) := by
+  rw [not_injective_iff]
+  obtain ⟨a₁, a₂, h⟩ := exists_pair_ne α
+  exact ⟨a₁, a₂, rfl, h⟩
+
+/-- If the co-domain `β` of an injective function `f : α → β` has decidable equality, then
+the domain `α` also has decidable equality. -/
+protected def Injective.decidableEq [DecidableEq β] (I : Injective f) : DecidableEq α :=
+  fun _ _ ↦ decidable_of_iff _ I.eq_iff
+
+theorem Injective.of_comp {g : γ → α} (I : Injective (f ∘ g)) : Injective g :=
+  fun _ _ h ↦ I <| congr_arg f h
+
+@[simp]
+theorem Injective.of_comp_iff (hf : Injective f) (g : γ → α) :
+    Injective (f ∘ g) ↔ Injective g :=
+  ⟨Injective.of_comp, hf.comp⟩
+
+theorem Injective.of_comp_right {g : γ → α} (I : Injective (f ∘ g)) (hg : Surjective g) :
+    Injective f := fun x y h ↦ by
+  obtain ⟨x, rfl⟩ := hg x
+  obtain ⟨y, rfl⟩ := hg y
+  exact congr_arg g (I h)
+
+theorem Surjective.bijective₂_of_injective {g : γ → α} (hf : Surjective f) (hg : Surjective g)
+    (I : Injective (f ∘ g)) : Bijective f ∧ Bijective g :=
+  ⟨⟨I.of_comp_right hg, hf⟩, I.of_comp, hg⟩
+
+@[simp]
+theorem Injective.of_comp_iff' (f : α → β) {g : γ → α} (hg : Bijective g) :
+    Injective (f ∘ g) ↔ Injective f :=
+  ⟨fun I ↦ I.of_comp_right hg.2, fun h ↦ h.comp hg.injective⟩
+
+theorem Injective.piMap {ι : Sort*} {α β : ι → Sort*} {f : ∀ i, α i → β i}
+    (hf : ∀ i, Injective (f i)) : Injective (Pi.map f) := fun _ _ h ↦
+  funext fun i ↦ hf i <| congrFun h _
+
+/-- Composition by an injective function on the left is itself injective. -/
+theorem Injective.comp_left {g : β → γ} (hg : Injective g) : Injective (g ∘ · : (α → β) → α → γ) :=
+  .piMap fun _ ↦ hg
+
+theorem injective_comp_left_iff [Nonempty α] {g : β → γ} :
+    Injective (g ∘ · : (α → β) → α → γ) ↔ Injective g :=
+  ⟨fun h b₁ b₂ eq ↦ Nonempty.elim ‹_›
+    (congr_fun <| h (a₁ := fun _ ↦ b₁) (a₂ := fun _ ↦ b₂) <| funext fun _ ↦ eq), (·.comp_left)⟩
+
+@[nontriviality] theorem injective_of_subsingleton [Subsingleton α] (f : α → β) : Injective f :=
+  fun _ _ _ ↦ Subsingleton.elim _ _
+
+@[nontriviality] theorem bijective_of_subsingleton [Subsingleton α] (f : α → α) : Bijective f :=
+  ⟨injective_of_subsingleton f, fun a ↦ ⟨a, Subsingleton.elim ..⟩⟩
+
+lemma Injective.dite (p : α → Prop) [DecidablePred p]
+    {f : {a : α // p a} → β} {f' : {a : α // ¬ p a} → β}
+    (hf : Injective f) (hf' : Injective f')
+    (im_disj : ∀ {x x' : α} {hx : p x} {hx' : ¬ p x'}, f ⟨x, hx⟩ ≠ f' ⟨x', hx'⟩) :
+    Function.Injective (fun x ↦ if h : p x then f ⟨x, h⟩ else f' ⟨x, h⟩) := fun x₁ x₂ h => by
+  grind
+
+theorem Surjective.of_comp {g : γ → α} (S : Surjective (f ∘ g)) : Surjective f := fun y ↦
+  let ⟨x, h⟩ := S y
+  ⟨g x, h⟩
+
+@[simp]
+theorem Surjective.of_comp_iff (f : α → β) {g : γ → α} (hg : Surjective g) :
+    Surjective (f ∘ g) ↔ Surjective f :=
+  ⟨Surjective.of_comp, fun h ↦ h.comp hg⟩
+
+theorem Surjective.of_comp_left {g : γ → α} (S : Surjective (f ∘ g)) (hf : Injective f) :
+    Surjective g := fun a ↦ let ⟨c, hc⟩ := S (f a); ⟨c, hf hc⟩
+
+theorem Injective.bijective₂_of_surjective {g : γ → α} (hf : Injective f) (hg : Injective g)
+    (S : Surjective (f ∘ g)) : Bijective f ∧ Bijective g :=
+  ⟨⟨hf, S.of_comp⟩, hg, S.of_comp_left hf⟩
+
+@[simp]
+theorem Surjective.of_comp_iff' (hf : Bijective f) (g : γ → α) :
+    Surjective (f ∘ g) ↔ Surjective g :=
+  ⟨fun S ↦ S.of_comp_left hf.1, hf.surjective.comp⟩
+
+instance decidableEqPFun (p : Prop) [Decidable p] (α : p → Type*) [∀ hp, DecidableEq (α hp)] :
+    DecidableEq (∀ hp, α hp)
+  | f, g => decidable_of_iff (∀ hp, f hp = g hp) funext_iff.symm
+
+protected theorem Surjective.forall (hf : Surjective f) {p : β → Prop} :
+    (∀ y, p y) ↔ ∀ x, p (f x) :=
+  ⟨fun h x ↦ h (f x), fun h y ↦
+    let ⟨x, hx⟩ := hf y
+    hx ▸ h x⟩
+
+protected theorem Surjective.forall₂ (hf : Surjective f) {p : β → β → Prop} :
+    (∀ y₁ y₂, p y₁ y₂) ↔ ∀ x₁ x₂, p (f x₁) (f x₂) :=
+  hf.forall.trans <| forall_congr' fun _ ↦ hf.forall
+
+protected theorem Surjective.forall₃ (hf : Surjective f) {p : β → β → β → Prop} :
+    (∀ y₁ y₂ y₃, p y₁ y₂ y₃) ↔ ∀ x₁ x₂ x₃, p (f x₁) (f x₂) (f x₃) :=
+  hf.forall.trans <| forall_congr' fun _ ↦ hf.forall₂
+
+protected theorem Surjective.exists (hf : Surjective f) {p : β → Prop} :
+    (∃ y, p y) ↔ ∃ x, p (f x) :=
+  ⟨fun ⟨y, hy⟩ ↦
+    let ⟨x, hx⟩ := hf y
+    ⟨x, hx.symm ▸ hy⟩,
+    fun ⟨x, hx⟩ ↦ ⟨f x, hx⟩⟩
+
+protected theorem Surjective.exists₂ (hf : Surjective f) {p : β → β → Prop} :
+    (∃ y₁ y₂, p y₁ y₂) ↔ ∃ x₁ x₂, p (f x₁) (f x₂) :=
+  hf.exists.trans <| exists_congr fun _ ↦ hf.exists
+
+protected theorem Surjective.exists₃ (hf : Surjective f) {p : β → β → β → Prop} :
+    (∃ y₁ y₂ y₃, p y₁ y₂ y₃) ↔ ∃ x₁ x₂ x₃, p (f x₁) (f x₂) (f x₃) :=
+  hf.exists.trans <| exists_congr fun _ ↦ hf.exists₂
+
+theorem Surjective.injective_comp_right (hf : Surjective f) : Injective fun g : β → γ ↦ g ∘ f :=
+  fun _ _ h ↦ funext <| hf.forall.2 <| congr_fun h
+
+theorem injective_comp_right_iff_surjective {γ : Type*} [Nontrivial γ] :
+    Injective (fun g : β → γ ↦ g ∘ f) ↔ Surjective f := by
+  refine ⟨not_imp_not.mp fun not_surj inj ↦ not_subsingleton γ ⟨fun c c' ↦ ?_⟩,
+    (·.injective_comp_right)⟩
+  have ⟨b₀, hb⟩ := not_forall.mp not_surj
+  classical have := inj (a₁ := fun _ ↦ c) (a₂ := (if · = b₀ then c' else c)) ?_
+  · simpa using congr_fun this b₀
+  ext a; simp only [comp_apply, if_neg fun h ↦ hb ⟨a, h⟩]
+
+protected theorem Surjective.right_cancellable (hf : Surjective f) {g₁ g₂ : β → γ} :
+    g₁ ∘ f = g₂ ∘ f ↔ g₁ = g₂ :=
+  hf.injective_comp_right.eq_iff
+
+theorem surjective_of_right_cancellable_Prop (h : ∀ g₁ g₂ : β → Prop, g₁ ∘ f = g₂ ∘ f → g₁ = g₂) :
+    Surjective f :=
+  injective_comp_right_iff_surjective.mp h
+
+theorem bijective_iff_existsUnique (f : α → β) : Bijective f ↔ ∀ b : β, ∃! a : α, f a = b :=
+  ⟨fun hf b ↦
+      let ⟨a, ha⟩ := hf.surjective b
+      ⟨a, ha, fun _ ha' ↦ hf.injective (ha'.trans ha.symm)⟩,
+    fun he ↦ ⟨fun {_a a'} h ↦ (he (f a')).unique h rfl, fun b ↦ (he b).exists⟩⟩
+
+/-- Shorthand for using projection notation with `Function.bijective_iff_existsUnique`. -/
+protected theorem Bijective.existsUnique {f : α → β} (hf : Bijective f) (b : β) :
+    ∃! a : α, f a = b :=
+  (bijective_iff_existsUnique f).mp hf b
+
+theorem Bijective.existsUnique_iff {f : α → β} (hf : Bijective f) {p : β → Prop} :
+    (∃! y, p y) ↔ ∃! x, p (f x) :=
+  ⟨fun ⟨y, hpy, hy⟩ ↦
+    let ⟨x, hx⟩ := hf.surjective y
+    ⟨x, by simpa [hx], fun z (hz : p (f z)) ↦ hf.injective <| hx.symm ▸ hy _ hz⟩,
+    fun ⟨x, hpx, hx⟩ ↦
+    ⟨f x, hpx, fun y hy ↦
+      let ⟨z, hz⟩ := hf.surjective y
+      hz ▸ congr_arg f (hx _ (by simpa [hz]))⟩⟩
+
+theorem Bijective.of_comp_iff (f : α → β) {g : γ → α} (hg : Bijective g) :
+    Bijective (f ∘ g) ↔ Bijective f :=
+  and_congr (Injective.of_comp_iff' _ hg) (Surjective.of_comp_iff _ hg.surjective)
+
+theorem Bijective.of_comp_iff' {f : α → β} (hf : Bijective f) (g : γ → α) :
+    Function.Bijective (f ∘ g) ↔ Function.Bijective g :=
+  and_congr (Injective.of_comp_iff hf.injective _) (Surjective.of_comp_iff' hf _)
+
+theorem Bijective.of_comp_left {f : α → β} {g : γ → α} (hfg : Function.Bijective (f ∘ g))
+    (hf : Function.Injective f) : Function.Bijective g :=
+  ⟨hfg.1.of_comp, hfg.2.of_comp_left hf⟩
+
+/-- If `f : α → α → β` is surjective, then every endofunction on `β` has a fixed point.
+This is an instance of Lawvere's fixed-point theorem applied to the category of types
+and functions. It is the diagonal argument underlying `cantor_surjective` and
+`cantor_injective`. -/
+theorem exists_fixed_point_of_surjective {α β : Type*} (f : α → α → β)
+    (hf : Surjective f) (g : β → β) : ∃ x, g x = x :=
+  let ⟨a, ha⟩ := hf fun a => g (f a a)
+  ⟨f a a, (congr_fun ha a).symm⟩
+
+/-- **Cantor's diagonal argument** implies that there are no surjective functions from `α`
+to `Set α`. -/
+theorem cantor_surjective {α} (f : α → Set α) : ¬Surjective f := fun hf ↦
+  let ⟨a, ha⟩ := hf {a | a ∉ f a}
+  iff_not_self <| .of_eq <| congrArg (a ∈ ·) ha
+
+/-- **Cantor's diagonal argument** implies that there are no injective functions from `Set α`
+to `α`. -/
+theorem cantor_injective {α : Type*} (f : Set α → α) : ¬Injective f
+  | i => cantor_surjective (fun a ↦ {b | ∀ U, a = f U → b ∈ U}) <|
+         RightInverse.surjective (fun U ↦ Set.ext fun _ ↦ ⟨fun h ↦ h U rfl, fun h _ e ↦ i e ▸ h⟩)
+
+/-- There is no surjection from `α : Type u` into `Type (max u v)`. This theorem
+  demonstrates why `Type : Type` would be inconsistent in Lean. -/
+theorem not_surjective_Type {α : Type u} (f : α → Type max u v) : ¬Surjective f := by
+  intro hf
+  let T : Type max u v := Sigma f
+  cases hf (Set T) with | intro U hU =>
+  let g : Set T → T := fun s ↦ ⟨U, cast hU.symm s⟩
+  have hg : Injective g := by
+    intro s t h
+    suffices cast hU (g s).2 = cast hU (g t).2 by
+      simp only [g, cast_cast, cast_eq] at this
+      assumption
+    · congr
+  exact cantor_injective g hg
+
+/-- `g` is a partial inverse to `f` (an injective but not necessarily
+  surjective function) if `g y = some x` implies `f x = y`, and `g y = none`
+  implies that `y` is not in the range of `f`. -/
+def IsPartialInv {α β} (f : α → β) (g : β → Option α) : Prop :=
+  ∀ x y, g y = some x ↔ f x = y
+
+theorem IsPartialInv.eq {α β} {f : α → β} {g} (H : IsPartialInv f g) (x) : g (f x) = some x :=
+  (H _ _).2 rfl
+
+theorem IsPartialInv.get_eq {α β} {f : α → β} {g} (H : IsPartialInv f g) (x) (h : g x |>.isSome) :
+    f (g x |>.get h) = x :=
+  (H _ _).1 (Option.eq_some_of_isSome h)
+
+theorem IsPartialInv.surjective_getD {α β} {f : α → β} {g} (H : IsPartialInv f g) (x) :
+    Function.Surjective (g · |>.getD x) :=
+  fun y => ⟨f y, by simp [H.eq]⟩
+
+@[deprecated (since := "2026-03-11")] alias isPartialInv_left := IsPartialInv.eq
+
+theorem IsPartialInv.injective {α β} {f : α → β} {g} (H : IsPartialInv f g) :
+    Injective f := fun _ _ h ↦
+  Option.some.inj <| ((H _ _).2 h).symm.trans ((H _ _).2 rfl)
+
+@[deprecated (since := "2026-03-11")] alias injective_of_isPartialInv := IsPartialInv.injective
+
+theorem injective_of_isPartialInv_right {α β} {f : α → β} {g} (H : IsPartialInv f g) (x y b)
+    (h₁ : b ∈ g x) (h₂ : b ∈ g y) : x = y :=
+  ((H _ _).1 h₁).symm.trans ((H _ _).1 h₂)
+
+theorem IsPartialInv.comp {α β γ} {f : α → β} {g : β → Option α} {h : β → γ} {i : γ → Option β}
+    (hf : IsPartialInv f g) (hh : IsPartialInv h i) :
+    IsPartialInv (h ∘ f) (i · |>.bind g) := by
+  intros a b
+  simp [Option.bind_eq_some_iff, hh _, hf _]
+
+lemma LeftInverse.eq {g : β → α} {f : α → β} (h : LeftInverse g f) (x : α) : g (f x) = x := h x
+
+lemma RightInverse.eq {g : β → α} {f : α → β} (h : RightInverse g f) (x : β) : f (g x) = x := h x
+
+theorem LeftInverse.comp_eq_id {f : α → β} {g : β → α} (h : LeftInverse f g) : f ∘ g = id :=
+  funext h
+
+theorem leftInverse_iff_comp {f : α → β} {g : β → α} : LeftInverse f g ↔ f ∘ g = id :=
+  ⟨LeftInverse.comp_eq_id, congr_fun⟩
+
+theorem RightInverse.comp_eq_id {f : α → β} {g : β → α} (h : RightInverse f g) : g ∘ f = id :=
+  funext h
+
+theorem rightInverse_iff_comp {f : α → β} {g : β → α} : RightInverse f g ↔ g ∘ f = id :=
+  ⟨RightInverse.comp_eq_id, congr_fun⟩
+
+theorem LeftInverse.comp {f : α → β} {g : β → α} {h : β → γ} {i : γ → β} (hf : LeftInverse f g)
+    (hh : LeftInverse h i) : LeftInverse (h ∘ f) (g ∘ i) :=
+  fun a ↦ show h (f (g (i a))) = a by rw [hf (i a), hh a]
+
+theorem RightInverse.comp {f : α → β} {g : β → α} {h : β → γ} {i : γ → β} (hf : RightInverse f g)
+    (hh : RightInverse h i) : RightInverse (h ∘ f) (g ∘ i) :=
+  LeftInverse.comp hh hf
+
+theorem LeftInverse.rightInverse {f : α → β} {g : β → α} (h : LeftInverse g f) : RightInverse f g :=
+  h
+
+theorem RightInverse.leftInverse {f : α → β} {g : β → α} (h : RightInverse g f) : LeftInverse f g :=
+  h
+
+theorem LeftInverse.surjective {f : α → β} {g : β → α} (h : LeftInverse f g) : Surjective f :=
+  h.rightInverse.surjective
+
+theorem RightInverse.injective {f : α → β} {g : β → α} (h : RightInverse f g) : Injective f :=
+  h.leftInverse.injective
+
+theorem LeftInverse.rightInverse_of_injective {f : α → β} {g : β → α} (h : LeftInverse f g)
+    (hf : Injective f) : RightInverse f g :=
+  fun x ↦ hf <| h (f x)
+
+theorem LeftInverse.rightInverse_of_surjective {f : α → β} {g : β → α} (h : LeftInverse f g)
+    (hg : Surjective g) : RightInverse f g :=
+  fun x ↦ let ⟨y, hy⟩ := hg x; hy ▸ congr_arg g (h y)
+
+theorem RightInverse.leftInverse_of_surjective {f : α → β} {g : β → α} :
+    RightInverse f g → Surjective f → LeftInverse f g :=
+  LeftInverse.rightInverse_of_surjective
+
+theorem RightInverse.leftInverse_of_injective {f : α → β} {g : β → α} :
+    RightInverse f g → Injective g → LeftInverse f g :=
+  LeftInverse.rightInverse_of_injective
+
+theorem LeftInverse.eq_rightInverse {f : α → β} {g₁ g₂ : β → α} (h₁ : LeftInverse g₁ f)
+    (h₂ : RightInverse g₂ f) : g₁ = g₂ :=
+  calc
+    g₁ = g₁ ∘ f ∘ g₂ := by rw [h₂.comp_eq_id, comp_id]
+     _ = g₂ := by rw [← comp_assoc, h₁.comp_eq_id, id_comp]
+
+/-- We can use choice to construct explicitly a partial inverse for
+  a given injective function `f`. -/
+noncomputable def partialInv {α β} (f : α → β) (b : β) : Option α :=
+  open scoped Classical in
+  if h : ∃ a, f a = b then some (Classical.choose h) else none
+
+theorem Injective.isPartialInv {α β} {f : α → β} (I : Injective f) : IsPartialInv f (partialInv f)
+  | a, b =>
+  ⟨fun h =>
+    open scoped Classical in
+    have hpi : partialInv f b = if h : ∃ a, f a = b then some (Classical.choose h) else none :=
+      rfl
+    if h' : ∃ a, f a = b
+    then by rw [hpi, dif_pos h'] at h
+            injection h with h
+            subst h
+            apply Classical.choose_spec h'
+    else by rw [hpi, dif_neg h'] at h; contradiction,
+  fun e => e ▸ have h : ∃ a', f a' = f a := ⟨_, rfl⟩
+              (dif_pos h).trans (congr_arg _ (I <| Classical.choose_spec h))⟩
+
+@[deprecated (since := "2026-03-11")] alias partialInv_of_injective := Injective.isPartialInv
+
+theorem partialInv_left {α β} {f : α → β} (I : Injective f) : ∀ x, partialInv f (f x) = some x :=
+  I.isPartialInv.eq
+
+end
+
+section InvFun
+
+variable {α β : Sort*} [Nonempty α] {f : α → β} {b : β}
+
+/-- The inverse of a function (which is a left inverse if `f` is injective
+  and a right inverse if `f` is surjective). -/
+-- Explicit Sort so that `α` isn't inferred to be Prop via `exists_prop_decidable`
+noncomputable def invFun {α : Sort u} {β} [Nonempty α] (f : α → β) : β → α :=
+  open scoped Classical in
+  fun y ↦ if h : (∃ x, f x = y) then h.choose else Classical.arbitrary α
+
+theorem invFun_eq (h : ∃ a, f a = b) : f (invFun f b) = b := by
+  simp only [invFun, dif_pos h, h.choose_spec]
+
+theorem apply_invFun_apply {α β : Type*} {f : α → β} {a : α} :
+    f (@invFun _ _ ⟨a⟩ f (f a)) = f a :=
+  @invFun_eq _ _ ⟨a⟩ _ _ ⟨_, rfl⟩
+
+theorem invFun_neg (h : ¬∃ a, f a = b) : invFun f b = Classical.choice ‹_› :=
+  dif_neg h
+
+theorem invFun_eq_of_injective_of_rightInverse {g : β → α} (hf : Injective f)
+    (hg : RightInverse g f) : invFun f = g :=
+  funext fun b ↦
+    hf
+      (by
+        rw [hg b]
+        exact invFun_eq ⟨g b, hg b⟩)
+
+theorem rightInverse_invFun (hf : Surjective f) : RightInverse (invFun f) f :=
+  fun b ↦ invFun_eq <| hf b
+
+theorem leftInverse_invFun (hf : Injective f) : LeftInverse (invFun f) f :=
+  fun b ↦ hf <| invFun_eq ⟨b, rfl⟩
+
+theorem invFun_surjective (hf : Injective f) : Surjective (invFun f) :=
+  (leftInverse_invFun hf).surjective
+
+theorem invFun_comp (hf : Injective f) : invFun f ∘ f = id :=
+  funext <| leftInverse_invFun hf
+
+theorem Injective.hasLeftInverse (hf : Injective f) : HasLeftInverse f :=
+  ⟨invFun f, leftInverse_invFun hf⟩
+
+theorem injective_iff_hasLeftInverse : Injective f ↔ HasLeftInverse f :=
+  ⟨Injective.hasLeftInverse, HasLeftInverse.injective⟩
+
+end InvFun
+
+section SurjInv
+
+variable {α : Sort u} {β : Sort v} {γ : Sort w} {f : α → β}
+
+/-- The inverse of a surjective function. (Unlike `invFun`, this does not require
+  `α` to be inhabited.) -/
+noncomputable def surjInv {f : α → β} (h : Surjective f) (b : β) : α :=
+  Classical.choose (h b)
+
+theorem surjInv_eq (h : Surjective f) (b) : f (surjInv h b) = b :=
+  Classical.choose_spec (h b)
+
+@[simp]
+lemma comp_surjInv (hf : f.Surjective) : f ∘ f.surjInv hf = id :=
+  funext (Function.surjInv_eq _)
+
+theorem rightInverse_surjInv (hf : Surjective f) : RightInverse (surjInv hf) f :=
+  surjInv_eq hf
+
+theorem leftInverse_surjInv (hf : Bijective f) : LeftInverse (surjInv hf.2) f :=
+  rightInverse_of_injective_of_leftInverse hf.1 (rightInverse_surjInv hf.2)
+
+theorem Surjective.hasRightInverse (hf : Surjective f) : HasRightInverse f :=
+  ⟨_, rightInverse_surjInv hf⟩
+
+theorem surjective_iff_hasRightInverse : Surjective f ↔ HasRightInverse f :=
+  ⟨Surjective.hasRightInverse, HasRightInverse.surjective⟩
+
+theorem bijective_iff_has_inverse : Bijective f ↔ ∃ g, LeftInverse g f ∧ RightInverse g f :=
+  ⟨fun hf ↦ ⟨_, leftInverse_surjInv hf, rightInverse_surjInv hf.2⟩, fun ⟨_, gl, gr⟩ ↦
+    ⟨gl.injective, gr.surjective⟩⟩
+
+theorem injective_surjInv (h : Surjective f) : Injective (surjInv h) :=
+  (rightInverse_surjInv h).injective
+
+theorem surjective_to_subsingleton [na : Nonempty α] [Subsingleton β] (f : α → β) :
+    Surjective f :=
+  fun _ ↦ let ⟨a⟩ := na; ⟨a, Subsingleton.elim _ _⟩
+
+theorem Surjective.piMap {ι : Sort*} {α β : ι → Sort*} {f : ∀ i, α i → β i}
+    (hf : ∀ i, Surjective (f i)) : Surjective (Pi.map f) := fun g ↦
+  ⟨fun i ↦ surjInv (hf i) (g i), funext fun _ ↦ rightInverse_surjInv _ _⟩
+
+/-- Composition by a surjective function on the left is itself surjective. -/
+theorem Surjective.comp_left {g : β → γ} (hg : Surjective g) :
+    Surjective (g ∘ · : (α → β) → α → γ) :=
+  .piMap fun _ ↦ hg
+
+theorem surjective_comp_left_iff [Nonempty α] {g : β → γ} :
+    Surjective (g ∘ · : (α → β) → α → γ) ↔ Surjective g := by
+  refine ⟨fun h c ↦ Nonempty.elim ‹_› fun a ↦ ?_, (·.comp_left)⟩
+  have ⟨f, hf⟩ := h fun _ ↦ c
+  exact ⟨f a, congr_fun hf _⟩
+
+theorem Bijective.piMap {ι : Sort*} {α β : ι → Sort*} {f : ∀ i, α i → β i}
+    (hf : ∀ i, Bijective (f i)) : Bijective (Pi.map f) :=
+  ⟨.piMap fun i ↦ (hf i).1, .piMap fun i ↦ (hf i).2⟩
+
+/-- Composition by a bijective function on the left is itself bijective. -/
+theorem Bijective.comp_left {g : β → γ} (hg : Bijective g) :
+    Bijective (g ∘ · : (α → β) → α → γ) :=
+  ⟨hg.injective.comp_left, hg.surjective.comp_left⟩
+
+end SurjInv
+
+section Update
+
+variable {α : Sort u} {β : α → Sort v} {α' : Sort w} [DecidableEq α]
+  {f : (a : α) → β a} {a : α} {b : β a}
+
+
+/-- Replacing the value of a function at a given point by a given value. -/
+@[grind]
+def update (f : ∀ a, β a) (a' : α) (v : β a') (a : α) : β a :=
+  if h : a = a' then Eq.ndrec v h.symm else f a
+
+@[simp]
+theorem update_self (a : α) (v : β a) (f : ∀ a, β a) : update f a v a = v :=
+  dif_pos rfl
+
+@[simp]
+theorem update_of_ne {a a' : α} (h : a ≠ a') (v : β a') (f : ∀ a, β a) : update f a' v a = f a :=
+  dif_neg h
+
+/--
+A congruence lemma for `Function.update`, specialized for the non-dependent case. Without this,
+`simp` can't rewrite in the fourth argument `a` because the result type depends on `a`.
+See also https://github.com/leanprover/lean4/issues/12478.
+-/
+@[congr]
+lemma update_congr {β : Sort*}
+    {f₁ f₂ : α → β} (hf : f₁ = f₂) {a'₁ a'₂ : α} (ha' : a'₁ = a'₂)
+    {v₁ v₂ : β} (hv : v₁ = v₂) {a₁ a₂ : α} (ha : a₁ = a₂) :
+    Function.update f₁ a'₁ v₁ a₁ = Function.update f₂ a'₂ v₂ a₂ := by
+  subst hf; subst ha'; subst hv; subst ha; rfl
+
+/-- On non-dependent functions, `Function.update` can be expressed as an `ite` -/
+theorem update_apply {β : Sort*} (f : α → β) (a' : α) (b : β) (a : α) :
+    update f a' b a = if a = a' then b else f a := by
+  rcases Decidable.eq_or_ne a a' with rfl | hne <;> simp [*]
+
+@[nontriviality]
+theorem update_eq_const_of_subsingleton [Subsingleton α] (a : α) (v : α') (f : α → α') :
+    update f a v = const α v :=
+  funext fun a' ↦ Subsingleton.elim a a' ▸ update_self ..
+
+theorem surjective_eval {α : Sort u} {β : α → Sort v} [h : ∀ a, Nonempty (β a)] (a : α) :
+    Surjective (eval a : (∀ a, β a) → β a) := fun b ↦
+  ⟨@update _ _ (Classical.decEq α) (fun a ↦ (h a).some) a b,
+   @update_self _ _ (Classical.decEq α) _ _ _⟩
+
+theorem update_injective (f : ∀ a, β a) (a' : α) : Injective (update f a') := fun v v' h ↦ by
+  have := congr_fun h a'
+  rwa [update_self, update_self] at this
+
+lemma forall_update_iff (f : ∀ a, β a) {a : α} {b : β a} (p : ∀ a, β a → Prop) :
+    (∀ x, p x (update f a b x)) ↔ p a b ∧ ∀ x, x ≠ a → p x (f x) := by
+  rw [← and_forall_ne a, update_self]
+  simp +contextual
+
+theorem exists_update_iff (f : ∀ a, β a) {a : α} {b : β a} (p : ∀ a, β a → Prop) :
+    (∃ x, p x (update f a b x)) ↔ p a b ∨ ∃ x ≠ a, p x (f x) := by
+  rw [← not_forall_not, forall_update_iff f fun a b ↦ ¬p a b]
+  simp [-not_and, not_and_or]
+
+theorem update_eq_iff {a : α} {b : β a} {f g : ∀ a, β a} :
+    update f a b = g ↔ b = g a ∧ ∀ x ≠ a, f x = g x :=
+  funext_iff.trans <| forall_update_iff _ fun x y ↦ y = g x
+
+theorem eq_update_iff {a : α} {b : β a} {f g : ∀ a, β a} :
+    g = update f a b ↔ g a = b ∧ ∀ x ≠ a, g x = f x :=
+  funext_iff.trans <| forall_update_iff _ fun x y ↦ g x = y
+
+@[simp] lemma update_eq_self_iff : update f a b = f ↔ b = f a := by simp [update_eq_iff]
+
+@[simp] lemma eq_update_self_iff : f = update f a b ↔ f a = b := by simp [eqComm]
+
+lemma ne_update_self_iff : f ≠ update f a b ↔ f a ≠ b := eq_update_self_iff.not
+
+lemma update_ne_self_iff : update f a b ≠ f ↔ b ≠ f a := update_eq_self_iff.not
+
+@[simp]
+theorem update_eq_self (a : α) (f : ∀ a, β a) : update f a (f a) = f :=
+  update_eq_iff.2 ⟨rfl, fun _ _ ↦ rfl⟩
+
+theorem update_comp_eq_of_forall_ne' {α'} (g : ∀ a, β a) {f : α' → α} {i : α} (a : β i)
+    (h : ∀ x, f x ≠ i) : (fun j ↦ (update g i a) (f j)) = fun j ↦ g (f j) :=
+  funext fun _ ↦ update_of_ne (h _) _ _
+
+variable [DecidableEq α']
+
+/-- Non-dependent version of `Function.update_comp_eq_of_forall_ne'` -/
+theorem update_comp_eq_of_forall_ne {α β : Sort*} (g : α' → β) {f : α → α'} {i : α'} (a : β)
+    (h : ∀ x, f x ≠ i) : update g i a ∘ f = g ∘ f :=
+  update_comp_eq_of_forall_ne' g a h
+
+theorem update_comp_eq_of_injective' (g : ∀ a, β a) {f : α' → α} (hf : Function.Injective f)
+    (i : α') (a : β (f i)) : (fun j ↦ update g (f i) a (f j)) = update (fun i ↦ g (f i)) i a :=
+  eq_update_iff.2 ⟨update_self .., fun _ hj ↦ update_of_ne (hf.ne hj) _ _⟩
+
+theorem update_apply_of_injective
+    (g : ∀ a, β a) {f : α' → α} (hf : Function.Injective f)
+    (i : α') (a : β (f i)) (j : α') :
+    update g (f i) a (f j) = update (fun i ↦ g (f i)) i a j :=
+  congr_fun (update_comp_eq_of_injective' g hf i a) j
+
+/-- Non-dependent version of `Function.update_comp_eq_of_injective'` -/
+theorem update_comp_eq_of_injective {β : Sort*} (g : α' → β) {f : α → α'}
+    (hf : Function.Injective f) (i : α) (a : β) :
+    Function.update g (f i) a ∘ f = Function.update (g ∘ f) i a :=
+  update_comp_eq_of_injective' g hf i a
+
+/-- Recursors can be pushed inside `Function.update`.
+
+The `ctor` argument should be a one-argument constructor like `Sum.inl`,
+and `recursor` should be an inductive recursor partially applied in all but that constructor,
+such as `(Sum.rec · g)`.
+
+In future, we should build some automation to generate applications like `Option.rec_update` for all
+inductive types. -/
+@[nolint unusedArguments]
+lemma rec_update {ι κ : Sort*} {α : κ → Sort*} [DecidableEq ι] [DecidableEq κ]
+    {ctor : ι → κ} (_ : Function.Injective ctor)
+    (recursor : ((i : ι) → α (ctor i)) → ((i : κ) → α i))
+    (h : ∀ f i, recursor f (ctor i) = f i)
+    (h2 : ∀ f₁ f₂ k, (∀ i, ctor i ≠ k) → recursor f₁ k = recursor f₂ k)
+    (f : (i : ι) → α (ctor i)) (i : ι) (x : α (ctor i)) :
+    recursor (update f i x) = update (recursor f) (ctor i) x := by
+  grind
+
+@[simp]
+lemma _root_.Option.rec_update {α : Type*} {β : Option α → Sort*} [DecidableEq α]
+    (f : β none) (g : ∀ a, β (.some a)) (a : α) (x : β (.some a)) :
+    Option.rec f (update g a x) = update (Option.rec f g) (.some a) x :=
+  Function.rec_update (@Option.some.inj _) (Option.rec f) (fun _ _ => rfl) (fun
+    | _, _, some _, h => (h _ rfl).elim
+    | _, _, none, _ => rfl) _ _ _
+
+theorem apply_update {ι : Sort*} [DecidableEq ι] {α β : ι → Sort*} (f : ∀ i, α i → β i)
+    (g : ∀ i, α i) (i : ι) (v : α i) (j : ι) :
+    f j (update g i v j) = update (fun k ↦ f k (g k)) i (f i v) j := by
+  grind
+
+theorem apply_update₂ {ι : Sort*} [DecidableEq ι] {α β γ : ι → Sort*} (f : ∀ i, α i → β i → γ i)
+    (g : ∀ i, α i) (h : ∀ i, β i) (i : ι) (v : α i) (w : β i) (j : ι) :
+    f j (update g i v j) (update h i w j) = update (fun k ↦ f k (g k) (h k)) i (f i v w) j := by
+  grind
+
+theorem pred_update (P : ∀ ⦃a⦄, β a → Prop) (f : ∀ a, β a) (a' : α) (v : β a') (a : α) :
+    P (update f a' v a) ↔ a = a' ∧ P v ∨ a ≠ a' ∧ P (f a) := by
+  grind
+
+theorem comp_update {α' : Sort*} {β : Sort*} (f : α' → β) (g : α → α') (i : α) (v : α') :
+    f ∘ update g i v = update (f ∘ g) i (f v) :=
+  funext <| apply_update _ _ _ _
+
+theorem update_comm {α} [DecidableEq α] {β : α → Sort*} {a b : α} (h : a ≠ b) (v : β a) (w : β b)
+    (f : ∀ a, β a) : update (update f a v) b w = update (update f b w) a v := by
+  grind
+
+@[simp]
+theorem update_idem {α} [DecidableEq α] {β : α → Sort*} {a : α} (v w : β a) (f : ∀ a, β a) :
+    update (update f a v) a w = update f a w := by
+  grind
+
+@[simp]
+theorem _root_.Pi.map_update {ι : Sort*} [DecidableEq ι] {α β : ι → Sort*}
+    {f : ∀ i, α i → β i}
+    (g : ∀ i, α i) (i : ι) (a : α i) :
+    Pi.map f (Function.update g i a) = Function.update (Pi.map f g) i (f i a) := by
+  ext j
+  by_cases hij : j = i
+  · subst hij
+    simp
+  · simp [*]

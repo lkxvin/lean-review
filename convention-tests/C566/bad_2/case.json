@@ -1,0 +1,41 @@
+{
+  "convention": "C566",
+  "checking_for": "Avoid unnecessary decidability assumptions",
+  "case": "bad_2",
+  "level": 2,
+  "label": "bad",
+  "key_line": 398,
+  "changed": true,
+  "edit": {
+    "test_line": 398,
+    "mathlib_line": 398,
+    "what": "'def IsPartialInv {α β} (f : α → β)' -> 'def IsPartialInv {α β} [DecidableEq β] (f : α → β)'",
+    "from": "def IsPartialInv {α β} (f : α → β)",
+    "to": "def IsPartialInv {α β} [DecidableEq β] (f : α → β)"
+  },
+  "excerpt": {
+    "choice": "same file",
+    "why": "the level 1 excerpt (lines 918-929) holds only a theorem; this form is a definition (another kind of declaration) whose value is a proposition, `IsPartialInv` (lines 395-399)"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    395,
+    399
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        395,
+        399
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Logic/Function/Basic.lean",
+    "lines": [
+      395,
+      399
+    ]
+  }
+}

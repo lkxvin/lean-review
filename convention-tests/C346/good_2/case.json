@@ -1,0 +1,28 @@
+{
+  "convention": "C346",
+  "checking_for": "Use `exists_...` for existential statements",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 45,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 45,
+    "mathlib_line": 45,
+    "what": "no `exists` in the name and an existential inside the proof, but the statement is `¬BddAbove …`, not an `∃`"
+  },
+  "graded_lines": [
+    44,
+    49
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Data/Nat/Prime/Infinite.lean",
+    "lines": [
+      44,
+      49
+    ]
+  }
+}

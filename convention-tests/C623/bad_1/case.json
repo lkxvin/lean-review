@@ -1,0 +1,37 @@
+{
+  "convention": "C623",
+  "checking_for": "Give every new public definition a usable API immediately",
+  "case": "bad_1",
+  "level": 1,
+  "label": "bad",
+  "key_line": 121,
+  "changed": true,
+  "edit": {
+    "test_line": 121,
+    "mathlib_line": 121,
+    "what": "inserted '/-- A minimal element of a nonempty type with a well-founded relation. -/\\nnoncomputable def minOfNonempty {r : α → α → Prop} (H : WellFounded r) [Nonempty α] : α :=\\n  H.min Set.univ Set.univ_nonempty\\n\\n' before this line",
+    "from": "",
+    "to": "/-- A minimal element of a nonempty type with a well-founded relation. -/\nnoncomputable def minOfNonempty {r : α → α → Prop} (H : WellFounded r) [Nonempty α] : α :=\n  H.min Set.univ Set.univ_nonempty\n\n"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    113,
+    128
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        121,
+        123
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/WellFounded.lean",
+    "lines": [
+      113,
+      124
+    ]
+  }
+}

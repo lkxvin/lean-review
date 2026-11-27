@@ -1,0 +1,28 @@
+{
+  "convention": "C537",
+  "checking_for": "Prefer arbitrary finite index types over hard-coded `Fin n`",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 76,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 76,
+    "mathlib_line": 76,
+    "what": "`Fin.prod_univ_succ` is about splitting off the index `0` of `Fin (n + 1)`, so fixed-size indexing is essential."
+  },
+  "graded_lines": [
+    72,
+    78
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Algebra/BigOperators/Fin.lean",
+    "lines": [
+      72,
+      78
+    ]
+  }
+}

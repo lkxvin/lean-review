@@ -1,0 +1,23 @@
+{
+  "convention": "C60",
+  "checking_for": "Put binders and hypotheses in the statement when natural",
+  "case": "good_1",
+  "level": 1,
+  "label": "good",
+  "key_line": 187,
+  "changed": false,
+  "edit": null,
+  "graded_lines": [
+    186,
+    188
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Logic/Function/Defs.lean",
+    "lines": [
+      186,
+      188
+    ]
+  }
+}

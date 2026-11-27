@@ -1,0 +1,40 @@
+{
+  "convention": "C80",
+  "checking_for": "Prefer `Finite` over `Fintype` in statements when possible",
+  "case": "bad_2",
+  "level": 2,
+  "label": "bad",
+  "key_line": 587,
+  "changed": true,
+  "edit": {
+    "test_line": 587,
+    "mathlib_line": 587,
+    "what": "'theorem not_injective_infinite_finite {α β} [Infinite α] [Finite β]' -> 'variable [Fintype β] in\\ntheorem not_injective_infinite_finite [Infinite α]'",
+    "from": "theorem not_injective_infinite_finite {α β} [Infinite α] [Finite β]",
+    "to": "variable [Fintype β] in\ntheorem not_injective_infinite_finite [Infinite α]"
+  },
+  "excerpt": {
+    "choice": "level 1"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    587,
+    589
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        587,
+        589
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Data/Fintype/EquivFin.lean",
+    "lines": [
+      587,
+      588
+    ]
+  }
+}

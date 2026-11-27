@@ -1,0 +1,28 @@
+{
+  "convention": "C329",
+  "checking_for": "Use predicate-style names for Prop-valued declarations",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 27,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 27,
+    "mathlib_line": 27,
+    "what": "`class IsOrderedAddMonoid` has no `: Prop` written, but Lean makes it a proposition (all its fields are proofs; Mathlib proves instances of it with `lemma`, e.g. Analysis/RCLike/Basic.lean:953)"
+  },
+  "graded_lines": [
+    26,
+    30
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Algebra/Order/Monoid/Defs.lean",
+    "lines": [
+      26,
+      30
+    ]
+  }
+}

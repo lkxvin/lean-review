@@ -1,0 +1,23 @@
+{
+  "convention": "C18",
+  "checking_for": "Use `have` for facts, `let` for data, and `letI`/`haveI` for local instances",
+  "case": "good_1",
+  "level": 1,
+  "label": "good",
+  "key_line": 387,
+  "changed": false,
+  "edit": null,
+  "graded_lines": [
+    380,
+    393
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Logic/Function/Basic.lean",
+    "lines": [
+      380,
+      393
+    ]
+  }
+}

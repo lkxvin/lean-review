@@ -1,0 +1,37 @@
+{
+  "convention": "C231",
+  "checking_for": "Prefer `choose` for uniform existential witnesses",
+  "case": "bad_1",
+  "level": 1,
+  "label": "bad",
+  "key_line": 580,
+  "changed": true,
+  "edit": {
+    "test_line": 580,
+    "mathlib_line": 580,
+    "what": "'choose g hg using fun x : α ↦ exists_gt x' -> 'let g := fun x : α ↦ (exists_gt x).choose\\n  have hg : ∀ x, x < g x := fun x ↦ (exists_gt x).choose_spec'",
+    "from": "choose g hg using fun x : α ↦ exists_gt x",
+    "to": "let g := fun x : α ↦ (exists_gt x).choose\n  have hg : ∀ x, x < g x := fun x ↦ (exists_gt x).choose_spec"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    577,
+    582
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        580,
+        581
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/Monotone/Basic.lean",
+    "lines": [
+      577,
+      581
+    ]
+  }
+}

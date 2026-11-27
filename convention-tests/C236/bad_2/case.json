@@ -1,0 +1,40 @@
+{
+  "convention": "C236",
+  "checking_for": "Use `nontriviality` for `Nontrivial` assumptions",
+  "case": "bad_2",
+  "level": 2,
+  "label": "bad",
+  "key_line": 458,
+  "changed": true,
+  "edit": {
+    "test_line": 458,
+    "mathlib_line": 458,
+    "what": "'nontriviality R' -> 'haveI := nontrivial_of_ne (0 : R) 1 h'",
+    "from": "nontriviality R",
+    "to": "haveI := nontrivial_of_ne (0 : R) 1 h"
+  },
+  "excerpt": {
+    "choice": "level 1"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    457,
+    459
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        457,
+        459
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Algebra/Polynomial/Degree/Defs.lean",
+    "lines": [
+      457,
+      459
+    ]
+  }
+}

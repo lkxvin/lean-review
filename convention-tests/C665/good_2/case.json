@@ -1,0 +1,28 @@
+{
+  "convention": "C665",
+  "checking_for": "Use `@[implemented_by]` only to improve performance without changing semantics",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 438,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 438,
+    "mathlib_line": 438,
+    "what": "`@[implemented_by shouldTranslateUnsafe]` on an `opaque` gives it a fast unsafe implementation (pointer-based caching) without a second API: the use the convention allows."
+  },
+  "graded_lines": [
+    431,
+    440
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Tactic/Translate/Core.lean",
+    "lines": [
+      431,
+      440
+    ]
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "convention": "C202",
+  "checking_for": "Prefer `filter_upwards` for `∀ᶠ` and filter reasoning",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 968,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 968,
+    "mathlib_line": 968,
+    "what": "an `=ᶠ` goal proved without `filter_upwards`, but by `.mono`, which the convention allows"
+  },
+  "graded_lines": [
+    966,
+    968
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/Filter/Basic.lean",
+    "lines": [
+      966,
+      968
+    ]
+  }
+}

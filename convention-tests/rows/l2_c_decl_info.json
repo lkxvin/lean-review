@@ -1,0 +1,577 @@
+[
+ {
+  "conv": "C26",
+  "level": 2,
+  "lean": true,
+  "excerpt": "level 1",
+  "file": "Mathlib/Logic/Small/List.lean",
+  "lines": [
+   28,
+   30
+  ],
+  "line": 29,
+  "frm": "let e : (Σ n, List.Vector α n) ≃ List α := Equiv.sigmaFiberEquiv List.length",
+  "to": "have e := show (Σ n, List.Vector α n) ≃ List α from Equiv.sigmaFiberEquiv List.length",
+  "expected": [
+   [
+    29,
+    29
+   ]
+  ],
+  "good": {
+   "file": "Mathlib/Logic/Basic.lean",
+   "lines": [
+    747,
+    752
+   ],
+   "near_miss_line": 751,
+   "near_miss": "`have : Nonempty ι := ⟨i⟩` binds a value built with an anonymous constructor, like data, but its type `Nonempty ι` is a proposition, so `have` is right"
+  },
+  "note": "the `have` binding data (an equivalence) has no type after its name: the type is given only by `show ... from` on the value, so the binding itself does not show it is data"
+ },
+ {
+  "conv": "C39",
+  "level": 2,
+  "lean": true,
+  "excerpt": "level 1",
+  "file": "Mathlib/Order/PartialSups.lean",
+  "lines": [
+   145,
+   154
+  ],
+  "line": 153,
+  "frm": "· exact fun h ↦ (Order.le_succ_iff_eq_or_le.mp h).symm",
+  "to": "intro h\n  exact (Order.le_succ_iff_eq_or_le.mp h).symm",
+  "expected": [
+   [
+    153,
+    154
+   ]
+  ],
+  "good": {
+   "file": "Mathlib/Order/Disjoint.lean",
+   "lines": [
+    435,
+    444
+   ],
+   "near_miss_line": 442,
+   "near_miss": "`all_goals exact bot_le` runs while the four goals made by `refine` are open, but `all_goals` is one of the ways the convention names to handle several goals"
+  },
+  "note": "the unfocused work on the first of two goals is two steps (`intro h`, then `exact`) instead of one step that closes it; the second goal waits across both"
+ },
+ {
+  "conv": "C42",
+  "level": 2,
+  "lean": true,
+  "excerpt": "level 1",
+  "file": "Mathlib/Logic/Basic.lean",
+  "lines": [
+   573,
+   578
+  ],
+  "line": 573,
+  "frm": "[ha : Nonempty α] :",
+  "to": "[ha : Nonempty α]\n    [∀ x, Decidable (p x)] :",
+  "expected": [
+   [
+    573,
+    579
+   ]
+  ],
+  "good": {
+   "file": "Mathlib/Logic/Basic.lean",
+   "lines": [
+    271,
+    271
+   ],
+   "near_miss_line": 271,
+   "near_miss": "`open scoped Classical in` is written on the theorem's line, but after `:=`: it opens `Classical` for the proof term only, which is the local use the convention asks for"
+  },
+  "note": "the decidability assumption is `DecidablePred p` written out as `∀ x, Decidable (p x)`, on its own line; the statement does not need it (the proof starts with `classical`)"
+ },
+ {
+  "conv": "C80",
+  "level": 2,
+  "lean": true,
+  "excerpt": "level 1",
+  "file": "Mathlib/Data/Fintype/EquivFin.lean",
+  "lines": [
+   587,
+   588
+  ],
+  "line": 587,
+  "frm": "theorem not_injective_infinite_finite {α β} [Infinite α] [Finite β]",
+  "to": "variable [Fintype β] in\ntheorem not_injective_infinite_finite [Infinite α]",
+  "expected": [
+   [
+    587,
+    589
+   ]
+  ],
+  "good": {
+   "file": "Mathlib/Data/Fintype/Lattice.lean",
+   "lines": [
+    56,
+    59
+   ],
+   "near_miss_line": 58,
+   "near_miss": "the proof uses a `Fintype` (`cases nonempty_fintype α`, then `univ`), but only inside the proof; the statement asks for `[Finite α]`, as the convention says"
+  },
+  "note": "the `Fintype β` assumption is not in the theorem's own binders: it comes from `variable [Fintype β] in` on the line above (α, β from the file's `variable {α β γ : Type*}`); Lean still makes it an argument of the theorem"
+ },
+ {
+  "conv": "C157",
+  "level": 2,
+  "lean": true,
+  "excerpt": "level 1",
+  "file": "Mathlib/Logic/Equiv/Defs.lean",
+  "lines": [
+   274,
+   278
+  ],
+  "line": 276,
+  "frm": "",
+  "to": "attribute [simp] symm_trans_apply\n",
+  "expected": [
+   [
+    274,
+    276
+   ]
+  ],
+  "good": {
+   "file": "Mathlib/Logic/Equiv/Defs.lean",
+   "lines": [
+    286,
+    286
+   ],
+   "near_miss_line": 286,
+   "near_miss": "`@[simp] theorem cast_apply` is a simp lemma about evaluating an equivalence, but it is the basic one (`Equiv.cast h x = cast h x`), not one simp can already prove from simpler lemmas"
+  },
+  "note": "the simp attribute is not on the lemma: a separate `attribute [simp] symm_trans_apply` line after it adds it; simp proves the lemma from `symm_trans` and `trans_apply`"
+ },
+ {
+  "conv": "C167",
+  "level": 2,
+  "lean": true,
+  "excerpt": "level 1",
+  "file": "Mathlib/Data/Set/Basic.lean",
+  "lines": [
+   658,
+   659
+  ],
+  "line": 658,
+  "frm": "theorem subset_union_of_subset_left {s t : Set α} (h : s ⊆ t) (u : Set α) : s ⊆ t ∪ u :=",
+  "to": "@[simp]\ntheorem subset_union_of_subset_left {s t : Set α} :\n    s ⊆ t → ∀ u : Set α, s ⊆ t ∪ u := fun h _ =>",
+  "expected": [
+   [
+    658,
+    661
+   ]
+  ],
+  "good": {
+   "file": "Mathlib/Data/Set/Insert.lean",
+   "lines": [
+    73,
+    74
+   ],
+   "near_miss_line": 74,
+   "near_miss": "`@[simp] insert_eq_of_mem` has a hypothesis `(h : a ∈ s)`, so it looks like an implication, but its conclusion is an equation (`insert a s = s`): a conditional rewrite rule, which simp handles"
+  },
+  "note": "the same implication, but written with `→` after the colon (`s ⊆ t → ∀ u, ...`) instead of a named hypothesis binder"
+ },
+ {
+  "conv": "C280",
+  "level": 2,
+  "lean": true,
+  "excerpt": "level 1",
+  "file": "Mathlib/Logic/Basic.lean",
+  "lines": [
+   298,
+   298
+  ],
+  "line": 298,
+  "frm": "@[deprecated (since := \"2026-04-27\")] alias Xor' := Xor",
+  "to": "alias Xor' := Xor\nattribute [deprecated Xor] Xor'",
+  "expected": [
+   [
+    298,
+    299
+   ]
+  ],
+  "good": {
+   "file": "Mathlib/Logic/Basic.lean",
+   "lines": [
+    322,
+    323
+   ],
+   "near_miss_line": 322,
+   "near_miss": "the `@[deprecated ...]` sits on its own line above `protected alias Xor'.or`, but it has `(since := ...)`: the standard form"
+  },
+  "note": "the deprecation without a `since` date is added by a separate `attribute [deprecated Xor] Xor'` command, not by `@[...]` on the alias"
+ },
+ {
+  "conv": "C293",
+  "level": 2,
+  "lean": true,
+  "excerpt": "same file",
+  "excerpt_why": "the level 1 excerpt (lines 61-63) holds only a theorem; this form is an `instance` (another kind of declaration) with a priority and a doc comment, `Nontrivial.to_nonempty` (lines 82-89)",
+  "file": "Mathlib/Logic/Nontrivial/Defs.lean",
+  "lines": [
+   82,
+   89
+  ],
+  "line": 87,
+  "frm": "[Nontrivial α] : Nonempty α :=",
+  "to": "[hα : Nontrivial α] : Nonempty α :=",
+  "expected": [
+   [
+    82,
+    89
+   ]
+  ],
+  "good": {
+   "file": "Mathlib/Logic/Basic.lean",
+   "lines": [
+    573,
+    578
+   ],
+   "near_miss_line": 573,
+   "near_miss": "`[ha : Nonempty α]` names an instance binder, but the proof uses the name (`let ⟨a⟩ := ha`), the exception the convention gives"
+  },
+  "note": "the named, unused instance binder is on an `instance` (with `(priority := 500)` and a long doc comment), not a theorem"
+ },
+ {
+  "conv": "C321",
+  "level": 2,
+  "lean": true,
+  "excerpt": "level 1",
+  "file": "Mathlib/Order/Basic.lean",
+  "lines": [
+   966,
+   969
+  ],
+  "line": 967,
+  "frm": "class DenselyOrdered",
+  "to": "class Order.denselyOrdered",
+  "expected": [
+   [
+    966,
+    969
+   ]
+  ],
+  "good": {
+   "file": "Mathlib/Order/Basic.lean",
+   "lines": [
+    717,
+    725
+   ],
+   "near_miss_line": 722,
+   "near_miss": "`Preorder.lift` returns a `Preorder` structure and starts with an uppercase part, but that part is the namespace `Preorder`; the definition itself is term-level data, named lowerCamelCase (`lift`) as required"
+  },
+  "note": "the lowercase class name follows a namespace prefix (`Order.denselyOrdered`), so the full name starts with an uppercase letter"
+ },
+ {
+  "conv": "C330",
+  "level": 2,
+  "lean": true,
+  "excerpt": "level 1",
+  "file": "Mathlib/Order/Preorder/Chain.lean",
+  "lines": [
+   80,
+   81
+  ],
+  "line": 80,
+  "frm": "theorem isChain_of_trichotomous",
+  "to": "theorem isChain_of_Trichotomous",
+  "expected": [
+   [
+    80,
+    81
+   ]
+  ],
+  "good": {
+   "file": "Mathlib/Order/Preorder/Chain.lean",
+   "lines": [
+    66,
+    67
+   ],
+   "near_miss_line": 66,
+   "near_miss": "`Set.Subsingleton.isChain` contains the CamelCase names `Subsingleton` and `IsChain`; the uppercase ones are namespaces, and in the theorem's own name `IsChain` is kept whole with only its first letter lowered"
+  },
+  "note": "the uppercase chunk (`Trichotomous`, from `Std.Trichotomous`) is in the middle of the name, not at its start"
+ },
+ {
+  "conv": "C332",
+  "level": 2,
+  "lean": true,
+  "excerpt": "level 1",
+  "file": "Mathlib/Order/Basic.lean",
+  "lines": [
+   1078,
+   1079
+  ],
+  "line": 1078,
+  "frm": "instance :",
+  "to": "@[instance] theorem denselyOrdered :",
+  "expected": [
+   [
+    1078,
+    1079
+   ]
+  ],
+  "good": {
+   "file": "Mathlib/Order/Basic.lean",
+   "lines": [
+    1064,
+    1064
+   ],
+   "near_miss_line": 1064,
+   "near_miss": "`instance instLinearOrder` is a named instance, but its name starts with `inst`, and it is referenced by name (`PUnit.instLinearOrder` in Order/Heyting/Basic.lean)"
+  },
+  "note": "the instance is declared as a `theorem` with the `@[instance]` attribute, not with `instance`; its name `denselyOrdered` lacks the `inst` prefix"
+ },
+ {
+  "conv": "C364",
+  "level": 2,
+  "lean": true,
+  "excerpt": "other file",
+  "excerpt_why": "Logic/Small/Defs.lean has no `namespace`, so a lemma placed in `_root_` from inside a namespace cannot be written there; Logic/Embedding/Basic.lean has `Function.Embedding.ext` inside `namespace Function`/`namespace Embedding`",
+  "file": "Mathlib/Logic/Embedding/Basic.lean",
+  "lines": [
+   95,
+   97
+  ],
+  "line": 96,
+  "frm": "theorem ext {α β}",
+  "to": "theorem _root_.embedding_ext {α β}",
+  "expected": [
+   [
+    95,
+    97
+   ]
+  ],
+  "good": {
+   "file": "Mathlib/Logic/Equiv/Defs.lean",
+   "lines": [
+    124,
+    124
+   ],
+   "near_miss_line": 124,
+   "near_miss": "a lemma named plain `ext` with `@[ext]`, but it is in namespace `Equiv` (full name `Equiv.ext`) and characterizes equality of equivalences by their values: a genuine extensionality lemma in its namespace"
+  },
+  "note": "the lemma is written inside `namespace Function.Embedding`, but `_root_.` puts it in the root namespace"
+ },
+ {
+  "conv": "C374",
+  "level": 2,
+  "lean": true,
+  "excerpt": "level 1",
+  "file": "Mathlib/Data/Set/Pairwise/Basic.lean",
+  "lines": [
+   352,
+   353
+  ],
+  "line": 353,
+  "frm": "(Eq.symm hia).trans hib",
+  "to": "(Eq.symm hia).trans hib\n\nalias pairwiseDisjoint_fibre := pairwiseDisjoint_fiber",
+  "expected": [
+   [
+    355,
+    355
+   ]
+  ],
+  "good": {
+   "file": "Mathlib/Data/Set/Pairwise/Basic.lean",
+   "lines": [
+    443,
+    444
+   ],
+   "near_miss_line": 443,
+   "near_miss": "`pairwise_disjoint_fiber` uses the American `fiber`, and `pairwise` ends in `-wise`, not the British `-ise` of words like `normalise`"
+  },
+  "note": "the British name is an `alias` (another kind of declaration) added next to the American lemma, which keeps its name"
+ },
+ {
+  "conv": "C376",
+  "level": 2,
+  "lean": true,
+  "excerpt": "same file",
+  "excerpt_why": "the level 1 excerpt (lines 678-680) holds only the `f (a * b) = f a * f b` lemma; this form is the constant shape `f 1 = 1` the convention also names, `OneHom.map_one` (lines 669-671)",
+  "file": "Mathlib/Algebra/Group/Hom/Defs.lean",
+  "lines": [
+   669,
+   671
+  ],
+  "line": 670,
+  "frm": "protected theorem OneHom.map_one",
+  "to": "protected theorem OneHom.apply_one",
+  "expected": [
+   [
+    669,
+    671
+   ]
+  ],
+  "good": {
+   "file": "Mathlib/Algebra/Group/Hom/Defs.lean",
+   "lines": [
+    659,
+    662
+   ],
+   "near_miss_line": 660,
+   "near_miss": "`MonoidHom.coe_copy` is an equation about a homomorphism whose name lacks `map`, but it says what the copy's function is, not that the homomorphism preserves an operation or constant"
+  },
+  "note": "the preservation lemma is the constant shape `f 1 = 1` (a `OneHom`), not a binary operation; `to_additive` also makes `ZeroHom.apply_zero`"
+ },
+ {
+  "conv": "C559",
+  "level": 2,
+  "lean": true,
+  "excerpt": "level 1",
+  "file": "Mathlib/Order/FixedPoints.lean",
+  "lines": [
+   89,
+   96
+  ],
+  "line": 95,
+  "frm": "have hmem :",
+  "to": "haveI hmem :",
+  "expected": [
+   [
+    95,
+    95
+   ]
+  ],
+  "good": {
+   "file": "Mathlib/Order/Basic.lean",
+   "lines": [
+    717,
+    725
+   ],
+   "near_miss_line": 723,
+   "near_miss": "`letI _instLE : LE α := ⟨fun a b ↦ f a ≤ f b⟩` has `≤` in it, but its type `LE α` is a class: a real local instance, used by `Function.Injective.preorder` on line 725"
+  },
+  "note": "the `haveI` introduces a membership fact `f (sSup s) ∈ s` (not a class), with parentheses in the type and an anonymous-constructor value"
+ },
+ {
+  "conv": "C566",
+  "level": 2,
+  "lean": true,
+  "excerpt": "same file",
+  "excerpt_why": "the level 1 excerpt (lines 918-929) holds only a theorem; this form is a definition (another kind of declaration) whose value is a proposition, `IsPartialInv` (lines 395-399)",
+  "file": "Mathlib/Logic/Function/Basic.lean",
+  "lines": [
+   395,
+   399
+  ],
+  "line": 398,
+  "frm": "def IsPartialInv {α β} (f : α → β)",
+  "to": "def IsPartialInv {α β} [DecidableEq β] (f : α → β)",
+  "expected": [
+   [
+    395,
+    399
+   ]
+  ],
+  "good": {
+   "file": "Mathlib/Logic/Function/Basic.lean",
+   "lines": [
+    198,
+    201
+   ],
+   "near_miss_line": 200,
+   "near_miss": "`Injective.decidableEq` takes `[DecidableEq β]`, but the definition computes decidable equality on `α` from it: it genuinely depends on computable decidability"
+  },
+  "note": "the unneeded `[DecidableEq β]` is on a `def` whose type is `Prop` (`∀ x y, g y = some x ↔ f x = y`), not on a theorem"
+ },
+ {
+  "conv": "C573",
+  "level": 2,
+  "lean": true,
+  "excerpt": "same file",
+  "excerpt_why": "the level 1 excerpt (lines 344-346) holds only a definition; this form is a `@[simp]` theorem whose statement uses a definition that needs finiteness, `toEmbedding_equivOfFiniteSelfEmbedding` (lines 348-352)",
+  "file": "Mathlib/Data/Fintype/EquivFin.lean",
+  "lines": [
+   344,
+   352
+  ],
+  "line": 349,
+  "frm": "theorem toEmbedding_equivOfFiniteSelfEmbedding [Finite α]",
+  "to": "theorem toEmbedding_equivOfFiniteSelfEmbedding [Fintype α]",
+  "expected": [
+   [
+    348,
+    352
+   ]
+  ],
+  "good": {
+   "file": "Mathlib/Data/Fintype/EquivFin.lean",
+   "lines": [
+    390,
+    392
+   ],
+   "near_miss_line": 391,
+   "near_miss": "`[Fintype α]` in `Finset.univ_map_embedding`, but the statement uses `univ`, the enumeration the convention names as needing `Fintype`"
+  },
+  "note": "a theorem (with `@[simp]` above) whose statement mentions `equivOfFiniteSelfEmbedding`, which needs finiteness, so `Fintype` can look needed; `[Finite α]` is enough"
+ },
+ {
+  "conv": "C578",
+  "level": 2,
+  "lean": true,
+  "excerpt": "level 1",
+  "file": "Mathlib/Order/Zorn.lean",
+  "lines": [
+   194,
+   194
+  ],
+  "line": 194,
+  "frm": "instance : Nonempty (Flag α) :=",
+  "to": "noncomputable def nonempty : Nonempty (Flag α) :=",
+  "expected": [
+   [
+    194,
+    194
+   ]
+  ],
+  "good": {
+   "file": "Mathlib/Logic/Small/Defs.lean",
+   "lines": [
+    52,
+    56
+   ],
+   "near_miss_line": 55,
+   "near_miss": "`noncomputable def equivShrink` is marked `noncomputable`, but its type `α ≃ Shrink α` is data built with `Classical.choose`, so the mark is needed"
+  },
+  "note": "`noncomputable` is on a `def` (not an instance) whose type is the proposition `Nonempty (Flag α)`"
+ },
+ {
+  "conv": "C595",
+  "level": 2,
+  "lean": true,
+  "excerpt": "level 1",
+  "file": "Mathlib/Logic/Embedding/Basic.lean",
+  "lines": [
+   38,
+   40
+  ],
+  "line": 40,
+  "frm": "",
+  "to": "\n/-- Coercion of an embedding to its underlying function. -/\ninstance {α β : Sort*} : Coe (α ↪ β) (α → β) := ⟨Embedding.toFun⟩\n",
+  "expected": [
+   [
+    41,
+    42
+   ]
+  ],
+  "good": {
+   "file": "Mathlib/Logic/Embedding/Basic.lean",
+   "lines": [
+    83,
+    84
+   ],
+   "near_miss_line": 83,
+   "near_miss": "`instance coeEmbedding : Coe (α ≃ β) (α ↪ β)` is a second coercion from a structure, but to another structure (embeddings), not to a function type"
+  },
+  "note": "the second coercion to functions is a plain `Coe (α ↪ β) (α → β)`, not a `CoeFun` instance; it competes with the `FunLike` coercion on line 34"
+ }
+]

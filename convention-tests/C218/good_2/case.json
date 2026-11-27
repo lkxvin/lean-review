@@ -1,0 +1,28 @@
+{
+  "convention": "C218",
+  "checking_for": "Prefer `inferInstance` or `inferInstanceAs` over manual instance construction",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 29,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 29,
+    "mathlib_line": 29,
+    "what": "`instance [Fintype α] : Fintype (Option α) := ⟨Finset.insertNone univ, ...⟩` is built by hand, but no other instance gives `Fintype (Option α)`, so `inferInstance` cannot replace it"
+  },
+  "graded_lines": [
+    29,
+    30
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Data/Fintype/Option.lean",
+    "lines": [
+      29,
+      30
+    ]
+  }
+}

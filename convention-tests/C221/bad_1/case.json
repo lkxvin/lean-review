@@ -1,0 +1,37 @@
+{
+  "convention": "C221",
+  "checking_for": "Prefer `obtain rfl | h := eq_or_ne ...` for equality splits",
+  "case": "bad_1",
+  "level": 1,
+  "label": "bad",
+  "key_line": 796,
+  "changed": true,
+  "edit": {
+    "test_line": 796,
+    "mathlib_line": 796,
+    "what": "'obtain rfl | hij := eq_or_ne j i <;> simp [*]' -> 'by_cases hij : j = i\\n  · subst hij\\n    simp\\n  · simp [*]'",
+    "from": "obtain rfl | hij := eq_or_ne j i <;> simp [*]",
+    "to": "by_cases hij : j = i\n  · subst hij\n    simp\n  · simp [*]"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    790,
+    799
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        796,
+        799
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Logic/Function/Basic.lean",
+    "lines": [
+      790,
+      796
+    ]
+  }
+}

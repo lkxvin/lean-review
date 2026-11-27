@@ -1,0 +1,28 @@
+{
+  "convention": "C139",
+  "checking_for": "Use `rw` for a single targeted rewrite",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 214,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 214,
+    "mathlib_line": 214,
+    "what": "`dsimp only [optionSubtype]` has one argument, but it is `dsimp` unfolding a definition, not `simp only` doing a rewrite"
+  },
+  "graded_lines": [
+    208,
+    215
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Logic/Equiv/Option.lean",
+    "lines": [
+      208,
+      215
+    ]
+  }
+}

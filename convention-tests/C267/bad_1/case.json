@@ -1,0 +1,37 @@
+{
+  "convention": "C267",
+  "checking_for": "Use standard coercion notation and avoid unnecessary coercions",
+  "case": "bad_1",
+  "level": 1,
+  "label": "bad",
+  "key_line": 32,
+  "changed": true,
+  "edit": {
+    "test_line": 32,
+    "mathlib_line": 32,
+    "what": "'i = n :=' -> 'i = Int.cast n :='",
+    "from": "i = n :=",
+    "to": "i = Int.cast n :="
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    31,
+    33
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        32,
+        32
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Data/Int/Cast/Pi.lean",
+    "lines": [
+      31,
+      33
+    ]
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "convention": "C205",
+  "checking_for": "Use `norm_num` for concrete numerical goals",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 20,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 20,
+    "mathlib_line": 20,
+    "what": "`nth Prime 0 = 2` contains numerals around `=`, but it is a fact about the prime-counting function `nth`, not concrete arithmetic."
+  },
+  "graded_lines": [
+    19,
+    20
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Data/Nat/Prime/Nth.lean",
+    "lines": [
+      19,
+      20
+    ]
+  }
+}

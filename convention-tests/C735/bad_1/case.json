@@ -1,0 +1,33 @@
+{
+  "convention": "C735",
+  "checking_for": "Use canonical import paths and exact casing",
+  "case": "bad_1",
+  "level": 1,
+  "label": "bad",
+  "key_line": 10,
+  "changed": true,
+  "edit": {
+    "test_line": 10,
+    "mathlib_line": 10,
+    "what": "inserted 'public import Mathlib.Logic.Basic\\n' before this line",
+    "from": "",
+    "to": "public import Mathlib.Logic.Basic\n"
+  },
+  "edit_compiles": true,
+  "expected_flags": [
+    {
+      "lines": [
+        9,
+        10
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Data/Nat/Basic.lean",
+    "lines": [
+      1,
+      20
+    ]
+  }
+}

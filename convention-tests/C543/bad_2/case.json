@@ -1,0 +1,41 @@
+{
+  "convention": "C543",
+  "checking_for": "Prefer ambient-type membership hypotheses over subtype formulations",
+  "case": "bad_2",
+  "level": 2,
+  "label": "bad",
+  "key_line": 644,
+  "changed": true,
+  "edit": {
+    "test_line": 644,
+    "mathlib_line": 644,
+    "what": "\"theorem pi_mono (h : ∀ i ∈ s, t₁ i ⊆ t₂ i) : pi s t₁ ⊆ pi s t₂ := pi_mono' h Subset.rfl\" -> \"theorem pi_mono (h : ∀ i : s, t₁ i ⊆ t₂ i) : pi s t₁ ⊆ pi s t₂ :=\\n  pi_mono' (fun i hi ↦ h ⟨i, hi⟩) Subset.rfl\"",
+    "from": "theorem pi_mono (h : ∀ i ∈ s, t₁ i ⊆ t₂ i) : pi s t₁ ⊆ pi s t₂ := pi_mono' h Subset.rfl",
+    "to": "theorem pi_mono (h : ∀ i : s, t₁ i ⊆ t₂ i) : pi s t₁ ⊆ pi s t₂ :=\n  pi_mono' (fun i hi ↦ h ⟨i, hi⟩) Subset.rfl"
+  },
+  "excerpt": {
+    "choice": "other file",
+    "why": "This form is a hypothesis quantified over a subtype; neither the level 1 excerpt nor Data/Set/Operations.lean has a lemma with a hypothesis quantified over a set."
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    644,
+    645
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        644,
+        645
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Data/Set/Prod.lean",
+    "lines": [
+      644,
+      644
+    ]
+  }
+}

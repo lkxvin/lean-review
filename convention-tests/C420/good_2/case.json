@@ -1,0 +1,28 @@
+{
+  "convention": "C420",
+  "checking_for": "Use `library_note` only for reusable library-wide rationale",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 234,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 234,
+    "mathlib_line": 234,
+    "what": "`library_note «decidable namespace»` is library-wide design guidance, cited across Mathlib with `See note [decidable namespace]`."
+  },
+  "graded_lines": [
+    234,
+    241
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Logic/Basic.lean",
+    "lines": [
+      234,
+      241
+    ]
+  }
+}

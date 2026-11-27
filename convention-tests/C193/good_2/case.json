@@ -1,0 +1,28 @@
+{
+  "convention": "C193",
+  "checking_for": "Avoid `convert` unless it clearly simplifies reuse",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 630,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 630,
+    "mathlib_line": 630,
+    "what": "`convert I.mul_mem_left (1 - e) hs using 1` is a `convert`, but with `using 1`, to reuse a membership lemma; the convention allows `convert ... using n` when convert is the clearest tool"
+  },
+  "graded_lines": [
+    623,
+    631
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/RingTheory/Idempotents.lean",
+    "lines": [
+      623,
+      631
+    ]
+  }
+}

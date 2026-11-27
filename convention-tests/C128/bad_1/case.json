@@ -1,0 +1,37 @@
+{
+  "convention": "C128",
+  "checking_for": "Use `to_additive` with simp attributes explicitly",
+  "case": "bad_1",
+  "level": 1,
+  "label": "bad",
+  "key_line": 23,
+  "changed": true,
+  "edit": {
+    "test_line": 23,
+    "mathlib_line": 23,
+    "what": "'@[to_additive (attr := simp)]' -> '@[simp, to_additive]'",
+    "from": "@[to_additive (attr := simp)]",
+    "to": "@[simp, to_additive]"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    23,
+    25
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        23,
+        25
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Algebra/Regular/Pi.lean",
+    "lines": [
+      23,
+      25
+    ]
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "convention": "C511",
+  "checking_for": "Remove unused, redundant, and proof-only hypotheses",
+  "case": "good_1",
+  "level": 1,
+  "label": "good",
+  "key_line": 67,
+  "changed": false,
+  "edit": null,
+  "graded_lines": [
+    67,
+    68
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Data/Nat/Basic.lean",
+    "lines": [
+      67,
+      68
+    ]
+  }
+}

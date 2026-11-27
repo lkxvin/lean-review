@@ -1,0 +1,40 @@
+{
+  "convention": "C472",
+  "checking_for": "Avoid unnecessary or fragmented sections",
+  "case": "bad_2",
+  "level": 2,
+  "label": "bad",
+  "key_line": 22,
+  "changed": true,
+  "edit": {
+    "test_line": 22,
+    "mathlib_line": 22,
+    "what": "'instance NNRat.instOrderedSub : OrderedSub ℚ≥0 := Nonneg.orderedSub' -> 'section OrderedSub\\n\\nnamespace NNRat\\n\\ninstance instOrderedSub : OrderedSub ℚ≥0 := Nonneg.orderedSub\\n\\nend NNRat\\n\\nend OrderedSub'",
+    "from": "instance NNRat.instOrderedSub : OrderedSub ℚ≥0 := Nonneg.orderedSub",
+    "to": "section OrderedSub\n\nnamespace NNRat\n\ninstance instOrderedSub : OrderedSub ℚ≥0 := Nonneg.orderedSub\n\nend NNRat\n\nend OrderedSub"
+  },
+  "excerpt": {
+    "choice": "level 1"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    19,
+    31
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        22,
+        30
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Data/NNRat/Order.lean",
+    "lines": [
+      19,
+      23
+    ]
+  }
+}

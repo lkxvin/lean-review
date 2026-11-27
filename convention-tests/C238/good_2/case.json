@@ -1,0 +1,28 @@
+{
+  "convention": "C238",
+  "checking_for": "Prefer direct application of hypotheses and iff projections",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 92,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 92,
+    "mathlib_line": 92,
+    "what": "`specialize hSup s ...` whose result is used twice (lines 93 and 95), so the specialize saves repeating the arguments."
+  },
+  "graded_lines": [
+    89,
+    97
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/FixedPoints.lean",
+    "lines": [
+      89,
+      97
+    ]
+  }
+}

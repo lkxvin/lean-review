@@ -1,0 +1,28 @@
+{
+  "convention": "C465",
+  "checking_for": "Use `public section` and `@[expose]` only when genuinely needed",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 110,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 110,
+    "mathlib_line": 110,
+    "what": "`@[match_pattern, expose]`: in this non-exposed `public meta section`, the body must be exposed so that downstream files can use `IProp.and` as a match pattern."
+  },
+  "graded_lines": [
+    109,
+    110
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Tactic/ITauto.lean",
+    "lines": [
+      109,
+      110
+    ]
+  }
+}

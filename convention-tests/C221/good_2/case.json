@@ -1,0 +1,28 @@
+{
+  "convention": "C221",
+  "checking_for": "Prefer `obtain rfl | h := eq_or_ne ...` for equality splits",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 440,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 440,
+    "mathlib_line": 440,
+    "what": "`rcases eq_or_ne (u b) ⊥ with hu | hu` has no `rfl` pattern, but `u b` is not a variable, so `rfl` could not substitute it."
+  },
+  "graded_lines": [
+    435,
+    441
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/LiminfLimsup.lean",
+    "lines": [
+      435,
+      441
+    ]
+  }
+}

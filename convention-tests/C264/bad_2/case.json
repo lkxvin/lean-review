@@ -1,0 +1,33 @@
+{
+  "convention": "C264",
+  "checking_for": "Keep `:=`, `by`, and infix operators at the end of the previous line",
+  "case": "bad_2",
+  "level": 2,
+  "label": "bad",
+  "key_line": 5,
+  "changed": true,
+  "edit": {
+    "test_line": 5,
+    "mathlib_line": 79,
+    "what": "'-a + -a + a :=' -> '-a + -a\\n      + a :='",
+    "from": "-a + -a + a :=",
+    "to": "-a + -a\n      + a :="
+  },
+  "edit_compiles": true,
+  "expected_flags": [
+    {
+      "lines": [
+        6,
+        6
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Algebra/Ring/BooleanRing.lean",
+    "lines": [
+      75,
+      85
+    ]
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "convention": "C643",
+  "checking_for": "Use `@[simp]`, `@[simps]`, and simp-normal forms deliberately",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 119,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 119,
+    "mathlib_line": 119,
+    "what": "`not_lt` and `not_le` look like they could rewrite into each other, but simp does not loop on them"
+  },
+  "graded_lines": [
+    118,
+    119
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/Defs/LinearOrder.lean",
+    "lines": [
+      118,
+      119
+    ]
+  }
+}

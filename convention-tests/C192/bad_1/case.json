@@ -1,0 +1,37 @@
+{
+  "convention": "C192",
+  "checking_for": "Use goal combinators and subgoal blocks only when they clarify structure",
+  "case": "bad_1",
+  "level": 1,
+  "label": "bad",
+  "key_line": 219,
+  "changed": true,
+  "edit": {
+    "test_line": 219,
+    "mathlib_line": 219,
+    "what": "':= ⟨h.antisymm, Eq.ge⟩' -> ':= by all_goals exact ⟨h.antisymm, Eq.ge⟩'",
+    "from": ":= ⟨h.antisymm, Eq.ge⟩",
+    "to": ":= by all_goals exact ⟨h.antisymm, Eq.ge⟩"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    219,
+    219
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        219,
+        219
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/Basic.lean",
+    "lines": [
+      219,
+      219
+    ]
+  }
+}

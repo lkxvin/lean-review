@@ -1,0 +1,28 @@
+{
+  "convention": "C265",
+  "checking_for": "Scope `noncomputable` and classical reasoning locally",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 52,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 52,
+    "mathlib_line": 52,
+    "what": "`open Filter Classical Real in` opens `Classical` (not scoped) together with other namespaces, but `in` limits it to the next lemma, so it is not a global `open Classical`"
+  },
+  "graded_lines": [
+    52,
+    61
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Analysis/SpecialFunctions/ContinuousFunctionalCalculus/ExpLog/Order.lean",
+    "lines": [
+      52,
+      61
+    ]
+  }
+}

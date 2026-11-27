@@ -1,0 +1,28 @@
+{
+  "convention": "C250",
+  "checking_for": "Use standard spacing and avoid manual alignment",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 298,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 298,
+    "mathlib_line": 298,
+    "what": "`@[to_dual /-- ... -/]` has standard spacing; the doc comment inside the attribute only looks like a run of spaces once comments are blanked"
+  },
+  "graded_lines": [
+    297,
+    300
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/Bounds/Basic.lean",
+    "lines": [
+      297,
+      300
+    ]
+  }
+}

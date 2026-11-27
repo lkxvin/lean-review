@@ -1,0 +1,37 @@
+{
+  "convention": "C274",
+  "checking_for": "Mark file-local implementation helpers `private`",
+  "case": "bad_1",
+  "level": 1,
+  "label": "bad",
+  "key_line": 163,
+  "changed": true,
+  "edit": {
+    "test_line": 163,
+    "mathlib_line": 163,
+    "what": "'theorem btw_rfl' -> 'theorem _btw_rfl'",
+    "from": "theorem btw_rfl",
+    "to": "theorem _btw_rfl"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    163,
+    164
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        163,
+        164
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/Circular.lean",
+    "lines": [
+      163,
+      164
+    ]
+  }
+}

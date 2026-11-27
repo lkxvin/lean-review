@@ -1,0 +1,37 @@
+{
+  "convention": "C752",
+  "checking_for": "Put `@[simp]` lemmas and aliases in the core API location",
+  "case": "bad_1",
+  "level": 1,
+  "label": "bad",
+  "key_line": 193,
+  "changed": true,
+  "edit": {
+    "test_line": 193,
+    "mathlib_line": 193,
+    "what": "inserted \"alias SBtw.sbtw.btw' := btw_of_sbtw\\n\" before this line",
+    "from": "",
+    "to": "alias SBtw.sbtw.btw' := btw_of_sbtw\n"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    184,
+    195
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        193,
+        193
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/Circular.lean",
+    "lines": [
+      184,
+      194
+    ]
+  }
+}

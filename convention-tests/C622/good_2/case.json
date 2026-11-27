@@ -1,0 +1,28 @@
+{
+  "convention": "C622",
+  "checking_for": "State definitions and lemmas at the greatest natural generality",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 487,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 487,
+    "mathlib_line": 487,
+    "what": "`hxc` is never named in the proof; it is used through the anonymous `‹_›` on line 490"
+  },
+  "graded_lines": [
+    487,
+    491
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/Ideal.lean",
+    "lines": [
+      487,
+      491
+    ]
+  }
+}

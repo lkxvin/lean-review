@@ -1,0 +1,28 @@
+{
+  "convention": "C627",
+  "checking_for": "Keep assumptions minimal and do not expose proof-only hypotheses",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 901,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 901,
+    "mathlib_line": 901,
+    "what": "the decidability binder `[Decidable P]` (section variable, line 895) occurs in the statement through `ite P a b`, so it is not proof-only"
+  },
+  "graded_lines": [
+    901,
+    902
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Logic/Basic.lean",
+    "lines": [
+      901,
+      902
+    ]
+  }
+}

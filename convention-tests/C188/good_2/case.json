@@ -1,0 +1,28 @@
+{
+  "convention": "C188",
+  "checking_for": "Prefer `obtain` for forward witness extraction in a single goal",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 177,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 177,
+    "mathlib_line": 177,
+    "what": "`rcases lt_trichotomy (f x) (g x) with (H | H | H)` is an `rcases`, but a genuine three-way case split (three goals), where the convention keeps `rcases`"
+  },
+  "graded_lines": [
+    175,
+    180
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/Iterate.lean",
+    "lines": [
+      175,
+      180
+    ]
+  }
+}

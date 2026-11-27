@@ -1,0 +1,306 @@
+[
+ {
+  "conv": "C263",
+  "level": 2,
+  "file": "Mathlib/Order/Bounded.lean",
+  "lines": [
+   67,
+   71
+  ],
+  "lean": true,
+  "line": 69,
+  "frm": "let ⟨b, hb, hba⟩ := h a",
+  "to": "let ⟨b, hbs⟩ := h a\n    let ⟨hb, hba⟩ := hbs",
+  "expected": [
+   [
+    70,
+    70
+   ]
+  ]
+ },
+ {
+  "conv": "C770",
+  "level": 2,
+  "file": "Mathlib/Logic/Function/DependsOn.lean",
+  "lines": [
+   79,
+   82
+  ],
+  "lean": true,
+  "line": 79,
+  "frm": "(Π i, α i)",
+  "to": "(∀ i, α i)",
+  "expected": [
+   [
+    79,
+    79
+   ]
+  ]
+ },
+ {
+  "conv": "C598",
+  "level": 2,
+  "file": "Mathlib/Order/Cover.lean",
+  "lines": [
+   658,
+   664
+  ],
+  "lean": true,
+  "line": 664,
+  "frm": "exact ⟨default,",
+  "to": "obtain ⟨i⟩ := ‹Inhabited ι›\n    exact ⟨i,",
+  "expected": [
+   [
+    664,
+    664
+   ]
+  ]
+ },
+ {
+  "conv": "C609",
+  "level": 2,
+  "file": "Mathlib/Order/Defs/Unbundled.lean",
+  "lines": [
+   88,
+   91
+  ],
+  "lean": true,
+  "line": 91,
+  "frm": "IsStrictOrder α lt",
+  "to": "IsStrictOrder α lt,\n    Std.Irrefl lt",
+  "expected": [
+   [
+    90,
+    92
+   ]
+  ]
+ },
+ {
+  "conv": "C299",
+  "level": 2,
+  "file": "Mathlib/Order/KrullDimension.lean",
+  "lines": [
+   81,
+   100
+  ],
+  "lean": true,
+  "line": 100,
+  "frm": " (a : α) : ℕ∞ :=",
+  "to": "\n    (a : α) :=",
+  "expected": [
+   [
+    90,
+    101
+   ]
+  ]
+ },
+ {
+  "conv": "C328",
+  "level": 2,
+  "file": "Mathlib/Order/BooleanAlgebra/Basic.lean",
+  "lines": [
+   274,
+   285
+  ],
+  "lean": true,
+  "line": 284,
+  "frm": "theorem sdiff_eq_symm",
+  "to": "theorem sdiff_eq_iff_sdiff_eq",
+  "expected": [
+   [
+    284,
+    285
+   ]
+  ]
+ },
+ {
+  "conv": "C333",
+  "level": 2,
+  "file": "Mathlib/Order/BourbakiWitt.lean",
+  "lines": [
+   87,
+   98
+  ],
+  "lean": true,
+  "line": 98,
+  "frm": "abbrev bot (x",
+  "to": "abbrev bot_set (x",
+  "expected": [
+   [
+    97,
+    98
+   ]
+  ]
+ },
+ {
+  "conv": "C345",
+  "level": 2,
+  "file": "Mathlib/Order/InitialSeg.lean",
+  "lines": [
+   266,
+   276
+  ],
+  "lean": true,
+  "line": 274,
+  "frm": "theorem toRelEmbedding_inj ",
+  "to": "theorem toRelEmbedding_injective' ",
+  "expected": [
+   [
+    273,
+    276
+   ]
+  ]
+ },
+ {
+  "conv": "C369",
+  "level": 2,
+  "file": "Mathlib/Order/Types/Defs.lean",
+  "lines": [
+   206,
+   212
+  ],
+  "lean": true,
+  "line": 212,
+  "frm": "OrderEmbedding.type_le_type :=",
+  "to": "OrderEmbedding.type_le_type_ :=",
+  "expected": [
+   [
+    212,
+    212
+   ]
+  ]
+ },
+ {
+  "conv": "C432",
+  "level": 2,
+  "file": "Mathlib/Order/Max.lean",
+  "lines": [
+   141,
+   161
+  ],
+  "lean": true,
+  "line": 161,
+  "frm": "protected theorem IsBot.isMin",
+  "to": "protected def IsBot.isMin",
+  "expected": [
+   [
+    160,
+    161
+   ]
+  ]
+ },
+ {
+  "conv": "C605",
+  "level": 2,
+  "file": "Mathlib/Order/Atoms.lean",
+  "lines": [
+   926,
+   934
+  ],
+  "lean": true,
+  "line": 934,
+  "frm": "letI :=",
+  "to": "let _ :=",
+  "expected": [
+   [
+    933,
+    934
+   ]
+  ]
+ },
+ {
+  "conv": "C660",
+  "level": 2,
+  "file": "Mathlib/Logic/Function/DependsOn.lean",
+  "lines": [
+   58,
+   70
+  ],
+  "lean": true,
+  "line": 64,
+  "frm": " : Prop :=",
+  "to": " :=",
+  "expected": [
+   [
+    58,
+    65
+   ]
+  ]
+ },
+ {
+  "conv": "C173",
+  "level": 2,
+  "file": "Mathlib/Order/Monotone/Basic.lean",
+  "lines": [
+   445,
+   450
+  ],
+  "lean": true,
+  "line": 449,
+  "frm": "exact h_mon h₂",
+  "to": "refine h_mon h₂",
+  "expected": [
+   [
+    449,
+    449
+   ]
+  ]
+ },
+ {
+  "conv": "C204",
+  "level": 2,
+  "file": "Mathlib/Order/Lattice.lean",
+  "lines": [
+   1018,
+   1024
+  ],
+  "lean": true,
+  "line": 1024,
+  "frm": "exact e.apply_symm_apply _",
+  "to": "apply e.apply_symm_apply _",
+  "expected": [
+   [
+    1024,
+    1024
+   ]
+  ]
+ },
+ {
+  "conv": "C300",
+  "level": 2,
+  "file": "Mathlib/Order/Types/Defs.lean",
+  "lines": [
+   172,
+   224
+  ],
+  "lean": true,
+  "line": 223,
+  "frm": " :=",
+  "to": " := by",
+  "expected": [
+   [
+    223,
+    224
+   ]
+  ]
+ },
+ {
+  "conv": "C568",
+  "level": 2,
+  "file": "Mathlib/Order/Lattice.lean",
+  "lines": [
+   597,
+   607
+  ],
+  "lean": true,
+  "line": 601,
+  "frm": "[@Std.Total α (· ≤ ·)]",
+  "to": "[@Std.Total α (· ≤ ·)] [@Std.Refl α (· ≤ ·)]",
+  "expected": [
+   [
+    601,
+    601
+   ]
+  ]
+ }
+]

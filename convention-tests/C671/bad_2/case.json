@@ -1,0 +1,40 @@
+{
+  "convention": "C671",
+  "checking_for": "Search for existing API before adding anything new",
+  "case": "bad_2",
+  "level": 2,
+  "label": "bad",
+  "key_line": 165,
+  "changed": true,
+  "edit": {
+    "test_line": 165,
+    "mathlib_line": 165,
+    "what": "inserted '\\ntheorem btw_self {β : Type*} [CircularPreorder β] {x : β} :\\n    btw x x x :=\\n  btw_rfl\\n' before this line",
+    "from": "",
+    "to": "\ntheorem btw_self {β : Type*} [CircularPreorder β] {x : β} :\n    btw x x x :=\n  btw_rfl\n"
+  },
+  "excerpt": {
+    "choice": "level 1"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    163,
+    176
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        166,
+        168
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/Circular.lean",
+    "lines": [
+      163,
+      172
+    ]
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "convention": "C192",
+  "checking_for": "Use goal combinators and subgoal blocks only when they clarify structure",
+  "case": "good_1",
+  "level": 1,
+  "label": "good",
+  "key_line": 219,
+  "changed": false,
+  "edit": null,
+  "graded_lines": [
+    219,
+    219
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/Basic.lean",
+    "lines": [
+      219,
+      219
+    ]
+  }
+}

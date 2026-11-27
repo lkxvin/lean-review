@@ -1,0 +1,28 @@
+{
+  "convention": "C304",
+  "checking_for": "Prefer direct syntax over verbose encodings",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 123,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 123,
+    "mathlib_line": 123,
+    "what": "`cond {i j k} ... := by` defines the field `cond` of the class `IsLocallyDirected` (a condition), not a use of the Boolean `cond`"
+  },
+  "graded_lines": [
+    122,
+    132
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/AlgebraicGeometry/Cover/Directed.lean",
+    "lines": [
+      122,
+      132
+    ]
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "convention": "C160",
+  "checking_for": "Formulate propositional and boolean simp lemmas in direct rewrite form",
+  "case": "bad_2",
+  "level": 2,
+  "label": "bad",
+  "key_line": 124,
+  "changed": true,
+  "edit": {
+    "test_line": 124,
+    "mathlib_line": 124,
+    "what": "'(∀ a, p a) ↔ True :=' -> '(∀ a, p a) =\\n    True := propext <|'",
+    "from": "(∀ a, p a) ↔ True :=",
+    "to": "(∀ a, p a) =\n    True := propext <|"
+  },
+  "excerpt": {
+    "choice": "level 1"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    123,
+    126
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        123,
+        126
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Logic/IsEmpty/Defs.lean",
+    "lines": [
+      123,
+      125
+    ]
+  }
+}

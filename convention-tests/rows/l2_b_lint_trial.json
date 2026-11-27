@@ -1,0 +1,900 @@
+[
+ {
+  "conv": "C8",
+  "level": 2,
+  "file": "Mathlib/Data/Nat/Basic.lean",
+  "lines": [
+   73,
+   75
+  ],
+  "lean": true,
+  "line": 73,
+  "frm": "(ha : a ≠ 0)",
+  "to": "(ha : a ≠ 0) (_h1 : 1 < x)",
+  "expected": [
+   [
+    73,
+    73
+   ]
+  ],
+  "excerpt": "level 1",
+  "good": {
+   "file": "Mathlib/Data/Nat/Bits.lean",
+   "lines": [
+    132,
+    132
+   ],
+   "near_miss_line": 132,
+   "near_miss": "`h : n ≠ 0` is never named in the proof `by grind`, but grind uses it (for n = 0 the statement is false)"
+  },
+  "note": "the unused hypothesis is named `_h1`; a leading `_` silences Lean's unused-variables linter but the hypothesis is still an unused assumption"
+ },
+ {
+  "conv": "C458",
+  "level": 2,
+  "file": "Mathlib/Data/Nat/Basic.lean",
+  "lines": [
+   67,
+   68
+  ],
+  "lean": true,
+  "line": 67,
+  "frm": "(hn : n ≠ 0) : Injective (fun a : ℕ ↦ a ^ n) := by",
+  "to": "(hn : n ≠ 0) :\n    1 ≤ n → Injective (fun a : ℕ ↦ a ^ n) := by\n  intro _",
+  "expected": [
+   [
+    67,
+    68
+   ]
+  ],
+  "excerpt": "level 1",
+  "good": {
+   "file": "Mathlib/Order/Disjoint.lean",
+   "lines": [
+    127,
+    127
+   ],
+   "near_miss_line": 127,
+   "near_miss": "`hab` is never named in the proof `by grind`, but grind needs it"
+  },
+  "note": "the unused hypothesis `1 ≤ n` is written after the colon (as an implication) and introduced as `_`; it is also implied by `hn`"
+ },
+ {
+  "conv": "C499",
+  "level": 2,
+  "file": "Mathlib/Order/SetIsMax.lean",
+  "lines": [
+   27,
+   29
+  ],
+  "lean": true,
+  "line": 27,
+  "frm": "(hm : ¬ IsMax m)",
+  "to": "(hm hm' : ¬ IsMax m)",
+  "expected": [
+   [
+    27,
+    27
+   ]
+  ],
+  "excerpt": "level 1",
+  "good": {
+   "file": "Mathlib/Order/Disjoint.lean",
+   "lines": [
+    126,
+    126
+   ],
+   "near_miss_line": 126,
+   "near_miss": "`hab` is never named in the proof `by grind`, but grind needs it"
+  }
+ },
+ {
+  "conv": "C622",
+  "level": 2,
+  "file": "Mathlib/Data/Nat/Basic.lean",
+  "lines": [
+   70,
+   71
+  ],
+  "lean": true,
+  "line": 70,
+  "frm": "(ha : 2 ≤ a)",
+  "to": "(ha : 2 ≤ a)\n    {b : ℕ} (hb : a ≤ b)",
+  "expected": [
+   [
+    70,
+    71
+   ]
+  ],
+  "excerpt": "level 1",
+  "good": {
+   "file": "Mathlib/Order/Ideal.lean",
+   "lines": [
+    487,
+    491
+   ],
+   "near_miss_line": 487,
+   "near_miss": "`hxc` is never named in the proof; it is used through the anonymous `‹_›` on line 490"
+  },
+  "note": "the unused hypothesis `hb` sits on a continuation line, with a variable `b` used only in `hb`'s type"
+ },
+ {
+  "conv": "C694",
+  "level": 2,
+  "file": "Mathlib/Data/Nat/Basic.lean",
+  "lines": [
+   73,
+   75
+  ],
+  "lean": true,
+  "line": 73,
+  "frm": "(ha : a ≠ 0)",
+  "to": "(ha : a ≠ 0) [Fact (1 < x)]",
+  "expected": [
+   [
+    73,
+    73
+   ]
+  ],
+  "excerpt": "level 1",
+  "good": {
+   "file": "Mathlib/Logic/Nontrivial/Defs.lean",
+   "lines": [
+    46,
+    51
+   ],
+   "near_miss_line": 46,
+   "near_miss": "`[Nontrivial α]` is in neither the statement nor named in the proof, but `exists_pair_ne α` (line 48) finds it by instance search"
+  },
+  "note": "the unused assumption is an anonymous typeclass binder `[Fact (1 < x)]`"
+ },
+ {
+  "conv": "C751",
+  "level": 2,
+  "file": "Mathlib/Order/SetIsMax.lean",
+  "lines": [
+   31,
+   33
+  ],
+  "lean": true,
+  "line": 31,
+  "frm": "(hm : ¬ IsMin m)",
+  "to": "(hm : ¬ IsMin m) (h : S.Nonempty)",
+  "expected": [
+   [
+    31,
+    31
+   ]
+  ],
+  "excerpt": "level 1",
+  "good": {
+   "file": "Mathlib/Order/Basic.lean",
+   "lines": [
+    1011,
+    1015
+   ],
+   "near_miss_line": 1014,
+   "near_miss": "the typeclass argument `[DenselyOrdered α]` (section variable, line 1009) is named nowhere in the lemma, but `exists_between` (line 1014) needs it"
+  },
+  "note": "the proof `fun h ↦ hm (fun _ hb ↦ h hb)` binds its own `h`, so the name `h` appears in the proof although the new hypothesis `h` is unused"
+ },
+ {
+  "conv": "C511",
+  "level": 2,
+  "file": "Mathlib/Logic/Nontrivial/Defs.lean",
+  "lines": [
+   46,
+   51
+  ],
+  "lean": true,
+  "line": 46,
+  "frm": "[Nontrivial α] {f : α → β}",
+  "to": "[Nontrivial α] [DecidableEq β] {f : α → β}",
+  "expected": [
+   [
+    46,
+    46
+   ]
+  ],
+  "excerpt": "other file",
+  "excerpt_why": "Data/Nat/Basic.lean (the level 1 file) has no proof that decides anything (no by_cases, if, split_ifs, classical or Nat.find), so a decidability binder used only in the proof needs a proof that really decides something, here a `by_cases`",
+  "good": {
+   "file": "Mathlib/Logic/Nontrivial/Defs.lean",
+   "lines": [
+    65,
+    67
+   ],
+   "near_miss_line": 66,
+   "near_miss": "`x` and `y` appear only in the type of `h` (and the comment says they are explicit on purpose); every binder affects another binder's type"
+  },
+  "note": "the decidability binder `[DecidableEq β]` is not in the statement; only the proof's `by_cases h : f x₂ = y` uses it (without it by_cases decides classically)"
+ },
+ {
+  "conv": "C627",
+  "level": 2,
+  "file": "Mathlib/Logic/Basic.lean",
+  "lines": [
+   551,
+   552
+  ],
+  "lean": true,
+  "line": 551,
+  "frm": "(A : Prop) (B : A → Prop)",
+  "to": "(A : Prop) [hA : Decidable A] (B : A → Prop)",
+  "expected": [
+   [
+    551,
+    551
+   ]
+  ],
+  "excerpt": "other file",
+  "excerpt_why": "Data/Nat/Basic.lean (the level 1 file) has no proof that decides anything (no by_cases, if, split_ifs, classical or Nat.find), so a decidability binder used only in the proof needs a proof that really decides something, here a `by_cases`",
+  "good": {
+   "file": "Mathlib/Logic/Basic.lean",
+   "lines": [
+    901,
+    902
+   ],
+   "near_miss_line": 901,
+   "near_miss": "the decidability binder `[Decidable P]` (section variable, line 895) occurs in the statement through `ite P a b`, so it is not proof-only"
+  },
+  "note": "a named decidability binder `[hA : Decidable A]` not in the statement; only the proof's `by_cases h : A` uses it"
+ },
+ {
+  "conv": "C214",
+  "level": 2,
+  "file": "Mathlib/Order/SetIsMax.lean",
+  "lines": [
+   27,
+   29
+  ],
+  "lean": true,
+  "line": 29,
+  "frm": "fun h ↦ hm (fun _ hb ↦ h hb)",
+  "to": "by\n    classical\n    exact fun h ↦ hm (fun _ hb ↦ h hb)",
+  "expected": [
+   [
+    30,
+    30
+   ]
+  ],
+  "excerpt": "level 1",
+  "good": {
+   "file": "Mathlib/Logic/Nontrivial/Defs.lean",
+   "lines": [
+    61,
+    63
+   ],
+   "near_miss_line": 62,
+   "near_miss": "`classical` adds a local instance that is used: `Decidable.exists_ne` needs `DecidableEq α`"
+  },
+  "note": "an unneeded local instance: `classical` in a proof that decides nothing"
+ },
+ {
+  "conv": "C558",
+  "level": 2,
+  "file": "Mathlib/Order/SetIsMax.lean",
+  "lines": [
+   31,
+   33
+  ],
+  "lean": true,
+  "line": 31,
+  "frm": "lemma not_isMin_coe",
+  "to": "variable [Nonempty J] in\nlemma not_isMin_coe",
+  "expected": [
+   [
+    31,
+    32
+   ]
+  ],
+  "excerpt": "level 1",
+  "good": {
+   "file": "Mathlib/Logic/Nontrivial/Defs.lean",
+   "lines": [
+    35,
+    36
+   ],
+   "near_miss_line": 35,
+   "near_miss": "`[Nontrivial α]` is not in the statement and not named in the proof, but `Nontrivial.exists_pair_ne` finds it by instance search"
+  },
+  "note": "the unused typeclass binder comes from `variable [Nonempty J] in` above the lemma"
+ },
+ {
+  "conv": "C252",
+  "level": 2,
+  "file": "Mathlib/Data/Nat/Basic.lean",
+  "lines": [
+   73,
+   75
+  ],
+  "lean": true,
+  "line": 75,
+  "frm": "",
+  "to": "  have : 0 < x := Nat.pos_of_ne_zero hx\n",
+  "expected": [
+   [
+    75,
+    75
+   ]
+  ],
+  "excerpt": "level 1",
+  "good": {
+   "file": "Mathlib/Data/Nat/Sqrt.lean",
+   "lines": [
+    124,
+    129
+   ],
+   "near_miss_line": 128,
+   "near_miss": "`h1` and `h2` are never named again, but `grind` uses them"
+  },
+  "note": "an unused anonymous `have` (named `this`, not `_`)"
+ },
+ {
+  "conv": "C63",
+  "level": 2,
+  "file": "Mathlib/Data/Nat/Basic.lean",
+  "lines": [
+   67,
+   68
+  ],
+  "lean": true,
+  "line": 68,
+  "frm": "",
+  "to": "  obtain ⟨k, hk⟩ := Nat.exists_eq_succ_of_ne_zero hn\n",
+  "expected": [
+   [
+    68,
+    68
+   ]
+  ],
+  "excerpt": "level 1",
+  "good": {
+   "file": "Mathlib/Order/Ideal.lean",
+   "lines": [
+    493,
+    495
+   ],
+   "near_miss_line": 494,
+   "near_miss": "`have h` is never named again but `tauto` uses it"
+  }
+ },
+ {
+  "conv": "C456",
+  "level": 2,
+  "file": "Mathlib/Order/SetIsMax.lean",
+  "lines": [
+   25,
+   33
+  ],
+  "lean": true,
+  "line": 25,
+  "frm": "(m : S)",
+  "to": "(m : S)\nvariable {S : Set J}",
+  "expected": [
+   [
+    26,
+    26
+   ]
+  ],
+  "excerpt": "level 1",
+  "good": {
+   "file": "Mathlib/Order/UpperLower/Relative.lean",
+   "lines": [
+    37,
+    39
+   ],
+   "near_miss_line": 37,
+   "near_miss": "`variable (P) in` names `P`, already in scope (line 23), but only makes it explicit for one lemma; it is not a redeclaration"
+  },
+  "note": "`S` redeclared while already in scope (and the new `S` is used by nothing)"
+ },
+ {
+  "conv": "C515",
+  "level": 2,
+  "file": "Mathlib/Order/SetIsMax.lean",
+  "lines": [
+   25,
+   33
+  ],
+  "lean": true,
+  "line": 25,
+  "frm": "{S : Set J}",
+  "to": "{S T : Set J}",
+  "expected": [
+   [
+    25,
+    25
+   ]
+  ],
+  "excerpt": "level 1",
+  "good": {
+   "file": "Mathlib/Order/UpperLower/Relative.lean",
+   "lines": [
+    27,
+    35
+   ],
+   "near_miss_line": 27,
+   "near_miss": "`variable [LE α]` is never written in the two lemmas, but both use it (`IsUpperSet`, `IsRelUpperSet` need `≤`)"
+  },
+  "note": "an extra name `T` in an existing variable binder, used by no declaration"
+ },
+ {
+  "conv": "C675",
+  "level": 2,
+  "file": "Mathlib/Logic/Basic.lean",
+  "lines": [
+   546,
+   549
+  ],
+  "lean": true,
+  "line": 549,
+  "frm": "forall_comm",
+  "to": "forall_swap.trans Iff.rfl",
+  "expected": [
+   [
+    549,
+    549
+   ]
+  ],
+  "excerpt": "level 1",
+  "good": {
+   "file": "Mathlib/Logic/Basic.lean",
+   "lines": [
+    544,
+    544
+   ],
+   "near_miss_line": 544,
+   "near_miss": "the deprecated alias `forall₂_swap` is declared here, not used"
+  }
+ },
+ {
+  "conv": "C152",
+  "level": 2,
+  "file": "Mathlib/Logic/Basic.lean",
+  "lines": [
+   654,
+   655
+  ],
+  "lean": true,
+  "line": 655,
+  "frm": ":= by simp",
+  "to": ":= by simp\n\n@[simp] alias forall_apply_eq_imp_iff'' := forall_apply_eq_imp_iff'",
+  "expected": [
+   [
+    657,
+    657
+   ]
+  ],
+  "excerpt": "level 1",
+  "good": {
+   "file": "Mathlib/Logic/Basic.lean",
+   "lines": [
+    642,
+    652
+   ],
+   "near_miss_line": 648,
+   "near_miss": "a `@[simp]` lemma next to a near-identical one (642); neither is provable by simp from the other (Mathlib's simpNF passes)"
+  },
+  "note": "a `@[simp] alias` of a lemma that simp already proves (from `forall_apply_eq_imp_iff`)"
+ },
+ {
+  "conv": "C542",
+  "level": 2,
+  "file": "Mathlib/Logic/Basic.lean",
+  "lines": [
+   657,
+   658
+  ],
+  "lean": true,
+  "line": 658,
+  "frm": ":= by simp",
+  "to": ":= by simp\n\nattribute [simp] forall_eq_apply_imp_iff'",
+  "expected": [
+   [
+    657,
+    660
+   ]
+  ],
+  "excerpt": "level 1",
+  "good": {
+   "file": "Mathlib/Logic/Basic.lean",
+   "lines": [
+    312,
+    312
+   ],
+   "near_miss_line": 312,
+   "near_miss": "a specialized `@[simp]` lemma (`Xor a a`) proved by grind; simp cannot prove it from the other simp lemmas"
+  },
+  "note": "the simp attribute is given by a separate `attribute [simp]` command"
+ },
+ {
+  "conv": "C310",
+  "level": 2,
+  "file": "Mathlib/Logic/Basic.lean",
+  "lines": [
+   263,
+   263
+  ],
+  "lean": true,
+  "line": 263,
+  "frm": "theorem not_ne_iff {α : Sort*} {a b : α} : ¬a ≠ b ↔ a = b",
+  "to": "@[simp] theorem not_ne_iff {α : Sort*} {a b : α} : (a ≠ b → False) ↔ a = b",
+  "expected": [
+   [
+    263,
+    263
+   ]
+  ],
+  "excerpt": "level 1",
+  "good": {
+   "file": "Mathlib/Logic/Basic.lean",
+   "lines": [
+    314,
+    314
+   ],
+   "near_miss_line": 314,
+   "near_miss": "the left side `Xor (¬a) b` holds a negation inside, but it is in simp normal form"
+  },
+  "note": "the left side's double negation is spelled `a ≠ b → False`"
+ },
+ {
+  "conv": "C643",
+  "level": 2,
+  "file": "Mathlib/Order/Defs/LinearOrder.lean",
+  "lines": [
+   116,
+   119
+  ],
+  "lean": true,
+  "line": 119,
+  "frm": "lt_iff_not_ge.symm",
+  "to": "lt_iff_not_ge.symm\n\nattribute [simp] lt_iff_not_ge",
+  "expected": [
+   [
+    116,
+    121
+   ]
+  ],
+  "excerpt": "level 1",
+  "good": {
+   "file": "Mathlib/Order/Defs/LinearOrder.lean",
+   "lines": [
+    118,
+    119
+   ],
+   "near_miss_line": 119,
+   "near_miss": "`not_lt` and `not_le` look like they could rewrite into each other, but simp does not loop on them"
+  },
+  "note": "the simp attribute that makes the loop (`lt_iff_not_ge` with `not_le`) is a separate `attribute [simp]` command after the loop's lemmas; expected covers the looping lemmas 116-119 and the attribute line 121, as for every loop (level 1 still expects 116 only)"
+ },
+ {
+  "conv": "C96",
+  "level": 2,
+  "file": "Mathlib/Logic/Function/Defs.lean",
+  "lines": [
+   77,
+   78
+  ],
+  "lean": true,
+  "line": 77,
+  "frm": "@[simp] theorem fst_comp_prod : Prod.fst ∘ Function.prod f g = f := rfl",
+  "to": "@[simp]\ntheorem fst_comp_prod : Prod.fst ∘ Function.prod f g = f := funext fun _ => rfl",
+  "expected": [
+   [
+    77,
+    78
+   ]
+  ],
+  "excerpt": "level 1",
+  "good": {
+   "file": "Mathlib/Logic/Basic.lean",
+   "lines": [
+    306,
+    306
+   ],
+   "near_miss_line": 306,
+   "near_miss": "a `@[simp]` lemma not proved by `rfl` (`by grind`); `rfl` does not prove it"
+  }
+ },
+ {
+  "conv": "C163",
+  "level": 2,
+  "file": "Mathlib/Data/DFinsupp/BigOperators.lean",
+  "lines": [
+   144,
+   151
+  ],
+  "lean": true,
+  "line": 148,
+  "frm": "· simp [DFinsupp.prod",
+  "to": "· simp only [ne_eq]\n        at h\n    simp [DFinsupp.prod",
+  "expected": [
+   [
+    148,
+    149
+   ]
+  ],
+  "excerpt": "level 1",
+  "good": {
+   "file": "Mathlib/Data/Nat/Pairing.lean",
+   "lines": [
+    84,
+    91
+   ],
+   "near_miss_line": 89,
+   "near_miss": "`simp only [not_lt] at h` in a by_cases branch that is needed (the next lines need `h : s ≤ n - s * s`)"
+  },
+  "note": "the extra `simp … at h` is split over two lines (`at h` on the second)"
+ },
+ {
+  "conv": "C169",
+  "level": 2,
+  "file": "Mathlib/Order/Disjoint.lean",
+  "lines": [
+   184,
+   186
+  ],
+  "lean": true,
+  "line": 186,
+  "frm": "grind [disjoint_iff_inf_le]",
+  "to": "grind [disjoint_iff_inf_le,\n    inf_comm]",
+  "expected": [
+   [
+    186,
+    187
+   ]
+  ],
+  "excerpt": "level 1",
+  "good": {
+   "file": "Mathlib/Order/UpperLower/Relative.lean",
+   "lines": [
+    29,
+    31
+   ],
+   "near_miss_line": 31,
+   "near_miss": "`grind [IsUpperSet, IsRelUpperSet]` where both lemmas are needed"
+  },
+  "note": "the grind list runs over two lines; `inf_comm` is not needed (level 1)"
+ },
+ {
+  "conv": "C200",
+  "level": 2,
+  "file": "Mathlib/Topology/MetricSpace/HausdorffDistance.lean",
+  "lines": [
+   230,
+   234
+  ],
+  "lean": true,
+  "line": 232,
+  "frm": " := by fun_prop",
+  "to": " :=\n    continuous_const.edist continuous_id",
+  "expected": [
+   [
+    232,
+    233
+   ]
+  ],
+  "excerpt": "level 1",
+  "good": {
+   "file": "Mathlib/Topology/MetricSpace/HausdorffAlexandroff.lean",
+   "lines": [
+    76,
+    103
+   ],
+   "near_miss_line": 98,
+   "near_miss": "a continuity `have` not proved by fun_prop, which cannot prove it (it needs this file's own lemma `cantorToHilbert_continuous`)"
+  },
+  "note": "the hand proof of the continuity goal is on the line after `:=`"
+ },
+ {
+  "conv": "C248",
+  "level": 2,
+  "file": "Mathlib/Logic/Equiv/Nat.lean",
+  "lines": [
+   22,
+   35
+  ],
+  "lean": true,
+  "line": 22,
+  "frm": "open Nat Function",
+  "to": "open Nat Function\nopen Option (getD)",
+  "expected": [
+   [
+    23,
+    23
+   ]
+  ],
+  "excerpt": "level 1",
+  "good": {
+   "file": "Mathlib/Logic/Equiv/Pairwise.lean",
+   "lines": [
+    17,
+    21
+   ],
+   "near_miss_line": 17,
+   "near_miss": "`open scoped Function`, whose names never appear, is needed for the `on` notation on line 20"
+  },
+  "note": "an unused `open` of one explicit name, `open Option (getD)`"
+ },
+ {
+  "conv": "C447",
+  "level": 2,
+  "file": "Mathlib/Order/SetIsMax.lean",
+  "lines": [
+   1,
+   35
+  ],
+  "lean": true,
+  "line": 9,
+  "frm": "",
+  "to": "public meta import Mathlib.Order.Basic\n",
+  "expected": [
+   [
+    9,
+    9
+   ]
+  ],
+  "excerpt": "level 1",
+  "good": {
+   "file": "Mathlib/Order/Prod/Lex/Hom.lean",
+   "lines": [
+    1,
+    22
+   ],
+   "near_miss_line": 9,
+   "near_miss": "imports whose modules are named nowhere, used through notation (`×ₗ`, `→o`); both needed"
+  },
+  "note": "an unneeded `public meta import`"
+ },
+ {
+  "conv": "C553",
+  "level": 2,
+  "file": "Mathlib/Order/SetIsMax.lean",
+  "lines": [
+   1,
+   35
+  ],
+  "lean": true,
+  "line": 9,
+  "frm": "",
+  "to": "public import Mathlib.Order.Max\n",
+  "expected": [
+   [
+    8,
+    9
+   ]
+  ],
+  "excerpt": "level 1",
+  "good": {
+   "file": "Mathlib/Logic/Equiv/Pairwise.lean",
+   "lines": [
+    1,
+    25
+   ],
+   "near_miss_line": 9,
+   "near_miss": "`Mathlib.Logic.Pairwise` looks replaceable by the other import, but the file needs it for `Pairwise`"
+  },
+  "note": "the same import written twice; either line can go, so expected covers both"
+ },
+ {
+  "conv": "C656",
+  "level": 2,
+  "file": "Mathlib/Order/SetIsMax.lean",
+  "lines": [
+   1,
+   35
+  ],
+  "lean": true,
+  "line": 9,
+  "frm": "",
+  "to": "import Mathlib.Order.CompleteLattice.Basic\n",
+  "expected": [
+   [
+    9,
+    9
+   ]
+  ],
+  "excerpt": "level 1",
+  "good": {
+   "file": "Mathlib/Data/Nat/Prime/Nth.lean",
+   "lines": [
+    1,
+    34
+   ],
+   "near_miss_line": 9,
+   "near_miss": "`Mathlib.Data.Nat.Nth` is named nowhere in the file but `nth` comes from it"
+  },
+  "note": "an unneeded, heavier, non-public `import`"
+ },
+ {
+  "conv": "C567",
+  "level": 2,
+  "file": "Mathlib/Data/Nat/Basic.lean",
+  "lines": [
+   50,
+   50
+  ],
+  "lean": true,
+  "line": 50,
+  "frm": "⟩⟩",
+  "to": "⟩⟩\ninstance (priority := 100) : Nonempty ℕ := ⟨0⟩",
+  "expected": [
+   [
+    51,
+    51
+   ]
+  ],
+  "excerpt": "level 1",
+  "good": {
+   "file": "Mathlib/Data/Int/Basic.lean",
+   "lines": [
+    32,
+    32
+   ],
+   "near_miss_line": 32,
+   "near_miss": "an instance `Nontrivial ℤ` that looks like it should already exist, but nothing else provides it"
+  },
+  "note": "a duplicate instance with a priority"
+ },
+ {
+  "conv": "C710",
+  "level": 2,
+  "file": "Mathlib/Data/Nat/Basic.lean",
+  "lines": [
+   50,
+   50
+  ],
+  "lean": true,
+  "line": 50,
+  "frm": "⟩⟩",
+  "to": "⟩⟩\ninstance : Inhabited ℕ where\n  default := 0",
+  "expected": [
+   [
+    51,
+    52
+   ]
+  ],
+  "excerpt": "level 1",
+  "good": {
+   "file": "Mathlib/Data/Nat/SuccPred.lean",
+   "lines": [
+    35,
+    35
+   ],
+   "near_miss_line": 35,
+   "near_miss": "an instance `SuccAddOrder ℕ` that looks derivable, but nothing else provides it"
+  },
+  "note": "a duplicate instance written with `where`"
+ },
+ {
+  "conv": "C664",
+  "level": 2,
+  "file": "Mathlib/Logic/Equiv/Nat.lean",
+  "lines": [
+   48,
+   51
+  ],
+  "lean": true,
+  "line": 50,
+  "frm": "def intEquivNat",
+  "to": "noncomputable\ndef intEquivNat",
+  "expected": [
+   [
+    50,
+    51
+   ]
+  ],
+  "excerpt": "level 1",
+  "good": {
+   "file": "Mathlib/Logic/Basic.lean",
+   "lines": [
+    779,
+    782
+   ],
+   "near_miss_line": 781,
+   "near_miss": "a `noncomputable def` that really is noncomputable (`Classical.choose`)"
+  },
+  "note": "`noncomputable` on its own line above `def`"
+ }
+]

@@ -1,0 +1,577 @@
+[
+ {
+  "conv": "C30",
+  "level": 2,
+  "file": "Mathlib/Order/Bounds/Basic.lean",
+  "lines": [
+   378,
+   382
+  ],
+  "lean": true,
+  "line": 382,
+  "frm": "mpr := fun ⟨hf, hg⟩ ↦ bbdAbove_range_sup hf hg",
+  "to": "mpr h :=\n    have hf := h.1\n    bbdAbove_range_sup hf h.2",
+  "expected": [
+   [
+    382,
+    384
+   ]
+  ],
+  "excerpt": "level 1",
+  "good": {
+   "file": "Mathlib/Order/Basic.lean",
+   "lines": [
+    872,
+    872
+   ],
+   "near_miss_line": 872,
+   "near_miss": "`le p q := p.1 ≤ q.1 ∧ p.2 ≤ q.2` repeats `.1`/`.2`, but `p` and `q` are pairs of data (`α × β`), not hypotheses of an ∃/∧/↔ type"
+  },
+  "note": "the conjunction hypothesis `h` is taken apart by two projections `h.1` and `h.2` on different lines (a term-mode `have` for one, the other inline) in a `where` field with a binder, instead of `fun h ↦ ... h.1 h.2` on one line"
+ },
+ {
+  "conv": "C83",
+  "level": 2,
+  "file": "Mathlib/Algebra/Group/Basic.lean",
+  "lines": [
+   115,
+   117
+  ],
+  "lean": true,
+  "line": 117,
+  "frm": "rw [← mul_assoc, mul_comm a, mul_assoc]",
+  "to": "rw [← mul_assoc, mul_comm a]; erw [mul_assoc]",
+  "expected": [
+   [
+    117,
+    117
+   ]
+  ],
+  "excerpt": "level 1",
+  "good": {
+   "file": "Mathlib/CategoryTheory/Shift/CommShift.lean",
+   "lines": [
+    162,
+    171
+   ],
+   "near_miss_line": 165,
+   "near_miss": "the comment names `erw [NatTrans.naturality]`, but only to say these lemmas were added so that `erw` is not needed; the code has no `erw` or `▸`"
+  },
+  "note": "`erw` is not the first word of the line: it is the second tactic after `;`, following an ordinary `rw`"
+ },
+ {
+  "conv": "C88",
+  "level": 2,
+  "file": "Mathlib/Order/Bounded.lean",
+  "lines": [
+   259,
+   264
+  ],
+  "lean": true,
+  "line": 262,
+  "frm": "rintro ⟨b, hb⟩",
+  "to": "intro h\n  -- `h` bounds the intersection; take its bound `b`\n  obtain ⟨b, hb⟩ := h",
+  "expected": [
+   [
+    262,
+    264
+   ]
+  ],
+  "excerpt": "level 1",
+  "good": {
+   "file": "Mathlib/Order/Cofinal.lean",
+   "lines": [
+    54,
+    57
+   ],
+   "near_miss_line": 55,
+   "near_miss": "`intro a` is followed by `obtain ⟨b, hb, hb'⟩ := hs a`, but the destructured term is `hs a`, not the introduced name `a`, which is not taken apart"
+  },
+  "note": "a comment line sits between the `intro h` and the `obtain ... := h` that destructures it"
+ },
+ {
+  "conv": "C115",
+  "level": 2,
+  "file": "Mathlib/Order/Hom/CompleteLattice.lean",
+  "lines": [
+   500,
+   503
+  ],
+  "lean": true,
+  "line": 503,
+  "frm": "rfl",
+  "to": "rfl\n\nattribute [nolint simpNF] id_apply",
+  "expected": [
+   [
+    505,
+    505
+   ]
+  ],
+  "excerpt": "level 1",
+  "good": {
+   "file": "Mathlib/Topology/Specialization.lean",
+   "lines": [
+    40,
+    44
+   ],
+   "near_miss_line": 43,
+   "near_miss": "`@[simp, nolint simpNF]` is documented: three comment lines above explain why and the same line links the Mathlib issue, the convention's documented last resort"
+  },
+  "note": "the `nolint simpNF` is a separate `attribute [...]` command after the lemma (after a blank line), not inside the lemma's own `@[...]`"
+ },
+ {
+  "conv": "C147",
+  "level": 2,
+  "file": "Mathlib/Data/Nat/Basic.lean",
+  "lines": [
+   84,
+   93
+  ],
+  "lean": true,
+  "line": 92,
+  "frm": "rw [leRecOn_succ hnm, leRecOn_succ hnm] at H",
+  "to": "rw [leRecOn_succ hnm] at H\n    rw [leRecOn_succ hnm] at H",
+  "expected": [
+   [
+    92,
+    93
+   ]
+  ],
+  "excerpt": "same file",
+  "excerpt_why": "the level 1 excerpt (lines 60-61) has one `rw` on the goal and no hypothesis to rewrite at; lines 84-93 of the same file rewrite a hypothesis `H`",
+  "good": {
+   "file": "Mathlib/Order/Hom/Lattice.lean",
+   "lines": [
+    494,
+    503
+   ],
+   "near_miss_line": 498,
+   "near_miss": "two `rw` lines follow each other, but each starts its own `·` bullet, so they act on two different goals and cannot be merged"
+  },
+  "note": "the two consecutive `rw`s rewrite a hypothesis (`at H`), not the goal, inside an `induction ... with` alternative"
+ },
+ {
+  "conv": "C168",
+  "level": 2,
+  "file": "Mathlib/Data/Nat/ModEq.lean",
+  "lines": [
+   496,
+   502
+  ],
+  "lean": true,
+  "line": 502,
+  "frm": "by rw [zero_mul]",
+  "to": "by\n      simp",
+  "expected": [
+   [
+    502,
+    503
+   ]
+  ],
+  "excerpt": "level 1",
+  "good": {
+   "file": "Mathlib/Data/ENat/Lattice.lean",
+   "lines": [
+    275,
+    281
+   ],
+   "near_miss_line": 281,
+   "near_miss": "the calc step is closed by `simp_rw [iInf_add, add_iInf]`, which rewrites with exactly the listed lemmas, not a broad `simp`"
+  },
+  "note": "the broad `simp` is on its own line in a `by` block below the calc step, not on the step's line"
+ },
+ {
+  "conv": "C171",
+  "level": 2,
+  "file": "Mathlib/Data/Int/Interval.lean",
+  "lines": [
+   176,
+   180
+  ],
+  "lean": true,
+  "line": 179,
+  "frm": "simp only [",
+  "to": "simp [",
+  "expected": [
+   [
+    179,
+    179
+   ]
+  ],
+  "excerpt": "level 1",
+  "good": {
+   "file": "Mathlib/Data/Int/Interval.lean",
+   "lines": [
+    144,
+    170
+   ],
+   "near_miss_line": 146,
+   "near_miss": "`· simp` is a bare `simp` followed by more tactics, but it closes its bullet's goal (terminal); the next line `ext i` works on the other goal"
+  },
+  "note": "the non-terminal `simp` lists lemmas (`simp [mem_Icc, ...]`), so it looks controlled, but without `only` it still uses the whole simp set"
+ },
+ {
+  "conv": "C174",
+  "level": 2,
+  "file": "Mathlib/Order/Minimal.lean",
+  "lines": [
+   129,
+   133
+  ],
+  "lean": true,
+  "line": 132,
+  "frm": "· exact .inl ⟨h, fun y hy hyx ↦ hmin (Or.inl hy) hyx⟩",
+  "to": "· left; exact ⟨h, fun y hy hyx ↦ hmin (Or.inl hy) hyx⟩",
+  "expected": [
+   [
+    132,
+    132
+   ]
+  ],
+  "excerpt": "same file",
+  "excerpt_why": "the level 1 excerpt (lines 135-139) has no `·` bullet; the theorem just above it (lines 129-133) proves its goals in bullets",
+  "good": {
+   "file": "Mathlib/Order/Basic.lean",
+   "lines": [
+    905,
+    906
+   ],
+   "near_miss_line": 906,
+   "near_miss": "`by rw [← swap_lt_swap]; simp` has two tactics on one line, but the whole proof is that one line (the convention's short one-liner exception)"
+  },
+  "note": "the two tactics share a line inside a focusing bullet `·` of a multi-line proof"
+ },
+ {
+  "conv": "C188",
+  "level": 2,
+  "file": "Mathlib/Order/Bounded.lean",
+  "lines": [
+   259,
+   264
+  ],
+  "lean": true,
+  "line": 263,
+  "frm": "obtain ⟨m, hm⟩ := H a b",
+  "to": "rcases H a b with\n    ⟨m, hm⟩",
+  "expected": [
+   [
+    263,
+    264
+   ]
+  ],
+  "excerpt": "level 1",
+  "good": {
+   "file": "Mathlib/Order/Iterate.lean",
+   "lines": [
+    175,
+    180
+   ],
+   "near_miss_line": 177,
+   "near_miss": "`rcases lt_trichotomy (f x) (g x) with (H | H | H)` is an `rcases`, but a genuine three-way case split (three goals), where the convention keeps `rcases`"
+  },
+  "note": "the single-goal `rcases` has its pattern on the next line, after a line break following `with`"
+ },
+ {
+  "conv": "C193",
+  "level": 2,
+  "file": "Mathlib/Data/List/Perm/Basic.lean",
+  "lines": [
+   48,
+   53
+  ],
+  "lean": true,
+  "line": 51,
+  "frm": "apply perm_insertIdx",
+  "to": "convert perm_insertIdx _ _ ?_",
+  "expected": [
+   [
+    51,
+    51
+   ]
+  ],
+  "excerpt": "level 1",
+  "good": {
+   "file": "Mathlib/RingTheory/Idempotents.lean",
+   "lines": [
+    623,
+    631
+   ],
+   "near_miss_line": 630,
+   "near_miss": "`convert I.mul_mem_left (1 - e) hs using 1` is a `convert`, but with `using 1`, to reuse a membership lemma; the convention allows `convert ... using n` when convert is the clearest tool"
+  },
+  "note": "`convert` replaces an `apply` and leaves a goal `?_` that the following lines prove, instead of closing the goal like an `exact`"
+ },
+ {
+  "conv": "C195",
+  "level": 2,
+  "file": "Mathlib/Logic/Unique.lean",
+  "lines": [
+   49,
+   58
+  ],
+  "lean": true,
+  "line": 49,
+  "frm": "",
+  "to": "open scoped Classical\n\n",
+  "expected": [
+   [
+    49,
+    49
+   ]
+  ],
+  "excerpt": "level 1",
+  "good": {
+   "file": "Mathlib/Order/InitialSeg.lean",
+   "lines": [
+    476,
+    482
+   ],
+   "near_miss_line": 476,
+   "near_miss": "`open scoped Classical in` at column 0 opens Classical, but only for the one declaration that follows (`in`)"
+  },
+  "note": "the global classical reasoning is spelled `open scoped Classical` (opens its scoped instances), not `set_option` or plain `open Classical`"
+ },
+ {
+  "conv": "C196",
+  "level": 2,
+  "file": "Mathlib/Order/Quotient.lean",
+  "lines": [
+   47,
+   52
+  ],
+  "lean": true,
+  "line": 51,
+  "frm": "induction z using Quotient.inductionOn with | h z",
+  "to": "induction z using\n      Quotient.inductionOn",
+  "expected": [
+   [
+    51,
+    52
+   ]
+  ],
+  "excerpt": "level 1",
+  "good": {
+   "file": "Mathlib/Analysis/Calculus/ContDiff/Polynomial.lean",
+   "lines": [
+    21,
+    26
+   ],
+   "near_miss_line": 24,
+   "near_miss": "`induction f using Polynomial.induction_on' with` uses a primed principle (`induction_on'`), but the tactic is plain `induction` with structured `| add ... | monomial ...` alternatives"
+  },
+  "note": "the unstructured `induction` (no `with`) is split over two lines, the induction principle on the second",
+  "untested_sides": {
+   "B": "B flags only induction', which no Mathlib excerpt can contain: it is defined in Mathlib.Tactic.Cases, imported only by Mathlib/Tactic.lean"
+  }
+ },
+ {
+  "conv": "C197",
+  "level": 2,
+  "file": "Mathlib/Order/BourbakiWitt.lean",
+  "lines": [
+   217,
+   228
+  ],
+  "lean": true,
+  "line": 228,
+  "frm": "exact ⟨(bot_isAdmissible le_map).cSup_mem _ (subset_refl _), rfl⟩",
+  "to": "existsi (bot_isAdmissible le_map).cSup_mem _ (subset_refl _)\n  rfl",
+  "expected": [
+   [
+    228,
+    229
+   ]
+  ],
+  "excerpt": "level 1",
+  "good": {
+   "file": "Mathlib/Data/List/SplitBy.lean",
+   "lines": [
+    67,
+    76
+   ],
+   "near_miss_line": 73,
+   "near_miss": "`split` here is Lean 4's tactic that splits an `if`/`match` in the goal, not the legacy Lean 3 `split` that built conjunctions"
+  },
+  "note": "`existsi` builds a conjunction (`_ ∧ f y = f y`), not an existential, from a proof term with placeholders"
+ },
+ {
+  "conv": "C209",
+  "level": 2,
+  "file": "Mathlib/Data/Int/Interval.lean",
+  "lines": [
+   127,
+   130
+  ],
+  "lean": true,
+  "line": 129,
+  "frm": "simp",
+  "to": "aesop <;>",
+  "expected": [
+   [
+    129,
+    130
+   ]
+  ],
+  "excerpt": "level 1",
+  "good": {
+   "file": "Mathlib/Order/Interval/Finset/Basic.lean",
+   "lines": [
+    58,
+    63
+   ],
+   "near_miss_line": 62,
+   "near_miss": "`@[aesop safe apply (rule_sets := [finsetNonempty])]` names aesop, but it registers a rule in a rule set; it does not run aesop"
+  },
+  "note": "the non-terminal `aesop` is chained with `<;>` across a line break to the `omega` that finishes its goals"
+ },
+ {
+  "conv": "C139",
+  "level": 2,
+  "file": "Mathlib/Data/Nat/Basic.lean",
+  "lines": [
+   95,
+   107
+  ],
+  "lean": true,
+  "line": 101,
+  "frm": "rw [leRecOn_self]",
+  "to": "simp only\n      [leRecOn_self]",
+  "expected": [
+   [
+    101,
+    102
+   ]
+  ],
+  "excerpt": "level 1",
+  "good": {
+   "file": "Mathlib/Logic/Equiv/Option.lean",
+   "lines": [
+    208,
+    215
+   ],
+   "near_miss_line": 214,
+   "near_miss": "`dsimp only [optionSubtype]` has one argument, but it is `dsimp` unfolding a definition, not `simp only` doing a rewrite"
+  },
+  "note": "the one-lemma `simp only` has its lemma list on the next line"
+ },
+ {
+  "conv": "C223",
+  "level": 2,
+  "file": "Mathlib/Logic/Function/Iterate.lean",
+  "lines": [
+   76,
+   78
+  ],
+  "lean": true,
+  "line": 77,
+  "frm": "rw [iterate_add f m n]",
+  "to": "conv in f^[m + n] => rw [iterate_add f m n]",
+  "expected": [
+   [
+    77,
+    77
+   ]
+  ],
+  "excerpt": "level 1",
+  "good": {
+   "file": "Mathlib/Algebra/Polynomial/Degree/Units.lean",
+   "lines": [
+    68,
+    71
+   ],
+   "near_miss_line": 69,
+   "near_miss": "`conv in 0 => rw [...]` is a `conv`, but it targets the `0` in `coeff u 0` only; a plain `rw` would also rewrite the `0` in `≠ 0`"
+  },
+  "note": "the routine `conv` names a pattern (`conv in f^[m + n] => ...`), so it looks targeted, but the pattern is the only place a plain `rw [iterate_add f m n]` rewrites anyway"
+ },
+ {
+  "conv": "C309",
+  "level": 2,
+  "file": "Mathlib/Order/Hom/Basic.lean",
+  "lines": [
+   618,
+   621
+  ],
+  "lean": true,
+  "line": 621,
+  "frm": "{ f with map_rel_iff' := by simp [lt_iff_le_not_ge, f.map_rel_iff] }",
+  "to": "⟨f.toEmbedding, by simp [lt_iff_le_not_ge, f.map_rel_iff]⟩",
+  "expected": [
+   [
+    621,
+    621
+   ]
+  ],
+  "excerpt": "level 1",
+  "good": {
+   "file": "Mathlib/Logic/Equiv/PartialEquiv.lean",
+   "lines": [
+    145,
+    155
+   ],
+   "near_miss_line": 148,
+   "near_miss": "`toFun := e.invFun`, `invFun := e.toFun`, ...: every field is a projection of `e`, but of a different (swapped) field, so nothing is unchanged and `{ e with ... }` would not help"
+  },
+  "note": "the unchanged field is restated positionally in an anonymous constructor (`⟨f.toEmbedding, ...⟩`), not as `toEmbedding := f.toEmbedding`"
+ },
+ {
+  "conv": "C313",
+  "level": 2,
+  "file": "Mathlib/Computability/TuringMachine/Tape.lean",
+  "lines": [
+   541,
+   543
+  ],
+  "lean": true,
+  "line": 543,
+  "frm": "{ T with head := b }",
+  "to": "{ head := b\n    left := T.left\n    right := T.right }",
+  "expected": [
+   [
+    543,
+    545
+   ]
+  ],
+  "excerpt": "level 1",
+  "good": {
+   "file": "Mathlib/Logic/Equiv/PartialEquiv.lean",
+   "lines": [
+    145,
+    155
+   ],
+   "near_miss_line": 148,
+   "near_miss": "`toFun := e.invFun`, `invFun := e.toFun`, ...: named fields set from projections of `e`, but of different (swapped) fields, so no field is restated unchanged"
+  },
+  "note": "the unchanged fields are restated one per line (fields separated by line breaks, no commas)"
+ },
+ {
+  "conv": "C318",
+  "level": 2,
+  "file": "Mathlib/Data/Nat/Init.lean",
+  "lines": [
+   81,
+   83
+  ],
+  "lean": true,
+  "line": 83,
+  "frm": "",
+  "to": "theorem exists_add_eq_of_le (h : n ≤ m) : ∃ k, n + k = m := le.dest h\n\n",
+  "expected": [
+   [
+    83,
+    83
+   ]
+  ],
+  "excerpt": "level 1",
+  "good": {
+   "file": "Mathlib/Data/Nat/GCD/BigOperators.lean",
+   "lines": [
+    46,
+    47
+   ],
+   "near_miss_line": 47,
+   "near_miss": "`alias ⟨_, Coprime.prod_left⟩ := coprime_prod_left_iff` is an alias, but its target is Mathlib's own lemma (line 38 of the same file), not a Lean core or upstream one, and it has a docstring"
+  },
+  "note": "the core lemma `Nat.le.dest` is renamed by a new `theorem` whose proof is the core lemma, not by an `alias`"
+ }
+]

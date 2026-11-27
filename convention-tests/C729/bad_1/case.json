@@ -1,0 +1,37 @@
+{
+  "convention": "C729",
+  "checking_for": "Prefer specific imports over umbrella imports",
+  "case": "bad_1",
+  "level": 1,
+  "label": "bad",
+  "key_line": 9,
+  "changed": true,
+  "edit": {
+    "test_line": 9,
+    "mathlib_line": 9,
+    "what": "inserted 'import Lean\\n' before this line",
+    "from": "",
+    "to": "import Lean\n"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    1,
+    31
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        9,
+        9
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/PropInstances.lean",
+    "lines": [
+      1,
+      30
+    ]
+  }
+}

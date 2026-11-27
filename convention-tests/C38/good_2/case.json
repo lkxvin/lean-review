@@ -1,0 +1,28 @@
+{
+  "convention": "C38",
+  "checking_for": "Prefer `.mp` / `.mpr` when using one direction of an `iff`",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 358,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 358,
+    "mathlib_line": 358,
+    "what": "`rw [le_antisymm_iff, wcovBy_iff_covBy_or_le_and_le]` rewrites with Iff lemmas, but the goal is itself an `↔`, so both directions are needed; `.mp`/`.mpr` would not do."
+  },
+  "graded_lines": [
+    356,
+    358
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/Cover.lean",
+    "lines": [
+      356,
+      358
+    ]
+  }
+}

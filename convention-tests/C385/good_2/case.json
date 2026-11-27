@@ -1,0 +1,28 @@
+{
+  "convention": "C385",
+  "checking_for": "Add a module docstring to every new substantive file",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 28,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 28,
+    "mathlib_line": 28,
+    "what": "a later `/-!` comment (line 28) with no `#` heading is a section note, not the module docstring; the module docstring (line 11) begins with `# Booleans`."
+  },
+  "graded_lines": [
+    1,
+    33
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Data/Bool/Basic.lean",
+    "lines": [
+      1,
+      33
+    ]
+  }
+}

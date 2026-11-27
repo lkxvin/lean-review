@@ -1,0 +1,40 @@
+{
+  "convention": "C395",
+  "checking_for": "Prefer fully qualified names in docstring references",
+  "case": "bad_2",
+  "level": 2,
+  "label": "bad",
+  "key_line": 22,
+  "changed": true,
+  "edit": {
+    "test_line": 22,
+    "mathlib_line": 22,
+    "what": "'between natural numbers. -/' -> 'between natural numbers.\\nIt satisfies the triangle inequality `dist.triangle_inequality`. -/'",
+    "from": "between natural numbers. -/",
+    "to": "between natural numbers.\nIt satisfies the triangle inequality `dist.triangle_inequality`. -/"
+  },
+  "excerpt": {
+    "choice": "level 1"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    22,
+    25
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        23,
+        23
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Data/Nat/Dist.lean",
+    "lines": [
+      22,
+      24
+    ]
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "convention": "C605",
+  "checking_for": "Avoid `let` bindings inside `instance` definitions",
+  "case": "bad_2",
+  "level": 2,
+  "label": "bad",
+  "key_line": 934,
+  "changed": true,
+  "edit": {
+    "test_line": 934,
+    "mathlib_line": 934,
+    "what": "'letI :=' -> 'let _ :='",
+    "from": "letI :=",
+    "to": "let _ :="
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    926,
+    934
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        933,
+        934
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/Atoms.lean",
+    "lines": [
+      926,
+      934
+    ]
+  }
+}

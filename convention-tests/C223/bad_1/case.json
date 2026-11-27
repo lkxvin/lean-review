@@ -1,0 +1,37 @@
+{
+  "convention": "C223",
+  "checking_for": "Use `conv` only for genuinely targeted rewriting",
+  "case": "bad_1",
+  "level": 1,
+  "label": "bad",
+  "key_line": 77,
+  "changed": true,
+  "edit": {
+    "test_line": 77,
+    "mathlib_line": 77,
+    "what": "'rw [iterate_add f m n]' -> 'conv => rw [iterate_add f m n]'",
+    "from": "rw [iterate_add f m n]",
+    "to": "conv => rw [iterate_add f m n]"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    76,
+    78
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        77,
+        77
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Logic/Function/Iterate.lean",
+    "lines": [
+      76,
+      78
+    ]
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "convention": "C443",
+  "checking_for": "Keep new declarations out of `_root_`",
+  "case": "bad_1",
+  "level": 1,
+  "label": "bad",
+  "key_line": 156,
+  "changed": true,
+  "edit": {
+    "test_line": 156,
+    "mathlib_line": 156,
+    "what": "inserted 'end Nat\\n' before this line",
+    "from": "",
+    "to": "end Nat\n"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    156,
+    165
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        157,
+        165
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Data/Nat/Basic.lean",
+    "lines": [
+      156,
+      164
+    ]
+  }
+}

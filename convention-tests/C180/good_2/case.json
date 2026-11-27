@@ -1,0 +1,28 @@
+{
+  "convention": "C180",
+  "checking_for": "Use tracing and inspection tools for debugging, not final code",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 36,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 36,
+    "mathlib_line": 36,
+    "what": "`show_term` in a test file, under `#guard_msgs`: it is how the test checks the term `use` builds, not debugging left in"
+  },
+  "graded_lines": [
+    30,
+    36
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "MathlibTest/Tactic/Use.lean",
+    "lines": [
+      30,
+      36
+    ]
+  }
+}

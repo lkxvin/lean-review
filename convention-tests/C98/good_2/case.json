@@ -1,0 +1,28 @@
+{
+  "convention": "C98",
+  "checking_for": "Prefer existing API lemmas over unfolding definitions",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 51,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 51,
+    "mathlib_line": 51,
+    "what": "`rw [Function.comp_apply, ha, Function.leftInverse_invFun hg]` rewrites with API lemmas (`Function.comp_apply` is the lemma about composition), not with a definition."
+  },
+  "graded_lines": [
+    42,
+    53
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Logic/Small/Basic.lean",
+    "lines": [
+      42,
+      53
+    ]
+  }
+}

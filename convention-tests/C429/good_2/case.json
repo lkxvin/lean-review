@@ -1,0 +1,28 @@
+{
+  "convention": "C429",
+  "checking_for": "Reserve `example` for tests and documentation",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 91,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 91,
+    "mathlib_line": 91,
+    "what": "this `example` is a documented demonstration (its docstring says why the proof must be intuitionistic), the use the convention allows."
+  },
+  "graded_lines": [
+    87,
+    94
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/Heyting/Boundary.lean",
+    "lines": [
+      87,
+      94
+    ]
+  }
+}

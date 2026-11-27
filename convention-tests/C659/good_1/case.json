@@ -1,0 +1,23 @@
+{
+  "convention": "C659",
+  "checking_for": "Do not add new axioms to fill API gaps",
+  "case": "good_1",
+  "level": 1,
+  "label": "good",
+  "key_line": 118,
+  "changed": false,
+  "edit": null,
+  "graded_lines": [
+    118,
+    119
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Logic/IsEmpty/Defs.lean",
+    "lines": [
+      118,
+      119
+    ]
+  }
+}

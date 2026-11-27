@@ -1,0 +1,28 @@
+{
+  "convention": "C731",
+  "checking_for": "Search for existing API before adding new declarations",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 278,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 278,
+    "mathlib_line": 278,
+    "what": "`alias Iff.not := not_congr` has the same statement as Lean core's `not_congr`, but it is an alias (a second name for dot notation `h.not`), not a restated theorem"
+  },
+  "graded_lines": [
+    278,
+    278
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Logic/Basic.lean",
+    "lines": [
+      278,
+      278
+    ]
+  }
+}

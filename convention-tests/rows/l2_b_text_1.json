@@ -1,0 +1,753 @@
+[
+ {
+  "conv": "C18",
+  "level": 2,
+  "file": "Mathlib/Logic/Function/Basic.lean",
+  "lines": [
+   494,
+   507
+  ],
+  "lean": true,
+  "line": 498,
+  "frm": "have hpi",
+  "to": "let hpi",
+  "expected": [
+   [
+    498,
+    498
+   ]
+  ],
+  "excerpt": "same file",
+  "excerpt_why": "the level 1 excerpt is one tactic proof; this form (a `let` binding a proof inside a term-mode proof) needs a term-mode `have`, which the level 1 excerpt does not have",
+  "good": {
+   "file": "Mathlib/Order/Height.lean",
+   "lines": [
+    66,
+    70
+   ],
+   "near_miss_line": 68,
+   "near_miss": "`have : Nonempty { t // t ⊆ s ∧ IsChain r t }` names a subtype of data, but `Nonempty ...` is a proposition, so `have` is the right keyword"
+  },
+  "note": "term-mode `let` binding a proof (the equation `hpi`)"
+ },
+ {
+  "conv": "C47",
+  "level": 2,
+  "file": "Mathlib/Logic/Equiv/Finset.lean",
+  "lines": [
+   51,
+   55
+  ],
+  "lean": true,
+  "line": 53,
+  "frm": "haveI : DecidableEq α := Encodable.decidableEqOfEncodable _",
+  "to": "have := Encodable.decidableEqOfEncodable α",
+  "expected": [
+   [
+    53,
+    53
+   ]
+  ],
+  "excerpt": "level 1",
+  "good": {
+   "file": "Mathlib/ModelTheory/Algebra/Ring/Basic.lean",
+   "lines": [
+    141,
+    144
+   ],
+   "near_miss_line": 143,
+   "near_miss": "`have : Fintype.card Language.ring.Symbols = 5` starts with the class name `Fintype`, but its type is an equation (a proposition), not a class"
+  },
+  "note": "the class type `DecidableEq α` is not written; it comes from the bound term"
+ },
+ {
+  "conv": "C61",
+  "level": 2,
+  "file": "Mathlib/Combinatorics/Additive/RuzsaCovering.lean",
+  "lines": [
+   30,
+   54
+  ],
+  "lean": true,
+  "line": 43,
+  "frm": ".1 hF,",
+  "to": ".1 (hFmax.1).2,",
+  "expected": [
+   [
+    43,
+    43
+   ]
+  ],
+  "excerpt": "level 1",
+  "good": {
+   "file": "Mathlib/Logic/Equiv/Prod.lean",
+   "lines": [
+    99,
+    103
+   ],
+   "near_miss_line": 102,
+   "near_miss": "`p.1.1`, `p.1.2` are projections of a pair of pairs (data), not of a hypothesis; that is the normal way to take apart nested pairs"
+  },
+  "note": "the chain `hFmax.1.2` written with parentheses"
+ },
+ {
+  "conv": "C150",
+  "level": 2,
+  "file": "Mathlib/Logic/Function/Defs.lean",
+  "lines": [
+   175,
+   177
+  ],
+  "lean": true,
+  "line": 177,
+  "frm": "hf",
+  "to": "hf\n\nattribute [simp] IsFixedPt.eq",
+  "expected": [
+   [
+    179,
+    179
+   ]
+  ],
+  "excerpt": "level 1",
+  "good": {
+   "file": "Mathlib/Logic/Function/Iterate.lean",
+   "lines": [
+    54,
+    56
+   ],
+   "near_miss_line": 55,
+   "near_miss": "the left-hand side `f^[0]` looks headed by the variable `f`, but it is `Nat.iterate f 0`, whose head is the constant `Nat.iterate`"
+  },
+  "note": "the simp attribute given by an `attribute` command after the lemma instead of `@[simp]`; also breaks C303"
+ },
+ {
+  "conv": "C159",
+  "level": 2,
+  "file": "Mathlib/Data/Nat/Prime/Infinite.lean",
+  "lines": [
+   31,
+   42
+  ],
+  "lean": true,
+  "line": 33,
+  "frm": "(n : ℕ) : ∃ p, n ≤ p ∧ Prime p :=",
+  "to": "(n : ℕ) :\n    ∃ p, p ≥ n ∧ Prime p :=",
+  "expected": [
+   [
+    33,
+    34
+   ]
+  ],
+  "excerpt": "level 1",
+  "good": {
+   "file": "Mathlib/Topology/MetricSpace/Defs.lean",
+   "lines": [
+    114,
+    115
+   ],
+   "near_miss_line": 114,
+   "near_miss": "`∀ ε > 0, ...` is Mathlib's standard binder notation, where `>` is the accepted form"
+  },
+  "note": "the statement is broken over two lines; the `≥` is on the second"
+ },
+ {
+  "conv": "C161",
+  "level": 2,
+  "file": "Mathlib/Data/List/Iterate.lean",
+  "lines": [
+   41,
+   44
+  ],
+  "lean": true,
+  "line": 44,
+  "frm": "simp [",
+  "to": "simp_all? [",
+  "expected": [
+   [
+    44,
+    44
+   ]
+  ],
+  "excerpt": "level 1",
+  "good": {
+   "file": "Mathlib/Tactic/NormNum/Ineq.lean",
+   "lines": [
+    92,
+    102
+   ],
+   "near_miss_line": 101,
+   "near_miss": "`simp? at h says simp only [...] at h` is Mathlib's accepted `says` form: the `simp?` output is written out and checked, not left as an exploratory call"
+  },
+  "note": "`simp_all?`, the `?` (suggest a lemma list) form of `simp_all`"
+ },
+ {
+  "conv": "C170",
+  "level": 2,
+  "file": "Mathlib/Order/Interval/Set/Limit.lean",
+  "lines": [
+   26,
+   42
+  ],
+  "lean": true,
+  "line": 38,
+  "frm": "refine ⟨j, hb', ?_⟩",
+  "to": "refine' ⟨j, hb',\n        _⟩",
+  "expected": [
+   [
+    38,
+    39
+   ]
+  ],
+  "excerpt": "level 1",
+  "good": {
+   "file": "Mathlib/Topology/LocallyClosed.lean",
+   "lines": [
+    105,
+    109
+   ],
+   "near_miss_line": 109,
+   "near_miss": "`refine ⟨_, _, ...⟩` uses `_`, but in `refine` a `_` must be solved by unification, so these holes do not create goals"
+  },
+  "note": "the `refine'` argument is broken over two lines; the goal-making `_` is on the second"
+ },
+ {
+  "conv": "C175",
+  "level": 2,
+  "file": "Mathlib/Logic/Function/Defs.lean",
+  "lines": [
+   186,
+   188
+  ],
+  "lean": true,
+  "line": 188,
+  "frm": "rfl",
+  "to": "by\n    exact rfl",
+  "expected": [
+   [
+    188,
+    189
+   ]
+  ],
+  "excerpt": "level 1",
+  "good": {
+   "file": "MathlibTest/delabLinearIndependent.lean",
+   "lines": [
+    16,
+    18
+   ],
+   "near_miss_line": 16,
+   "near_miss": "`(by exact Subtype.val : s → V)` is deliberate: the test checks how the delaborator shows a term hidden behind `by exact` (its expected output differs from the plain `Subtype.val` test above)"
+  },
+  "note": "`by` and `exact` on separate lines"
+ },
+ {
+  "conv": "C180",
+  "level": 2,
+  "file": "Mathlib/Data/List/Iterate.lean",
+  "lines": [
+   27,
+   29
+  ],
+  "lean": true,
+  "line": 29,
+  "frm": "rw [",
+  "to": "set_option profiler true in\n  rw [",
+  "expected": [
+   [
+    29,
+    29
+   ]
+  ],
+  "excerpt": "level 1",
+  "good": {
+   "file": "MathlibTest/Tactic/Use.lean",
+   "lines": [
+    30,
+    36
+   ],
+   "near_miss_line": 36,
+   "near_miss": "`show_term` in a test file, under `#guard_msgs`: it is how the test checks the term `use` builds, not debugging left in"
+  },
+  "note": "a profiler option set inside the tactic proof (tactic-level `set_option ... in`)"
+ },
+ {
+  "conv": "C207",
+  "level": 2,
+  "file": "MathlibTest/delabLinearIndependent.lean",
+  "lines": [
+   12,
+   14
+  ],
+  "lean": true,
+  "line": 14,
+  "frm": "#guard_msgs in #check h",
+  "to": "#guard_msgs in #check h\nset_option pp.explicit true in\n#check LinearIndependent",
+  "expected": [
+   [
+    15,
+    16
+   ]
+  ],
+  "excerpt": "level 1",
+  "good": {
+   "file": "MathlibTest/Linter/HashCommand.lean",
+   "lines": [
+    25,
+    28
+   ],
+   "near_miss_line": 28,
+   "near_miss": "`#check 0` is guarded: `#guard_msgs in` is two lines up, with a comment line in between"
+  },
+  "note": "the unguarded `#check` follows a line ending in `in`, but that `in` belongs to `set_option`, which does not check messages"
+ },
+ {
+  "conv": "C213",
+  "level": 2,
+  "file": "Mathlib/Analysis/SpecificLimits/Fibonacci.lean",
+  "lines": [
+   22,
+   33
+  ],
+  "lean": true,
+  "line": 30,
+  "frm": "ring_nf",
+  "to": "ring\n    -- `bound` closes what is left",
+  "expected": [
+   [
+    30,
+    30
+   ]
+  ],
+  "excerpt": "level 1",
+  "good": {
+   "file": "Mathlib/Combinatorics/Additive/AP/Three/Behrend.lean",
+   "lines": [
+    56,
+    71
+   ],
+   "near_miss_line": 70,
+   "near_miss": "`ring_nf` followed by `simp` is a non-terminal normalization step near the end of the proof, which the convention allows; only `ring`/`abel` falling back to `ring_nf`/`abel_nf` is meant"
+  },
+  "note": "a comment line between the non-terminal `ring` and the next tactic"
+ },
+ {
+  "conv": "C224",
+  "level": 2,
+  "file": "Mathlib/Analysis/Complex/BorelCaratheodory.lean",
+  "lines": [
+   105,
+   121
+  ],
+  "lean": true,
+  "line": 121,
+  "frm": "by field_simp; ring",
+  "to": "by rw [← add_div]; field",
+  "expected": [
+   [
+    121,
+    121
+   ]
+  ],
+  "excerpt": "level 1",
+  "good": {
+   "file": "Mathlib/Geometry/Euclidean/Triangle.lean",
+   "lines": [
+    67,
+    83
+   ],
+   "near_miss_line": 82,
+   "near_miss": "`field_simp` followed by `ring_nf` clears denominators as preprocessing; also `simp [field, ...]` (line 78) uses `field` as a simp set, not the `field` tactic"
+  },
+  "note": "`field` closes the goal after another tactic on the same line (`; field`)"
+ },
+ {
+  "conv": "C229",
+  "level": 2,
+  "file": "Mathlib/Data/List/Iterate.lean",
+  "lines": [
+   23,
+   25
+  ],
+  "lean": true,
+  "line": 25,
+  "frm": "induction n generalizing a <;> simp [*]",
+  "to": "revert a; induction n <;> intro a <;> simp [*]",
+  "expected": [
+   [
+    25,
+    25
+   ]
+  ],
+  "excerpt": "level 1",
+  "good": {
+   "file": "Mathlib/Data/Nat/Prime/Basic.lean",
+   "lines": [
+    50,
+    54
+   ],
+   "near_miss_line": 53,
+   "near_miss": "`revert h_two h_three hp` is followed by `decide +revert`, not by induction: the hypotheses are reverted so `decide` sees a closed goal"
+  },
+  "note": "revert, induction and re-intro on one line, joined by `;` and `<;>`"
+ },
+ {
+  "conv": "C245",
+  "level": 2,
+  "file": "Mathlib/Logic/Function/Defs.lean",
+  "lines": [
+   182,
+   184
+  ],
+  "lean": true,
+  "line": 184,
+  "frm": "Subsingleton.elim _ _",
+  "to": "@Subsingleton.elim α _ _ _",
+  "expected": [
+   [
+    184,
+    184
+   ]
+  ],
+  "excerpt": "level 1",
+  "good": {
+   "file": "Mathlib/Data/Int/Cast/Pi.lean",
+   "lines": [
+    41,
+    44
+   ],
+   "near_miss_line": 44,
+   "near_miss": "`Sum.elim_lam_const_lam_const (γ := γ) n` supplies an implicit argument, but by name, which is the recommended form"
+  },
+  "note": "the first implicit argument is given as `α`, so the `_`s do not come right after the name"
+ },
+ {
+  "conv": "C247",
+  "level": 2,
+  "file": "Mathlib/Logic/Function/Defs.lean",
+  "lines": [
+   186,
+   188
+  ],
+  "lean": true,
+  "line": 186,
+  "frm": "",
+  "to": "  ",
+  "expected": [
+   [
+    186,
+    186
+   ]
+  ],
+  "excerpt": "level 1",
+  "good": {
+   "file": "Mathlib/Data/UInt.lean",
+   "lines": [
+    31,
+    74
+   ],
+   "near_miss_line": 38,
+   "near_miss": "the indented `namespace`/`protected theorem` lines are inside a command quotation passed to `elabCommand` in a `run_cmd`, not top-level commands of the file"
+  },
+  "note": "the declaration's doc comment (the start of the command) is indented; the `theorem` line stays at column 0"
+ },
+ {
+  "conv": "C250",
+  "level": 2,
+  "file": "Mathlib/Logic/Function/Defs.lean",
+  "lines": [
+   172,
+   173
+  ],
+  "lean": true,
+  "line": 173,
+  "frm": "(f : α → α)",
+  "to": "(f : α→α)",
+  "expected": [
+   [
+    173,
+    173
+   ]
+  ],
+  "excerpt": "level 1",
+  "good": {
+   "file": "Mathlib/Order/Bounds/Basic.lean",
+   "lines": [
+    297,
+    300
+   ],
+   "near_miss_line": 298,
+   "near_miss": "`@[to_dual /-- ... -/]` has standard spacing; the doc comment inside the attribute only looks like a run of spaces once comments are blanked"
+  },
+  "note": "no spaces around `→`"
+ },
+ {
+  "conv": "C251",
+  "level": 2,
+  "file": "Mathlib/Logic/Function/Defs.lean",
+  "lines": [
+   179,
+   180
+  ],
+  "lean": true,
+  "line": 180,
+  "frm": "h (f x) x",
+  "to": "h (f x) (x)",
+  "expected": [
+   [
+    180,
+    180
+   ]
+  ],
+  "excerpt": "same file",
+  "excerpt_why": "the level 1 excerpt has no argument right after a parenthesized argument; this form puts the unneeded `(x)` directly after `(f x)`",
+  "good": {
+   "file": "Mathlib/Logic/Equiv/Finset.lean",
+   "lines": [
+    46,
+    49
+   ],
+   "near_miss_line": 47,
+   "near_miss": "`(α)` is an explicit binder with no type, where the parentheses are binder syntax, not grouping"
+  }
+ },
+ {
+  "conv": "C267",
+  "level": 2,
+  "file": "Mathlib/Data/Int/Cast/Pi.lean",
+  "lines": [
+   31,
+   33
+  ],
+  "lean": true,
+  "line": 32,
+  "frm": "i = n :=",
+  "to": "i = IntCast.intCast n :=",
+  "expected": [
+   [
+    32,
+    32
+   ]
+  ],
+  "excerpt": "level 1",
+  "good": {
+   "file": "Mathlib/Data/Nat/Cast/WithTop.lean",
+   "lines": [
+    24,
+    25
+   ],
+   "near_miss_line": 24,
+   "near_miss": "`Nat.cast n = WithTop.some n` must name `Nat.cast`: `↑n` into `WithTop ℕ` would mean `WithTop.some`, and the lemma says the two coercions agree"
+  },
+  "note": "`IntCast.intCast`, the class field behind `Int.cast`"
+ },
+ {
+  "conv": "C273",
+  "level": 2,
+  "file": "Mathlib/Data/Set/Pairwise/Chain.lean",
+  "lines": [
+   28,
+   29
+  ],
+  "lean": true,
+  "line": 28,
+  "frm": "∀ s ∈ c, s.Pairwise r",
+  "to": "∀ (s) (_ : s ∈ c), s.Pairwise r",
+  "expected": [
+   [
+    28,
+    28
+   ]
+  ],
+  "excerpt": "level 1",
+  "good": {
+   "file": "Mathlib/Order/TeichmullerTukey.lean",
+   "lines": [
+    41,
+    43
+   ],
+   "near_miss_line": 43,
+   "near_miss": "`∀ x, x ∈ F ↔ ∀ y ⊆ x, y.Finite → y ∈ F` says when `x ∈ F` holds (an iff), so it is not a bounded `∀ x ∈ F`"
+  },
+  "note": "the membership as an anonymous binder `(_ : s ∈ c)`, the mathport spelling of `∀ s ∈ c`"
+ },
+ {
+  "conv": "C284",
+  "level": 2,
+  "file": "Mathlib/Tactic/OfNat.lean",
+  "lines": [
+   14,
+   22
+  ],
+  "lean": true,
+  "line": 22,
+  "frm": "=> `(no_index",
+  "to": "=> set_option hygiene false in `(no_index",
+  "expected": [
+   [
+    22,
+    22
+   ]
+  ],
+  "excerpt": "level 1",
+  "good": {
+   "file": "Mathlib/Tactic/Have.lean",
+   "lines": [
+    34,
+    36
+   ],
+   "near_miss_line": 36,
+   "near_miss": "the user-visible name `this` is made with `HygieneInfo.mkIdent`, the structured hygiene API, instead of turning hygiene off"
+  },
+  "note": "hygiene turned off inside the macro's body (term-level `set_option ... in`), as Mathlib/Util/CountHeartbeats.lean:156 does"
+ },
+ {
+  "conv": "C285",
+  "level": 2,
+  "file": "Mathlib/Logic/Function/Defs.lean",
+  "lines": [
+   186,
+   188
+  ],
+  "lean": true,
+  "line": 186,
+  "frm": "",
+  "to": "-- theorem isFixedPt_id' (x : α) :\n--     id x = x :=\n--   rfl\n",
+  "expected": [
+   [
+    186,
+    188
+   ]
+  ],
+  "excerpt": "level 1",
+  "good": {
+   "file": "Mathlib/Tactic/Clean.lean",
+   "lines": [
+    42,
+    60
+   ],
+   "near_miss_line": 53,
+   "near_miss": "`-- def x : Id Nat := id 1` inside the doc comment's example is the shown output of `#print x`, not commented-out code"
+  },
+  "note": "a commented-out declaration over three lines; `:=` is not on the line with `theorem`"
+ },
+ {
+  "conv": "C294",
+  "level": 2,
+  "file": "Archive/Imo/Imo2020Q2.lean",
+  "lines": [
+   6,
+   42
+  ],
+  "lean": true,
+  "line": 6,
+  "frm": "import Mathlib.Analysis.MeanInequalities",
+  "to": "import «Mathlib»",
+  "expected": [
+   [
+    6,
+    6
+   ]
+  ],
+  "excerpt": "level 1",
+  "good": {
+   "file": "Mathlib/Tactic/Rify.lean",
+   "lines": [
+    46,
+    89
+   ],
+   "near_miss_line": 68,
+   "near_miss": "`import Mathlib` is a line of the usage example inside the `rify` doc comment, not an import of the file"
+  },
+  "note": "the module name written with guillemets, `«Mathlib»`"
+ },
+ {
+  "conv": "C303",
+  "level": 2,
+  "file": "Mathlib/Logic/Function/Defs.lean",
+  "lines": [
+   182,
+   184
+  ],
+  "lean": true,
+  "line": 184,
+  "frm": "Subsingleton.elim _ _",
+  "to": "Subsingleton.elim _ _\n\nattribute [simp] IsFixedPt.of_subsingleton",
+  "expected": [
+   [
+    186,
+    186
+   ]
+  ],
+  "excerpt": "level 1",
+  "good": {
+   "file": "Mathlib/Data/Nat/Bitwise.lean",
+   "lines": [
+    109,
+    113
+   ],
+   "near_miss_line": 113,
+   "near_miss": "`attribute [simp] Nat.testBit_bitwise` is for a lemma from Lean core, which cannot carry `@[simp]` in this file"
+  },
+  "note": "an `attribute [simp]` command for a declaration just above it in the same file"
+ },
+ {
+  "conv": "C305",
+  "level": 2,
+  "file": "Mathlib/Logic/Function/Defs.lean",
+  "lines": [
+   155,
+   158
+  ],
+  "lean": true,
+  "line": 155,
+  "frm": "local notation",
+  "to": "/-- `f ∘₂ g` composes the unary `f` with the binary `g`. -/ notation",
+  "expected": [
+   [
+    155,
+    155
+   ]
+  ],
+  "excerpt": "level 1",
+  "good": {
+   "file": "Mathlib/Logic/Relator.lean",
+   "lines": [
+    37,
+    38
+   ],
+   "near_miss_line": 38,
+   "near_miss": "`scoped infixr:40 \" ⇒ \" => LiftFun` declares notation, but scoped"
+  },
+  "note": "the global `notation` has a doc comment on the same line before it"
+ },
+ {
+  "conv": "C308",
+  "level": 2,
+  "file": "Mathlib/Logic/Function/Defs.lean",
+  "lines": [
+   190,
+   192
+  ],
+  "lean": true,
+  "line": 192,
+  "frm": "fun h ↦",
+  "to": "λh ↦",
+  "expected": [
+   [
+    192,
+    192
+   ]
+  ],
+  "excerpt": "level 1",
+  "good": {
+   "file": "Mathlib/Tactic/CategoryTheory/BicategoricalComp.lean",
+   "lines": [
+    90,
+    93
+   ],
+   "near_miss_line": 93,
+   "near_miss": "`λ_ f` is the left unitor notation of (bi)categories, not a Lean 3 `λ`"
+  },
+  "note": "`λ` with no space before the bound name"
+ }
+]

@@ -1,0 +1,33 @@
+{
+  "convention": "C190",
+  "checking_for": "Use `rintro` to combine introduction and destructuring",
+  "case": "bad_1",
+  "level": 1,
+  "label": "bad",
+  "key_line": 4,
+  "changed": true,
+  "edit": {
+    "test_line": 4,
+    "mathlib_line": 262,
+    "what": "'rintro ⟨b, hb⟩' -> 'intro h\\n  rcases h with ⟨b, hb⟩'",
+    "from": "rintro ⟨b, hb⟩",
+    "to": "intro h\n  rcases h with ⟨b, hb⟩"
+  },
+  "edit_compiles": true,
+  "expected_flags": [
+    {
+      "lines": [
+        4,
+        5
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/Bounded.lean",
+    "lines": [
+      259,
+      264
+    ]
+  }
+}

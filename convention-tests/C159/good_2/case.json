@@ -1,0 +1,28 @@
+{
+  "convention": "C159",
+  "checking_for": "Prefer canonical notation and normal forms in statements",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 114,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 114,
+    "mathlib_line": 114,
+    "what": "`∀ ε > 0, ...` is Mathlib's standard binder notation, where `>` is the accepted form"
+  },
+  "graded_lines": [
+    114,
+    115
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Topology/MetricSpace/Defs.lean",
+    "lines": [
+      114,
+      115
+    ]
+  }
+}

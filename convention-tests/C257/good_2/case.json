@@ -1,0 +1,28 @@
+{
+  "convention": "C257",
+  "checking_for": "Do not use broad option hacks to force proofs through",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 138,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 138,
+    "mathlib_line": 138,
+    "what": "`set_option maxHeartbeats 0 in $cmd` is inside a syntax quotation of the `#count_heartbeats` command, which lifts the limit so that it can measure how many heartbeats `cmd` uses; it is not set to push a proof through"
+  },
+  "graded_lines": [
+    135,
+    156
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Util/CountHeartbeats.lean",
+    "lines": [
+      135,
+      156
+    ]
+  }
+}

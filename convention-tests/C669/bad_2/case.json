@@ -1,0 +1,40 @@
+{
+  "convention": "C669",
+  "checking_for": "Reuse existing theorems, definitions, constructors, and instances",
+  "case": "bad_2",
+  "level": 2,
+  "label": "bad",
+  "key_line": 31,
+  "changed": true,
+  "edit": {
+    "test_line": 31,
+    "mathlib_line": 31,
+    "what": "inserted \"\\nvariable {t : Set α} in\\ntheorem lowerBounds_image' : lowerBounds (f '' t) = f '' lowerBounds t :=\\n  @upperBounds_image αᵒᵈ βᵒᵈ _ _ f.dual _\\n\" before this line",
+    "from": "",
+    "to": "\nvariable {t : Set α} in\ntheorem lowerBounds_image' : lowerBounds (f '' t) = f '' lowerBounds t :=\n  @upperBounds_image αᵒᵈ βᵒᵈ _ _ f.dual _\n"
+  },
+  "excerpt": {
+    "choice": "level 1"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    29,
+    39
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        32,
+        34
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/Bounds/OrderIso.lean",
+    "lines": [
+      29,
+      35
+    ]
+  }
+}

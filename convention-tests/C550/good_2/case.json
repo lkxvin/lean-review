@@ -1,0 +1,28 @@
+{
+  "convention": "C550",
+  "checking_for": "Prefer direct, curried hypotheses over bundled existential or conjunctive assumptions",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 57,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 57,
+    "mathlib_line": 57,
+    "what": "`(h : ∀ b ∈ s, b = a)`: a universal hypothesis, but in the bounded `∀ x ∈ s` form the convention recommends."
+  },
+  "graded_lines": [
+    57,
+    58
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Data/Set/Subsingleton.lean",
+    "lines": [
+      57,
+      58
+    ]
+  }
+}

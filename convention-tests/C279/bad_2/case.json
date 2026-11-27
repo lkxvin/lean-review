@@ -1,0 +1,40 @@
+{
+  "convention": "C279",
+  "checking_for": "Use `_root_` or `nonrec` only to avoid real shadowing problems",
+  "case": "bad_2",
+  "level": 2,
+  "label": "bad",
+  "key_line": 67,
+  "changed": true,
+  "edit": {
+    "test_line": 67,
+    "mathlib_line": 67,
+    "what": "'lemma le_rfl' -> 'nonrec lemma le_rfl'",
+    "from": "lemma le_rfl",
+    "to": "nonrec lemma le_rfl"
+  },
+  "excerpt": {
+    "choice": "level 1"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    66,
+    67
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        67,
+        67
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/Defs/PartialOrder.lean",
+    "lines": [
+      66,
+      67
+    ]
+  }
+}

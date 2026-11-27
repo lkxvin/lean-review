@@ -1,0 +1,28 @@
+{
+  "convention": "C63",
+  "checking_for": "Remove unused hypotheses and unnecessary intermediate facts",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 494,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 494,
+    "mathlib_line": 494,
+    "what": "`have h` is never named again but `tauto` uses it"
+  },
+  "graded_lines": [
+    493,
+    495
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/Ideal.lean",
+    "lines": [
+      493,
+      495
+    ]
+  }
+}

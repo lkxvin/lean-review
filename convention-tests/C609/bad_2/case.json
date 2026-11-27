@@ -1,0 +1,37 @@
+{
+  "convention": "C609",
+  "checking_for": "Keep parent fields disjoint in `extends`",
+  "case": "bad_2",
+  "level": 2,
+  "label": "bad",
+  "key_line": 91,
+  "changed": true,
+  "edit": {
+    "test_line": 91,
+    "mathlib_line": 91,
+    "what": "'IsStrictOrder α lt' -> 'IsStrictOrder α lt,\\n    Std.Irrefl lt'",
+    "from": "IsStrictOrder α lt",
+    "to": "IsStrictOrder α lt,\n    Std.Irrefl lt"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    88,
+    92
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        90,
+        92
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/Defs/Unbundled.lean",
+    "lines": [
+      88,
+      91
+    ]
+  }
+}

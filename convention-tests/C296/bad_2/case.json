@@ -1,0 +1,40 @@
+{
+  "convention": "C296",
+  "checking_for": "Prefer standard Unicode notation and identifiers",
+  "case": "bad_2",
+  "level": 2,
+  "label": "bad",
+  "key_line": 67,
+  "changed": true,
+  "edit": {
+    "test_line": 67,
+    "mathlib_line": 67,
+    "what": "'a ≤ a :=' -> 'a >= a :='",
+    "from": "a ≤ a :=",
+    "to": "a >= a :="
+  },
+  "excerpt": {
+    "choice": "level 1"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    66,
+    67
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        67,
+        67
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/Defs/PartialOrder.lean",
+    "lines": [
+      66,
+      67
+    ]
+  }
+}

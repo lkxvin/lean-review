@@ -1,0 +1,41 @@
+{
+  "convention": "C272",
+  "checking_for": "Avoid shadowing local names",
+  "case": "bad_2",
+  "level": 2,
+  "label": "bad",
+  "key_line": 196,
+  "changed": true,
+  "edit": {
+    "test_line": 196,
+    "mathlib_line": 196,
+    "what": "'fun i hi =>' -> 'fun n hi =>'",
+    "from": "fun i hi =>",
+    "to": "fun n hi =>"
+  },
+  "excerpt": {
+    "choice": "same file",
+    "why": "the level 1 excerpt has no term-mode binder (`fun`) that can be renamed to a name in scope without breaking the proof; this form needs one"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    194,
+    196
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        196,
+        196
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Combinatorics/Enumerative/Composition.lean",
+    "lines": [
+      194,
+      196
+    ]
+  }
+}

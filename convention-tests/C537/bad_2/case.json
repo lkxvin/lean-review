@@ -1,0 +1,40 @@
+{
+  "convention": "C537",
+  "checking_for": "Prefer arbitrary finite index types over hard-coded `Fin n`",
+  "case": "bad_2",
+  "level": 2,
+  "label": "bad",
+  "key_line": 269,
+  "changed": true,
+  "edit": {
+    "test_line": 269,
+    "mathlib_line": 269,
+    "what": "'lemma ofReal_balance {ι : Type*} [Fintype ι] (f : ι → ℝ) (i : ι) :' -> 'lemma ofReal_balance {n : ℕ} (f : ∀ _ : Fin (n + 1), ℝ) (i : Fin (n + 1)) :'",
+    "from": "lemma ofReal_balance {ι : Type*} [Fintype ι] (f : ι → ℝ) (i : ι) :",
+    "to": "lemma ofReal_balance {n : ℕ} (f : ∀ _ : Fin (n + 1), ℝ) (i : Fin (n + 1)) :"
+  },
+  "excerpt": {
+    "choice": "level 1"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    268,
+    270
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        269,
+        269
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Analysis/RCLike/Basic.lean",
+    "lines": [
+      268,
+      270
+    ]
+  }
+}

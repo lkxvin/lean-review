@@ -1,0 +1,23 @@
+{
+  "convention": "C609",
+  "checking_for": "Keep parent fields disjoint in `extends`",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 91,
+  "changed": false,
+  "edit": null,
+  "graded_lines": [
+    88,
+    91
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/Defs/Unbundled.lean",
+    "lines": [
+      88,
+      91
+    ]
+  }
+}

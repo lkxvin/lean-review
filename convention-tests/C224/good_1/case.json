@@ -1,0 +1,23 @@
+{
+  "convention": "C224",
+  "checking_for": "Use `field_simp` or `field` only when denominators are the issue",
+  "case": "good_1",
+  "level": 1,
+  "label": "good",
+  "key_line": 121,
+  "changed": false,
+  "edit": null,
+  "graded_lines": [
+    105,
+    121
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Analysis/Complex/BorelCaratheodory.lean",
+    "lines": [
+      105,
+      121
+    ]
+  }
+}

@@ -1,0 +1,42 @@
+/-
+Copyright (c) 2014 Microsoft Corporation. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Leonardo de Moura, Jeremy Avigad, Haitao Zhang
+-/
+module
+
+public import Mathlib.Init
+
+import Mathlib.Tactic.Attr.Register
+
+/-!
+# General operations on functions
+-/
+
+@[expose] public section
+
+universe u₁ u₂ u₃ u₄ u₅
+
+namespace Function
+
+variable {α : Sort u₁} {β : Sort u₂} {φ : Sort u₃} {δ : Sort u₄} {ζ : Sort u₅}
+
+lemma flip_def {f : α → β → φ} : flip f = fun b a => f a b := rfl
+
+/-- Composition of dependent functions: `(f ∘' g) x = f (g x)`, where type of `g x` depends on `x`
+and type of `f (g x)` depends on `x` and `g x`. -/
+@[inline, reducible]
+def dcomp {β : α → Sort u₂} {φ : ∀ {x : α}, β x → Sort u₃} (f : ∀ {x : α} (y : β x), φ y)
+    (g : ∀ x, β x) : ∀ x, φ (g x) := fun x => f (g x)
+
+@[inherit_doc] infixr:80 " ∘' " => Function.dcomp
+
+section DComp
+
+variable {ι} {β : ι → Sort*} {φ : ∀ {i : ι}, β i → Sort*} (f : ∀ {i : ι} (y : β i), φ y)
+    (g : ∀ i, β i) (i : ι)
+
+theorem dcomp_def : @f ∘' g = fun i => f (g i) := by
+  unfold
+    dcomp
+  rfl

@@ -1,0 +1,28 @@
+{
+  "convention": "C411",
+  "checking_for": "Prefer fixing documentation over suppressing doc lints",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 63,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 63,
+    "mathlib_line": 63,
+    "what": "`@[inherit_doc]` on notation is the standard deliberate use: the notation `≼i` gets the docstring of `InitialSeg`, which it stands for."
+  },
+  "graded_lines": [
+    63,
+    64
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/InitialSeg.lean",
+    "lines": [
+      63,
+      64
+    ]
+  }
+}

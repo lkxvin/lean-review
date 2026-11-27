@@ -1,0 +1,37 @@
+{
+  "convention": "C726",
+  "checking_for": "Order imports consistently",
+  "case": "bad_1",
+  "level": 1,
+  "label": "bad",
+  "key_line": 9,
+  "changed": true,
+  "edit": {
+    "test_line": 9,
+    "mathlib_line": 9,
+    "what": "'public import Batteries.Tactic.Trans' -> 'import Batteries.Tactic.Trans'",
+    "from": "public import Batteries.Tactic.Trans",
+    "to": "import Batteries.Tactic.Trans"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    8,
+    11
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        9,
+        10
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/Defs/PartialOrder.lean",
+    "lines": [
+      8,
+      11
+    ]
+  }
+}

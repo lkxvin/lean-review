@@ -1,0 +1,28 @@
+{
+  "convention": "C352",
+  "checking_for": "Distinguish equivalences from categorical isomorphisms",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 621,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 621,
+    "mathlib_line": 621,
+    "what": "`RelIso.symm` has `Iso` in its name and `≃r` in its statement, but `≃r` is a relation isomorphism, whose established Mathlib name is `RelIso`; it is not an `≃`"
+  },
+  "graded_lines": [
+    620,
+    622
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/RelIso/Basic.lean",
+    "lines": [
+      620,
+      622
+    ]
+  }
+}

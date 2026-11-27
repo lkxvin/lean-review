@@ -1,0 +1,28 @@
+{
+  "convention": "C269",
+  "checking_for": "Avoid unnecessary `@` applications and underscore-heavy argument lists",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 105,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 105,
+    "mathlib_line": 105,
+    "what": "`symm := @Eq.symm _`: the `@` is needed, because the field wants `∀ a b, a = b → b = a` with explicit `a b`, while `Eq.symm` takes them implicitly"
+  },
+  "graded_lines": [
+    103,
+    107
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/Defs/Unbundled.lean",
+    "lines": [
+      103,
+      107
+    ]
+  }
+}

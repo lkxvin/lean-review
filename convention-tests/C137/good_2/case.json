@@ -1,0 +1,28 @@
+{
+  "convention": "C137",
+  "checking_for": "Prefer `rfl` for trivial definitional goals",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 345,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 345,
+    "mathlib_line": 345,
+    "what": "`n.descFactorial 1 = n` closed by `simp` looks definitional, but it unfolds to `(n - 0) * 1 = n`, i.e. `0 + n = n`, which is not definitional for a variable `n`, so `rfl` cannot replace the `simp`"
+  },
+  "graded_lines": [
+    345,
+    345
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Data/Nat/Factorial/Basic.lean",
+    "lines": [
+      345,
+      345
+    ]
+  }
+}

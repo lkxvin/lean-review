@@ -1,0 +1,23 @@
+{
+  "convention": "C618",
+  "checking_for": "Hide implementation details behind user-facing lemmas",
+  "case": "good_1",
+  "level": 1,
+  "label": "good",
+  "key_line": 122,
+  "changed": false,
+  "edit": null,
+  "graded_lines": [
+    121,
+    124
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/WellFounded.lean",
+    "lines": [
+      121,
+      124
+    ]
+  }
+}

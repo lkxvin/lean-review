@@ -1,0 +1,28 @@
+{
+  "convention": "C280",
+  "checking_for": "Use `alias` for pure renamings and standard deprecation attributes",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 322,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 322,
+    "mathlib_line": 322,
+    "what": "the `@[deprecated ...]` sits on its own line above `protected alias Xor'.or`, but it has `(since := ...)`: the standard form"
+  },
+  "graded_lines": [
+    322,
+    323
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Logic/Basic.lean",
+    "lines": [
+      322,
+      323
+    ]
+  }
+}

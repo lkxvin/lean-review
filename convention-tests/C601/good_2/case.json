@@ -1,0 +1,28 @@
+{
+  "convention": "C601",
+  "checking_for": "Prefer concrete bundled morphism types in APIs",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 326,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 326,
+    "mathlib_line": 326,
+    "what": "`map_mul [MulHomClass F M N] (f : F)` is the generic simp lemma that must hold for every type of multiplicative map, so the class abstraction is genuinely needed."
+  },
+  "graded_lines": [
+    324,
+    327
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Algebra/Group/Hom/Defs.lean",
+    "lines": [
+      324,
+      327
+    ]
+  }
+}

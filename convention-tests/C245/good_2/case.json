@@ -1,0 +1,28 @@
+{
+  "convention": "C245",
+  "checking_for": "Make inferable arguments implicit and non-inferable ones explicit",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 44,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 44,
+    "mathlib_line": 44,
+    "what": "`Sum.elim_lam_const_lam_const (γ := γ) n` supplies an implicit argument, but by name, which is the recommended form"
+  },
+  "graded_lines": [
+    41,
+    44
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Data/Int/Cast/Pi.lean",
+    "lines": [
+      41,
+      44
+    ]
+  }
+}

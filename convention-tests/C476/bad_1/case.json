@@ -1,0 +1,37 @@
+{
+  "convention": "C476",
+  "checking_for": "Use `public import` or `export` only for intentional re-exports",
+  "case": "bad_1",
+  "level": 1,
+  "label": "bad",
+  "key_line": 63,
+  "changed": true,
+  "edit": {
+    "test_line": 63,
+    "mathlib_line": 63,
+    "what": "inserted 'export Function (Injective)\\n\\n' before this line",
+    "from": "",
+    "to": "export Function (Injective)\n\n"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    63,
+    76
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        63,
+        63
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/PropInstances.lean",
+    "lines": [
+      63,
+      74
+    ]
+  }
+}

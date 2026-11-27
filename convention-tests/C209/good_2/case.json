@@ -1,0 +1,28 @@
+{
+  "convention": "C209",
+  "checking_for": "Use heavy automation sparingly and usually terminally",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 62,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 62,
+    "mathlib_line": 62,
+    "what": "`@[aesop safe apply (rule_sets := [finsetNonempty])]` names aesop, but it registers a rule in a rule set; it does not run aesop"
+  },
+  "graded_lines": [
+    58,
+    63
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/Interval/Finset/Basic.lean",
+    "lines": [
+      58,
+      63
+    ]
+  }
+}

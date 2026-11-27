@@ -1,0 +1,40 @@
+{
+  "convention": "C310",
+  "checking_for": "Keep simp lemmas canonical",
+  "case": "bad_2",
+  "level": 2,
+  "label": "bad",
+  "key_line": 263,
+  "changed": true,
+  "edit": {
+    "test_line": 263,
+    "mathlib_line": 263,
+    "what": "'theorem not_ne_iff {α : Sort*} {a b : α} : ¬a ≠ b ↔ a = b' -> '@[simp] theorem not_ne_iff {α : Sort*} {a b : α} : (a ≠ b → False) ↔ a = b'",
+    "from": "theorem not_ne_iff {α : Sort*} {a b : α} : ¬a ≠ b ↔ a = b",
+    "to": "@[simp] theorem not_ne_iff {α : Sort*} {a b : α} : (a ≠ b → False) ↔ a = b"
+  },
+  "excerpt": {
+    "choice": "level 1"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    263,
+    263
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        263,
+        263
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Logic/Basic.lean",
+    "lines": [
+      263,
+      263
+    ]
+  }
+}

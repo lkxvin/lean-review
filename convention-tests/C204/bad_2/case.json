@@ -1,0 +1,37 @@
+{
+  "convention": "C204",
+  "checking_for": "Use `apply` only for backward reasoning that should create subgoals",
+  "case": "bad_2",
+  "level": 2,
+  "label": "bad",
+  "key_line": 1024,
+  "changed": true,
+  "edit": {
+    "test_line": 1024,
+    "mathlib_line": 1024,
+    "what": "'exact e.apply_symm_apply _' -> 'apply e.apply_symm_apply _'",
+    "from": "exact e.apply_symm_apply _",
+    "to": "apply e.apply_symm_apply _"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    1018,
+    1024
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        1024,
+        1024
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/Lattice.lean",
+    "lines": [
+      1018,
+      1024
+    ]
+  }
+}

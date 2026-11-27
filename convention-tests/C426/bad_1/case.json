@@ -1,0 +1,37 @@
+{
+  "convention": "C426",
+  "checking_for": "Use `@[stacks \"TAG\"]` for Stacks Project references",
+  "case": "bad_1",
+  "level": 1,
+  "label": "bad",
+  "key_line": 37,
+  "changed": true,
+  "edit": {
+    "test_line": 37,
+    "mathlib_line": 37,
+    "what": "'08YG' -> 'ZZZZ'",
+    "from": "08YG",
+    "to": "ZZZZ"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    33,
+    39
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        37,
+        37
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Topology/Spectral/Basic.lean",
+    "lines": [
+      33,
+      39
+    ]
+  }
+}

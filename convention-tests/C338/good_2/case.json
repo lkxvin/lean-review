@@ -1,0 +1,28 @@
+{
+  "convention": "C338",
+  "checking_for": "Do not encode local binder names into declaration names",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 57,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 57,
+    "mathlib_line": 57,
+    "what": "the name segment `bodd` also appears as an identifier in the statement, but it is the function `bodd`, not a binder"
+  },
+  "graded_lines": [
+    57,
+    57
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Data/Nat/Bits.lean",
+    "lines": [
+      57,
+      57
+    ]
+  }
+}

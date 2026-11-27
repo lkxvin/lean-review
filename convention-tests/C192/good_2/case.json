@@ -1,0 +1,28 @@
+{
+  "convention": "C192",
+  "checking_for": "Use goal combinators and subgoal blocks only when they clarify structure",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 155,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 155,
+    "mathlib_line": 155,
+    "what": "`cases o <;> simp [encodek]` is a genuinely uniform follow-up on both cases, the use of `<;>` the convention allows."
+  },
+  "graded_lines": [
+    151,
+    155
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Logic/Encodable/Basic.lean",
+    "lines": [
+      151,
+      155
+    ]
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "convention": "C133",
+  "checking_for": "Remove redundant simplification",
+  "case": "bad_1",
+  "level": 1,
+  "label": "bad",
+  "key_line": 76,
+  "changed": true,
+  "edit": {
+    "test_line": 76,
+    "mathlib_line": 76,
+    "what": "inserted '  rw [Nat.add_comm (fib n), Nat.add_comm (fib (n + 1))]\\n' before this line",
+    "from": "",
+    "to": "  rw [Nat.add_comm (fib n), Nat.add_comm (fib (n + 1))]\n"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    74,
+    77
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        76,
+        76
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Data/Nat/Fib/Basic.lean",
+    "lines": [
+      74,
+      76
+    ]
+  }
+}

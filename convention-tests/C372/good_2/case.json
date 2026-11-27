@@ -1,0 +1,28 @@
+{
+  "convention": "C372",
+  "checking_for": "Use conventional names for induction principles and recursors",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 283,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 283,
+    "mathlib_line": 283,
+    "what": "`decreasingInduction_self` contains `Induction` in camelCase, but it is a computation lemma about the data-valued recursor `Nat.decreasingInduction` (a `def` into `Sort*`, line 274), whose camelCase name it must repeat; it is not an induction principle"
+  },
+  "graded_lines": [
+    282,
+    286
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Data/Nat/Init.lean",
+    "lines": [
+      282,
+      286
+    ]
+  }
+}

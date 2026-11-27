@@ -1,0 +1,37 @@
+{
+  "convention": "C240",
+  "checking_for": "Prefer `@[simps]` and `simps` for projection lemmas",
+  "case": "bad_1",
+  "level": 1,
+  "label": "bad",
+  "key_line": 33,
+  "changed": true,
+  "edit": {
+    "test_line": 33,
+    "mathlib_line": 33,
+    "what": "\"  map_zero' := Int.natAbs_zero\" -> \"  map_zero' := Int.natAbs_zero\\n\\ntheorem coe_natAbsHom : ⇑natAbsHom = Int.natAbs := rfl\"",
+    "from": "  map_zero' := Int.natAbs_zero",
+    "to": "  map_zero' := Int.natAbs_zero\n\ntheorem coe_natAbsHom : ⇑natAbsHom = Int.natAbs := rfl"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    27,
+    35
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        35,
+        35
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Data/Int/NatAbs.lean",
+    "lines": [
+      27,
+      33
+    ]
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "convention": "C456",
+  "checking_for": "Keep variable and section scopes minimal",
+  "case": "bad_2",
+  "level": 2,
+  "label": "bad",
+  "key_line": 25,
+  "changed": true,
+  "edit": {
+    "test_line": 25,
+    "mathlib_line": 25,
+    "what": "'(m : S)' -> '(m : S)\\nvariable {S : Set J}'",
+    "from": "(m : S)",
+    "to": "(m : S)\nvariable {S : Set J}"
+  },
+  "excerpt": {
+    "choice": "level 1"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    25,
+    34
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        26,
+        26
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/SetIsMax.lean",
+    "lines": [
+      25,
+      33
+    ]
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "convention": "C181",
+  "checking_for": "Prefer `simpa` when simplification closes the goal",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 51,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 51,
+    "mathlib_line": 51,
+    "what": "`simpa using eventually_exists_mem_iff ... Set.finite_univ` needs simp (to turn `∃ a ∈ univ` into `∃ a`), so `exact` would not do"
+  },
+  "graded_lines": [
+    49,
+    51
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/Filter/Ultrafilter/Basic.lean",
+    "lines": [
+      49,
+      51
+    ]
+  }
+}

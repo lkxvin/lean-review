@@ -1,0 +1,37 @@
+{
+  "convention": "C590",
+  "checking_for": "Usually leave instances unnamed, but name them if they must be referenced",
+  "case": "bad_1",
+  "level": 1,
+  "label": "bad",
+  "key_line": 66,
+  "changed": true,
+  "edit": {
+    "test_line": 66,
+    "mathlib_line": 66,
+    "what": "'instance [Std.Refl r]' -> 'instance instReflOnFun [Std.Refl r]'",
+    "from": "instance [Std.Refl r]",
+    "to": "instance instReflOnFun [Std.Refl r]"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    66,
+    67
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        66,
+        66
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Logic/Function/Basic.lean",
+    "lines": [
+      66,
+      67
+    ]
+  }
+}

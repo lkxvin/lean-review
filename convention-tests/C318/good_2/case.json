@@ -1,0 +1,28 @@
+{
+  "convention": "C318",
+  "checking_for": "Preserve upstream and core names unless there is a compelling reason not to",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 47,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 47,
+    "mathlib_line": 47,
+    "what": "`alias ⟨_, Coprime.prod_left⟩ := coprime_prod_left_iff` is an alias, but its target is Mathlib's own lemma (line 38 of the same file), not a Lean core or upstream one, and it has a docstring"
+  },
+  "graded_lines": [
+    46,
+    47
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Data/Nat/GCD/BigOperators.lean",
+    "lines": [
+      46,
+      47
+    ]
+  }
+}

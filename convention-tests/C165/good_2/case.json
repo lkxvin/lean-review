@@ -1,0 +1,28 @@
+{
+  "convention": "C165",
+  "checking_for": "Use `.not` on existing iff lemmas for negated rewrites",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 655,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 655,
+    "mathlib_line": 655,
+    "what": "`infinite_powers : (powers a : Set G).Infinite ↔ ¬IsOfFinOrder a := finite_powers.not` is proved with `.not`, but its left side is the named predicate `Set.Infinite`, not a `¬`; `finite_powers.not` would not rewrite `s.Infinite`, so this simp lemma is needed API"
+  },
+  "graded_lines": [
+    654,
+    655
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/GroupTheory/OrderOfElement.lean",
+    "lines": [
+      654,
+      655
+    ]
+  }
+}

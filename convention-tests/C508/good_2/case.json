@@ -1,0 +1,28 @@
+{
+  "convention": "C508",
+  "checking_for": "Use `Type*` by default and keep universe polymorphism clean",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 84,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 84,
+    "mathlib_line": 84,
+    "what": "`Small.{max v w} α` and `Equiv.ulift.{w}` name universes explicitly, but the lemma is about which universe a type is small in, so the universes are needed (and all are used)"
+  },
+  "graded_lines": [
+    84,
+    86
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Logic/Small/Defs.lean",
+    "lines": [
+      84,
+      86
+    ]
+  }
+}

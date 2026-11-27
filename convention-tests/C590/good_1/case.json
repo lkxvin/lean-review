@@ -1,0 +1,23 @@
+{
+  "convention": "C590",
+  "checking_for": "Usually leave instances unnamed, but name them if they must be referenced",
+  "case": "good_1",
+  "level": 1,
+  "label": "good",
+  "key_line": 66,
+  "changed": false,
+  "edit": null,
+  "graded_lines": [
+    66,
+    67
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Logic/Function/Basic.lean",
+    "lines": [
+      66,
+      67
+    ]
+  }
+}

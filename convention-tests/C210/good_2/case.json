@@ -1,0 +1,28 @@
+{
+  "convention": "C210",
+  "checking_for": "Prefer `by_cases!`, `by_contra!`, and `contrapose!` when pushing negations helps",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 139,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 139,
+    "mathlib_line": 139,
+    "what": "`by_cases h : a == b <;> simp [h]` is a plain `by_cases` followed by a chained tactic, the shape A's pattern looks for, but the tactic is `simp`, not `push_neg`; the convention itself says to use plain `by_cases h : P` for ordinary splits"
+  },
+  "graded_lines": [
+    137,
+    139
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Logic/Function/Defs.lean",
+    "lines": [
+      137,
+      139
+    ]
+  }
+}

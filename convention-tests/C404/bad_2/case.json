@@ -1,0 +1,40 @@
+{
+  "convention": "C404",
+  "checking_for": "Record TODOs and temporary workarounds clearly",
+  "case": "bad_2",
+  "level": 2,
+  "label": "bad",
+  "key_line": 21,
+  "changed": true,
+  "edit": {
+    "test_line": 21,
+    "mathlib_line": 21,
+    "what": "\"-- TODO: `deriving instance OrderedSub for NNRat` doesn't work yet, so we add the instance manually\" -> '/-\\nTODO:\\n-/'",
+    "from": "-- TODO: `deriving instance OrderedSub for NNRat` doesn't work yet, so we add the instance manually",
+    "to": "/-\nTODO:\n-/"
+  },
+  "excerpt": {
+    "choice": "level 1"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    21,
+    24
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        21,
+        23
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Data/NNRat/Order.lean",
+    "lines": [
+      21,
+      22
+    ]
+  }
+}

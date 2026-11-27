@@ -1,0 +1,28 @@
+{
+  "convention": "C521",
+  "checking_for": "For `iff` lemmas, keep arguments mostly implicit",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 122,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 122,
+    "mathlib_line": 122,
+    "what": "`lt_self_iff_false (x : α) : x < x ↔ False`: `x` is explicit but appears only on the left side, so it cannot be inferred from the right."
+  },
+  "graded_lines": [
+    122,
+    122
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/Basic.lean",
+    "lines": [
+      122,
+      122
+    ]
+  }
+}

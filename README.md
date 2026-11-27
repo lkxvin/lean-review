@@ -1,0 +1,141 @@
+# Lean Review
+
+In a terminal (Mac, Linux, or Ubuntu in WSL on Windows), paste these lines one at a time.
+
+The first time only, download Lean Review into your home folder:
+
+    cd ~
+    git clone https://github.com/lkxvin/lean-review.git
+
+Every time, go into its folder and run:
+
+    cd ~/lean-review
+    ./review.sh "PASTE PATHNAME HERE"
+
+That's it. Replace PASTE PATHNAME HERE with the Lean file (or a folder of them) to review. It must
+be inside a Lean project that uses Mathlib (a folder with `lakefile.lean` or `lakefile.toml`), for
+example `"$HOME/my-project/MyProject/Basic.lean"` (one file) or `"$HOME/my-project/MyProject"` (every
+file in it). On a Mac you can also right-click the file in Finder, hold the Option key, choose
+"Copy … as Pathname", and paste it between the quotes. When it finishes, the last line is where
+your report is.
+
+A folder of many files takes hours (about 2 minutes per file). Start it inside `tmux` so it keeps
+running if the terminal closes (install it first if needed: `brew install tmux` on a Mac,
+`sudo apt install tmux` on Ubuntu): type `tmux`, then the two lines above; to leave it running, press
+Ctrl-b then d; to come back, `tmux attach`. If it stops, run the same `./review.sh` line again:
+finished files are skipped.
+
+Before the first run: `git`, Python 3 and Claude Code installed, and `claude` run once to log in.
+Lean installs itself on the first run. To get the latest version later: `git pull` in this folder.
+
+---
+
+## More
+
+Lean Review checks ONE Lean file against the 347 mechanical conventions of a study of Mathlib's
+conventions. The study's programs run first (a copy of them is in `study/`), and the AI is asked
+only what the study's bins leave to it.
+
+This folder is self-contained: everything Lean Review needs to run is in it. From outside it needs
+only the Lean project the file is in (any project with a `lakefile.lean` or `lakefile.toml` that
+uses Mathlib), Python 3 and, for the AI step, the `claude` command, logged in. The Lean helper
+files are compiled with the project's own Lean and Mathlib version, so a much older or newer one
+than Mathlib `79d0395a18` may need changes.
+
+`./review.sh` options, after the path: `--free` (one file, programs only, no AI, no cost: a test;
+no report, the outputs' folder is printed) and `--model NAME` (the Claude model). What it does: finds
+the Lean project by going up from the path to the first folder with a lakefile; the first time,
+installs Lean's installer `elan` into `~/.elan` and downloads Mathlib's prebuilt files for that
+project (`lake exe cache get`; again only if the project's `lake-manifest.json` changes; recorded in
+`runs/mathlib_ready.txt`); then reviews the file (`review_file.py`) or every `.lean` file in the
+folder (`run_all.sh`, skipping `.lake/`). A file that does not compile is not reviewed.
+
+The scripts underneath, from this folder:
+
+    python3 review_file.py <repo> <file>            # one file, one Claude call
+    python3 review_file.py <repo> <file> --no-ai    # programs only, free
+    ./run_all.sh <folders or files in the repo>     # many files, one at a time, with the AI
+    ./setup.sh                                      # one-time setup for a Lean project at ../lean-project
+    python3 tests/run.py                            # unit tests, no Lean
+    python3 convention-tests/run_tests.py           # per-convention test cases (convention-tests/)
+
+`run_all.sh` can be stopped and rerun with the same command: finished files (`runs/done.tsv`) are
+skipped, failed ones retried; it stops after 3 failures in a row. A file that does not compile is
+not reviewed (no AI call): it is listed in `runs/not_compiled.tsv`, is not counted as a failure,
+and is checked again on the next run. Its repo is `../lean-project` unless `LEAN_PROJECT=...` is set
+(`review.sh` sets it); `MODEL=...` picks the model.
+
+Reports go to `reports/<file>_<date>[_n]/`; the report is `conventions.md` in that folder. A report
+quotes the reviewed file, so it is as private as that file.
+
+## What is here
+
+| File | Step | What it does |
+|---|---|---|
+| `review.sh` | all | the one command: finds the Lean project from a pasted path, sets up Lean and Mathlib the first time, runs `review_file.py` (a file) or `run_all.sh` (a folder) |
+| `review_file.py` | all | the driver: workspace, `lake build`, the steps below, the AI call, the report folder |
+| `export_decls.py` | programs | exports the file's declarations with the study's `ExportDecls.lean` (and `ext_types.tsv`); also holds `module_name` |
+| `trial_edits.py` | programs | edits a copy and recompiles, for 35 conventions; engine `lean/TrialRunner.lean` |
+| `lean_linters.py` | programs | compiles with extra linters on and runs `#lint`; maps warnings to conventions |
+| `info_checks.py` | programs | facts from Lean's info tree and syntax (`lean/InfoFacts.lean`) plus three text checks; "refine" (C26, C166, C98, C38, C201), "exact" (C36) and "confirm" (C261) |
+| `program_checks.py` | programs | runs the study's programs for every bin and merges in the four results above |
+| `ai_tasks.py` | bins | applies the bin definitions: what goes to the AI (Part 1 flagged lines, Part 2 whole file) and what does not |
+| `ai_review.py` | AI | the one Claude call: builds the prompt, runs `claude` with read-only tools, keeps the answer (`logs/conventions.json`) |
+| `rubrics/_common.md` | AI | the shared review protocol, adapted from TauCeti's (see below); put in front of the rubric |
+| `rubrics/conventions.md` | AI | what the AI is told: the conventions rubric and its findings format |
+| `rubrics/references/conventions-tasks.md` | AI | placeholder; each run replaces it with the task list from `ai_tasks.py` |
+| `conventions_report.py` | report | writes `conventions.md` from the program results and the AI's answer |
+
+Folders: [`lean/`](lean/README.md) (the two Lean programs), [`tests/`](tests/README.md) (unit tests),
+[`study/`](study/README.md) (the convention study's programs), [`convention-tests/`](convention-tests/README.md)
+(per-convention test cases; they compile with a Lean project that uses Mathlib `79d0395a18`:
+`../lean-project`, or the folder `LEAN_PROJECT=...` names).
+
+## Credits
+
+- **TauCeti.** The AI step started inside TauCeti's reviewer (TauCetiReview, Apache-2.0);
+  `ai_review.py` now sends the same prompt with the same `claude` options without running any
+  TauCeti code. `rubrics/_common.md` is TauCeti's shared protocol (upstream `69d02fa`), with the
+  parts that work against a one-file conventions review removed: the compatibility policy
+  (Mathlib's C280, C402, C454, C532 ask for the deprecated aliases it forbids), "do not file taste
+  preferences" and "do not re-report what CI enforces", the PR description, contested findings,
+  "when unsure, omit it" and "a short review with three real findings beats a long one"; "PR"
+  became "the file".
+- **The convention study.** The conventions, their bins and their programs come from a study of
+  Mathlib's review conventions; Lean Review has its own copy in [`study/`](study/README.md), with
+  its changes listed there.
+
+## How unclear points of the rubric are handled
+
+- **Bin C, B flags a line A does not.** B's flags are sure violations and A should flag every
+  violation, so one of the two programs is wrong there. The line counts as violated (trusting B)
+  and the report lists it under "(C) programs disagree" (`conventions_report.py`).
+- **A "location" is a line.** Bin C removes B's locations from A's list by line number
+  (`ai_tasks.py`), so A's other flags on a line B already confirmed are not sent to the AI.
+  Results are counted per line and that line is already violated, so no result depends on it.
+- **An (A) pass is reported "satisfied".** The rubric says "satisfied or not applicable". A pass
+  does not say which (C289: a file whose binders all have types, or one with no binders), and
+  telling them apart would need a new program for each of the 176 A and C conventions. Neither is a
+  violation, so the report keeps "satisfied" and its header quotes the rubric.
+- **The 60 s limit is per convention for the study's programs only** (`program_checks.py`
+  `TIME_LIMIT`). The Lean steps compile the file once for many conventions together (trial edits
+  serve 35), so they keep limits per step: `lake build` 3600 s, declaration export, Lean linters
+  and info tree 900 s each, each trial-edit compile 600 s. A step that runs out of time leaves its
+  conventions "timed out" or "not run" in the report, never "pass".
+- **Judged by Mathlib's standard, not the repo's build options.** The Lean steps run
+  `lake env lean`, which does not apply a lakefile's `moreLeanArgs` (for example
+  `-Dwarn.sorry=false`). So a `sorry` counts under C291 ("no placeholders") and also under C287
+  ("lint-clean", every warning), as a Mathlib reviewer would see it.
+- **Only files that compile enter Lean Review.** `review_file.py` builds the file's module first;
+  if that fails (or passes `--build-time-limit`), it prints the build's last lines and stops with
+  exit code 3, before any copy, program or AI call, and makes no report folder.
+- **File paths and names are reported apart.** C725 (file names), C737 (`#eval`/`#check` in
+  library files) and C749 (umbrella files) judge where a file is or what it is called, which a
+  project follows only once its files are named and placed as in Mathlib. Their programs still
+  run, and the report lists the results under the summary ("After the renaming"), not counted and
+  never given to the AI (`ai_tasks.py` `AFTER_RENAMING`).
+
+## License
+
+Apache License 2.0 ([`LICENSE`](LICENSE)). It includes Mathlib excerpts (convention-tests/) and
+TauCeti's review protocol (rubrics/_common.md), both Apache-2.0; see [`NOTICE`](NOTICE).

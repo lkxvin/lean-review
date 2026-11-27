@@ -1,0 +1,37 @@
+{
+  "convention": "C544",
+  "checking_for": "Avoid syntactic tautology lemmas",
+  "case": "bad_1",
+  "level": 1,
+  "label": "bad",
+  "key_line": 89,
+  "changed": true,
+  "edit": {
+    "test_line": 89,
+    "mathlib_line": 89,
+    "what": "inserted 'theorem eq_refl_self (a : α) : a = a := rfl\\n' before this line",
+    "from": "",
+    "to": "theorem eq_refl_self (a : α) : a = a := rfl\n"
+  },
+  "edit_compiles": null,
+  "graded_lines": [
+    89,
+    90
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        89,
+        89
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/Defs/PartialOrder.lean",
+    "lines": [
+      89,
+      89
+    ]
+  }
+}

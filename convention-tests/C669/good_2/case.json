@@ -1,0 +1,28 @@
+{
+  "convention": "C669",
+  "checking_for": "Reuse existing theorems, definitions, constructors, and instances",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 41,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 41,
+    "mathlib_line": 41,
+    "what": "`isGLB_image` is proved by reusing `isLUB_image` on the order dual, so it looks like a copy, but its statement (`IsGLB`) is not the same as `isLUB_image`'s (`IsLUB`)"
+  },
+  "graded_lines": [
+    40,
+    42
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/Bounds/OrderIso.lean",
+    "lines": [
+      40,
+      42
+    ]
+  }
+}

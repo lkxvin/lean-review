@@ -1,0 +1,37 @@
+{
+  "convention": "C464",
+  "checking_for": "Place tactic and metaprogramming code in the proper hierarchy",
+  "case": "bad_1",
+  "level": 1,
+  "label": "bad",
+  "key_line": 89,
+  "changed": true,
+  "edit": {
+    "test_line": 89,
+    "mathlib_line": 89,
+    "what": "inserted '/-- `lt_irrefl_tac` closes a goal `¬a < a`, e.g. `example : ¬(1 : ℕ) < 1 := by lt_irrefl_tac`. -/\\nmacro \"lt_irrefl_tac\" : tactic => `(tactic| exact lt_irrefl _)\\n' before this line",
+    "from": "",
+    "to": "/-- `lt_irrefl_tac` closes a goal `¬a < a`, e.g. `example : ¬(1 : ℕ) < 1 := by lt_irrefl_tac`. -/\nmacro \"lt_irrefl_tac\" : tactic => `(tactic| exact lt_irrefl _)\n"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    89,
+    91
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        89,
+        90
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/Defs/PartialOrder.lean",
+    "lines": [
+      89,
+      89
+    ]
+  }
+}

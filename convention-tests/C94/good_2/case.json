@@ -1,0 +1,28 @@
+{
+  "convention": "C94",
+  "checking_for": "Prefer terminal `simp`",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 138,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 138,
+    "mathlib_line": 138,
+    "what": "`simp only [existsUnique_iff_exists]` is followed by `exact`, so it is not terminal."
+  },
+  "graded_lines": [
+    135,
+    139
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Logic/ExistsUnique.lean",
+    "lines": [
+      135,
+      139
+    ]
+  }
+}

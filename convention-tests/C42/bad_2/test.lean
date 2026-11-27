@@ -1,0 +1,579 @@
+/-
+Copyright (c) 2016 Jeremy Avigad. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Jeremy Avigad, Leonardo de Moura
+-/
+module
+
+public import Mathlib.Lean.Meta.Simp
+public import Batteries.Logic
+public import Batteries.Util.LibraryNote
+
+public import Mathlib.Tactic.Attr.Register
+
+/-!
+# Basic logic properties
+
+This file is one of the earliest imports in mathlib.
+
+## Implementation notes
+
+Theorems that require decidability hypotheses are in the namespace `Decidable`.
+Classical versions are in the namespace `Classical`.
+-/
+
+@[expose] public section
+
+open Function
+
+section Miscellany
+
+section CommSimproc
+
+open Lean Meta Simp
+
+theorem eq_comm_eq {α : Sort*} (a b : α) : (a = b) = (b = a) := by rw [@eq_comm _ a b]
+theorem iff_comm_eq (a b : Prop) : (a ↔ b) = (b ↔ a) := by rw [@iff_comm a b]
+
+/-- On a goal of the form of `x = y`, also try to simplify `y = x`.
+
+If simplifying `y = x` gives `y' = x'` then this simproc returns `x' = y'` (so that the use of
+commutativity is transparent), otherwise it returns the result of simplifying `y = x` unmodified.
+-/
+simproc_decl eqComm (_ = _) := fun e => do
+  let_expr Eq _ x y := e | return .continue
+  let symmExpr ← mkEq y x
+  let r ← withoutTheorems #[`eqComm,
+    -- These theorems would cause an infinite loop:
+    ``eq_comm, ``Bool.not_eq_eq_eq_not, `inv_eq_iff_eq_inv, `eq_inv_mul_iff_mul_eq,
+    `eq_mul_inv_iff_mul_eq, `neg_eq_iff_eq_neg, `Function.Involutive.eq_iff,
+    `vadd_eq_iff_eq_neg_vadd, `Equiv.apply_eq_iff_eq_symm_apply,
+    -- These theorems aren't commute-resistant (they turn an equality into a non-equality in a
+    -- non-commutative way.)
+    ``beq_iff_eq, ``funext_iff, ``eq_iff_iff, `Prod.swap_eq_iff_eq_swap, ``left_eq_dite_iff,
+    ``right_eq_dite_iff] do
+    withTraceNode `Meta.Tactic.simp (fun _ => return m!"commuting equality: {e}") <| simp symmExpr
+  -- If no actual progress happened (modulo commutativity), return early.
+  match_expr r.expr with
+  | Eq _ y' x' =>
+    if (y' == y && x' == x) || (y' == x && x' == y) then do
+      return .continue none
+  | _ => pure ()
+  let symmR ← Result.mkEqTrans { expr := symmExpr, proof? := ← mkAppM ``eq_comm_eq #[x, y] } r
+  -- If we started with `x = y`, and the result of simplifying `y = x` was `y' = x'`, then we want
+  -- to end up with `x' = y'`.
+  match_expr r.expr with
+  | Eq _ y' x' =>
+    return .visit (← symmR.mkEqTrans
+      { expr := ← mkEq x' y', proof? := ← mkAppM ``eq_comm_eq #[y', x'] })
+  | _ => return .done symmR
+
+/-- On a goal of the form of `x ↔ y`, also try to simplify `y ↔ x`.
+
+If simplifying `y ↔ x` gives `y' ↔ x'` then this simproc returns `x' ↔ y'` (so that the use of
+commutativity is transparent), otherwise it returns the result of simplifying `y ↔ x` unmodified.
+-/
+simproc_decl iffComm (_ ↔ _) := fun e => do
+  let_expr Iff x y := e | return .continue
+  let symmExpr := .app (.app (.const ``Iff []) y) x
+  let r ← withoutTheorems #[`iffComm,
+      -- These theorems would cause an infinite loop:
+      ``Iff.comm,
+      -- These theorems aren't commute-resistant (they turn an iff into a non-iff in a
+      -- non-commutative way).
+      ``and_congr_left_iff, ``and_congr_right_iff,  ``iff_def, ``iff_def',
+      ``iff_iff_implies_and_implies, ``Bool.coe_iff_coe] do
+    withTraceNode `Meta.Tactic.simp (fun _ => return m!"commuting iff: {e}") <| simp symmExpr
+  -- If no actual progress happened (modulo commutativity), return early.
+  if r.expr == symmExpr || r.expr == e then return .continue
+  let symmR ← Result.mkEqTrans { expr := symmExpr, proof? := ← mkAppM ``iff_comm_eq #[x, y] } r
+  -- If we started with `x ↔ y`, and the result of simplifying `y ↔ x` was `y' ↔ x'`, then we want
+  -- to end up with `x' ↔ y'`.
+  match_expr r.expr with
+  | Iff y' x' =>
+    return .visit (← symmR.mkEqTrans
+      { expr := .app (.app (.const ``Iff []) x') y', proof? := ← mkAppM ``iff_comm_eq #[y', x'] })
+  | _ => return .done symmR
+
+end CommSimproc
+
+-- attribute [refl] HEq.refl -- FIXME This is still rejected after https://github.com/leanprover-community/mathlib4/pull/857
+
+/-- An identity function with its main argument implicit. This will be printed as `hidden` even
+if it is applied to a large term, so it can be used for elision,
+as done in the `elide` and `unelide` tactics. -/
+abbrev hidden {α : Sort*} {a : α} := a
+
+variable {α : Sort*}
+
+instance (priority := 10) decidableEq_of_subsingleton [Subsingleton α] : DecidableEq α :=
+  fun a b ↦ isTrue (Subsingleton.elim a b)
+
+instance [Subsingleton α] (p : α → Prop) : Subsingleton (Subtype p) :=
+  ⟨fun ⟨x, _⟩ ⟨y, _⟩ ↦ by cases Subsingleton.elim x y; rfl⟩
+
+theorem congr_heq {α β γ : Sort _} {f : α → γ} {g : β → γ} {x : α} {y : β}
+    (h₁ : f ≍ g) (h₂ : x ≍ y) : f x = g y := by
+  cases h₂; cases h₁; rfl
+
+theorem congr_arg_heq {β : α → Sort*} (f : ∀ a, β a) :
+    ∀ {a₁ a₂ : α}, a₁ = a₂ → f a₁ ≍ f a₂
+  | _, _, rfl => HEq.rfl
+
+theorem dcongr_heq.{u, v}
+    {α₁ α₂ : Sort u}
+    {β₁ : α₁ → Sort v} {β₂ : α₂ → Sort v}
+    {f₁ : ∀ a, β₁ a} {f₂ : ∀ a, β₂ a}
+    {a₁ : α₁} {a₂ : α₂}
+    (hargs : a₁ ≍ a₂)
+    (ht : ∀ t₁ t₂, t₁ ≍ t₂ → β₁ t₁ = β₂ t₂)
+    (hf : α₁ = α₂ → β₁ ≍ β₂ → f₁ ≍ f₂) :
+    f₁ a₁ ≍ f₂ a₂ := by
+  cases hargs
+  cases funext fun v => ht v v .rfl
+  cases hf rfl .rfl
+  rfl
+
+@[simp] theorem eq_iff_eq_cancel_left {b c : α} : (∀ {a}, a = b ↔ a = c) ↔ b = c :=
+  ⟨fun h ↦ by rw [← h], fun h a ↦ by rw [h]⟩
+
+@[simp] theorem eq_iff_eq_cancel_right {a b : α} : (∀ {c}, a = c ↔ b = c) ↔ a = b :=
+  ⟨fun h ↦ by rw [h], fun h a ↦ by rw [h]⟩
+
+lemma ne_and_eq_iff_right {a b c : α} (h : b ≠ c) : a ≠ b ∧ a = c ↔ a = c :=
+  and_iff_right_of_imp (fun h2 => h2.symm ▸ h.symm)
+
+/-- Wrapper for adding elementary propositions to the type class systems.
+Warning: this can easily be abused. See the rest of this docstring for details.
+
+Certain propositions should not be treated as a class globally,
+but sometimes it is very convenient to be able to use the type class system
+in specific circumstances.
+
+For example, `ZMod p` is a field if and only if `p` is a prime number.
+In order to be able to find this field instance automatically by type class search,
+we have to turn `p.Prime` into an instance implicit assumption.
+
+On the other hand, making `Nat.Prime` a class would require a major refactoring of the library,
+and it is questionable whether making `Nat.Prime` a class is desirable at all.
+The compromise is to add the assumption `[Fact p.Prime]` to `ZMod.instField`.
+
+In particular, this class is not intended for turning the type class system
+into an automated theorem prover for first-order logic. -/
+class Fact (p : Prop) : Prop where
+  /-- `Fact.out` contains the unwrapped witness for the fact represented by the instance of
+  `Fact p`. -/
+  out : p
+
+library_note «fact non-instances» /--
+In most cases, we should not have global instances of `Fact`; typeclass search is not an
+advanced proof search engine, and adding any such instance has the potential to cause
+slowdowns everywhere. We instead declare them as lemmata and make them local instances as required.
+-/
+
+theorem Fact.elim {p : Prop} (h : Fact p) : p := h.1
+theorem fact_iff {p : Prop} : Fact p ↔ p := ⟨fun h ↦ h.1, fun h ↦ ⟨h⟩⟩
+
+instance {p : Prop} [Decidable p] : Decidable (Fact p) :=
+  decidable_of_iff _ fact_iff.symm
+
+/-- Swaps two pairs of arguments to a function. -/
+abbrev Function.swap₂ {ι₁ ι₂ : Sort*} {κ₁ : ι₁ → Sort*} {κ₂ : ι₂ → Sort*}
+    {φ : ∀ i₁, κ₁ i₁ → ∀ i₂, κ₂ i₂ → Sort*} (f : ∀ i₁ j₁ i₂ j₂, φ i₁ j₁ i₂ j₂)
+    (i₂ j₂ i₁ j₁) : φ i₁ j₁ i₂ j₂ := f i₁ j₁ i₂ j₂
+
+end Miscellany
+
+/-!
+### Declarations about propositional connectives
+-/
+
+section Propositional
+
+/-! ### Declarations about `implies` -/
+
+alias Iff.imp := imp_congr
+
+@[deprecated (since := "2026-01-30")] alias imp_iff_right_iff := Classical.imp_iff_right_iff
+@[deprecated (since := "2026-01-30")] alias and_or_imp := Classical.and_or_imp
+
+/-- Provide modus tollens (`mt`) as dot notation for implications. -/
+protected theorem Function.mt {a b : Prop} : (a → b) → ¬b → ¬a := mt
+
+/-! ### Declarations about `not` -/
+
+alias dec_em := Decidable.em
+
+set_option linter.unusedDecidableInType false in
+theorem dec_em' (p : Prop) [Decidable p] : ¬p ∨ p := (dec_em p).symm
+
+alias em := Classical.em
+
+theorem em' (p : Prop) : ¬p ∨ p := (em p).symm
+
+theorem or_not {p : Prop} : p ∨ ¬p := em _
+
+theorem Decidable.eq_or_ne {α : Sort*} (x y : α) [Decidable (x = y)] : x = y ∨ x ≠ y :=
+  dec_em <| x = y
+
+theorem Decidable.ne_or_eq {α : Sort*} (x y : α) [Decidable (x = y)] : x ≠ y ∨ x = y :=
+  dec_em' <| x = y
+
+theorem eq_or_ne {α : Sort*} (x y : α) : x = y ∨ x ≠ y := em <| x = y
+
+theorem ne_or_eq {α : Sort*} (x y : α) : x ≠ y ∨ x = y := em' <| x = y
+
+theorem by_contradiction {p : Prop} : (¬p → False) → p :=
+  open scoped Classical in Decidable.byContradiction
+
+theorem by_cases {p q : Prop} (hpq : p → q) (hnpq : ¬p → q) : q :=
+  open scoped Classical in if hp : p then hpq hp else hnpq hp
+
+alias by_contra := by_contradiction
+
+library_note «decidable namespace» /--
+In most of mathlib, we use the law of excluded middle (LEM) and the axiom of choice (AC) freely.
+The `Decidable` namespace contains versions of lemmas from the root namespace that explicitly
+attempt to avoid the axiom of choice, usually by adding decidability assumptions on the inputs.
+
+You can check if a lemma uses the axiom of choice by using `#print axioms foo` and seeing if
+`Classical.choice` appears in the list.
+-/
+
+library_note «decidable arguments» /--
+As mathlib is primarily classical,
+if the type signature of a `def` or `lemma` does not require any `Decidable` instances to state,
+it is preferable not to introduce any `Decidable` instances that are needed in the proof
+as arguments, but rather to use the `classical` tactic as needed.
+
+In the other direction, when `Decidable` instances do appear in the type signature,
+it is better to use explicitly introduced ones rather than allowing Lean to automatically infer
+classical ones, as these may cause instance mismatch errors later.
+
+Various types that (almost) never have provable decidability, such as `ℝ`, `Set α` or `Ideal R`,
+are given global `DecidableEq` instances, so that no decidable arguments have to be provided.
+-/
+
+export Classical (not_not)
+
+variable {a b : Prop}
+
+theorem of_not_not {a : Prop} : ¬¬a → a := by_contra
+
+theorem not_ne_iff {α : Sort*} {a b : α} : ¬a ≠ b ↔ a = b := not_not
+
+theorem of_not_imp : ¬(a → b) → a := open scoped Classical in Decidable.of_not_imp
+
+alias Not.decidable_imp_symm := Decidable.not_imp_symm
+
+theorem Not.imp_symm : (¬a → b) → ¬b → a := open scoped Classical in Not.decidable_imp_symm
+
+theorem not_imp_comm : ¬a → b ↔ ¬b → a := open scoped Classical in Decidable.not_imp_comm
+
+@[simp] theorem not_imp_self : ¬a → a ↔ a := open scoped Classical in Decidable.not_imp_self
+
+theorem Imp.swap {a b : Sort*} {c : Prop} : a → b → c ↔ b → a → c :=
+  ⟨fun h x y ↦ h y x, fun h x y ↦ h y x⟩
+
+alias Iff.not := not_congr
+
+theorem Iff.not_left (h : a ↔ ¬b) : ¬a ↔ b := h.not.trans not_not
+
+theorem Iff.not_right (h : ¬a ↔ b) : a ↔ ¬b := not_not.symm.trans h.not
+
+protected lemma Iff.ne {α β : Sort*} {a b : α} {c d : β} : (a = b ↔ c = d) → (a ≠ b ↔ c ≠ d) :=
+  Iff.not
+
+lemma Iff.ne_left {α β : Sort*} {a b : α} {c d : β} : (a = b ↔ c ≠ d) → (a ≠ b ↔ c = d) :=
+  Iff.not_left
+
+lemma Iff.ne_right {α β : Sort*} {a b : α} {c d : β} : (a ≠ b ↔ c = d) → (a = b ↔ c ≠ d) :=
+  Iff.not_right
+
+/-! ### Declarations about `Xor` -/
+
+/-- `Xor a b` is the exclusive-or of propositions. -/
+def Xor (a b : Prop) := (a ∧ ¬b) ∨ (b ∧ ¬a)
+
+@[deprecated (since := "2026-04-27")] alias Xor' := Xor
+
+@[grind =] theorem xor_def {a b : Prop} : Xor a b ↔ (a ∧ ¬b) ∨ (b ∧ ¬a) := Iff.rfl
+
+instance [Decidable a] [Decidable b] : Decidable (Xor a b) := inferInstanceAs (Decidable (Or ..))
+
+@[simp] theorem xor_true : Xor True = Not := by grind
+
+@[simp] theorem xor_false : Xor False = id := by grind
+
+theorem xor_comm (a b : Prop) : Xor a b = Xor b a := by grind
+
+instance : Std.Commutative Xor := ⟨xor_comm⟩
+
+@[simp] theorem xor_self (a : Prop) : Xor a a = False := by grind
+
+@[simp] theorem xor_not_left : Xor (¬a) b ↔ (a ↔ b) := by grind
+
+@[simp] theorem xor_not_right : Xor a (¬b) ↔ (a ↔ b) := by grind
+
+theorem xor_not_not : Xor (¬a) (¬b) ↔ Xor a b := by grind
+
+protected theorem Xor.or (h : Xor a b) : a ∨ b := by grind
+
+@[deprecated (since := "2026-04-27")]
+protected alias Xor'.or := Xor.or
+
+/-! ### Declarations about `and` -/
+
+alias Iff.and := and_congr
+alias ⟨And.rotate, _⟩ := and_rotate
+
+theorem and_symm_right {α : Sort*} (a b : α) (p : Prop) : p ∧ a = b ↔ p ∧ b = a := by simp [eq_comm]
+theorem and_symm_left {α : Sort*} (a b : α) (p : Prop) : a = b ∧ p ↔ b = a ∧ p := by simp [eq_comm]
+
+/-! ### Declarations about `or` -/
+
+alias Iff.or := or_congr
+alias ⟨Or.rotate, _⟩ := or_rotate
+
+theorem Or.elim3 {c d : Prop} (h : a ∨ b ∨ c) (ha : a → d) (hb : b → d) (hc : c → d) : d :=
+  Or.elim h ha fun h₂ ↦ Or.elim h₂ hb hc
+
+theorem Or.imp3 {d e c f : Prop} (had : a → d) (hbe : b → e) (hcf : c → f) :
+    a ∨ b ∨ c → d ∨ e ∨ f :=
+  Or.imp had <| Or.imp hbe hcf
+
+export Classical (or_iff_not_imp_left or_iff_not_imp_right)
+
+theorem not_or_of_imp : (a → b) → ¬a ∨ b := open scoped Classical in Decidable.not_or_of_imp
+
+-- See Note [decidable namespace]
+protected theorem Decidable.or_not_of_imp [Decidable a] (h : a → b) : b ∨ ¬a :=
+  dite _ (Or.inl ∘ h) Or.inr
+
+theorem or_not_of_imp : (a → b) → b ∨ ¬a := open scoped Classical in Decidable.or_not_of_imp
+
+theorem imp_iff_not_or : a → b ↔ ¬a ∨ b := open scoped Classical in Decidable.imp_iff_not_or
+
+theorem imp_iff_or_not {b a : Prop} : b → a ↔ a ∨ ¬b :=
+  open scoped Classical in Decidable.imp_iff_or_not
+
+theorem not_imp_not : ¬a → ¬b ↔ b → a := open scoped Classical in Decidable.not_imp_not
+
+@[deprecated Classical.imp_and_neg_imp_iff (since := "2026-01-30")]
+theorem imp_and_neg_imp_iff (p q : Prop) : (p → q) ∧ (¬p → q) ↔ q :=
+  Classical.imp_and_neg_imp_iff p
+
+/-- Provide the reverse of modus tollens (`mt`) as dot notation for implications. -/
+protected theorem Function.mtr : (¬a → ¬b) → b → a := not_imp_not.mp
+
+theorem or_congr_left' {c a b : Prop} (h : ¬c → (a ↔ b)) : a ∨ c ↔ b ∨ c :=
+  open scoped Classical in Decidable.or_congr_left' h
+
+theorem or_congr_right' {c : Prop} (h : ¬a → (b ↔ c)) : a ∨ b ↔ a ∨ c :=
+  open scoped Classical in Decidable.or_congr_right' h
+
+/-! ### Declarations about distributivity -/
+
+/-! Declarations about `iff` -/
+
+alias Iff.iff := iff_congr
+
+-- @[simp] -- FIXME simp ignores proof rewrites
+theorem iff_mpr_iff_true_intro {P : Prop} (h : P) : Iff.mpr (iff_true_intro h) True.intro = h := rfl
+
+theorem imp_or {a b c : Prop} : a → b ∨ c ↔ (a → b) ∨ (a → c) :=
+  open scoped Classical in Decidable.imp_or
+
+theorem imp_or' {a : Sort*} {b c : Prop} : a → b ∨ c ↔ (a → b) ∨ (a → c) :=
+  open scoped Classical in Decidable.imp_or'
+
+@[deprecated (since := "2026-01-30")] alias not_imp := Classical.not_imp
+
+theorem peirce (a b : Prop) : ((a → b) → a) → a := open scoped Classical in Decidable.peirce _ _
+
+theorem not_iff_not : (¬a ↔ ¬b) ↔ (a ↔ b) := open scoped Classical in Decidable.not_iff_not
+
+theorem not_iff_comm : (¬a ↔ b) ↔ (¬b ↔ a) := open scoped Classical in Decidable.not_iff_comm
+
+theorem not_iff : ¬(a ↔ b) ↔ (¬a ↔ b) := open scoped Classical in Decidable.not_iff
+
+theorem iff_not_comm : (a ↔ ¬b) ↔ (b ↔ ¬a) := open scoped Classical in Decidable.iff_not_comm
+
+theorem iff_iff_and_or_not_and_not : (a ↔ b) ↔ a ∧ b ∨ ¬a ∧ ¬b :=
+  open scoped Classical in Decidable.iff_iff_and_or_not_and_not
+
+theorem iff_iff_not_or_and_or_not : (a ↔ b) ↔ (¬a ∨ b) ∧ (a ∨ ¬b) :=
+  open scoped Classical in Decidable.iff_iff_not_or_and_or_not
+
+theorem not_and_not_right : ¬(a ∧ ¬b) ↔ a → b :=
+  open scoped Classical in Decidable.not_and_not_right
+
+/-! ### De Morgan's laws -/
+
+/-- One of **de Morgan's laws**: the negation of a conjunction is logically equivalent to the
+disjunction of the negations. -/
+theorem not_and_or : ¬(a ∧ b) ↔ ¬a ∨ ¬b := open scoped Classical in Decidable.not_and_iff_not_or_not
+
+theorem or_iff_not_and_not : a ∨ b ↔ ¬(¬a ∧ ¬b) :=
+  open scoped Classical in Decidable.or_iff_not_not_and_not
+
+theorem and_iff_not_or_not : a ∧ b ↔ ¬(¬a ∨ ¬b) :=
+  open scoped Classical in Decidable.and_iff_not_not_or_not
+
+@[simp] theorem not_xor (P Q : Prop) : ¬Xor P Q ↔ (P ↔ Q) := by
+  simp only [not_and, Xor, not_or, not_not, ← iff_iff_implies_and_implies]
+
+theorem xor_iff_not_iff (P Q : Prop) : Xor P Q ↔ ¬(P ↔ Q) := (not_xor P Q).not_right
+
+theorem xor_iff_iff_not : Xor a b ↔ (a ↔ ¬b) := by simp only [← @xor_not_right a, not_not]
+
+theorem xor_iff_not_iff' : Xor a b ↔ (¬a ↔ b) := by simp only [← @xor_not_left _ b, not_not]
+
+theorem xor_iff_or_and_not_and (a b : Prop) : Xor a b ↔ (a ∨ b) ∧ (¬(a ∧ b)) := by
+  rw [Xor, or_and_right, not_and_or, and_or_left, and_not_self_iff, false_or,
+    and_or_left, and_not_self_iff, or_false]
+
+end Propositional
+
+/-! ### Declarations about equality -/
+
+section Equality
+
+-- todo: change name
+theorem forall_cond_comm {α} {s : α → Prop} {p : α → α → Prop} :
+    (∀ a, s a → ∀ b, s b → p a b) ↔ ∀ a b, s a → s b → p a b :=
+  ⟨fun h a b ha hb ↦ h a ha b hb, fun h a ha b hb ↦ h a b ha hb⟩
+
+theorem forall_mem_comm {α β} [Membership α β] {s : β} {p : α → α → Prop} :
+    (∀ a (_ : a ∈ s) b (_ : b ∈ s), p a b) ↔ ∀ a b, a ∈ s → b ∈ s → p a b :=
+  forall_cond_comm
+
+
+lemma ne_of_eq_of_ne {α : Sort*} {a b c : α} (h₁ : a = b) (h₂ : b ≠ c) : a ≠ c := h₁.symm ▸ h₂
+lemma ne_of_ne_of_eq {α : Sort*} {a b c : α} (h₁ : a ≠ b) (h₂ : b = c) : a ≠ c := h₂ ▸ h₁
+
+alias Eq.trans_ne := ne_of_eq_of_ne
+alias Ne.trans_eq := ne_of_ne_of_eq
+
+theorem eq_equivalence {α : Sort*} : Equivalence (@Eq α) :=
+  ⟨Eq.refl, @Eq.symm _, @Eq.trans _⟩
+
+-- @[simp] -- FIXME simp ignores proof rewrites
+theorem congr_refl_left {α β : Sort*} (f : α → β) {a b : α} (h : a = b) :
+    congr (Eq.refl f) h = congr_arg f h := rfl
+
+-- @[simp] -- FIXME simp ignores proof rewrites
+theorem congr_refl_right {α β : Sort*} {f g : α → β} (h : f = g) (a : α) :
+    congr h (Eq.refl a) = congr_fun h a := rfl
+
+-- @[simp] -- FIXME simp ignores proof rewrites
+theorem congr_arg_refl {α β : Sort*} (f : α → β) (a : α) :
+    congr_arg f (Eq.refl a) = Eq.refl (f a) :=
+  rfl
+
+-- @[simp] -- FIXME simp ignores proof rewrites
+theorem congr_fun_rfl {α β : Sort*} (f : α → β) (a : α) : congr_fun (Eq.refl f) a = Eq.refl (f a) :=
+  rfl
+
+-- @[simp] -- FIXME simp ignores proof rewrites
+theorem congr_fun_congr_arg {α β γ : Sort*} (f : α → β → γ) {a a' : α} (p : a = a') (b : β) :
+    congr_fun (congr_arg f p) b = congr_arg (fun a ↦ f a b) p := rfl
+
+theorem rec_heq_of_heq {α β : Sort _} {a b : α} {C : α → Sort*} {x : C a} {y : β}
+    (e : a = b) (h : x ≍ y) : e ▸ x ≍ y :=
+  eqRec_heq_iff.mpr h
+
+@[simp]
+theorem cast_heq_iff_heq {α β γ : Sort _} (e : α = β) (a : α) (c : γ) :
+    cast e a ≍ c ↔ a ≍ c := by subst e; rfl
+
+@[simp]
+theorem heq_cast_iff_heq {α β γ : Sort _} (e : β = γ) (a : α) (b : β) :
+    a ≍ cast e b ↔ a ≍ b := by subst e; rfl
+
+universe u
+variable {α β : Sort u} {e : β = α} {a : α} {b : β}
+
+lemma heq_of_eq_cast (e : β = α) : a = cast e b → a ≍ b := by rintro rfl; simp
+
+lemma eq_cast_iff_heq : a = cast e b ↔ a ≍ b := ⟨heq_of_eq_cast _, fun h ↦ by cases h; rfl⟩
+
+lemma heq_iff_exists_eq_cast :
+    a ≍ b ↔ ∃ (h : β = α), a = cast h b :=
+  ⟨fun h ↦ ⟨type_eq_of_heq h.symm, eq_cast_iff_heq.mpr h⟩,
+    by rintro ⟨rfl, h⟩; rw [h, cast_eq]⟩
+
+lemma heq_iff_exists_cast_eq :
+    a ≍ b ↔ ∃ (h : α = β), cast h a = b := by
+  simp only [heq_comm (a := a), heq_iff_exists_eq_cast, eq_comm]
+
+end Equality
+
+/-! ### Declarations about quantifiers -/
+section Quantifiers
+section Dependent
+
+variable {α : Sort*} {β : α → Sort*} {γ : ∀ a, β a → Sort*}
+
+theorem forall₂_imp {p q : ∀ a, β a → Prop} (h : ∀ a b, p a b → q a b) :
+    (∀ a b, p a b) → ∀ a b, q a b :=
+  forall_imp fun i ↦ forall_imp <| h i
+
+theorem forall₃_imp {p q : ∀ a b, γ a b → Prop} (h : ∀ a b c, p a b c → q a b c) :
+    (∀ a b c, p a b c) → ∀ a b c, q a b c :=
+  forall_imp fun a ↦ forall₂_imp <| h a
+
+theorem Exists₂.imp {p q : ∀ a, β a → Prop} (h : ∀ a b, p a b → q a b) :
+    (∃ a b, p a b) → ∃ a b, q a b :=
+  Exists.imp fun a ↦ Exists.imp <| h a
+
+theorem Exists₃.imp {p q : ∀ a b, γ a b → Prop} (h : ∀ a b c, p a b c → q a b c) :
+    (∃ a b c, p a b c) → ∃ a b c, q a b c :=
+  Exists.imp fun a ↦ Exists₂.imp <| h a
+
+end Dependent
+
+variable {α β : Sort*} {p : α → Prop}
+
+@[deprecated (since := "2026-03-25")] alias forall_swap := forall_comm
+
+theorem forall₂_comm
+    {ι₁ ι₂ : Sort*} {κ₁ : ι₁ → Sort*} {κ₂ : ι₂ → Sort*} {p : ∀ i₁, κ₁ i₁ → ∀ i₂, κ₂ i₂ → Prop} :
+    (∀ i₁ j₁ i₂ j₂, p i₁ j₁ i₂ j₂) ↔ ∀ i₂ j₂ i₁ j₁, p i₁ j₁ i₂ j₂ := ⟨swap₂, swap₂⟩
+
+@[deprecated (since := "2026-03-25")] alias forall₂_swap := forall₂_comm
+
+/-- We intentionally restrict the type of `α` in this lemma so that this is a safer to use in simp
+than `forall_comm`. -/
+theorem imp_forall_iff {α : Type*} {p : Prop} {q : α → Prop} : (p → ∀ x, q x) ↔ ∀ x, p → q x :=
+  forall_comm
+
+lemma imp_forall_iff_forall (A : Prop) (B : A → Prop) : (A → ∀ h : A, B h) ↔ ∀ h : A, B h := by
+  by_cases h : A <;> simp [h]
+
+@[deprecated (since := "2026-03-25")] alias exists_swap := exists_comm
+
+theorem exists_and_exists_comm {P : α → Prop} {Q : β → Prop} :
+    (∃ a, P a) ∧ (∃ b, Q b) ↔ ∃ a b, P a ∧ Q b :=
+  ⟨fun ⟨⟨a, ha⟩, ⟨b, hb⟩⟩ ↦ ⟨a, b, ⟨ha, hb⟩⟩, fun ⟨a, b, ⟨ha, hb⟩⟩ ↦ ⟨⟨a, ha⟩, ⟨b, hb⟩⟩⟩
+
+export Classical (not_forall)
+
+theorem not_forall_not : (¬∀ x, ¬p x) ↔ ∃ x, p x :=
+  open scoped Classical in Decidable.not_forall_not
+
+export Classical (not_exists_not)
+
+lemma forall_or_exists_not (P : α → Prop) : (∀ a, P a) ∨ ∃ a, ¬P a := by
+  rw [← not_forall]; exact em _
+
+lemma exists_or_forall_not (P : α → Prop) : (∃ a, P a) ∨ ∀ a, ¬P a := by
+  rw [← not_exists]; exact em _
+
+theorem forall_imp_iff_exists_imp {α : Sort*} {p : α → Prop} {b : Prop} [ha : Nonempty α]
+    [∀ x, Decidable (p x)] :
+    (∀ x, p x) → b ↔ ∃ x, p x → b := by
+  classical
+  let ⟨a⟩ := ha
+  refine ⟨fun h ↦ not_forall_not.1 fun h' ↦ ?_, fun ⟨x, hx⟩ h ↦ hx (h x)⟩
+  exact if hb : b then h' a fun _ ↦ hb else hb <| h fun x ↦ (Classical.not_imp.1 (h' x)).1

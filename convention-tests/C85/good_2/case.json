@@ -1,0 +1,28 @@
+{
+  "convention": "C85",
+  "checking_for": "Introduce binders directly in local facts when natural",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 804,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 804,
+    "mathlib_line": 804,
+    "what": "`have : Inhabited (∀ i, α i)` contains a `∀`, but the type begins with `Inhabited`, not with a binder."
+  },
+  "graded_lines": [
+    798,
+    808
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Logic/Function/Basic.lean",
+    "lines": [
+      798,
+      808
+    ]
+  }
+}

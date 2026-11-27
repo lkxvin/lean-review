@@ -1,0 +1,28 @@
+{
+  "convention": "C223",
+  "checking_for": "Use `conv` only for genuinely targeted rewriting",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 69,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 69,
+    "mathlib_line": 69,
+    "what": "`conv in 0 => rw [...]` is a `conv`, but it targets the `0` in `coeff u 0` only; a plain `rw` would also rewrite the `0` in `≠ 0`"
+  },
+  "graded_lines": [
+    68,
+    71
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Algebra/Polynomial/Degree/Units.lean",
+    "lines": [
+      68,
+      71
+    ]
+  }
+}

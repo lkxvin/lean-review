@@ -1,0 +1,28 @@
+{
+  "convention": "C286",
+  "checking_for": "Avoid `rename_i`; name binders directly",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 636,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 636,
+    "mathlib_line": 636,
+    "what": "`rename' hs₀ => hs₁` renames a hypothesis that already has a name (given by `obtain`), it is not `rename_i` naming inaccessible hypotheses"
+  },
+  "graded_lines": [
+    627,
+    643
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Topology/Sheaves/Stalks.lean",
+    "lines": [
+      627,
+      643
+    ]
+  }
+}

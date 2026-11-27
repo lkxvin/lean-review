@@ -1,0 +1,28 @@
+{
+  "convention": "C494",
+  "checking_for": "Use standard simplification and aliasing mechanisms",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 285,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 285,
+    "mathlib_line": 285,
+    "what": "`Iff.ne` is proved by the single name `Iff.not`, but its statement is a special case (`≠` in place of `¬ =`), not the same statement"
+  },
+  "graded_lines": [
+    284,
+    285
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Logic/Basic.lean",
+    "lines": [
+      284,
+      285
+    ]
+  }
+}

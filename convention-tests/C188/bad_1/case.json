@@ -1,0 +1,37 @@
+{
+  "convention": "C188",
+  "checking_for": "Prefer `obtain` for forward witness extraction in a single goal",
+  "case": "bad_1",
+  "level": 1,
+  "label": "bad",
+  "key_line": 263,
+  "changed": true,
+  "edit": {
+    "test_line": 263,
+    "mathlib_line": 263,
+    "what": "'obtain ⟨m, hm⟩ := H a b' -> 'rcases H a b with ⟨m, hm⟩'",
+    "from": "obtain ⟨m, hm⟩ := H a b",
+    "to": "rcases H a b with ⟨m, hm⟩"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    259,
+    264
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        263,
+        263
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/Bounded.lean",
+    "lines": [
+      259,
+      264
+    ]
+  }
+}

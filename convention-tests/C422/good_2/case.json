@@ -1,0 +1,28 @@
+{
+  "convention": "C422",
+  "checking_for": "Give stable names to instances or generated declarations when docs must refer to them",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 571,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 571,
+    "mathlib_line": 571,
+    "what": "the docstring names `instReflLe` and `instReflGe`, which look auto-generated, but both are explicit names (`instance instReflLe` and `@[to_dual instReflGe]`, lines 565-566)"
+  },
+  "graded_lines": [
+    565,
+    573
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/RelClasses.lean",
+    "lines": [
+      565,
+      573
+    ]
+  }
+}

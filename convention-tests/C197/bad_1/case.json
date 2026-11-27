@@ -1,0 +1,37 @@
+{
+  "convention": "C197",
+  "checking_for": "Prefer compact constructor and existential syntax",
+  "case": "bad_1",
+  "level": 1,
+  "label": "bad",
+  "key_line": 224,
+  "changed": true,
+  "edit": {
+    "test_line": 224,
+    "mathlib_line": 224,
+    "what": "'use y' -> 'existsi y'",
+    "from": "use y",
+    "to": "existsi y"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    217,
+    228
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        224,
+        224
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/BourbakiWitt.lean",
+    "lines": [
+      217,
+      228
+    ]
+  }
+}

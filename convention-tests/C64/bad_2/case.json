@@ -1,0 +1,40 @@
+{
+  "convention": "C64",
+  "checking_for": "Prefer direct construction for definitions and objects",
+  "case": "bad_2",
+  "level": 2,
+  "label": "bad",
+  "key_line": 97,
+  "changed": true,
+  "edit": {
+    "test_line": 97,
+    "mathlib_line": 97,
+    "what": "'⟨Ideal.principal (toDual p)⟩' -> '⟨by\\n    refine Ideal.principal ?_\\n    exact toDual p⟩'",
+    "from": "⟨Ideal.principal (toDual p)⟩",
+    "to": "⟨by\n    refine Ideal.principal ?_\n    exact toDual p⟩"
+  },
+  "excerpt": {
+    "choice": "level 1"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    95,
+    99
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        95,
+        99
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/PFilter.lean",
+    "lines": [
+      95,
+      97
+    ]
+  }
+}

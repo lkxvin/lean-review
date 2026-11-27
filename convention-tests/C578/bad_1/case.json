@@ -1,0 +1,37 @@
+{
+  "convention": "C578",
+  "checking_for": "Keep `Classical` and `noncomputable` as local as possible",
+  "case": "bad_1",
+  "level": 1,
+  "label": "bad",
+  "key_line": 194,
+  "changed": true,
+  "edit": {
+    "test_line": 194,
+    "mathlib_line": 194,
+    "what": "'instance :' -> 'noncomputable instance :'",
+    "from": "instance :",
+    "to": "noncomputable instance :"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    194,
+    194
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        194,
+        194
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/Zorn.lean",
+    "lines": [
+      194,
+      194
+    ]
+  }
+}

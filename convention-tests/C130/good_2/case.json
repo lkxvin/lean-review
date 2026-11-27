@@ -1,0 +1,28 @@
+{
+  "convention": "C130",
+  "checking_for": "Prove definitional equalities by `rfl`",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 342,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 342,
+    "mathlib_line": 342,
+    "what": "`(0 : ℕ).descFactorial (k + 1) = 0` looks like an unfolding of the definition but is not definitional (`0 - k` does not reduce for a variable `k`), so its tactic proof cannot be `rfl`"
+  },
+  "graded_lines": [
+    342,
+    343
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Data/Nat/Factorial/Basic.lean",
+    "lines": [
+      342,
+      343
+    ]
+  }
+}

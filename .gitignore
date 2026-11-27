@@ -1,0 +1,11 @@
+reports/
+runs/
+__pycache__/
+.DS_Store
+convention-tests/results.csv
+convention-tests/results.xlsx
+convention-tests/C*/*/programs.json
+convention-tests/C*/*/decls.json
+convention-tests/C*/*/info_checks.json
+convention-tests/C*/*/trial_edits.json
+convention-tests/C*/*/test_trial_*.lean

@@ -1,0 +1,28 @@
+{
+  "convention": "C694",
+  "checking_for": "Use the weakest sufficient hypotheses",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 46,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 46,
+    "mathlib_line": 46,
+    "what": "`[Nontrivial α]` is in neither the statement nor named in the proof, but `exists_pair_ne α` (line 48) finds it by instance search"
+  },
+  "graded_lines": [
+    46,
+    51
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Logic/Nontrivial/Defs.lean",
+    "lines": [
+      46,
+      51
+    ]
+  }
+}

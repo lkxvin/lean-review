@@ -1,0 +1,28 @@
+{
+  "convention": "C578",
+  "checking_for": "Keep `Classical` and `noncomputable` as local as possible",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 55,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 55,
+    "mathlib_line": 55,
+    "what": "`noncomputable def equivShrink` is marked `noncomputable`, but its type `α ≃ Shrink α` is data built with `Classical.choose`, so the mark is needed"
+  },
+  "graded_lines": [
+    52,
+    56
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Logic/Small/Defs.lean",
+    "lines": [
+      52,
+      56
+    ]
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "convention": "C322",
+  "checking_for": "Reuse existing canonical names",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 67,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 67,
+    "mathlib_line": 67,
+    "what": "`le_rfl : a ≤ a` states what `le_refl : ∀ a, a ≤ a` states, but with `a` implicit instead of explicit; Mathlib keeps both on purpose (the docstring says so), they are used differently"
+  },
+  "graded_lines": [
+    64,
+    67
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/Defs/PartialOrder.lean",
+    "lines": [
+      64,
+      67
+    ]
+  }
+}

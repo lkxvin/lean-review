@@ -1,0 +1,41 @@
+{
+  "convention": "C661",
+  "checking_for": "Use `def` for data and `theorem` for propositions",
+  "case": "bad_2",
+  "level": 2,
+  "label": "bad",
+  "key_line": 45,
+  "changed": true,
+  "edit": {
+    "test_line": 45,
+    "mathlib_line": 45,
+    "what": "'protected theorem Function.isEmpty' -> 'protected def Function.isEmpty'",
+    "from": "protected theorem Function.isEmpty",
+    "to": "protected def Function.isEmpty"
+  },
+  "excerpt": {
+    "choice": "same file",
+    "why": "the level 1 lemma states an `↔`; this form needs a proposition with a predicate head (`IsEmpty α`), as `Function.isEmpty` (line 45) has"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    45,
+    46
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        45,
+        46
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Logic/IsEmpty/Defs.lean",
+    "lines": [
+      45,
+      46
+    ]
+  }
+}

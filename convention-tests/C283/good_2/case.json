@@ -1,0 +1,28 @@
+{
+  "convention": "C283",
+  "checking_for": "Add type ascriptions for ambiguous numerals",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 716,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 716,
+    "mathlib_line": 716,
+    "what": "the exponent `2` in `a ^ 2` has no ascription, but an exponent's type ℕ is fixed by Mathlib's `Monoid.Pow` default instance, not ambiguous"
+  },
+  "graded_lines": [
+    715,
+    716
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Algebra/Group/Defs.lean",
+    "lines": [
+      715,
+      716
+    ]
+  }
+}

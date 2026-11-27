@@ -1,0 +1,23 @@
+{
+  "convention": "C274",
+  "checking_for": "Mark file-local implementation helpers `private`",
+  "case": "good_1",
+  "level": 1,
+  "label": "good",
+  "key_line": 163,
+  "changed": false,
+  "edit": null,
+  "graded_lines": [
+    163,
+    164
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/Circular.lean",
+    "lines": [
+      163,
+      164
+    ]
+  }
+}

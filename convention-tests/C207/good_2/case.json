@@ -1,0 +1,28 @@
+{
+  "convention": "C207",
+  "checking_for": "Use `#guard_msgs` and related tools for tactic tests",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 28,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 28,
+    "mathlib_line": 28,
+    "what": "`#check 0` is guarded: `#guard_msgs in` is two lines up, with a comment line in between"
+  },
+  "graded_lines": [
+    25,
+    28
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "MathlibTest/Linter/HashCommand.lean",
+    "lines": [
+      25,
+      28
+    ]
+  }
+}

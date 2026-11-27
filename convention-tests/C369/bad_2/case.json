@@ -1,0 +1,37 @@
+{
+  "convention": "C369",
+  "checking_for": "Do not distinguish public names only by case or a trailing underscore",
+  "case": "bad_2",
+  "level": 2,
+  "label": "bad",
+  "key_line": 212,
+  "changed": true,
+  "edit": {
+    "test_line": 212,
+    "mathlib_line": 212,
+    "what": "'OrderEmbedding.type_le_type :=' -> 'OrderEmbedding.type_le_type_ :='",
+    "from": "OrderEmbedding.type_le_type :=",
+    "to": "OrderEmbedding.type_le_type_ :="
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    206,
+    212
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        212,
+        212
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/Types/Defs.lean",
+    "lines": [
+      206,
+      212
+    ]
+  }
+}

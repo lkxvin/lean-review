@@ -1,0 +1,40 @@
+{
+  "convention": "C229",
+  "checking_for": "Use `generalizing` or specialized induction principles when needed",
+  "case": "bad_2",
+  "level": 2,
+  "label": "bad",
+  "key_line": 25,
+  "changed": true,
+  "edit": {
+    "test_line": 25,
+    "mathlib_line": 25,
+    "what": "'induction n generalizing a <;> simp [*]' -> 'revert a; induction n <;> intro a <;> simp [*]'",
+    "from": "induction n generalizing a <;> simp [*]",
+    "to": "revert a; induction n <;> intro a <;> simp [*]"
+  },
+  "excerpt": {
+    "choice": "level 1"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    23,
+    25
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        25,
+        25
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Data/List/Iterate.lean",
+    "lines": [
+      23,
+      25
+    ]
+  }
+}

@@ -1,0 +1,576 @@
+[
+ {
+  "conv": "C347",
+  "level": 2,
+  "excerpt": "other file",
+  "excerpt_why": "This form is a structure field, and Data/Nat/Basic.lean (the level 1 file) declares no structure.",
+  "file": "Mathlib/Order/Disjoint.lean",
+  "lines": [
+   319,
+   324
+  ],
+  "lean": true,
+  "line": 324,
+  "frm": "protected codisjoint",
+  "to": "protected isCompl_codisjoint",
+  "expected": [
+   [
+    319,
+    324
+   ]
+  ],
+  "good": {
+   "file": "Mathlib/Data/Set/Basic.lean",
+   "lines": [
+    223,
+    225
+   ],
+   "near_miss_line": 224,
+   "near_miss": "`Set.subset_def` contains `set` inside the word `subset`, which names the relation ⊆, not the namespace `Set` repeated."
+  },
+  "note": "The field becomes `IsCompl.isCompl_codisjoint`: the structure's namespace `IsCompl` repeated inside the field name."
+ },
+ {
+  "conv": "C353",
+  "level": 2,
+  "excerpt": "level 1",
+  "file": "Mathlib/Data/Nat/Basic.lean",
+  "lines": [
+   73,
+   75
+  ],
+  "lean": true,
+  "line": 73,
+  "frm": "pow_sub_one",
+  "to": "pow_sub₁",
+  "expected": [
+   [
+    73,
+    75
+   ]
+  ],
+  "good": {
+   "file": "Mathlib/Data/Set/Operations.lean",
+   "lines": [
+    331,
+    331
+   ],
+   "near_miss_line": 331,
+   "near_miss": "`mem_image2` has the digit 2 from `Set.image2`, an established family (binary image), which the convention allows."
+  }
+ },
+ {
+  "conv": "C366",
+  "level": 2,
+  "excerpt": "level 1",
+  "file": "Mathlib/Data/Nat/Basic.lean",
+  "lines": [
+   146,
+   154
+  ],
+  "lean": true,
+  "line": 146,
+  "frm": "lemma mul_le_pow",
+  "to": "lemma mul₀_le_pow",
+  "expected": [
+   [
+    146,
+    154
+   ]
+  ],
+  "good": {
+   "file": "Mathlib/Algebra/GroupWithZero/Defs.lean",
+   "lines": [
+    238,
+    239
+   ],
+   "near_miss_line": 239,
+   "near_miss": "`mul_inv_cancel₀` uses `₀` for the established group-with-zero variant of `mul_inv_cancel`."
+  }
+ },
+ {
+  "conv": "C368",
+  "level": 2,
+  "excerpt": "level 1",
+  "file": "Mathlib/Data/Nat/Basic.lean",
+  "lines": [
+   122,
+   124
+  ],
+  "lean": true,
+  "line": 123,
+  "frm": "lemma dvd_left_injective",
+  "to": "lemma dvd_congrLeft",
+  "expected": [
+   [
+    122,
+    124
+   ]
+  ],
+  "good": {
+   "file": "Mathlib/Data/Set/Image.lean",
+   "lines": [
+    210,
+    212
+   ],
+   "near_miss_line": 211,
+   "near_miss": "`image_congr` is a real congruence lemma (functions equal on `s` give equal images), tagged `@[congr]`."
+  }
+ },
+ {
+  "conv": "C370",
+  "level": 2,
+  "excerpt": "level 1",
+  "file": "Mathlib/Data/Nat/Basic.lean",
+  "lines": [
+   70,
+   71
+  ],
+  "lean": true,
+  "line": 71,
+  "frm": "Nat.pow_le_pow_iff_right ha]",
+  "to": "Nat.pow_le_pow_iff_right ha]\n\nalias _root_.Nat.pow_right_injective' := Nat.pow_right_injective",
+  "expected": [
+   [
+    73,
+    73
+   ]
+  ],
+  "good": {
+   "file": "Mathlib/Order/Ideal.lean",
+   "lines": [
+    224,
+    225
+   ],
+   "near_miss_line": 224,
+   "near_miss": "`_root_.IsCoatom.isProper` inside namespace `Order.Ideal`: `_root_` is needed to put the lemma in namespace `IsCoatom`, so `hI.isProper` works."
+  },
+  "note": "An `alias` (not a theorem) whose `_root_.Nat.` is pointless inside `namespace Nat`."
+ },
+ {
+  "conv": "C371",
+  "level": 2,
+  "excerpt": "level 1",
+  "file": "Mathlib/Data/Nat/Basic.lean",
+  "lines": [
+   60,
+   61
+  ],
+  "lean": true,
+  "line": 60,
+  "frm": "div_right_comm",
+  "to": "div_right_comm_eq'",
+  "expected": [
+   [
+    60,
+    61
+   ]
+  ],
+  "good": {
+   "file": "Mathlib/Data/Set/Image.lean",
+   "lines": [
+    346,
+    349
+   ],
+   "near_miss_line": 346,
+   "near_miss": "`image_eq_preimage_of_inverse`: the `_eq_` joins two named notions (`image f = preimage g`), so the equality is the point."
+  },
+  "note": "The mechanically appended `_eq` followed by a prime."
+ },
+ {
+  "conv": "C443",
+  "level": 2,
+  "excerpt": "level 1",
+  "file": "Mathlib/Data/Nat/Basic.lean",
+  "lines": [
+   156,
+   164
+  ],
+  "lean": true,
+  "line": 156,
+  "frm": "lemma two_mul_sq_add_one_le_two_pow_two_mul",
+  "to": "lemma _root_.two_mul_sq_add_one_le_two_pow_two_mul",
+  "expected": [
+   [
+    156,
+    164
+   ]
+  ],
+  "good": {
+   "file": "Mathlib/Order/Basic.lean",
+   "lines": [
+    270,
+    270
+   ],
+   "near_miss_line": 270,
+   "near_miss": "`theorem Ne.le_iff_lt` is written outside any namespace, but its name puts it in namespace `Ne`, not the root."
+  },
+  "note": "Inside `namespace Nat`, `_root_.` moves a lemma about ℕ to the root namespace."
+ },
+ {
+  "conv": "C445",
+  "level": 2,
+  "excerpt": "level 1",
+  "file": "Mathlib/Data/Nat/Basic.lean",
+  "lines": [
+   70,
+   75
+  ],
+  "lean": true,
+  "line": 70,
+  "frm": "(ha : 2 ≤ a)",
+  "to": "{a : Nat}\n    (ha : 2 ≤ a)",
+  "expected": [
+   [
+    70,
+    76
+   ]
+  ],
+  "good": {
+   "file": "Mathlib/Data/Nat/Basic.lean",
+   "lines": [
+    67,
+    71
+   ],
+   "near_miss_line": 70,
+   "near_miss": "Two consecutive lemmas with binders, but the shared `n`, `a` come from the file's `variable` line and their hypotheses (`n ≠ 0`, `2 ≤ a`) differ."
+  },
+  "note": "`{a : Nat}` repeats the next lemma's `{x a : ℕ}` (same binder, spelled `Nat` and grouped differently), on its own line."
+ },
+ {
+  "conv": "C464",
+  "level": 2,
+  "excerpt": "level 1",
+  "file": "Mathlib/Order/Defs/PartialOrder.lean",
+  "lines": [
+   89,
+   89
+  ],
+  "lean": true,
+  "line": 89,
+  "frm": "",
+  "to": "open Lean Elab Tactic in elab \"lt_irrefl_tac\" : tactic => do evalTactic (← `(tactic| exact lt_irrefl _))\n",
+  "expected": [
+   [
+    89,
+    89
+   ]
+  ],
+  "good": {
+   "file": "Mathlib/Order/Notation.lean",
+   "lines": [
+    65,
+    79
+   ],
+   "near_miss_line": 69,
+   "near_miss": "`syntax` and `macro_rules` defining the lattice notation `⊔`, `⊓`: user-facing mathematical notation kept with the order notation, not tactic or metaprogramming infrastructure."
+  },
+  "note": "A tactic `elab` (not a `macro`) written after `open ... in` on the same line. Also breaks C401/C409 (no docstring)."
+ },
+ {
+  "conv": "C471",
+  "level": 2,
+  "excerpt": "other file",
+  "excerpt_why": "This form qualifies a capitalised name (`Set.Icc`); inside `namespace Nat`, the level 1 file uses no capitalised `Nat.X` name that could be qualified without being needed.",
+  "file": "Mathlib/Order/Interval/Set/Defs.lean",
+  "lines": [
+   81,
+   81
+  ],
+  "lean": true,
+  "line": 81,
+  "frm": "= Icc a b := rfl",
+  "to": "= Set.Icc a b := rfl",
+  "expected": [
+   [
+    81,
+    81
+   ]
+  ],
+  "good": {
+   "file": "Mathlib/Data/Nat/Basic.lean",
+   "lines": [
+    34,
+    44
+   ],
+   "near_miss_line": 36,
+   "near_miss": "`@Nat.le_refl` etc. inside `namespace Nat`: the qualification is needed, since root `le_refl`, `le_trans`, ... exist and these fields define them for ℕ."
+  },
+  "note": "Inside `namespace Set`, `Set.Icc` instead of `Icc`."
+ },
+ {
+  "conv": "C521",
+  "level": 2,
+  "excerpt": "other file",
+  "excerpt_why": "This form makes the variables explicit with `variable (a b) in`; the level 1 file's iff lemmas bind `n m` themselves, so this needs an iff lemma that uses section variables.",
+  "file": "Mathlib/Order/Defs/PartialOrder.lean",
+  "lines": [
+   196,
+   198
+  ],
+  "lean": true,
+  "line": 196,
+  "frm": "",
+  "to": "variable (a b) in\n",
+  "expected": [
+   [
+    196,
+    199
+   ]
+  ],
+  "good": {
+   "file": "Mathlib/Order/Basic.lean",
+   "lines": [
+    122,
+    122
+   ],
+   "near_miss_line": 122,
+   "near_miss": "`lt_self_iff_false (x : α) : x < x ↔ False`: `x` is explicit but appears only on the left side, so it cannot be inferred from the right."
+  },
+  "note": "`le_antisymm_iff` gets explicit `a b` (both sides) from `variable (a b) in`, not from its own binders."
+ },
+ {
+  "conv": "C526",
+  "level": 2,
+  "excerpt": "other file",
+  "excerpt_why": "This form is a unique-existence statement; the level 1 file (Order/Defs/PartialOrder.lean) has no existence lemma to state it in.",
+  "file": "Mathlib/Order/Partition/Basic.lean",
+  "lines": [
+   215,
+   220
+  ],
+  "lean": true,
+  "line": 215,
+  "frm": "∃! y ∈ Q, x ≤ y",
+  "to": "∃ y, (y ∈ Q ∧ x ≤ y) ∧ ∀ z, z ∈ Q ∧ x ≤ z → z = y",
+  "expected": [
+   [
+    215,
+    220
+   ]
+  ],
+  "good": {
+   "file": "Mathlib/Data/Set/Operations.lean",
+   "lines": [
+    113,
+    114
+   ],
+   "near_miss_line": 114,
+   "near_miss": "`mem_sdiff`: a conjunction appears, but the conclusion is an `↔` (the membership characterisation), not a conjunction."
+  },
+  "note": "Existence and uniqueness bundled, written out instead of with `∃!` (it is `∃!` unfolded)."
+ },
+ {
+  "conv": "C539",
+  "level": 2,
+  "excerpt": "other file",
+  "excerpt_why": "This form needs a concrete category (`TopCat`), whose statement mentions no `CategoryTheory` constant; Iso.lean is about abstract categories.",
+  "file": "Mathlib/Topology/Category/TopCat/Basic.lean",
+  "lines": [
+   201,
+   209
+  ],
+  "lean": true,
+  "line": 209,
+  "frm": "continuous_invFun := f.inv.hom.continuous",
+  "to": "continuous_invFun := f.inv.hom.continuous\n\nlemma nonempty_homeomorph_of_eq {X Y : TopCat.{u}} (h : X = Y) : Nonempty (X ≃ₜ Y) := by\n  subst h\n  exact ⟨Homeomorph.refl X⟩",
+  "expected": [
+   [
+    211,
+    213
+   ]
+  ],
+  "good": {
+   "file": "Mathlib/CategoryTheory/Iso.lean",
+   "lines": [
+    101,
+    102
+   ],
+   "near_miss_line": 102,
+   "near_miss": "`symm_symm_eq`: an equality of isomorphisms (morphisms), not of objects."
+  },
+  "note": "Hypothesis `X = Y` of objects of the category `TopCat`."
+ },
+ {
+  "conv": "C543",
+  "level": 2,
+  "excerpt": "other file",
+  "excerpt_why": "This form is a hypothesis quantified over a subtype; neither the level 1 excerpt nor Data/Set/Operations.lean has a lemma with a hypothesis quantified over a set.",
+  "file": "Mathlib/Data/Set/Prod.lean",
+  "lines": [
+   644,
+   644
+  ],
+  "lean": true,
+  "line": 644,
+  "frm": "theorem pi_mono (h : ∀ i ∈ s, t₁ i ⊆ t₂ i) : pi s t₁ ⊆ pi s t₂ := pi_mono' h Subset.rfl",
+  "to": "theorem pi_mono (h : ∀ i : s, t₁ i ⊆ t₂ i) : pi s t₁ ⊆ pi s t₂ :=\n  pi_mono' (fun i hi ↦ h ⟨i, hi⟩) Subset.rfl",
+  "expected": [
+   [
+    644,
+    645
+   ]
+  ],
+  "good": {
+   "file": "Mathlib/Data/Set/Inclusion.lean",
+   "lines": [
+    49,
+    51
+   ],
+   "near_miss_line": 50,
+   "near_miss": "`coe_inclusion (x : s)`: a subtype variable, but the lemma is about `Set.inclusion`, a map on the subtype, so the subtype is essential."
+  },
+  "note": "The subtype variable is bound inside a hypothesis (`∀ i : s`) instead of `∀ i ∈ s`; also C550's `subtype-heavy packaging`."
+ },
+ {
+  "conv": "C546",
+  "level": 2,
+  "excerpt": "level 1",
+  "file": "Mathlib/Data/Nat/Bits.lean",
+  "lines": [
+   132,
+   132
+  ],
+  "lean": true,
+  "line": 132,
+  "frm": "(h : n ≠ 0)",
+  "to": "(h : n - 1 < n)",
+  "expected": [
+   [
+    132,
+    132
+   ]
+  ],
+  "good": {
+   "file": "Mathlib/Data/Int/Init.lean",
+   "lines": [
+    321,
+    322
+   ],
+   "near_miss_line": 321,
+   "near_miss": "`a ∣ c - b` is a subtraction in a statement, but on ℤ, which is not truncated."
+  },
+  "note": "The subtraction is in a hypothesis: `n - 1 < n` is a brittle way to say `n ≠ 0`."
+ },
+ {
+  "conv": "C550",
+  "level": 2,
+  "excerpt": "level 1",
+  "file": "Mathlib/Data/Set/Operations.lean",
+  "lines": [
+   118,
+   118
+  ],
+  "lean": true,
+  "line": 118,
+  "frm": "{x : α} (h1 : x ∈ s) (h2 : x ∉ t) : x ∈ s \\ t := ⟨h1, h2⟩",
+  "to": "{x : α} : x ∈ s ∧ x ∉ t → x ∈ s \\ t := fun h ↦ h",
+  "expected": [
+   [
+    118,
+    118
+   ]
+  ],
+  "good": {
+   "file": "Mathlib/Data/Set/Subsingleton.lean",
+   "lines": [
+    57,
+    58
+   ],
+   "near_miss_line": 57,
+   "near_miss": "`(h : ∀ b ∈ s, b = a)`: a universal hypothesis, but in the bounded `∀ x ∈ s` form the convention recommends."
+  },
+  "note": "The conjunction hypothesis is after the colon (`A ∧ B → C`), not a named binder."
+ },
+ {
+  "conv": "C591",
+  "level": 2,
+  "excerpt": "level 1",
+  "file": "Mathlib/Logic/Basic.lean",
+  "lines": [
+   732,
+   732
+  ],
+  "lean": true,
+  "line": 732,
+  "frm": "lemma eq_true_intro {a : Prop} (h : a) : a = True := propext (iff_true_intro h)",
+  "to": "variable {a : Prop} [Fact a] in\nlemma eq_true_intro : a = True := propext (iff_true_intro Fact.out)",
+  "expected": [
+   [
+    732,
+    733
+   ]
+  ],
+  "good": {
+   "file": "Mathlib/Data/Nat/Prime/Defs.lean",
+   "lines": [
+    469,
+    470
+   ],
+   "near_miss_line": 469,
+   "near_miss": "`instance fact_prime_two : Fact (Prime 2)`: a global `Fact` instance, but an extremely safe and canonical one, as the convention allows."
+  },
+  "note": "The `[Fact a]` assumption comes from `variable ... in`, not from the lemma's own binders."
+ },
+ {
+  "conv": "C600",
+  "level": 2,
+  "excerpt": "same file",
+  "excerpt_why": "This form puts `Inhabited` in the section's `variable` line (518), which is before the level 1 excerpt (520-525); the excerpt runs to `invFun_eq`, the declaration that uses it.",
+  "file": "Mathlib/Logic/Function/Basic.lean",
+  "lines": [
+   518,
+   528
+  ],
+  "lean": true,
+  "line": 518,
+  "frm": "[Nonempty α]",
+  "to": "[Inhabited α]",
+  "expected": [
+   [
+    518,
+    528
+   ]
+  ],
+  "good": {
+   "file": "Mathlib/CategoryTheory/Iso.lean",
+   "lines": [
+    122,
+    122
+   ],
+   "near_miss_line": 122,
+   "near_miss": "`instance : Inhabited (X ≅ X) := ⟨Iso.refl X⟩`: an `Inhabited` instance whose default, the identity isomorphism, is a distinguished element."
+  },
+  "note": "`invFun_eq` only needs some element of α (`invFun` takes `[Nonempty α]`)."
+ },
+ {
+  "conv": "C667",
+  "level": 2,
+  "excerpt": "level 1",
+  "file": "Mathlib/Lean/Expr/Basic.lean",
+  "lines": [
+   76,
+   81
+  ],
+  "lean": true,
+  "line": 79,
+  "frm": ": Name × Name :=",
+  "to": ": MacroM (Name × Name) := pure <|",
+  "expected": [
+   [
+    76,
+    81
+   ]
+  ],
+  "good": {
+   "file": "Mathlib/Lean/Expr/Basic.lean",
+   "lines": [
+    180,
+    182
+   ],
+   "near_miss_line": 181,
+   "near_miss": "`mkConst'` returns `MetaM Expr`, but needs the effects: it reads the environment (`getConstInfo`) and makes fresh level metavariables."
+  },
+  "note": "`MacroM`, another effectful monad, for a helper that only computes data."
+ }
+]

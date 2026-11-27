@@ -1,0 +1,23 @@
+{
+  "convention": "C416",
+  "checking_for": "Use standardized `Porting note:` comments for intentional port divergences",
+  "case": "good_1",
+  "level": 1,
+  "label": "good",
+  "key_line": 37,
+  "changed": false,
+  "edit": null,
+  "graded_lines": [
+    36,
+    53
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Data/Fintype/CardEmbedding.lean",
+    "lines": [
+      36,
+      53
+    ]
+  }
+}

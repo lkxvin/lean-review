@@ -1,0 +1,40 @@
+{
+  "convention": "C362",
+  "checking_for": "Keep tactic, elaborator, syntax, and command names descriptive and non-conflicting",
+  "case": "bad_2",
+  "level": 2,
+  "label": "bad",
+  "key_line": 31,
+  "changed": true,
+  "edit": {
+    "test_line": 31,
+    "mathlib_line": 31,
+    "what": "'(name := byCases!) \"by_cases! \"' -> '(priority := high)\\n    \"by_cases! \"'",
+    "from": "(name := byCases!) \"by_cases! \"",
+    "to": "(priority := high)\n    \"by_cases! \""
+  },
+  "excerpt": {
+    "choice": "level 1"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    23,
+    32
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        31,
+        32
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Tactic/ByCases.lean",
+    "lines": [
+      23,
+      31
+    ]
+  }
+}

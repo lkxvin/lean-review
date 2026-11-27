@@ -1,0 +1,28 @@
+{
+  "convention": "C124",
+  "checking_for": "Pass local hypotheses explicitly to `simp`",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 100,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 100,
+    "mathlib_line": 100,
+    "what": "`rw [← Quotient.eq_iff_equiv] at *` uses `at *`, but it is `rw`, not `simp`."
+  },
+  "graded_lines": [
+    93,
+    105
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/Quotient.lean",
+    "lines": [
+      93,
+      105
+    ]
+  }
+}

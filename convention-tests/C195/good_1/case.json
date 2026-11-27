@@ -1,0 +1,23 @@
+{
+  "convention": "C195",
+  "checking_for": "Prefer local `classical` and narrowly scoped options",
+  "case": "good_1",
+  "level": 1,
+  "label": "good",
+  "key_line": 50,
+  "changed": false,
+  "edit": null,
+  "graded_lines": [
+    49,
+    58
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Logic/Unique.lean",
+    "lines": [
+      49,
+      58
+    ]
+  }
+}

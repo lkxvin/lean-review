@@ -1,0 +1,40 @@
+{
+  "convention": "C623",
+  "checking_for": "Give every new public definition a usable API immediately",
+  "case": "bad_2",
+  "level": 2,
+  "label": "bad",
+  "key_line": 124,
+  "changed": true,
+  "edit": {
+    "test_line": 124,
+    "mathlib_line": 124,
+    "what": "'  h' -> '  h\\n\\n/-- A minimal element of a nonempty type with a well-founded relation. -/\\nnoncomputable def minOfNonempty {r : α → α → Prop} (H : WellFounded r) [Nonempty α] : α :=\\n  H.min Set.univ Set.univ_nonempty\\n\\ntheorem exists_forall_not_rel {r : α → α → Prop} (H : WellFounded r) [Nonempty α] :\\n    ∃ a, ∀ b, ¬r b a :=\\n  ⟨H.minOfNonempty, fun b =>\\n    (Classical.choose_spec (H.has_min Set.univ Set.univ_nonempty)).2 b (Set.mem_univ b)⟩'",
+    "from": "  h",
+    "to": "  h\n\n/-- A minimal element of a nonempty type with a well-founded relation. -/\nnoncomputable def minOfNonempty {r : α → α → Prop} (H : WellFounded r) [Nonempty α] : α :=\n  H.min Set.univ Set.univ_nonempty\n\ntheorem exists_forall_not_rel {r : α → α → Prop} (H : WellFounded r) [Nonempty α] :\n    ∃ a, ∀ b, ¬r b a :=\n  ⟨H.minOfNonempty, fun b =>\n    (Classical.choose_spec (H.has_min Set.univ Set.univ_nonempty)).2 b (Set.mem_univ b)⟩"
+  },
+  "excerpt": {
+    "choice": "level 1"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    113,
+    133
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        126,
+        128
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/WellFounded.lean",
+    "lines": [
+      113,
+      124
+    ]
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "convention": "C107",
+  "checking_for": "Keep simp lemma left-hand sides in simp-normal form",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 3,
+  "changed": false,
+  "edit": null,
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Logic/Function/Defs.lean",
+    "lines": [
+      41,
+      43
+    ]
+  }
+}

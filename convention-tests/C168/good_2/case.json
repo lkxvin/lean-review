@@ -1,0 +1,28 @@
+{
+  "convention": "C168",
+  "checking_for": "Avoid broad `simp` steps in `calc` blocks",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 281,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 281,
+    "mathlib_line": 281,
+    "what": "the calc step is closed by `simp_rw [iInf_add, add_iInf]`, which rewrites with exactly the listed lemmas, not a broad `simp`"
+  },
+  "graded_lines": [
+    275,
+    281
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Data/ENat/Lattice.lean",
+    "lines": [
+      275,
+      281
+    ]
+  }
+}

@@ -1,0 +1,312 @@
+#!/usr/bin/env python3
+"""Write conventions.md for one Lean Review report folder, organised by the study's bins.
+
+Inputs in the report folder:
+  program_checks.json  every program result by bin (program_checks.py)
+  trial_edits.json     trial edits (trial_edits.py); read here only for the bin-1
+                       conventions C300, C173, C204, C568; the other trial-edit results are
+                       already inside program_checks.json
+  ai_tasks.json        exactly what the AI was asked (ai_tasks.py)
+  reviewed.txt         repo, file, commit, seconds per step (review_file.py)
+  logs/conventions.json  the AI's answer (ai_review.py; older reports made with TauCeti's
+                       engine have it at logs/0/1/conventions.json); each
+                       finding's evidence starts "C<id>; part <n>; lines <l1>, <l2>, ..."
+                       (rubrics/conventions.md)
+
+What each bin's table shows (the bin definitions themselves are quoted in the report's header
+from the convention study's rubric):
+  (1) the program result only (a trial edit for C300/C173/C204/C568).
+  (A) A passes: satisfied (the rubric: "satisfied or not applicable"; the programs cannot tell
+      the two apart, so "satisfied" is used and the header says so).
+      A flags: the lines the AI confirmed among them.
+  (B) B's flags, plus the lines the AI reported elsewhere in the file.
+  (C) B's flags, plus the lines the AI confirmed among A's flags minus B's. A "location" in the
+      rubric is a line: A's other flags on a line B confirmed are
+      not sent to the AI, since that line is already violated.
+Bin C lines that B flagged but A did not are counted (trusting B) and listed under "programs
+disagree", since one of the two programs must be wrong there.
+What is not counted (listed at the end of the report): AI findings not in the
+required format or naming no line; in part 1, lines the AI named that are not among the lines it
+was asked to judge; findings about conventions the AI was not asked about. Conventions marked
+"not applicable" by ai_tasks.py are listed under the summary, and so are the "after the renaming"
+ones (file paths and names) with their programs' results.
+No usable AI answer (the call failed, or no verdict after the marker): every convention sent to
+the AI is "AI did not make a judgement", never "satisfied"; a convention whose B program already
+confirmed lines stays violated (the program proved those lines). The answer read is the one
+ai_review.py already checked and saved (`verdict_obj`), so the two scripts cannot disagree on it.
+
+Usage: python conventions_report.py <report dir>
+"""
+import json
+import pathlib
+import re
+import sys
+
+# the line list ends at the first thing that is not a number or a range like 49-52, so a number
+# in the reason ("lines 120, 245 - 2 unused hypotheses") is not read as a line
+RX_EVID = re.compile(r"^\s*(C\d+)\s*;\s*part\s*(\d)\s*;\s*lines?\s*"
+                     r"(\d+(?:[\-–]\d+)?(?:\s*,\s*\d+(?:[\-–]\d+)?)*)?", re.I)
+
+
+def ai_verdict(log):
+    """The verdict object after the marker: the last JSON object in Claude's answer."""
+    text = json.loads(log.read_text()).get("text", "")
+    start = text.rfind('{"verdict"')
+    if start < 0:
+        return None
+    try:
+        return json.JSONDecoder().raw_decode(text[start:])[0]
+    except ValueError:
+        return None
+
+
+def parse_lines(s):
+    out = set()
+    for part in re.split(r"[,\s]+", s.strip()):
+        m = re.fullmatch(r"(\d+)[\-–](\d+)", part)
+        if m:
+            out |= set(range(int(m.group(1)), int(m.group(2)) + 1))
+        elif part.isdigit():
+            out.add(int(part))
+    return out
+
+
+def ai_findings(report):
+    """{convention id: {"part": n, "lines": set, "issue": str}} and the unparsed findings."""
+    log = report / "logs" / "conventions.json"
+    if log.exists():
+        saved = json.loads(log.read_text())
+        # the verdict ai_review.py already found and checked (any JSON layout); older logs without
+        # it are read as before
+        v = saved["verdict_obj"] if "verdict_obj" in saved else ai_verdict(log)
+    else:                  # older reports, made with TauCeti's engine
+        log = report / "logs" / "0" / "1" / "conventions.json"
+        v = ai_verdict(log) if log.exists() else None
+    found, unparsed = {}, []
+    for f in (v or {}).get("findings", []):
+        m = RX_EVID.match(f.get("evidence", ""))
+        if not m:
+            unparsed.append(f)
+            continue
+        lines = parse_lines(m.group(3) or "")
+        if not lines:      # "lines" with no number after it: not counted, but listed (finding 7)
+            unparsed.append(f)
+            continue
+        e = found.setdefault(m.group(1), {"part": int(m.group(2)), "lines": set(), "issue": ""})
+        e["lines"] |= lines
+        e["issue"] = (e["issue"] + " " + f.get("issue", "")).strip()
+    return v, found, unparsed
+
+
+def cell(s):
+    return str(s).replace("|", "\\|").replace("\n", " ")
+
+
+def fmt(lines):
+    ls = sorted(lines)
+    if not ls:
+        return "—"
+    s = ", ".join("file" if l == 0 else str(l) for l in ls[:40])
+    return s + (f", … ({len(ls)} total)" if len(ls) > 40 else "")
+
+
+def main(report):
+    report = pathlib.Path(report)
+    pc = json.loads((report / "program_checks.json").read_text())["conventions"]
+    tr = json.loads((report / "trial_edits.json").read_text()) if (report / "trial_edits.json").exists() else {}
+    tasks = json.loads((report / "ai_tasks.json").read_text()) if (report / "ai_tasks.json").exists() else {}
+    asked1 = {t["id"]: t for t in tasks.get("part1", [])}
+    asked2 = {t["id"]: t for t in tasks.get("part2", [])}
+    v, ai, unparsed = ai_findings(report)
+    meta = (report / "reviewed.txt").read_text() if (report / "reviewed.txt").exists() else ""
+
+    rows = {1: [], 2: [], 3: [], 4: []}
+    violated = {1: 0, 2: 0, 3: 0, 4: 0}
+    not_checked = []
+    not_applicable = []      # ai_tasks.py: needs the previous version; neither satisfied nor violated
+    after_renaming = []      # ai_tasks.AFTER_RENAMING: file paths and names, listed, not counted
+    no_result = {2: [], 3: [], 4: []}   # bins A-C: a program that crashed / was not run / timed out
+    NO_AI = "AI did not make a judgement"
+    no_judgement = {2: 0, 3: 0, 4: 0}   # sent to the AI, but no usable AI answer
+    off_list = []      # part 1: lines the AI named outside the listed candidates (finding 7)
+    clash = []         # bin C: lines B flagged that A did not (a bug in A or B; still counted)
+    for cid, c in pc.items():
+        b, s = c["bin"], c["sides"]
+        t = cell(c["title"])
+        why = tasks.get("no_ai", {}).get(cid, "")
+        if why.startswith("not applicable"):
+            not_applicable.append((cid, b, c["title"], why))
+            continue
+        if why.startswith("after the renaming"):
+            # file paths and names: program results listed, not counted
+            res = [f"{k} " + (f"flags {fmt({f['line'] for f in x['flagged']})}"
+                              if x["status"] == "flags" else "passes" if x["status"] == "pass"
+                              else f"{x['status']}" + (f": {x.get('reason', '')}" if x.get("reason") else ""))
+                   for k, x in s.items()]
+            after_renaming.append((cid, b, c["title"], "; ".join(res)))
+            continue
+        if b == 1:
+            full = s["full"]
+            # reports from before program_checks.py filled bin 1's trial slots read trial_edits.json
+            if full["status"] == "unsupported" and cid in tr.get("conventions", {}) \
+                    and tr.get("baseline_ok"):
+                fl = tr["conventions"][cid]["flagged"]
+                method, res, where = "trial edit", ("**violated**" if fl else "satisfied"), fmt({f["line"] for f in fl})
+            elif full["status"] in ("pass", "flags"):
+                method = full["method"]
+                res = "**violated**" if full["status"] == "flags" else "satisfied"
+                where = fmt({f["line"] for f in full["flagged"]})
+            else:
+                # no program (unsupported), or the program crashed / was not run / timed out here
+                why = full.get("reason", "")
+                not_checked.append((cid, c["title"], why if full["status"] == "unsupported"
+                                    else f"{full['status']}: {why}".rstrip(": ")))
+                continue
+            violated[1] += res == "**violated**"
+            rows[1].append(f"| {cid} | {t} | {method} | {res} | {where} |")
+            continue
+        conf = {f["line"] for f in s["B"]["flagged"]} if "B" in s and s["B"]["status"] == "flags" else set()
+        A = s.get("A")
+        if b == 4 and conf and A and A["status"] in ("pass", "flags"):
+            # B's flags are sure violations and A flags every violation, so A should flag them
+            # too; if not, one of the two programs is wrong
+            missed = conf - {f["line"] for f in A["flagged"]}
+            if missed:
+                clash.append((cid, c["title"], missed))
+        got = ai.get(cid, {"lines": set()})
+        if cid in asked1:
+            cand = set(asked1[cid]["candidates"])
+            yes = got["lines"] & cand
+            # a whole-file candidate (line 0): lines the AI names outside the listed ones can only
+            # be about the file as a whole, so they confirm it
+            if 0 in cand and got["lines"] - cand:
+                yes |= {0}
+            elif got["lines"] - cand:      # not counted (the AI judges only listed lines): listed
+                off_list.append((cid, c["title"], got["lines"] - cand))
+            path = f"A flagged {len(cand)} lines → " + (f"AI confirmed {len(yes)}" if v is not None
+                                                          else "sent to the AI")
+            final = conf | yes
+        elif cid in asked2:
+            yes = got["lines"] - conf
+            src = ("B confirmed + AI reviewed the rest" if b == 3 else "no A program → AI reviewed whole file") \
+                if v is not None else ("B confirmed + rest sent to the AI" if b == 3
+                                       else "no A program → whole file sent to the AI")
+            path = src
+            final = conf | yes
+        else:  # A passed (after removing B's locations): satisfied, no AI
+            path = "A passes → satisfied" if not conf else "B confirmed; A passes on the rest"
+            final = conf
+        new = [k for k, x in s.items() if x.get("new")]
+        if new:  # slot the study marked [elaboration], filled by a Lean linter (not from the study)
+            how = {x.get("method", "") for k, x in s.items() if x.get("new")}
+            path += f" [{'/'.join(new)} by {' / '.join(sorted(how))}: new, not from the study]"
+        # a program that crashed, was not run or timed out on this file: named, treated as no program
+        broken = [f"{k} {x['status']}" for k, x in s.items()
+                  if x.get("status") in ("error", "not run", "timed out")]
+        if broken:
+            path += f" [{', '.join(broken)}: treated as no program]"
+            no_result[b] += [(cid, c["title"], k, x["status"], x.get("reason", ""))
+                             for k, x in s.items() if x.get("status") in ("error", "not run", "timed out")]
+        res = "**violated**" if final else "satisfied"
+        if (cid in asked1 or cid in asked2) and v is None:
+            path += f" [{NO_AI}]"
+            if not final:      # nothing proved by a program: no verdict, never "satisfied"
+                res = NO_AI
+                no_judgement[b] += 1
+        violated[b] += bool(final)
+        b_txt = fmt(conf) if b in (3, 4) else "—"
+        rows[b].append(f"| {cid} | {t} | {path} | {b_txt} | {fmt(yes) if (cid in asked1 or cid in asked2) else '—'} | {res} |")
+
+    n = {b: len(rows[b]) for b in rows}
+    out = ["# Conventions report", "", "```", meta.strip(), "```", "",
+           "Every convention is checked the way its bin says. The bins, quoted from the convention "
+           "study's rubric:",
+           "- \"**Fully mechanical:** a program exists that returns pass if and only if the "
+           "convention is satisfied.\"",
+           "- \"**(A):** a program flags every violation (pass ⇒ satisfied); flags may be false and "
+           "an agent judges only the flagged locations.\"",
+           "- \"**(B):** a program checks a specific sub-rule; every flag is a confirmed violation; "
+           "an agent always reviews the rest.\"",
+           "- \"**(C):** programs meeting both (A) and (B) exist; pipeline (B) → (A) → remove (B)'s "
+           "locations → agent → output.\"",
+           "",
+           "The agent is the AI. A or C with no A program: the AI reviews the whole file.", "",
+           "\"Satisfied\" after an A program passes means, in the rubric's words, \"the convention "
+           "is satisfied or not applicable\" (for example C187, \"use `erw` only as a last resort\", "
+           "in a file with no `erw`); a pass does not say which of the two, and neither is a "
+           "violation. This is not the \"Not applicable\" list under the summary.", "",
+           "## Summary", "",
+           f"| Bin | Conventions | Violated | Not checked | {NO_AI} |", "|---|---|---|---|---|",
+           f"| (1) fully mechanical | {n[1] + len(not_checked)} | {violated[1]} | {len(not_checked)} | — |",
+           f"| (A) | {n[2]} | {violated[2]} | 0 | {no_judgement[2]} |",
+           f"| (B) | {n[3]} | {violated[3]} | 0 | {no_judgement[3]} |",
+           f"| (C) | {n[4]} | {violated[4]} | 0 | {no_judgement[4]} |", "",
+           f"AI: {len(asked1)} conventions to judge at flagged lines, {len(asked2)} to review; "
+           f"{len(tasks.get('no_ai', {}))} never shown to the AI.", ""]
+    if not_applicable:
+        out += [f"Not applicable ({len(not_applicable)}, not counted above): they need the previous "
+                "version of the code or a PR, and a single-file review has neither.", ""]
+        out += [f"- {cid} (bin {b}) {cell(t)}: {cell(w)}" for cid, b, t, w in not_applicable] + [""]
+    if after_renaming:
+        out += [f"After the renaming ({len(after_renaming)}, not counted above, not given to the AI): "
+                "they judge a file's path or name, which a project follows only once its files are "
+                "named and placed as in Mathlib. The programs' results:", ""]
+        out += [f"- {cid} (bin {b}) {cell(t)}: {cell(r)}" for cid, b, t, r in after_renaming] + [""]
+    if v is not None:
+        out += [f"AI verdict: `{v.get('verdict')}`. {cell(v.get('summary', ''))}", ""]
+    else:
+        out += [f"**{NO_AI}**: no usable AI answer (the call failed, or no verdict after the "
+                "marker; see logs/conventions.json). Every convention sent to the AI is marked "
+                f"\"{NO_AI}\" unless a program already confirmed it violated.", ""]
+
+    out += ["## (1) Fully mechanical: program only", "",
+            "| ID | Convention | Method | Result | Lines |", "|---|---|---|---|---|"]
+    out += sorted(rows[1], key=lambda r: int(r.split("|")[1].strip()[1:])) + [""]
+    out += ["Not checked (no program, or its program crashed, was not run or timed out on this "
+            "file; never given to the AI):", ""]
+    out += [f"- {cid} {cell(t)}: {cell(r)}" for cid, t, r in not_checked] + [""]
+    heads = {2: "(A): AI judges only the A program's flagged lines",
+             3: "(B): B flags confirmed; AI reviews the rest",
+             4: "(C): B confirmed; AI judges A's remaining lines"}
+    for b in (2, 3, 4):
+        viol = [r for r in rows[b] if "**violated**" in r or r.endswith(f"| {NO_AI} |")]
+        out += [f"## {heads[b]}", "",
+                f"{n[b]} conventions, {violated[b]} violated"
+                + (f", {no_judgement[b]} {NO_AI}" if no_judgement[b] else "")
+                + ". Satisfied ones are counted above, not listed.", "",
+                "| ID | Convention | How decided | Program-confirmed lines | AI-confirmed lines | Result |",
+                "|---|---|---|---|---|---|"]
+        out += sorted(viol, key=lambda r: int(r.split("|")[1].strip()[1:])) + [""]
+        if no_result[b]:
+            out += ["Programs that gave no result on this file (treated as no program, see "
+                    "\"How decided\"):", ""]
+            out += [f"- {cid} {cell(t)}: {k} {st}" + (f": {cell(r)}" if r else "")
+                    for cid, t, k, st, r in sorted(no_result[b], key=lambda x: int(x[0][1:]))] + [""]
+    if clash:
+        out += ["## (C) programs disagree (counted as violated)", "",
+                "B flagged these lines as sure violations, but A, which should flag every "
+                "violation, did not. One of the two programs is wrong here. The lines are counted "
+                "as violated, trusting B.", ""]
+        out += [f"- {cid} {cell(t)}: B flagged line{'s' if len(m) > 1 else ''} {fmt(m)}, A did not"
+                for cid, t, m in sorted(clash, key=lambda x: int(x[0][1:]))] + [""]
+    if off_list:
+        out += ["## AI lines outside the lines it was asked to judge (not counted)", "",
+                "In part 1 the AI judges only the lines a program flagged. A real violation here "
+                "would mean the program missed it.", ""]
+        out += [f"- {cid} {cell(t)}: AI also named lines {fmt(extra)}"
+                for cid, t, extra in sorted(off_list, key=lambda x: int(x[0][1:]))] + [""]
+    if unparsed:
+        out += ["## AI findings not in the required format or naming no line (not counted)", ""]
+        out += [f"- line {f.get('line')}: {cell(f.get('issue', ''))} (evidence: {cell(f.get('evidence', '')[:120])})"
+                for f in unparsed] + [""]
+    stray = sorted(set(ai) - set(asked1) - set(asked2), key=lambda c: int(c[1:]))
+    if stray:
+        out += ["## AI reported conventions it was not asked about (ignored)", "",
+                ", ".join(stray), ""]
+
+    (report / "conventions.md").write_text("\n".join(out))
+    return report / "conventions.md"
+
+
+if __name__ == "__main__":
+    print(main(sys.argv[1]))

@@ -1,0 +1,28 @@
+{
+  "convention": "C195",
+  "checking_for": "Prefer local `classical` and narrowly scoped options",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 476,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 476,
+    "mathlib_line": 476,
+    "what": "`open scoped Classical in` at column 0 opens Classical, but only for the one declaration that follows (`in`)"
+  },
+  "graded_lines": [
+    476,
+    482
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/InitialSeg.lean",
+    "lines": [
+      476,
+      482
+    ]
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "convention": "C443",
+  "checking_for": "Keep new declarations out of `_root_`",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 270,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 270,
+    "mathlib_line": 270,
+    "what": "`theorem Ne.le_iff_lt` is written outside any namespace, but its name puts it in namespace `Ne`, not the root."
+  },
+  "graded_lines": [
+    270,
+    270
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/Basic.lean",
+    "lines": [
+      270,
+      270
+    ]
+  }
+}

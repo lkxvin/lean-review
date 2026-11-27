@@ -1,0 +1,40 @@
+{
+  "convention": "C665",
+  "checking_for": "Use `@[implemented_by]` only to improve performance without changing semantics",
+  "case": "bad_2",
+  "level": 2,
+  "label": "bad",
+  "key_line": 24,
+  "changed": true,
+  "edit": {
+    "test_line": 24,
+    "mathlib_line": 24,
+    "what": "'n - m + (m - n)' -> 'n - m + (m - n)\\n\\nattribute [implemented_by Nat.lcm] dist'",
+    "from": "n - m + (m - n)",
+    "to": "n - m + (m - n)\n\nattribute [implemented_by Nat.lcm] dist"
+  },
+  "excerpt": {
+    "choice": "level 1"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    22,
+    26
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        26,
+        26
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Data/Nat/Dist.lean",
+    "lines": [
+      22,
+      24
+    ]
+  }
+}

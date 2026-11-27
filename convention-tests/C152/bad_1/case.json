@@ -1,0 +1,37 @@
+{
+  "convention": "C152",
+  "checking_for": "Avoid overlapping or competing simp lemmas",
+  "case": "bad_1",
+  "level": 1,
+  "label": "bad",
+  "key_line": 654,
+  "changed": true,
+  "edit": {
+    "test_line": 654,
+    "mathlib_line": 654,
+    "what": "'theorem' -> '@[simp] theorem'",
+    "from": "theorem",
+    "to": "@[simp] theorem"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    654,
+    655
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        654,
+        655
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Logic/Basic.lean",
+    "lines": [
+      654,
+      655
+    ]
+  }
+}

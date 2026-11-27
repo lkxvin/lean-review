@@ -1,0 +1,37 @@
+{
+  "convention": "C681",
+  "checking_for": "Reuse existing typeclass instances via inference",
+  "case": "bad_1",
+  "level": 1,
+  "label": "bad",
+  "key_line": 34,
+  "changed": true,
+  "edit": {
+    "test_line": 34,
+    "mathlib_line": 34,
+    "what": "'inferInstance' -> 'instDecidableEqChar'",
+    "from": "inferInstance",
+    "to": "instDecidableEqChar"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    21,
+    35
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        34,
+        34
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Data/Char.lean",
+    "lines": [
+      21,
+      35
+    ]
+  }
+}

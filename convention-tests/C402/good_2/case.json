@@ -1,0 +1,28 @@
+{
+  "convention": "C402",
+  "checking_for": "Use standard deprecation mechanisms with explicit replacements",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 110,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 110,
+    "mathlib_line": 110,
+    "what": "`@[deprecated (since := ...)]` names no replacement, but it is on a deprecated `alias` (next line) whose target is the replacement: Mathlib's standard form."
+  },
+  "graded_lines": [
+    110,
+    111
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/Antichain.lean",
+    "lines": [
+      110,
+      111
+    ]
+  }
+}

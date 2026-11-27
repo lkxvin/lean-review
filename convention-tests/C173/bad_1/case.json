@@ -1,0 +1,37 @@
+{
+  "convention": "C173",
+  "checking_for": "Close solved goals with `exact`",
+  "case": "bad_1",
+  "level": 1,
+  "label": "bad",
+  "key_line": 231,
+  "changed": true,
+  "edit": {
+    "test_line": 231,
+    "mathlib_line": 231,
+    "what": "'exact compare_eq_iff_eq' -> 'refine compare_eq_iff_eq'",
+    "from": "exact compare_eq_iff_eq",
+    "to": "refine compare_eq_iff_eq"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    228,
+    232
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        231,
+        231
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/Defs/LinearOrder.lean",
+    "lines": [
+      228,
+      232
+    ]
+  }
+}

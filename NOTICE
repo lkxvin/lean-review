@@ -1,0 +1,12 @@
+Lean Review
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This project includes material from:
+
+- Mathlib (https://github.com/leanprover-community/mathlib4), Apache License 2.0.
+  The test cases in convention-tests/ are excerpts of Mathlib files at commit 79d0395a18, some
+  with one edit; each keeps its original copyright and author header.
+
+- TauCeti's reviewer (TauCetiReview), Apache License 2.0.
+  rubrics/_common.md is its shared review protocol (upstream 69d02fa), modified for a one-file
+  conventions review as described in README.md ("Credits").

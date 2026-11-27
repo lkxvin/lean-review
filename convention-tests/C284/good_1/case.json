@@ -1,0 +1,23 @@
+{
+  "convention": "C284",
+  "checking_for": "For metaprogramming, keep syntax lightweight and implementation structured",
+  "case": "good_1",
+  "level": 1,
+  "label": "good",
+  "key_line": 14,
+  "changed": false,
+  "edit": null,
+  "graded_lines": [
+    14,
+    22
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Tactic/OfNat.lean",
+    "lines": [
+      14,
+      22
+    ]
+  }
+}

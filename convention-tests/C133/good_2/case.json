@@ -1,0 +1,28 @@
+{
+  "convention": "C133",
+  "checking_for": "Remove redundant simplification",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 48,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 48,
+    "mathlib_line": 48,
+    "what": "`rw [h, top_le_iff] at q` changes `q` to `m = ⊤`, which the next line `simpa using c.1 q` needs; deleting it breaks the proof"
+  },
+  "graded_lines": [
+    40,
+    50
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/Radical.lean",
+    "lines": [
+      40,
+      50
+    ]
+  }
+}

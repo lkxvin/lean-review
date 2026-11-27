@@ -1,0 +1,28 @@
+{
+  "convention": "C416",
+  "checking_for": "Use standardized `Porting note:` comments for intentional port divergences",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 25,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 25,
+    "mathlib_line": 25,
+    "what": "`## Porting notes` is a heading in the module docstring that documents the port as a whole, not a porting-note comment next to a divergence."
+  },
+  "graded_lines": [
+    11,
+    56
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Tactic/NormNum/BigOperators.lean",
+    "lines": [
+      11,
+      56
+    ]
+  }
+}

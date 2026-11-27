@@ -1,0 +1,40 @@
+{
+  "convention": "C206",
+  "checking_for": "Avoid `change` unless definitional reshaping is genuinely the point",
+  "case": "bad_2",
+  "level": 2,
+  "label": "bad",
+  "key_line": 41,
+  "changed": true,
+  "edit": {
+    "test_line": 41,
+    "mathlib_line": 41,
+    "what": "':= rfl' -> ':= by\\n  conv => lhs; change f (g i)'",
+    "from": ":= rfl",
+    "to": ":= by\n  conv => lhs; change f (g i)"
+  },
+  "excerpt": {
+    "choice": "level 1"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    41,
+    42
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        42,
+        42
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Logic/Function/Defs.lean",
+    "lines": [
+      41,
+      41
+    ]
+  }
+}

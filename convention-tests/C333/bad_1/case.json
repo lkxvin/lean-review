@@ -1,0 +1,37 @@
+{
+  "convention": "C333",
+  "checking_for": "Do not use underscores in definition names",
+  "case": "bad_1",
+  "level": 1,
+  "label": "bad",
+  "key_line": 833,
+  "changed": true,
+  "edit": {
+    "test_line": 833,
+    "mathlib_line": 833,
+    "what": "'def FactorsThrough' -> 'def factors_through'",
+    "from": "def FactorsThrough",
+    "to": "def factors_through"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    832,
+    834
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        832,
+        834
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Logic/Function/Basic.lean",
+    "lines": [
+      832,
+      834
+    ]
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "convention": "C643",
+  "checking_for": "Use `@[simp]`, `@[simps]`, and simp-normal forms deliberately",
+  "case": "bad_1",
+  "level": 1,
+  "label": "bad",
+  "key_line": 116,
+  "changed": true,
+  "edit": {
+    "test_line": 116,
+    "mathlib_line": 116,
+    "what": "'@[to_dual self]' -> '@[simp, to_dual self]'",
+    "from": "@[to_dual self]",
+    "to": "@[simp, to_dual self]"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    116,
+    119
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        116,
+        116
+      ]
+    },
+    {
+      "lines": [
+        118,
+        118
+      ]
+    },
+    {
+      "lines": [
+        119,
+        119
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/Defs/LinearOrder.lean",
+    "lines": [
+      116,
+      119
+    ]
+  }
+}

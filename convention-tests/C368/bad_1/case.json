@@ -1,0 +1,37 @@
+{
+  "convention": "C368",
+  "checking_for": "Use `congr` only for congruence lemmas",
+  "case": "bad_1",
+  "level": 1,
+  "label": "bad",
+  "key_line": 123,
+  "changed": true,
+  "edit": {
+    "test_line": 123,
+    "mathlib_line": 123,
+    "what": "'lemma dvd_left_injective' -> 'lemma dvd_left_congr'",
+    "from": "lemma dvd_left_injective",
+    "to": "lemma dvd_left_congr"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    122,
+    124
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        122,
+        124
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Data/Nat/Basic.lean",
+    "lines": [
+      122,
+      124
+    ]
+  }
+}

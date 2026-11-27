@@ -1,0 +1,41 @@
+{
+  "convention": "C261",
+  "checking_for": "Drop redundant namespace qualifiers",
+  "case": "bad_2",
+  "level": 2,
+  "label": "bad",
+  "key_line": 127,
+  "changed": true,
+  "edit": {
+    "test_line": 127,
+    "mathlib_line": 127,
+    "what": "'Injective f ∧' -> 'Function.Injective f ∧'",
+    "from": "Injective f ∧",
+    "to": "Function.Injective f ∧"
+  },
+  "excerpt": {
+    "choice": "same file",
+    "why": "the level 1 excerpt (lines 70-72) mentions no capitalized constant of namespace `Function`, so a redundant qualifier on a type name has no natural place there; `def Bijective` (line 127) uses `Injective` inside `namespace Function`"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    125,
+    127
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        127,
+        127
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Logic/Function/Defs.lean",
+    "lines": [
+      125,
+      127
+    ]
+  }
+}

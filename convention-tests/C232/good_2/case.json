@@ -1,0 +1,28 @@
+{
+  "convention": "C232",
+  "checking_for": "Use `wlog` only for genuine without-loss-of-generality arguments",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 1084,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 1084,
+    "mathlib_line": 1084,
+    "what": "`wlog hl : i < j generalizing i j` is a genuine symmetry reduction: the side goal is closed by applying `this` to `j i` with the hypotheses swapped."
+  },
+  "graded_lines": [
+    1081,
+    1086
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/RelSeries.lean",
+    "lines": [
+      1081,
+      1086
+    ]
+  }
+}

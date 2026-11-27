@@ -1,0 +1,28 @@
+{
+  "convention": "C194",
+  "checking_for": "Avoid `unfold` in proofs when API lemmas suffice",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 184,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 184,
+    "mathlib_line": 184,
+    "what": "`unfold : Bool := true` is a parameter of a meta definition (and is passed on at line 189), not the `unfold` tactic."
+  },
+  "graded_lines": [
+    180,
+    193
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Tactic/Peel.lean",
+    "lines": [
+      180,
+      193
+    ]
+  }
+}

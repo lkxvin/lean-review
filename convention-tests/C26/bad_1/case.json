@@ -1,0 +1,37 @@
+{
+  "convention": "C26",
+  "checking_for": "Prefer `obtain`/`rcases` for witnesses and `let` for data",
+  "case": "bad_1",
+  "level": 1,
+  "label": "bad",
+  "key_line": 29,
+  "changed": true,
+  "edit": {
+    "test_line": 29,
+    "mathlib_line": 29,
+    "what": "'let e' -> 'have e'",
+    "from": "let e",
+    "to": "have e"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    28,
+    30
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        29,
+        29
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Logic/Small/List.lean",
+    "lines": [
+      28,
+      30
+    ]
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "convention": "C371",
+  "checking_for": "Use `_eq_` or `_eq` only when equality is genuinely the point",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 346,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 346,
+    "mathlib_line": 346,
+    "what": "`image_eq_preimage_of_inverse`: the `_eq_` joins two named notions (`image f = preimage g`), so the equality is the point."
+  },
+  "graded_lines": [
+    346,
+    349
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Data/Set/Image.lean",
+    "lines": [
+      346,
+      349
+    ]
+  }
+}

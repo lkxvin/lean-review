@@ -1,0 +1,40 @@
+{
+  "convention": "C768",
+  "checking_for": "Use scoped or otherwise disambiguated notation",
+  "case": "bad_2",
+  "level": 2,
+  "label": "bad",
+  "key_line": 155,
+  "changed": true,
+  "edit": {
+    "test_line": 155,
+    "mathlib_line": 155,
+    "what": "'scoped notation \"𝓟\" => Filter.principal' -> 'prefix:max \"𝓟\" => Filter.principal'",
+    "from": "scoped notation \"𝓟\" => Filter.principal",
+    "to": "prefix:max \"𝓟\" => Filter.principal"
+  },
+  "excerpt": {
+    "choice": "level 1"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    154,
+    157
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        155,
+        155
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/Filter/Defs.lean",
+    "lines": [
+      154,
+      157
+    ]
+  }
+}

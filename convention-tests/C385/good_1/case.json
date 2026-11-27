@@ -1,0 +1,23 @@
+{
+  "convention": "C385",
+  "checking_for": "Add a module docstring to every new substantive file",
+  "case": "good_1",
+  "level": 1,
+  "label": "good",
+  "key_line": 12,
+  "changed": false,
+  "edit": null,
+  "graded_lines": [
+    1,
+    39
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Topology/Spectral/Basic.lean",
+    "lines": [
+      1,
+      39
+    ]
+  }
+}

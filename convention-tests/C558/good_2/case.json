@@ -1,0 +1,28 @@
+{
+  "convention": "C558",
+  "checking_for": "Use the weakest sufficient typeclass assumptions",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 35,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 35,
+    "mathlib_line": 35,
+    "what": "`[Nontrivial α]` is not in the statement and not named in the proof, but `Nontrivial.exists_pair_ne` finds it by instance search"
+  },
+  "graded_lines": [
+    35,
+    36
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Logic/Nontrivial/Defs.lean",
+    "lines": [
+      35,
+      36
+    ]
+  }
+}

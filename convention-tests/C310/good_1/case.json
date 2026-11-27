@@ -1,0 +1,23 @@
+{
+  "convention": "C310",
+  "checking_for": "Keep simp lemmas canonical",
+  "case": "good_1",
+  "level": 1,
+  "label": "good",
+  "key_line": 263,
+  "changed": false,
+  "edit": null,
+  "graded_lines": [
+    263,
+    263
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Logic/Basic.lean",
+    "lines": [
+      263,
+      263
+    ]
+  }
+}

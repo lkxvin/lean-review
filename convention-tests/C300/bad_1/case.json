@@ -1,0 +1,37 @@
+{
+  "convention": "C300",
+  "checking_for": "Prefer `:= rfl` for definitional facts",
+  "case": "bad_1",
+  "level": 1,
+  "label": "bad",
+  "key_line": 41,
+  "changed": true,
+  "edit": {
+    "test_line": 41,
+    "mathlib_line": 41,
+    "what": "':= rfl' -> ':= by rfl'",
+    "from": ":= rfl",
+    "to": ":= by rfl"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    41,
+    41
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        41,
+        41
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Logic/Function/Defs.lean",
+    "lines": [
+      41,
+      41
+    ]
+  }
+}

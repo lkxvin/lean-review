@@ -1,0 +1,28 @@
+{
+  "convention": "C426",
+  "checking_for": "Use `@[stacks \"TAG\"]` for Stacks Project references",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 38,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 38,
+    "mathlib_line": 38,
+    "what": "`@[stacks 004X \"(1)\"]` has a quoted string after the tag; it is the attribute's optional comment, not the tag."
+  },
+  "graded_lines": [
+    37,
+    40
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Topology/Sober.lean",
+    "lines": [
+      37,
+      40
+    ]
+  }
+}

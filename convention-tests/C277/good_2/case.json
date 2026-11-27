@@ -1,0 +1,28 @@
+{
+  "convention": "C277",
+  "checking_for": "Format `by` blocks and short proofs idiomatically",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 178,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 178,
+    "mathlib_line": 178,
+    "what": "`by cases a <;> rfl` is a tiny one-line proof with one `<;>`, not a dense semicolon chain."
+  },
+  "graded_lines": [
+    178,
+    178
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/WithBot.lean",
+    "lines": [
+      178,
+      178
+    ]
+  }
+}

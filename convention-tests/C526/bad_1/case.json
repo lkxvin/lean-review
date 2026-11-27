@@ -1,0 +1,37 @@
+{
+  "convention": "C526",
+  "checking_for": "Split conjunctions and independent conclusions into separate lemmas",
+  "case": "bad_1",
+  "level": 1,
+  "label": "bad",
+  "key_line": 89,
+  "changed": true,
+  "edit": {
+    "test_line": 89,
+    "mathlib_line": 89,
+    "what": "'¬a < a := fun h ↦ not_le_of_gt h le_rfl' -> '¬a < a ∧ a ≤ a := ⟨fun h ↦ not_le_of_gt h le_rfl, le_rfl⟩'",
+    "from": "¬a < a := fun h ↦ not_le_of_gt h le_rfl",
+    "to": "¬a < a ∧ a ≤ a := ⟨fun h ↦ not_le_of_gt h le_rfl, le_rfl⟩"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    89,
+    89
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        89,
+        89
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/Defs/PartialOrder.lean",
+    "lines": [
+      89,
+      89
+    ]
+  }
+}

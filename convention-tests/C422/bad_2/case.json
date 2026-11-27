@@ -1,0 +1,41 @@
+{
+  "convention": "C422",
+  "checking_for": "Give stable names to instances or generated declarations when docs must refer to them",
+  "case": "bad_2",
+  "level": 2,
+  "label": "bad",
+  "key_line": 285,
+  "changed": true,
+  "edit": {
+    "test_line": 285,
+    "mathlib_line": 285,
+    "what": "'`Interval α → Set α`. -/' -> '`Interval α → Set α`.\\nIts bottom element `⊥` comes from the derived instance `instOrderBotInterval`. -/'",
+    "from": "`Interval α → Set α`. -/",
+    "to": "`Interval α → Set α`.\nIts bottom element `⊥` comes from the derived instance `instOrderBotInterval`. -/"
+  },
+  "excerpt": {
+    "choice": "other file",
+    "why": "Order/JordanHolder.lean has no `deriving` clause; this form names an instance made by `deriving` (Interval/Basic.lean:288), whose name Lean generates (`instOrderBotInterval`, read from Mathlib's compiled file)"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    281,
+    289
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        286,
+        286
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/Interval/Basic.lean",
+    "lines": [
+      281,
+      288
+    ]
+  }
+}

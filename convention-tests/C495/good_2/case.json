@@ -1,0 +1,28 @@
+{
+  "convention": "C495",
+  "checking_for": "Restrict `meta` to the smallest necessary scope",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 15,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 15,
+    "mathlib_line": 15,
+    "what": "`public meta section` in a tactic file whose declarations are all parsers and elaborators, which must be `meta`"
+  },
+  "graded_lines": [
+    15,
+    58
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Tactic/WithoutCDot.lean",
+    "lines": [
+      15,
+      58
+    ]
+  }
+}

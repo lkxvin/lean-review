@@ -1,0 +1,33 @@
+{
+  "convention": "C259",
+  "checking_for": "Prefer `fun x ↦ ...` for lambdas",
+  "case": "bad_2",
+  "level": 2,
+  "label": "bad",
+  "key_line": 5,
+  "changed": true,
+  "edit": {
+    "test_line": 5,
+    "mathlib_line": 86,
+    "what": "'fun i ↦ ?_⟩' -> 'fun i\\n    => ?_⟩'",
+    "from": "fun i ↦ ?_⟩",
+    "to": "fun i\n    => ?_⟩"
+  },
+  "edit_compiles": true,
+  "expected_flags": [
+    {
+      "lines": [
+        5,
+        6
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/KonigLemma.lean",
+    "lines": [
+      82,
+      89
+    ]
+  }
+}

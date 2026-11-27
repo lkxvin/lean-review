@@ -1,0 +1,28 @@
+{
+  "convention": "C786",
+  "checking_for": "Prefer direct expression construction over `mkAppM` in hot metaprogramming code",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 95,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 95,
+    "mathlib_line": 95,
+    "what": "`mkAppM` runs once per `abel` call to build the class to synthesize, where the universe of `α` is not yet known: not a hot path, and the arguments are not all known."
+  },
+  "graded_lines": [
+    92,
+    102
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Tactic/Abel.lean",
+    "lines": [
+      92,
+      102
+    ]
+  }
+}

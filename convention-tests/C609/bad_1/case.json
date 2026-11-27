@@ -1,0 +1,37 @@
+{
+  "convention": "C609",
+  "checking_for": "Keep parent fields disjoint in `extends`",
+  "case": "bad_1",
+  "level": 1,
+  "label": "bad",
+  "key_line": 64,
+  "changed": true,
+  "edit": {
+    "test_line": 64,
+    "mathlib_line": 64,
+    "what": "'Std.Antisymm r' -> 'Std.Antisymm r, Std.Refl r'",
+    "from": "Std.Antisymm r",
+    "to": "Std.Antisymm r, Std.Refl r"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    62,
+    64
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        64,
+        64
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/Defs/Unbundled.lean",
+    "lines": [
+      62,
+      64
+    ]
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "convention": "C205",
+  "checking_for": "Use `norm_num` for concrete numerical goals",
+  "case": "good_1",
+  "level": 1,
+  "label": "good",
+  "key_line": 97,
+  "changed": false,
+  "edit": null,
+  "graded_lines": [
+    89,
+    104
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Data/Nat/Choose/Central.lean",
+    "lines": [
+      89,
+      104
+    ]
+  }
+}

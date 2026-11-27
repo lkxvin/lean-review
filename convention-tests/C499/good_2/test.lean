@@ -1,0 +1,126 @@
+/-
+Copyright (c) 2017 Johannes Hölzl. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Johannes Hölzl
+-/
+module
+
+public import Mathlib.Order.BoundedOrder.Lattice
+
+/-!
+# Disjointness and complements
+
+This file defines `Disjoint`, `Codisjoint`, and the `IsCompl` predicate.
+
+## Main declarations
+
+* `Disjoint x y`: two elements of a lattice are disjoint if their `inf` is the bottom element.
+* `Codisjoint x y`: two elements of a lattice are codisjoint if their `join` is the top element.
+* `IsCompl x y`: In a bounded lattice, predicate for "`x` is a complement of `y`". Note that in a
+  non-distributive lattice, an element can have several complements.
+* `ComplementedLattice α`: Typeclass stating that any element of a lattice has a complement.
+
+-/
+
+@[expose] public section
+
+open Function
+
+variable {α : Type*}
+
+section Disjoint
+
+section PartialOrderBot
+
+variable [PartialOrder α] [OrderBot α] {a b c d : α}
+
+/-- Two elements of a lattice are disjoint if their inf is the bottom element.
+  (This generalizes disjoint sets, viewed as members of the subset lattice.)
+
+Note that we define this without reference to `⊓`, as this allows us to talk about orders where
+the infimum is not unique, or where implementing `Inf` would require additional `Decidable`
+arguments. -/
+@[to_dual /-- Two elements of a lattice are codisjoint if their sup is the top element.
+
+Note that we define this without reference to `⊔`, as this allows us to talk about orders where
+the supremum is not unique, or where implementing `Sup` would require additional `Decidable`
+arguments. -/]
+def Disjoint (a b : α) : Prop :=
+  ∀ ⦃x⦄, x ≤ a → x ≤ b → x ≤ ⊥
+
+@[to_dual (attr := simp)]
+theorem disjoint_of_subsingleton [Subsingleton α] : Disjoint a b :=
+  fun x _ _ ↦ le_of_eq (Subsingleton.elim x ⊥)
+
+@[to_dual (attr := grind =)]
+theorem disjoint_comm : Disjoint a b ↔ Disjoint b a :=
+  forall_congr' fun _ ↦ forall_comm
+
+@[to_dual (attr := symm)]
+theorem Disjoint.symm ⦃a b : α⦄ : Disjoint a b → Disjoint b a :=
+  disjoint_comm.1
+
+@[to_dual]
+instance symm_disjoint : Std.Symm (Disjoint : α → α → Prop) where
+  symm := Disjoint.symm
+
+@[to_dual (attr := deprecated (since := "2026-06-10"))] alias symmetric_disjoint := symm_disjoint
+
+@[to_dual (attr := simp, grind ←)]
+theorem disjoint_bot_left : Disjoint ⊥ a := fun _ hbot _ ↦ hbot
+
+@[to_dual (attr := simp)]
+theorem disjoint_bot_right : Disjoint a ⊥ := fun _ _ hbot ↦ hbot
+
+@[to_dual (attr := gcongr)]
+theorem Disjoint.mono (h₁ : a ≤ b) (h₂ : c ≤ d) : Disjoint b d → Disjoint a c :=
+  fun h _ ha hc ↦ h (ha.trans h₁) (hc.trans h₂)
+
+@[to_dual]
+theorem Disjoint.mono_left (h : a ≤ b) : Disjoint b c → Disjoint a c :=
+  Disjoint.mono h le_rfl
+
+grind_pattern Disjoint.mono_left => a ≤ b, Disjoint b c
+grind_pattern Disjoint.mono_left => a ≤ b, Disjoint a c
+grind_pattern Codisjoint.mono_left => a ≤ b, Codisjoint a c
+grind_pattern Codisjoint.mono_left => a ≤ b, Codisjoint b c
+
+@[to_dual]
+theorem Disjoint.mono_right (h : b ≤ c) : Disjoint a c → Disjoint a b :=
+  Disjoint.mono le_rfl h
+
+-- Note: we don't need separate `grind` patterns for `Disjoint.mono_right` because `grind`
+-- will use `disjoint_comm`.
+
+@[to_dual]
+theorem Disjoint.out (h : Disjoint a b) (x : α) : x ≤ a → x ≤ b → x = ⊥ :=
+  fun h₁ h₂ => by simpa using h h₁ h₂
+
+@[to_dual (attr := simp, grind =)]
+theorem disjoint_self : Disjoint a a ↔ a = ⊥ :=
+  ⟨fun hd ↦ bot_unique <| hd le_rfl le_rfl, fun h _ ha _ ↦ ha.trans_eq h⟩
+
+/- TODO: Rename `Disjoint.eq_bot` to `Disjoint.inf_eq` and `Disjoint.eq_bot_of_self` to
+`Disjoint.eq_bot` -/
+@[to_dual]
+alias ⟨Disjoint.eq_bot_of_self, _⟩ := disjoint_self
+
+@[to_dual]
+theorem Disjoint.ne (ha : a ≠ ⊥) (hab : Disjoint a b) : a ≠ b :=
+  fun h ↦ ha <| disjoint_self.1 <| by rwa [← h] at hab
+
+@[to_dual]
+theorem Disjoint.eq_bot_of_le (hab : Disjoint a b) (h : a ≤ b) : a = ⊥ :=
+  eq_bot_iff.2 <| hab le_rfl h
+
+grind_pattern Disjoint.eq_bot_of_le => Disjoint a b, a ≤ b
+grind_pattern Codisjoint.eq_top_of_le => Codisjoint a b, b ≤ a
+
+@[to_dual]
+theorem Disjoint.eq_bot_of_ge (hab : Disjoint a b) : b ≤ a → b = ⊥ :=
+  hab.symm.eq_bot_of_le
+
+grind_pattern Disjoint.eq_bot_of_le => Disjoint a b, b ≤ a
+grind_pattern Codisjoint.eq_top_of_ge => Codisjoint a b, a ≤ b
+
+@[to_dual] lemma Disjoint.eq_iff (hab : Disjoint a b) : a = b ↔ a = ⊥ ∧ b = ⊥ := by grind

@@ -1,0 +1,40 @@
+{
+  "convention": "C200",
+  "checking_for": "Prefer `fun_prop` for routine function-property goals",
+  "case": "bad_2",
+  "level": 2,
+  "label": "bad",
+  "key_line": 232,
+  "changed": true,
+  "edit": {
+    "test_line": 232,
+    "mathlib_line": 232,
+    "what": "' := by fun_prop' -> ' :=\\n    continuous_const.edist continuous_id'",
+    "from": " := by fun_prop",
+    "to": " :=\n    continuous_const.edist continuous_id"
+  },
+  "excerpt": {
+    "choice": "level 1"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    230,
+    235
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        232,
+        233
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Topology/MetricSpace/HausdorffDistance.lean",
+    "lines": [
+      230,
+      234
+    ]
+  }
+}

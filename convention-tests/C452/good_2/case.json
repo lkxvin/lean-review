@@ -1,0 +1,28 @@
+{
+  "convention": "C452",
+  "checking_for": "Open namespaces and notation only at the narrowest useful scope",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 37,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 37,
+    "mathlib_line": 37,
+    "what": "`open scoped Classical in` opens the namespace for the next declaration only, the narrow form the convention asks for"
+  },
+  "graded_lines": [
+    37,
+    46
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/CompleteLatticeIntervals.lean",
+    "lines": [
+      37,
+      46
+    ]
+  }
+}

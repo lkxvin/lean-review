@@ -1,0 +1,37 @@
+{
+  "convention": "C257",
+  "checking_for": "Do not use broad option hacks to force proofs through",
+  "case": "bad_1",
+  "level": 1,
+  "label": "bad",
+  "key_line": 137,
+  "changed": true,
+  "edit": {
+    "test_line": 137,
+    "mathlib_line": 137,
+    "what": "inserted '-- The `simp` calls in this proof are slow, so the heartbeat limit is lifted.\\nset_option maxHeartbeats 0 in\\n' before this line",
+    "from": "",
+    "to": "-- The `simp` calls in this proof are slow, so the heartbeat limit is lifted.\nset_option maxHeartbeats 0 in\n"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    135,
+    141
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        138,
+        138
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Logic/Function/Defs.lean",
+    "lines": [
+      135,
+      139
+    ]
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "convention": "C241",
+  "checking_for": "Prefer `apply_fun` for transporting equalities through functions",
+  "case": "bad_1",
+  "level": 1,
+  "label": "bad",
+  "key_line": 51,
+  "changed": true,
+  "edit": {
+    "test_line": 51,
+    "mathlib_line": 51,
+    "what": "'h ▸ rfl' -> 'congrArg (const α) h'",
+    "from": "h ▸ rfl",
+    "to": "congrArg (const α) h"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    49,
+    51
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        51,
+        51
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Logic/Function/Basic.lean",
+    "lines": [
+      49,
+      51
+    ]
+  }
+}

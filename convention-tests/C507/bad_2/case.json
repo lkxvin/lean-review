@@ -1,0 +1,40 @@
+{
+  "convention": "C507",
+  "checking_for": "Prefer `↔` characterizations for genuine equivalences",
+  "case": "bad_2",
+  "level": 2,
+  "label": "bad",
+  "key_line": 181,
+  "changed": true,
+  "edit": {
+    "test_line": 181,
+    "mathlib_line": 181,
+    "what": "'sbtw a b c ↔ btw a b c ∧ ¬btw c b a :=' -> '(btw a b c ∧ ¬btw c b a) = sbtw a b c :=\\n    propext <| Iff.symm <|'",
+    "from": "sbtw a b c ↔ btw a b c ∧ ¬btw c b a :=",
+    "to": "(btw a b c ∧ ¬btw c b a) = sbtw a b c :=\n    propext <| Iff.symm <|"
+  },
+  "excerpt": {
+    "choice": "level 1"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    181,
+    183
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        181,
+        183
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/Circular.lean",
+    "lines": [
+      181,
+      182
+    ]
+  }
+}

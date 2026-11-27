@@ -1,0 +1,28 @@
+{
+  "convention": "C157",
+  "checking_for": "Avoid redundant evaluation simp lemmas",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 286,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 286,
+    "mathlib_line": 286,
+    "what": "`@[simp] theorem cast_apply` is a simp lemma about evaluating an equivalence, but it is the basic one (`Equiv.cast h x = cast h x`), not one simp can already prove from simpler lemmas"
+  },
+  "graded_lines": [
+    286,
+    286
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Logic/Equiv/Defs.lean",
+    "lines": [
+      286,
+      286
+    ]
+  }
+}

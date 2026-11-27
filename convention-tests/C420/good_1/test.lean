@@ -1,0 +1,48 @@
+/-
+Copyright (c) 2017 Johannes Hölzl. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Johannes Hölzl
+-/
+module
+
+public import Mathlib.Order.Disjoint
+
+/-!
+
+# The order on `Prop`
+
+Instances on `Prop` such as `DistribLattice`, `BoundedOrder`, `LinearOrder`.
+
+-/
+
+public section
+
+/-- Propositions form a distributive lattice. -/
+instance Prop.instDistribLattice : DistribLattice Prop where
+  sup := Or
+  le_sup_left := @Or.inl
+  le_sup_right := @Or.inr
+  sup_le := fun _ _ _ => Or.rec
+  inf := And
+  inf_le_left := @And.left
+  inf_le_right := @And.right
+  le_inf := fun _ _ _ Hab Hac Ha => And.intro (Hab Ha) (Hac Ha)
+  le_sup_inf := fun _ _ _ => or_and_left.2
+
+/-- Propositions form a bounded order. -/
+instance Prop.instBoundedOrder : BoundedOrder Prop where
+  top := True
+  le_top _ _ := True.intro
+  bot := False
+  bot_le := @False.elim
+
+@[simp]
+theorem Prop.bot_eq_false : (⊥ : Prop) = False :=
+  rfl
+
+@[simp]
+theorem Prop.top_eq_true : (⊤ : Prop) = True :=
+  rfl
+
+instance Prop.le_total : @Std.Total Prop (· ≤ ·) :=
+  ⟨fun p q => by by_cases h : q <;> simp [h]⟩

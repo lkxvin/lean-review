@@ -1,0 +1,37 @@
+{
+  "convention": "C749",
+  "checking_for": "Keep umbrella files as import-only entrypoints",
+  "case": "bad_1",
+  "level": 1,
+  "label": "bad",
+  "key_line": 7,
+  "changed": true,
+  "edit": {
+    "test_line": 7,
+    "mathlib_line": 7,
+    "what": "'set_option linter.style.header false' -> 'set_option linter.style.header false\\n\\ntheorem ring_example (a b : ℕ) : a + b = b + a := by ring'",
+    "from": "set_option linter.style.header false",
+    "to": "set_option linter.style.header false\n\ntheorem ring_example (a b : ℕ) : a + b = b + a := by ring"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    1,
+    9
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        0,
+        0
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Tactic/Ring.lean",
+    "lines": [
+      1,
+      7
+    ]
+  }
+}

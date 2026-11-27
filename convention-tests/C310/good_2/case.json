@@ -1,0 +1,28 @@
+{
+  "convention": "C310",
+  "checking_for": "Keep simp lemmas canonical",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 314,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 314,
+    "mathlib_line": 314,
+    "what": "the left side `Xor (¬a) b` holds a negation inside, but it is in simp normal form"
+  },
+  "graded_lines": [
+    314,
+    314
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Logic/Basic.lean",
+    "lines": [
+      314,
+      314
+    ]
+  }
+}

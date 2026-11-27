@@ -1,0 +1,28 @@
+{
+  "convention": "C200",
+  "checking_for": "Prefer `fun_prop` for routine function-property goals",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 98,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 98,
+    "mathlib_line": 98,
+    "what": "a continuity `have` not proved by fun_prop, which cannot prove it (it needs this file's own lemma `cantorToHilbert_continuous`)"
+  },
+  "graded_lines": [
+    76,
+    103
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Topology/MetricSpace/HausdorffAlexandroff.lean",
+    "lines": [
+      76,
+      103
+    ]
+  }
+}

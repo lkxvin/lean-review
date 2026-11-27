@@ -1,0 +1,28 @@
+{
+  "convention": "C289",
+  "checking_for": "Write explicit binder types",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 198,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 198,
+    "mathlib_line": 198,
+    "what": "`{a}ᶜ` right after the colon (and `{x}ᶜ`, `({b} : Set α)` above it) is the singleton set `{a}` in the statement, not a binder"
+  },
+  "graded_lines": [
+    194,
+    198
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/BooleanAlgebra/Set.lean",
+    "lines": [
+      194,
+      198
+    ]
+  }
+}

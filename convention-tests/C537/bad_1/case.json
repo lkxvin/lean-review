@@ -1,0 +1,37 @@
+{
+  "convention": "C537",
+  "checking_for": "Prefer arbitrary finite index types over hard-coded `Fin n`",
+  "case": "bad_1",
+  "level": 1,
+  "label": "bad",
+  "key_line": 269,
+  "changed": true,
+  "edit": {
+    "test_line": 269,
+    "mathlib_line": 269,
+    "what": "'{ι : Type*} [Fintype ι] (f : ι → ℝ) (i : ι)' -> '{n : ℕ} (f : Fin n → ℝ) (i : Fin n)'",
+    "from": "{ι : Type*} [Fintype ι] (f : ι → ℝ) (i : ι)",
+    "to": "{n : ℕ} (f : Fin n → ℝ) (i : Fin n)"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    268,
+    270
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        269,
+        269
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Analysis/RCLike/Basic.lean",
+    "lines": [
+      268,
+      270
+    ]
+  }
+}

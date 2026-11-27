@@ -1,0 +1,37 @@
+{
+  "convention": "C539",
+  "checking_for": "In category theory, prefer isomorphism over equality of objects",
+  "case": "bad_1",
+  "level": 1,
+  "label": "bad",
+  "key_line": 124,
+  "changed": true,
+  "edit": {
+    "test_line": 124,
+    "mathlib_line": 124,
+    "what": "'(X : C) : Nonempty (X ≅ X) := ⟨default⟩' -> '(X Y : C) (h : X = Y) : Nonempty (X ≅ Y) := by\\n  subst h\\n  exact ⟨default⟩'",
+    "from": "(X : C) : Nonempty (X ≅ X) := ⟨default⟩",
+    "to": "(X Y : C) (h : X = Y) : Nonempty (X ≅ Y) := by\n  subst h\n  exact ⟨default⟩"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    124,
+    126
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        124,
+        126
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/CategoryTheory/Iso.lean",
+    "lines": [
+      124,
+      124
+    ]
+  }
+}

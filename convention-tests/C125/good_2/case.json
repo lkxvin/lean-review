@@ -1,0 +1,28 @@
+{
+  "convention": "C125",
+  "checking_for": "Do not tag definitions themselves with `@[simp]`",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 28,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 28,
+    "mathlib_line": 28,
+    "what": "`@[simps]` on a definition generates projection lemmas; the definition itself is not a simp lemma"
+  },
+  "graded_lines": [
+    27,
+    33
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Data/Int/NatAbs.lean",
+    "lines": [
+      27,
+      33
+    ]
+  }
+}

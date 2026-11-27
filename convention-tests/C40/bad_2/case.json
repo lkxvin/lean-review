@@ -1,0 +1,40 @@
+{
+  "convention": "C40",
+  "checking_for": "Prefer `exact` when you already have the term, and `refine` when you want visible subgoals",
+  "case": "bad_2",
+  "level": 2,
+  "label": "bad",
+  "key_line": 239,
+  "changed": true,
+  "edit": {
+    "test_line": 239,
+    "mathlib_line": 239,
+    "what": "'exact le_antisymm (not_lt.1 h2) (not_lt.1 h1)' -> 'apply le_antisymm (not_lt.1 h2)\\n      (not_lt.1 h1)'",
+    "from": "exact le_antisymm (not_lt.1 h2) (not_lt.1 h1)",
+    "to": "apply le_antisymm (not_lt.1 h2)\n      (not_lt.1 h1)"
+  },
+  "excerpt": {
+    "choice": "level 1"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    234,
+    240
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        239,
+        240
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/Defs/LinearOrder.lean",
+    "lines": [
+      234,
+      239
+    ]
+  }
+}

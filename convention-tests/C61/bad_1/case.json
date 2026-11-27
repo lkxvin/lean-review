@@ -1,0 +1,37 @@
+{
+  "convention": "C61",
+  "checking_for": "Use descriptive names for local hypotheses and facts",
+  "case": "bad_1",
+  "level": 1,
+  "label": "bad",
+  "key_line": 43,
+  "changed": true,
+  "edit": {
+    "test_line": 43,
+    "mathlib_line": 43,
+    "what": "'.1 hF,' -> '.1 hFmax.1.2,'",
+    "from": ".1 hF,",
+    "to": ".1 hFmax.1.2,"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    30,
+    54
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        43,
+        43
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Combinatorics/Additive/RuzsaCovering.lean",
+    "lines": [
+      30,
+      54
+    ]
+  }
+}

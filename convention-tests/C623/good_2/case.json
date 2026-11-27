@@ -1,0 +1,28 @@
+{
+  "convention": "C623",
+  "checking_for": "Give every new public definition a usable API immediately",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 120,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 120,
+    "mathlib_line": 120,
+    "what": "`AntisymmRel.setoid` has no hand-written lemma, but `@[simps]` generates its API lemma (a statement about it)"
+  },
+  "graded_lines": [
+    118,
+    121
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/Antisymmetrization.lean",
+    "lines": [
+      118,
+      121
+    ]
+  }
+}

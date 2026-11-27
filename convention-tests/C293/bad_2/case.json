@@ -1,0 +1,41 @@
+{
+  "convention": "C293",
+  "checking_for": "Omit names for typeclass binders unless needed",
+  "case": "bad_2",
+  "level": 2,
+  "label": "bad",
+  "key_line": 87,
+  "changed": true,
+  "edit": {
+    "test_line": 87,
+    "mathlib_line": 87,
+    "what": "'[Nontrivial α] : Nonempty α :=' -> '[hα : Nontrivial α] : Nonempty α :='",
+    "from": "[Nontrivial α] : Nonempty α :=",
+    "to": "[hα : Nontrivial α] : Nonempty α :="
+  },
+  "excerpt": {
+    "choice": "same file",
+    "why": "the level 1 excerpt (lines 61-63) holds only a theorem; this form is an `instance` (another kind of declaration) with a priority and a doc comment, `Nontrivial.to_nonempty` (lines 82-89)"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    82,
+    89
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        82,
+        89
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Logic/Nontrivial/Defs.lean",
+    "lines": [
+      82,
+      89
+    ]
+  }
+}

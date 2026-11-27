@@ -1,0 +1,28 @@
+{
+  "convention": "C479",
+  "checking_for": "Name sections after the assumptions they introduce",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 17,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 17,
+    "mathlib_line": 17,
+    "what": "unnamed `public section` at the top of the file, left open: the module system's file-wide idiom, not a section that introduces assumptions."
+  },
+  "graded_lines": [
+    17,
+    19
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Data/NNRat/Order.lean",
+    "lines": [
+      17,
+      19
+    ]
+  }
+}

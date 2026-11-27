@@ -1,0 +1,37 @@
+{
+  "convention": "C598",
+  "checking_for": "Avoid pattern matching on typeclass instances",
+  "case": "bad_2",
+  "level": 2,
+  "label": "bad",
+  "key_line": 664,
+  "changed": true,
+  "edit": {
+    "test_line": 664,
+    "mathlib_line": 664,
+    "what": "'exact ⟨default,' -> 'obtain ⟨i⟩ := ‹Inhabited ι›\\n    exact ⟨i,'",
+    "from": "exact ⟨default,",
+    "to": "obtain ⟨i⟩ := ‹Inhabited ι›\n    exact ⟨i,"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    658,
+    665
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        664,
+        664
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/Cover.lean",
+    "lines": [
+      658,
+      664
+    ]
+  }
+}

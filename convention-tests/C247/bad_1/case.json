@@ -1,0 +1,37 @@
+{
+  "convention": "C247",
+  "checking_for": "Keep top-level layout and indentation standard",
+  "case": "bad_1",
+  "level": 1,
+  "label": "bad",
+  "key_line": 187,
+  "changed": true,
+  "edit": {
+    "test_line": 187,
+    "mathlib_line": 187,
+    "what": "inserted '  ' before this line",
+    "from": "",
+    "to": "  "
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    186,
+    188
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        187,
+        187
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Logic/Function/Defs.lean",
+    "lines": [
+      186,
+      188
+    ]
+  }
+}

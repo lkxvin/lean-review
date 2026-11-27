@@ -1,0 +1,37 @@
+{
+  "convention": "C186",
+  "checking_for": "Prefer the canonical Lean 4 / Mathlib tactic",
+  "case": "bad_1",
+  "level": 1,
+  "label": "bad",
+  "key_line": 119,
+  "changed": true,
+  "edit": {
+    "test_line": 119,
+    "mathlib_line": 119,
+    "what": "'use f.trans' -> 'existsi f.trans'",
+    "from": "use f.trans",
+    "to": "existsi f.trans"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    101,
+    122
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        119,
+        119
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/Partition/Equipartition.lean",
+    "lines": [
+      101,
+      122
+    ]
+  }
+}

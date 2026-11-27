@@ -1,0 +1,28 @@
+{
+  "convention": "C525",
+  "checking_for": "Use proposition-level finiteness and the right cardinality notion",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 36,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 36,
+    "mathlib_line": 36,
+    "what": "`[Fintype α]` in `univ_option` is needed: the statement is about the `Finset` `univ`, which only exists with a `Fintype` instance"
+  },
+  "graded_lines": [
+    36,
+    37
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Data/Fintype/Option.lean",
+    "lines": [
+      36,
+      37
+    ]
+  }
+}

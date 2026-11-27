@@ -1,0 +1,254 @@
+[
+ {
+  "conv": "C210",
+  "file": "Mathlib/Order/Antichain.lean",
+  "lines": [
+   205,
+   212
+  ],
+  "lean": true,
+  "line": 209,
+  "frm": "by_contra! hne",
+  "to": "by_contra hne\n  push_neg at hne",
+  "expected": [
+   [
+    209,
+    210
+   ]
+  ]
+ },
+ {
+  "conv": "C231",
+  "file": "Mathlib/Order/Monotone/Basic.lean",
+  "lines": [
+   577,
+   581
+  ],
+  "lean": true,
+  "line": 580,
+  "frm": "choose g hg using fun x : α ↦ exists_gt x",
+  "to": "let g := fun x : α ↦ (exists_gt x).choose\n  have hg : ∀ x, x < g x := fun x ↦ (exists_gt x).choose_spec",
+  "expected": [
+   [
+    580,
+    581
+   ]
+  ]
+ },
+ {
+  "conv": "C257",
+  "file": "Mathlib/Logic/Function/Defs.lean",
+  "lines": [
+   135,
+   139
+  ],
+  "lean": true,
+  "line": 137,
+  "frm": "",
+  "to": "-- The `simp` calls in this proof are slow, so the heartbeat limit is lifted.\nset_option maxHeartbeats 0 in\n",
+  "expected": [
+   [
+    138,
+    138
+   ]
+  ]
+ },
+ {
+  "conv": "C265",
+  "file": "Mathlib/Order/CompleteLatticeIntervals.lean",
+  "lines": [
+   37,
+   46
+  ],
+  "lean": true,
+  "line": 37,
+  "frm": "open scoped Classical in",
+  "to": "open Classical",
+  "expected": [
+   [
+    37,
+    37
+   ]
+  ]
+ },
+ {
+  "conv": "C276",
+  "file": "Mathlib/Logic/Function/Defs.lean",
+  "lines": [
+   137,
+   139
+  ],
+  "lean": true,
+  "line": 137,
+  "frm": "{α β : Type*}",
+  "to": "{α β : Type _}",
+  "expected": [
+   [
+    137,
+    137
+   ]
+  ]
+ },
+ {
+  "conv": "C286",
+  "file": "Mathlib/Logic/Function/Basic.lean",
+  "lines": [
+   891,
+   896
+  ],
+  "lean": true,
+  "line": 892,
+  "frm": "intro g₁ g₂ hg",
+  "to": "intro g₁ g₂ _\n  rename_i hg",
+  "expected": [
+   [
+    892,
+    893
+   ]
+  ]
+ },
+ {
+  "conv": "C289",
+  "file": "Mathlib/Logic/Function/Defs.lean",
+  "lines": [
+   182,
+   184
+  ],
+  "lean": true,
+  "line": 183,
+  "frm": "(x : α)",
+  "to": "(x)",
+  "expected": [
+   [
+    183,
+    183
+   ]
+  ]
+ },
+ {
+  "conv": "C291",
+  "file": "Mathlib/Logic/Function/Defs.lean",
+  "lines": [
+   186,
+   188
+  ],
+  "lean": true,
+  "line": 188,
+  "frm": "rfl",
+  "to": "sorry",
+  "expected": [
+   [
+    188,
+    188
+   ]
+  ]
+ },
+ {
+  "conv": "C296",
+  "file": "Mathlib/Order/Defs/PartialOrder.lean",
+  "lines": [
+   66,
+   67
+  ],
+  "lean": true,
+  "line": 67,
+  "frm": "a ≤ a :=",
+  "to": "a <= a :=",
+  "expected": [
+   [
+    67,
+    67
+   ]
+  ]
+ },
+ {
+  "conv": "C304",
+  "file": "Mathlib/Logic/Equiv/Defs.lean",
+  "lines": [
+   909,
+   914
+  ],
+  "lean": true,
+  "line": 912,
+  "frm": "bif b then 1 else 0",
+  "to": "cond b 1 0",
+  "expected": [
+   [
+    912,
+    912
+   ]
+  ]
+ },
+ {
+  "conv": "C430",
+  "file": "Mathlib/Order/Interval/Set/Basic.lean",
+  "lines": [
+   156,
+   159
+  ],
+  "lean": true,
+  "line": 157,
+  "frm": "`Ici a`",
+  "to": "`[a, ∞)`",
+  "expected": [
+   [
+    157,
+    157
+   ]
+  ]
+ },
+ {
+  "conv": "C508",
+  "file": "Mathlib/Logic/Function/Defs.lean",
+  "lines": [
+   135,
+   139
+  ],
+  "lean": true,
+  "line": 136,
+  "frm": "",
+  "to": "\nuniverse v\n",
+  "expected": [
+   [
+    137,
+    137
+   ]
+  ]
+ },
+ {
+  "conv": "C726",
+  "file": "Mathlib/Order/Defs/PartialOrder.lean",
+  "lines": [
+   8,
+   11
+  ],
+  "lean": true,
+  "line": 9,
+  "frm": "public import Batteries.Tactic.Trans",
+  "to": "import Batteries.Tactic.Trans",
+  "expected": [
+   [
+    9,
+    10
+   ]
+  ]
+ },
+ {
+  "conv": "C743",
+  "file": "Mathlib/Order/Defs/PartialOrder.lean",
+  "lines": [
+   6,
+   12
+  ],
+  "lean": true,
+  "line": 12,
+  "frm": "",
+  "to": "import Init.Core\n",
+  "expected": [
+   [
+    12,
+    12
+   ]
+  ]
+ }
+]

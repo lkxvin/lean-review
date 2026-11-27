@@ -1,0 +1,23 @@
+{
+  "convention": "C125",
+  "checking_for": "Do not tag definitions themselves with `@[simp]`",
+  "case": "good_1",
+  "level": 1,
+  "label": "good",
+  "key_line": 96,
+  "changed": false,
+  "edit": null,
+  "graded_lines": [
+    95,
+    97
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/PFilter.lean",
+    "lines": [
+      95,
+      97
+    ]
+  }
+}

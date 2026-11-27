@@ -1,0 +1,362 @@
+[
+ {
+  "conv": "C347",
+  "file": "Mathlib/Data/Nat/Basic.lean",
+  "lines": [
+   56,
+   56
+  ],
+  "lean": true,
+  "line": 56,
+  "frm": "lemma succ_injective",
+  "to": "lemma nat_succ_injective",
+  "expected": [
+   [
+    56,
+    56
+   ]
+  ]
+ },
+ {
+  "conv": "C353",
+  "file": "Mathlib/Data/Nat/Basic.lean",
+  "lines": [
+   73,
+   75
+  ],
+  "lean": true,
+  "line": 73,
+  "frm": "pow_sub_one",
+  "to": "pow_sub_1",
+  "expected": [
+   [
+    73,
+    75
+   ]
+  ]
+ },
+ {
+  "conv": "C366",
+  "file": "Mathlib/Data/Nat/Basic.lean",
+  "lines": [
+   146,
+   154
+  ],
+  "lean": true,
+  "line": 146,
+  "frm": "lemma mul_le_pow",
+  "to": "lemma mul_le_pow₀",
+  "expected": [
+   [
+    146,
+    154
+   ]
+  ]
+ },
+ {
+  "conv": "C368",
+  "file": "Mathlib/Data/Nat/Basic.lean",
+  "lines": [
+   122,
+   124
+  ],
+  "lean": true,
+  "line": 123,
+  "frm": "lemma dvd_left_injective",
+  "to": "lemma dvd_left_congr",
+  "expected": [
+   [
+    122,
+    124
+   ]
+  ]
+ },
+ {
+  "conv": "C370",
+  "file": "Mathlib/Data/Nat/Basic.lean",
+  "lines": [
+   70,
+   71
+  ],
+  "lean": true,
+  "line": 70,
+  "frm": "lemma pow_right_injective",
+  "to": "lemma _root_.Nat.pow_right_injective",
+  "expected": [
+   [
+    70,
+    71
+   ]
+  ]
+ },
+ {
+  "conv": "C371",
+  "file": "Mathlib/Data/Nat/Basic.lean",
+  "lines": [
+   60,
+   61
+  ],
+  "lean": true,
+  "line": 60,
+  "frm": "div_right_comm",
+  "to": "div_right_comm_eq",
+  "expected": [
+   [
+    60,
+    61
+   ]
+  ]
+ },
+ {
+  "conv": "C443",
+  "file": "Mathlib/Data/Nat/Basic.lean",
+  "lines": [
+   156,
+   164
+  ],
+  "lean": true,
+  "line": 156,
+  "frm": "",
+  "to": "end Nat\n",
+  "expected": [
+   [
+    157,
+    165
+   ]
+  ]
+ },
+ {
+  "conv": "C445",
+  "file": "Mathlib/Data/Nat/Basic.lean",
+  "lines": [
+   70,
+   75
+  ],
+  "lean": true,
+  "line": 70,
+  "frm": "(ha : 2 ≤ a)",
+  "to": "{a : ℕ} (ha : 2 ≤ a)",
+  "expected": [
+   [
+    70,
+    75
+   ]
+  ]
+ },
+ {
+  "conv": "C464",
+  "file": "Mathlib/Order/Defs/PartialOrder.lean",
+  "lines": [
+   89,
+   89
+  ],
+  "lean": true,
+  "line": 89,
+  "frm": "",
+  "to": "/-- `lt_irrefl_tac` closes a goal `¬a < a`, e.g. `example : ¬(1 : ℕ) < 1 := by lt_irrefl_tac`. -/\nmacro \"lt_irrefl_tac\" : tactic => `(tactic| exact lt_irrefl _)\n",
+  "expected": [
+   [
+    89,
+    90
+   ]
+  ]
+ },
+ {
+  "conv": "C471",
+  "file": "Mathlib/Data/Nat/Basic.lean",
+  "lines": [
+   115,
+   118
+  ],
+  "lean": true,
+  "line": 118,
+  "frm": "set_induction_bounded",
+  "to": "Nat.set_induction_bounded",
+  "expected": [
+   [
+    118,
+    118
+   ]
+  ]
+ },
+ {
+  "conv": "C521",
+  "file": "Mathlib/Data/Nat/Basic.lean",
+  "lines": [
+   126,
+   135
+  ],
+  "lean": true,
+  "line": 127,
+  "frm": "{n m : ℕ}",
+  "to": "(n m : ℕ)",
+  "expected": [
+   [
+    126,
+    135
+   ]
+  ]
+ },
+ {
+  "conv": "C526",
+  "file": "Mathlib/Order/Defs/PartialOrder.lean",
+  "lines": [
+   89,
+   89
+  ],
+  "lean": true,
+  "line": 89,
+  "frm": "¬a < a := fun h ↦ not_le_of_gt h le_rfl",
+  "to": "¬a < a ∧ a ≤ a := ⟨fun h ↦ not_le_of_gt h le_rfl, le_rfl⟩",
+  "expected": [
+   [
+    89,
+    89
+   ]
+  ]
+ },
+ {
+  "conv": "C539",
+  "file": "Mathlib/CategoryTheory/Iso.lean",
+  "lines": [
+   124,
+   124
+  ],
+  "lean": true,
+  "line": 124,
+  "frm": "(X : C) : Nonempty (X ≅ X) := ⟨default⟩",
+  "to": "(X Y : C) (h : X = Y) : Nonempty (X ≅ Y) := by\n  subst h\n  exact ⟨default⟩",
+  "expected": [
+   [
+    124,
+    126
+   ]
+  ]
+ },
+ {
+  "conv": "C543",
+  "file": "Mathlib/Data/Set/Operations.lean",
+  "lines": [
+   118,
+   118
+  ],
+  "lean": true,
+  "line": 118,
+  "frm": "{x : α} (h1 : x ∈ s) (h2 : x ∉ t) : x ∈ s \\ t := ⟨h1, h2⟩",
+  "to": "(x : s) (h2 : (x : α) ∉ t) : (x : α) ∈ s \\ t := ⟨x.2, h2⟩",
+  "expected": [
+   [
+    118,
+    118
+   ]
+  ]
+ },
+ {
+  "conv": "C546",
+  "file": "Mathlib/Data/Nat/Bits.lean",
+  "lines": [
+   132,
+   132
+  ],
+  "lean": true,
+  "line": 132,
+  "frm": "div2 n < n",
+  "to": "div2 n ≤ n - 1",
+  "expected": [
+   [
+    132,
+    132
+   ]
+  ]
+ },
+ {
+  "conv": "C550",
+  "file": "Mathlib/Data/Set/Operations.lean",
+  "lines": [
+   118,
+   118
+  ],
+  "lean": true,
+  "line": 118,
+  "frm": "(h1 : x ∈ s) (h2 : x ∉ t) : x ∈ s \\ t := ⟨h1, h2⟩",
+  "to": "(h : x ∈ s ∧ x ∉ t) : x ∈ s \\ t := h",
+  "expected": [
+   [
+    118,
+    118
+   ]
+  ]
+ },
+ {
+  "conv": "C591",
+  "file": "Mathlib/Logic/Basic.lean",
+  "lines": [
+   732,
+   732
+  ],
+  "lean": true,
+  "line": 732,
+  "frm": "(h : a) : a = True := propext (iff_true_intro h)",
+  "to": "[h : Fact a] : a = True := propext (iff_true_intro h.out)",
+  "expected": [
+   [
+    732,
+    732
+   ]
+  ]
+ },
+ {
+  "conv": "C600",
+  "file": "Mathlib/Logic/Function/Basic.lean",
+  "lines": [
+   520,
+   525
+  ],
+  "lean": true,
+  "line": 523,
+  "frm": "[Nonempty α] (f",
+  "to": "[Inhabited α] (f",
+  "expected": [
+   [
+    520,
+    525
+   ]
+  ]
+ },
+ {
+  "conv": "C667",
+  "file": "Mathlib/Lean/Expr/Basic.lean",
+  "lines": [
+   76,
+   81
+  ],
+  "lean": true,
+  "line": 79,
+  "frm": ": Name × Name :=",
+  "to": ": Meta.MetaM (Name × Name) := pure <|",
+  "expected": [
+   [
+    76,
+    81
+   ]
+  ]
+ },
+ {
+  "conv": "C749",
+  "file": "Mathlib/Tactic/Ring.lean",
+  "lines": [
+   1,
+   7
+  ],
+  "lean": true,
+  "line": 7,
+  "frm": "set_option linter.style.header false",
+  "to": "set_option linter.style.header false\n\ntheorem ring_example (a b : ℕ) : a + b = b + a := by ring",
+  "expected": [
+   [
+    0,
+    0
+   ]
+  ]
+ }
+]

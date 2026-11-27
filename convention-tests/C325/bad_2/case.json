@@ -1,0 +1,41 @@
+{
+  "convention": "C325",
+  "checking_for": "Distinguish variants with descriptive suffixes, not primes",
+  "case": "bad_2",
+  "level": 2,
+  "label": "bad",
+  "key_line": 23,
+  "changed": true,
+  "edit": {
+    "test_line": 23,
+    "mathlib_line": 23,
+    "what": "'@[to_additive (attr := simp)]' -> \"@[to_additive (attr := simp) isAddLeftRegular_iff']\"",
+    "from": "@[to_additive (attr := simp)]",
+    "to": "@[to_additive (attr := simp) isAddLeftRegular_iff']"
+  },
+  "excerpt": {
+    "choice": "other file",
+    "why": "the level 1 file (Data/Nat/Bits.lean) has no `to_additive` lemma; this form names the generated additive lemma with a prime"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    23,
+    25
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        23,
+        25
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Algebra/Regular/Pi.lean",
+    "lines": [
+      23,
+      25
+    ]
+  }
+}

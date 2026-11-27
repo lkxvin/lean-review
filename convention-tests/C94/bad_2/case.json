@@ -1,0 +1,40 @@
+{
+  "convention": "C94",
+  "checking_for": "Prefer terminal `simp`",
+  "case": "bad_2",
+  "level": 2,
+  "label": "bad",
+  "key_line": 732,
+  "changed": true,
+  "edit": {
+    "test_line": 732,
+    "mathlib_line": 732,
+    "what": "':= propext (iff_true_intro h)' -> ':= by simp\\n    only [h]'",
+    "from": ":= propext (iff_true_intro h)",
+    "to": ":= by simp\n    only [h]"
+  },
+  "excerpt": {
+    "choice": "level 1"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    732,
+    733
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        732,
+        733
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Logic/Basic.lean",
+    "lines": [
+      732,
+      732
+    ]
+  }
+}

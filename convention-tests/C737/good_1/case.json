@@ -1,0 +1,23 @@
+{
+  "convention": "C737",
+  "checking_for": "Put tests and non-library material outside core library files",
+  "case": "good_1",
+  "level": 1,
+  "label": "good",
+  "key_line": 34,
+  "changed": false,
+  "edit": null,
+  "graded_lines": [
+    34,
+    37
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/Bounds/Lattice.lean",
+    "lines": [
+      34,
+      37
+    ]
+  }
+}

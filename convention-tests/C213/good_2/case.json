@@ -1,0 +1,28 @@
+{
+  "convention": "C213",
+  "checking_for": "Use `ring` and `abel` near the end of normalization proofs",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 70,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 70,
+    "mathlib_line": 70,
+    "what": "`ring_nf` followed by `simp` is a non-terminal normalization step near the end of the proof, which the convention allows; only `ring`/`abel` falling back to `ring_nf`/`abel_nf` is meant"
+  },
+  "graded_lines": [
+    56,
+    71
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Combinatorics/Additive/AP/Three/Behrend.lean",
+    "lines": [
+      56,
+      71
+    ]
+  }
+}

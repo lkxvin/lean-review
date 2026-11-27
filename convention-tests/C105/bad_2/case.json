@@ -1,0 +1,33 @@
+{
+  "convention": "C105",
+  "checking_for": "Prefer `simpa ... using ...` for direct simplification",
+  "case": "bad_2",
+  "level": 2,
+  "label": "bad",
+  "key_line": 3,
+  "changed": true,
+  "edit": {
+    "test_line": 3,
+    "mathlib_line": 358,
+    "what": "'simpa [Set.minimal_iff_forall_sdiff_singleton hP, hs] using h' -> 'simp [Set.minimal_iff_forall_sdiff_singleton hP,\\n    hs] at h\\n  exact h'",
+    "from": "simpa [Set.minimal_iff_forall_sdiff_singleton hP, hs] using h",
+    "to": "simp [Set.minimal_iff_forall_sdiff_singleton hP,\n    hs] at h\n  exact h"
+  },
+  "edit_compiles": true,
+  "expected_flags": [
+    {
+      "lines": [
+        3,
+        5
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/Minimal.lean",
+    "lines": [
+      356,
+      358
+    ]
+  }
+}

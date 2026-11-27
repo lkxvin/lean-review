@@ -1,0 +1,634 @@
+[
+ {
+  "conv": "C272",
+  "level": 2,
+  "file": "Mathlib/Combinatorics/Enumerative/Composition.lean",
+  "lines": [
+   194,
+   196
+  ],
+  "lean": true,
+  "line": 196,
+  "frm": "fun i hi =>",
+  "to": "fun n hi =>",
+  "expected": [
+   [
+    196,
+    196
+   ]
+  ],
+  "excerpt": "same file",
+  "excerpt_why": "the level 1 excerpt has no term-mode binder (`fun`) that can be renamed to a name in scope without breaking the proof; this form needs one",
+  "good": {
+   "file": "Mathlib/Order/Cofinal.lean",
+   "lines": [
+    145,
+    148
+   ],
+   "near_miss_line": 147,
+   "near_miss": "`obtain ⟨x, h⟩ := h` reuses the name `h`, but `obtain` consumes the old `h`, so no name is shadowed"
+  },
+  "note": "bad_2: inside the term passed to `exact`, the lambda binder `n` shadows the composition's size `n` (a section variable in scope)"
+ },
+ {
+  "conv": "C283",
+  "level": 2,
+  "file": "Mathlib/Analysis/SpecialFunctions/ExpDeriv.lean",
+  "lines": [
+   87,
+   94
+  ],
+  "lean": true,
+  "line": 90,
+  "frm": "have : (1 : ℕ) < 2",
+  "to": "have : (1 : _) < 2",
+  "expected": [
+   [
+    90,
+    90
+   ]
+  ],
+  "excerpt": "level 1",
+  "good": {
+   "file": "Mathlib/Algebra/Group/Defs.lean",
+   "lines": [
+    715,
+    716
+   ],
+   "near_miss_line": 716,
+   "near_miss": "the exponent `2` in `a ^ 2` has no ascription, but an exponent's type ℕ is fixed by Mathlib's `Monoid.Pow` default instance, not ambiguous"
+  },
+  "note": "bad_2: `(1 : _)` looks like an ascription but `_` fixes nothing; both numerals still get ℕ from the default instance"
+ },
+ {
+  "conv": "C287",
+  "level": 2,
+  "file": "Mathlib/Order/Filter/Ring.lean",
+  "lines": [
+   39,
+   42
+  ],
+  "lean": true,
+  "line": 39,
+  "frm": "[AddRightMono β]",
+  "to": "[AddRightMono β] [Nonempty α]",
+  "expected": [
+   [
+    39,
+    39
+   ]
+  ],
+  "excerpt": "level 1",
+  "good": {
+   "file": "Mathlib/Order/Filter/Basic.lean",
+   "lines": [
+    104,
+    107
+   ],
+   "near_miss_line": 107,
+   "near_miss": "a `@[deprecated]` alias is declared, not used, so no deprecation warning is raised"
+  },
+  "note": "bad_2: an unused instance argument; only Batteries' `#lint` (unusedArguments) reports it, not the compiler warnings. Also breaks the unused-binder conventions (C8, C558, ...)"
+ },
+ {
+  "conv": "C36",
+  "level": 2,
+  "file": "Mathlib/Data/Nat/Prime/Infinite.lean",
+  "lines": [
+   44,
+   49
+  ],
+  "lean": true,
+  "line": 49,
+  "frm": "exact ⟨p, hp, hi⟩",
+  "to": "exact ⟨p, hp,\n    by assumption⟩",
+  "expected": [
+   [
+    49,
+    50
+   ]
+  ],
+  "excerpt": "level 1",
+  "good": {
+   "file": "Mathlib/Algebra/Group/Basic.lean",
+   "lines": [
+    685,
+    689
+   ],
+   "near_miss_line": 687,
+   "near_miss": "the word `by` inside a tactic proof is in a comment (\"this could be by `simpa`\"), not a nested `by` block"
+  },
+  "note": "bad_2: the nested `by` block starts on a new line inside the anonymous constructor"
+ },
+ {
+  "conv": "C64",
+  "level": 2,
+  "file": "Mathlib/Order/PFilter.lean",
+  "lines": [
+   95,
+   97
+  ],
+  "lean": true,
+  "line": 97,
+  "frm": "⟨Ideal.principal (toDual p)⟩",
+  "to": "⟨by\n    refine Ideal.principal ?_\n    exact toDual p⟩",
+  "expected": [
+   [
+    95,
+    99
+   ]
+  ],
+  "excerpt": "level 1",
+  "good": {
+   "file": "Mathlib/Algebra/Group/Prod.lean",
+   "lines": [
+    627,
+    636
+   ],
+   "near_miss_line": 634,
+   "near_miss": "`map_one' := by` in a data definition, but the tactic block only proves a property field; the homomorphism itself is built directly"
+  },
+  "note": "bad_2: the tactic block sits inside the anonymous constructor (`:= ⟨by ...⟩`), not right after `:=`"
+ },
+ {
+  "conv": "C78",
+  "level": 2,
+  "file": "Mathlib/Order/PFilter.lean",
+  "lines": [
+   140,
+   142
+  ],
+  "lean": true,
+  "line": 141,
+  "frm": "(hx : x ∈ F) (hy : y ∈ F) : x ⊓ y ∈ F :=",
+  "to": ": x ∈ F ∧ y ∈ F → x ⊓ y ∈ F := fun ⟨hx, hy⟩ =>",
+  "expected": [
+   [
+    140,
+    142
+   ]
+  ],
+  "excerpt": "level 1",
+  "good": {
+   "file": "Mathlib/Order/PFilter.lean",
+   "lines": [
+    144,
+    146
+   ],
+   "near_miss_line": 145,
+   "near_miss": "a conjunction `x ∈ F ∧ y ∈ F` in the statement, but it is the conclusion of an iff, not a hypothesis"
+  },
+  "note": "bad_2: the packed hypothesis is written after the colon as `A ∧ B → C` (also breaks C254)"
+ },
+ {
+  "conv": "C84",
+  "level": 2,
+  "file": "Mathlib/Data/Nat/Bits.lean",
+  "lines": [
+   207,
+   208
+  ],
+  "lean": true,
+  "line": 207,
+  "frm": "(h : n ≠ 0)",
+  "to": "(h : 1 ≤ n)",
+  "expected": [
+   [
+    207,
+    208
+   ]
+  ],
+  "excerpt": "level 1",
+  "good": {
+   "file": "Mathlib/Data/Nat/Bits.lean",
+   "lines": [
+    132,
+    132
+   ],
+   "near_miss_line": 132,
+   "near_miss": "a statement with `<` on ℕ (`div2 n < n`), but nonzeroness is stated the preferred way, `n ≠ 0`"
+  },
+  "note": "bad_2: nonzeroness of a natural written `1 ≤ n` instead of `n ≠ 0` (no `0 <` and no `<` at all)"
+ },
+ {
+  "conv": "C99",
+  "level": 2,
+  "file": "Mathlib/Data/Int/NatAbs.lean",
+  "lines": [
+   27,
+   33
+  ],
+  "lean": true,
+  "line": 28,
+  "frm": "@[simps]",
+  "to": "@[simp]",
+  "expected": [
+   [
+    27,
+    33
+   ]
+  ],
+  "excerpt": "level 1",
+  "good": {
+   "file": "Mathlib/Algebra/Group/Prod.lean",
+   "lines": [
+    651,
+    656
+   ],
+   "near_miss_line": 652,
+   "near_miss": "no `@[simps]` in front of the homomorphism, but `simps` is given through `@[to_additive (attr := simps)]`, which applies it to both versions"
+  },
+  "note": "bad_2: `@[simp]` instead of `@[simps]`: looks like the projection attribute, generates no projection lemmas (also breaks C125)"
+ },
+ {
+  "conv": "C125",
+  "level": 2,
+  "file": "Mathlib/Order/PFilter.lean",
+  "lines": [
+   95,
+   97
+  ],
+  "lean": true,
+  "line": 97,
+  "frm": "⟨Ideal.principal (toDual p)⟩",
+  "to": "⟨Ideal.principal (toDual p)⟩\n\nattribute [simp] principal",
+  "expected": [
+   [
+    95,
+    99
+   ]
+  ],
+  "excerpt": "level 1",
+  "good": {
+   "file": "Mathlib/Data/Int/NatAbs.lean",
+   "lines": [
+    27,
+    33
+   ],
+   "near_miss_line": 28,
+   "near_miss": "`@[simps]` on a definition generates projection lemmas; the definition itself is not a simp lemma"
+  },
+  "note": "bad_2: the definition is tagged by a separate `attribute [simp] principal` command after it; expected covers the definition and the command"
+ },
+ {
+  "conv": "C128",
+  "level": 2,
+  "file": "Mathlib/Algebra/Regular/Pi.lean",
+  "lines": [
+   23,
+   25
+  ],
+  "lean": true,
+  "line": 23,
+  "frm": "@[to_additive (attr := simp)]",
+  "to": "@[to_additive, simp]",
+  "expected": [
+   [
+    23,
+    25
+   ]
+  ],
+  "excerpt": "level 1",
+  "good": {
+   "file": "Mathlib/Algebra/Group/Defs.lean",
+   "lines": [
+    1074,
+    1080
+   ],
+   "near_miss_line": 1074,
+   "near_miss": "`simp` is listed together with `norm_cast` inside `(attr := simp, norm_cast)`, which is the supported form"
+  },
+  "note": "bad_2: `simp` written after `to_additive` in the same attribute list; it still tags only the multiplicative lemma"
+ },
+ {
+  "conv": "C162",
+  "level": 2,
+  "file": "Mathlib/Order/CompleteSublattice.lean",
+  "lines": [
+   89,
+   89
+  ],
+  "lean": true,
+  "line": 89,
+  "frm": "(↑(⊥ : L) : α)",
+  "to": "Subtype.val (⊥ : L)",
+  "expected": [
+   [
+    89,
+    89
+   ]
+  ],
+  "excerpt": "level 1",
+  "good": {
+   "file": "Mathlib/Data/Prod/Basic.lean",
+   "lines": [
+    37,
+    39
+   ],
+   "near_miss_line": 38,
+   "near_miss": "a simp lemma written with `.1`/`.2`, but it is an eta lemma for pairs, and `Prod.fst`/`Prod.snd` are the public API (no coercion exists)"
+  },
+  "note": "bad_2: the projection written as a function application `Subtype.val x` instead of dot notation"
+ },
+ {
+  "conv": "C202",
+  "level": 2,
+  "file": "Mathlib/Order/Filter/Ring.lean",
+  "lines": [
+   35,
+   37
+  ],
+  "lean": true,
+  "line": 37,
+  "frm": " by filter_upwards [hf, hg] with x using _root_.mul_nonneg",
+  "to": "\n  Filter.mp_mem hf (Filter.mp_mem hg (Filter.univ_mem' fun _ h₂ h₁ => _root_.mul_nonneg h₁ h₂))",
+  "expected": [
+   [
+    35,
+    38
+   ]
+  ],
+  "excerpt": "level 1",
+  "good": {
+   "file": "Mathlib/Order/Filter/Basic.lean",
+   "lines": [
+    966,
+    968
+   ],
+   "near_miss_line": 968,
+   "near_miss": "an `=ᶠ` goal proved without `filter_upwards`, but by `.mono`, which the convention allows"
+  },
+  "note": "bad_2: the `≤ᶠ` goal unpacked to set membership with `mp_mem`/`univ_mem'` (what `filter_upwards` expands to)"
+ },
+ {
+  "conv": "C236",
+  "level": 2,
+  "file": "Mathlib/Algebra/Polynomial/Degree/Defs.lean",
+  "lines": [
+   457,
+   459
+  ],
+  "lean": true,
+  "line": 458,
+  "frm": "nontriviality R",
+  "to": "haveI := nontrivial_of_ne (0 : R) 1 h",
+  "expected": [
+   [
+    457,
+    459
+   ]
+  ],
+  "excerpt": "level 1",
+  "good": {
+   "file": "Mathlib/Logic/Nontrivial/Defs.lean",
+   "lines": [
+    65,
+    67
+   ],
+   "near_miss_line": 66,
+   "near_miss": "a `Nontrivial` instance built by hand, but as the statement of an API lemma, not inside a proof that could use `nontriviality`"
+  },
+  "note": "bad_2: the instance built with the lemma `nontrivial_of_ne` instead of the constructor `⟨⟨0, 1, h⟩⟩`"
+ },
+ {
+  "conv": "C240",
+  "level": 2,
+  "file": "Mathlib/Data/Int/NatAbs.lean",
+  "lines": [
+   27,
+   33
+  ],
+  "lean": true,
+  "line": 33,
+  "frm": "  map_zero' := Int.natAbs_zero",
+  "to": "  map_zero' := Int.natAbs_zero\n\ntheorem natAbsHom_apply_eq (n : ℤ) : natAbsHom n = n.natAbs := by simp",
+  "expected": [
+   [
+    35,
+    35
+   ]
+  ],
+  "excerpt": "level 1",
+  "good": {
+   "file": "Mathlib/Data/Nat/Bits.lean",
+   "lines": [
+    48,
+    48
+   ],
+   "near_miss_line": 48,
+   "near_miss": "a hand-written `rfl` lemma about a definition, but `div2` is a function to ℕ, not a structure, so there is no projection for `simps`"
+  },
+  "note": "bad_2: a hand-written evaluation lemma (the one `@[simps]` already generates) proved by `simp` instead of `rfl`"
+ },
+ {
+  "conv": "C254",
+  "level": 2,
+  "file": "Mathlib/Data/Nat/Bits.lean",
+  "lines": [
+   132,
+   132
+  ],
+  "lean": true,
+  "line": 132,
+  "frm": "(h : n ≠ 0) : div2 n",
+  "to": ": forall (h : n ≠ 0), div2 n",
+  "expected": [
+   [
+    132,
+    132
+   ]
+  ],
+  "excerpt": "level 1",
+  "good": {
+   "file": "Mathlib/Data/Nat/Bits.lean",
+   "lines": [
+    115,
+    120
+   ],
+   "near_miss_line": 118,
+   "near_miss": "`ℕ → ℕ` after the colon, but it is the type of a function defined by pattern matching, which needs its argument after the colon"
+  },
+  "note": "bad_2: the hypothesis after the colon written with ASCII `forall` and no arrow"
+ },
+ {
+  "conv": "C271",
+  "level": 2,
+  "file": "Mathlib/Data/Prod/Lex.lean",
+  "lines": [
+   53,
+   54
+  ],
+  "lean": true,
+  "line": 54,
+  "frm": "where le := Prod.Lex (· < ·) (· ≤ ·)",
+  "to": ":= LE.mk (Prod.Lex (· < ·) (· ≤ ·))",
+  "expected": [
+   [
+    53,
+    54
+   ]
+  ],
+  "excerpt": "level 1",
+  "good": {
+   "file": "Mathlib/Data/Prod/Lex.lean",
+   "lines": [
+    253,
+    260
+   ],
+   "near_miss_line": 258,
+   "near_miss": "an anonymous constructor pattern `⟨c, h⟩` inside an instance, but it destructs an existential in a proof; the instance itself uses `where`"
+  },
+  "note": "bad_2: positional `LE.mk` instead of the anonymous constructor of level 1"
+ },
+ {
+  "conv": "C290",
+  "level": 2,
+  "file": "Mathlib/Order/PFilter.lean",
+  "lines": [
+   59,
+   62
+  ],
+  "lean": true,
+  "line": 62,
+  "frm": "⟨h.toIdeal⟩",
+  "to": "{ dual := by exact h.toIdeal }",
+  "expected": [
+   [
+    59,
+    62
+   ]
+  ],
+  "excerpt": "level 1",
+  "good": {
+   "file": "Mathlib/Order/BoundedOrder/Basic.lean",
+   "lines": [
+    309,
+    315
+   ],
+   "near_miss_line": 314,
+   "near_miss": "`:= by` inside a data definition, but only for proof fields (`le_top`, `bot_le`); the data fields are given directly"
+  },
+  "note": "bad_2: the data field set by a tactic block inside a structure instance `{ dual := by ... }` (also breaks C175)"
+ },
+ {
+  "conv": "C325",
+  "level": 2,
+  "file": "Mathlib/Algebra/Regular/Pi.lean",
+  "lines": [
+   23,
+   25
+  ],
+  "lean": true,
+  "line": 23,
+  "frm": "@[to_additive (attr := simp)]",
+  "to": "@[to_additive (attr := simp) isAddLeftRegular_iff']",
+  "expected": [
+   [
+    23,
+    25
+   ]
+  ],
+  "excerpt": "other file",
+  "excerpt_why": "the level 1 file (Data/Nat/Bits.lean) has no `to_additive` lemma; this form names the generated additive lemma with a prime",
+  "good": {
+   "file": "Mathlib/Order/Compare.lean",
+   "lines": [
+    55,
+    56
+   ],
+   "near_miss_line": 55,
+   "near_miss": "a prime in the binder name `o'`, not in the declaration name"
+  },
+  "note": "bad_2: the new additive declaration `Pi.isAddLeftRegular_iff'` gets a prime with no unprimed variant to distinguish it from"
+ },
+ {
+  "conv": "C338",
+  "level": 2,
+  "file": "Mathlib/Data/Int/NatAbs.lean",
+  "lines": [
+   35,
+   36
+  ],
+  "lean": true,
+  "line": 35,
+  "frm": "natAbs_natCast_sub_natCast_of_ge {a b : ℕ} (h : b ≤ a) : Int.natAbs",
+  "to": "natAbs_natCast_sub_natCast_of_b_le_a : ∀ {a b : ℕ}, b ≤ a → Int.natAbs",
+  "expected": [
+   [
+    35,
+    36
+   ]
+  ],
+  "excerpt": "level 1",
+  "good": {
+   "file": "Mathlib/Data/Nat/Bits.lean",
+   "lines": [
+    57,
+    57
+   ],
+   "near_miss_line": 57,
+   "near_miss": "the name segment `bodd` also appears as an identifier in the statement, but it is the function `bodd`, not a binder"
+  },
+  "note": "bad_2: the binders `a`, `b` are bound by `∀` after the colon, not before it (also breaks C254)"
+ },
+ {
+  "conv": "C342",
+  "level": 2,
+  "file": "Mathlib/Algebra/Group/TransferInstance.lean",
+  "lines": [
+   109,
+   110
+  ],
+  "lean": true,
+  "line": 110,
+  "frm": "(a : α) : (mulEquiv e) a = e a",
+  "to": ": ⇑(mulEquiv e) = e",
+  "expected": [
+   [
+    109,
+    110
+   ]
+  ],
+  "excerpt": "level 1",
+  "good": {
+   "file": "Mathlib/Algebra/Group/TransferInstance.lean",
+   "lines": [
+    48,
+    51
+   ],
+   "near_miss_line": 51,
+   "near_miss": "an equation applying the equivalence (`e.symm 1`), but the lemma states the transferred `1`, not the value of a function-like object, so `_def` fits"
+  },
+  "note": "bad_2: the reverse mistake: `_apply` on a mere coercion lemma (unapplied `⇑(mulEquiv e) = e`), which should be `coe_mulEquiv`"
+ },
+ {
+  "conv": "C346",
+  "level": 2,
+  "file": "Mathlib/Data/Nat/Prime/Infinite.lean",
+  "lines": [
+   31,
+   42
+  ],
+  "lean": true,
+  "line": 33,
+  "frm": "exists_infinite_primes",
+  "to": "infinite_primes_exists",
+  "expected": [
+   [
+    31,
+    42
+   ]
+  ],
+  "excerpt": "level 1",
+  "good": {
+   "file": "Mathlib/Data/Nat/Prime/Infinite.lean",
+   "lines": [
+    44,
+    49
+   ],
+   "near_miss_line": 45,
+   "near_miss": "no `exists` in the name and an existential inside the proof, but the statement is `¬BddAbove …`, not an `∃`"
+  },
+  "note": "bad_2: the name contains `exists`, but at the end, not as the `exists_` prefix"
+ }
+]

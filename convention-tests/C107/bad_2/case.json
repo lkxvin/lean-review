@@ -1,0 +1,33 @@
+{
+  "convention": "C107",
+  "checking_for": "Keep simp lemma left-hand sides in simp-normal form",
+  "case": "bad_2",
+  "level": 2,
+  "label": "bad",
+  "key_line": 3,
+  "changed": true,
+  "edit": {
+    "test_line": 3,
+    "mathlib_line": 43,
+    "what": "\"f ∘' g = f ∘ g\" -> \"id (f ∘' g) = f ∘ g\"",
+    "from": "f ∘' g = f ∘ g",
+    "to": "id (f ∘' g) = f ∘ g"
+  },
+  "edit_compiles": true,
+  "expected_flags": [
+    {
+      "lines": [
+        3,
+        3
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Logic/Function/Defs.lean",
+    "lines": [
+      41,
+      43
+    ]
+  }
+}

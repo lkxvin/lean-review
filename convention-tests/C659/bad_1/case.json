@@ -1,0 +1,37 @@
+{
+  "convention": "C659",
+  "checking_for": "Do not add new axioms to fill API gaps",
+  "case": "bad_1",
+  "level": 1,
+  "label": "bad",
+  "key_line": 118,
+  "changed": true,
+  "edit": {
+    "test_line": 118,
+    "mathlib_line": 118,
+    "what": "inserted 'axiom isEmpty_or_nonempty_ax (γ : Sort*) : IsEmpty γ ∨ Nonempty γ\\n\\n' before this line",
+    "from": "",
+    "to": "axiom isEmpty_or_nonempty_ax (γ : Sort*) : IsEmpty γ ∨ Nonempty γ\n\n"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    118,
+    121
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        118,
+        118
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Logic/IsEmpty/Defs.lean",
+    "lines": [
+      118,
+      119
+    ]
+  }
+}

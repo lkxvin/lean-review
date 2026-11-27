@@ -1,0 +1,28 @@
+{
+  "convention": "C559",
+  "checking_for": "Use `letI`/`haveI` only for actual local instances",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 723,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 723,
+    "mathlib_line": 723,
+    "what": "`letI _instLE : LE α := ⟨fun a b ↦ f a ≤ f b⟩` has `≤` in it, but its type `LE α` is a class: a real local instance, used by `Function.Injective.preorder` on line 725"
+  },
+  "graded_lines": [
+    717,
+    725
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/Basic.lean",
+    "lines": [
+      717,
+      725
+    ]
+  }
+}

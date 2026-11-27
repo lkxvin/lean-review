@@ -1,0 +1,28 @@
+{
+  "convention": "C566",
+  "checking_for": "Avoid unnecessary decidability assumptions",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 200,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 200,
+    "mathlib_line": 200,
+    "what": "`Injective.decidableEq` takes `[DecidableEq β]`, but the definition computes decidable equality on `α` from it: it genuinely depends on computable decidability"
+  },
+  "graded_lines": [
+    198,
+    201
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Logic/Function/Basic.lean",
+    "lines": [
+      198,
+      201
+    ]
+  }
+}

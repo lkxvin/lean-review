@@ -1,0 +1,37 @@
+{
+  "convention": "C456",
+  "checking_for": "Keep variable and section scopes minimal",
+  "case": "bad_1",
+  "level": 1,
+  "label": "bad",
+  "key_line": 25,
+  "changed": true,
+  "edit": {
+    "test_line": 25,
+    "mathlib_line": 25,
+    "what": "'[Preorder J]' -> '[Preorder J] [DecidableEq J]'",
+    "from": "[Preorder J]",
+    "to": "[Preorder J] [DecidableEq J]"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    25,
+    33
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        25,
+        33
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/SetIsMax.lean",
+    "lines": [
+      25,
+      33
+    ]
+  }
+}

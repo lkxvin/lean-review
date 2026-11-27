@@ -1,0 +1,28 @@
+{
+  "convention": "C175",
+  "checking_for": "Prefer short term-style proofs over tactic blocks",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 16,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 16,
+    "mathlib_line": 16,
+    "what": "`(by exact Subtype.val : s → V)` is deliberate: the test checks how the delaborator shows a term hidden behind `by exact` (its expected output differs from the plain `Subtype.val` test above)"
+  },
+  "graded_lines": [
+    16,
+    18
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "MathlibTest/delabLinearIndependent.lean",
+    "lines": [
+      16,
+      18
+    ]
+  }
+}

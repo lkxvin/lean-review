@@ -1,0 +1,28 @@
+{
+  "convention": "C201",
+  "checking_for": "Use `lia` for linear arithmetic over `Nat` and `Int`",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 197,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 197,
+    "mathlib_line": 197,
+    "what": "`linarith` here proves goals in `α`, a linearly ordered field, not over `ℕ` or `ℤ`."
+  },
+  "graded_lines": [
+    193,
+    197
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Algebra/Order/Round.lean",
+    "lines": [
+      193,
+      197
+    ]
+  }
+}

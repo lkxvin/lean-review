@@ -1,0 +1,37 @@
+{
+  "convention": "C269",
+  "checking_for": "Avoid unnecessary `@` applications and underscore-heavy argument lists",
+  "case": "bad_1",
+  "level": 1,
+  "label": "bad",
+  "key_line": 67,
+  "changed": true,
+  "edit": {
+    "test_line": 67,
+    "mathlib_line": 67,
+    "what": "':= le_refl a' -> ':= @le_refl _ _ a'",
+    "from": ":= le_refl a",
+    "to": ":= @le_refl _ _ a"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    66,
+    67
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        67,
+        67
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/Defs/PartialOrder.lean",
+    "lines": [
+      66,
+      67
+    ]
+  }
+}

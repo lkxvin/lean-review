@@ -1,0 +1,23 @@
+{
+  "convention": "C304",
+  "checking_for": "Prefer direct syntax over verbose encodings",
+  "case": "good_1",
+  "level": 1,
+  "label": "good",
+  "key_line": 912,
+  "changed": false,
+  "edit": null,
+  "graded_lines": [
+    909,
+    914
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Logic/Equiv/Defs.lean",
+    "lines": [
+      909,
+      914
+    ]
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "convention": "C490",
+  "checking_for": "Use environment extensions for persistent tooling state",
+  "case": "bad_2",
+  "level": 2,
+  "label": "bad",
+  "key_line": 45,
+  "changed": true,
+  "edit": {
+    "test_line": 45,
+    "mathlib_line": 45,
+    "what": "inserted '/-- Creates the cache below. -/\\ndef mkProdTreeSizeCache : IO (IO.Ref (Array Nat)) := IO.mkRef #[]\\n\\n@[init mkProdTreeSizeCache] opaque prodTreeSizeCache : IO.Ref (Array Nat)\\n\\n' before this line",
+    "from": "",
+    "to": "/-- Creates the cache below. -/\ndef mkProdTreeSizeCache : IO (IO.Ref (Array Nat)) := IO.mkRef #[]\n\n@[init mkProdTreeSizeCache] opaque prodTreeSizeCache : IO.Ref (Array Nat)\n\n"
+  },
+  "excerpt": {
+    "choice": "level 1"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    45,
+    53
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        45,
+        48
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Tactic/ProdAssoc.lean",
+    "lines": [
+      45,
+      48
+    ]
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "convention": "C78",
+  "checking_for": "Prefer separate assumptions over conjunction-packed hypotheses",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 145,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 145,
+    "mathlib_line": 145,
+    "what": "a conjunction `x ∈ F ∧ y ∈ F` in the statement, but it is the conclusion of an iff, not a hypothesis"
+  },
+  "graded_lines": [
+    144,
+    146
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/PFilter.lean",
+    "lines": [
+      144,
+      146
+    ]
+  }
+}

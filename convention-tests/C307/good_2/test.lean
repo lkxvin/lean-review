@@ -1,0 +1,30 @@
+/-
+Copyright (c) 2014 Floris van Doorn (c) 2016 Microsoft Corporation. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Floris van Doorn, Leonardo de Moura, Jeremy Avigad, Mario Carneiro
+-/
+module
+
+public import Mathlib.Data.Nat.Find
+public import Mathlib.Order.BoundedOrder.Basic
+public import Mathlib.Order.Bounds.Defs
+
+/-!
+# The natural numbers form a linear order
+
+This file contains the linear order instance on the natural numbers.
+
+See note [foundational algebra order theory].
+
+## TODO
+
+Move the `LinearOrder ℕ` instance here (https://github.com/leanprover-community/mathlib4/pull/13092).
+-/
+
+public section
+
+namespace Nat
+
+instance instOrderBot : OrderBot ℕ where
+  bot := 0
+  bot_le := zero_le

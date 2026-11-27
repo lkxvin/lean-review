@@ -1,0 +1,434 @@
+[
+ {
+  "conv": "C47",
+  "file": "Mathlib/Logic/Equiv/Finset.lean",
+  "lines": [
+   51,
+   55
+  ],
+  "lean": true,
+  "line": 53,
+  "frm": "haveI :",
+  "to": "have :",
+  "expected": [
+   [
+    53,
+    53
+   ]
+  ]
+ },
+ {
+  "conv": "C61",
+  "file": "Mathlib/Combinatorics/Additive/RuzsaCovering.lean",
+  "lines": [
+   30,
+   54
+  ],
+  "lean": true,
+  "line": 43,
+  "frm": ".1 hF,",
+  "to": ".1 hFmax.1.2,",
+  "expected": [
+   [
+    43,
+    43
+   ]
+  ]
+ },
+ {
+  "conv": "C150",
+  "file": "Mathlib/Logic/Function/Defs.lean",
+  "lines": [
+   175,
+   177
+  ],
+  "lean": true,
+  "line": 176,
+  "frm": "",
+  "to": "@[simp]\n",
+  "expected": [
+   [
+    176,
+    176
+   ]
+  ]
+ },
+ {
+  "conv": "C159",
+  "file": "Mathlib/Data/Nat/Prime/Infinite.lean",
+  "lines": [
+   31,
+   42
+  ],
+  "lean": true,
+  "line": 33,
+  "frm": "n ≤ p ∧",
+  "to": "p ≥ n ∧",
+  "expected": [
+   [
+    33,
+    33
+   ]
+  ]
+ },
+ {
+  "conv": "C161",
+  "file": "Mathlib/Data/List/Iterate.lean",
+  "lines": [
+   41,
+   44
+  ],
+  "lean": true,
+  "line": 44,
+  "frm": "simp [",
+  "to": "simp? [",
+  "expected": [
+   [
+    44,
+    44
+   ]
+  ]
+ },
+ {
+  "conv": "C170",
+  "file": "Mathlib/Order/Interval/Set/Limit.lean",
+  "lines": [
+   26,
+   42
+  ],
+  "lean": true,
+  "line": 38,
+  "frm": "refine ⟨j, hb', ?_⟩",
+  "to": "refine' ⟨j, hb', _⟩",
+  "expected": [
+   [
+    38,
+    38
+   ]
+  ]
+ },
+ {
+  "conv": "C175",
+  "file": "Mathlib/Logic/Function/Defs.lean",
+  "lines": [
+   186,
+   188
+  ],
+  "lean": true,
+  "line": 188,
+  "frm": "rfl",
+  "to": "by exact rfl",
+  "expected": [
+   [
+    188,
+    188
+   ]
+  ]
+ },
+ {
+  "conv": "C180",
+  "file": "Mathlib/Data/List/Iterate.lean",
+  "lines": [
+   27,
+   29
+  ],
+  "lean": true,
+  "line": 29,
+  "frm": "rw [",
+  "to": "show_term rw [",
+  "expected": [
+   [
+    29,
+    29
+   ]
+  ]
+ },
+ {
+  "conv": "C207",
+  "file": "MathlibTest/delabLinearIndependent.lean",
+  "lines": [
+   12,
+   14
+  ],
+  "lean": true,
+  "line": 14,
+  "frm": "#check h",
+  "to": "#check h\n#check LinearIndependent",
+  "expected": [
+   [
+    14,
+    15
+   ]
+  ]
+ },
+ {
+  "conv": "C213",
+  "file": "Mathlib/Analysis/SpecificLimits/Fibonacci.lean",
+  "lines": [
+   22,
+   33
+  ],
+  "lean": true,
+  "line": 30,
+  "frm": "ring_nf",
+  "to": "ring",
+  "expected": [
+   [
+    30,
+    30
+   ]
+  ]
+ },
+ {
+  "conv": "C224",
+  "file": "Mathlib/Analysis/Complex/BorelCaratheodory.lean",
+  "lines": [
+   105,
+   121
+  ],
+  "lean": true,
+  "line": 121,
+  "frm": "by field_simp; ring",
+  "to": "by field",
+  "expected": [
+   [
+    121,
+    121
+   ]
+  ]
+ },
+ {
+  "conv": "C229",
+  "file": "Mathlib/Data/List/Iterate.lean",
+  "lines": [
+   23,
+   25
+  ],
+  "lean": true,
+  "line": 25,
+  "frm": "induction n generalizing a",
+  "to": "revert a\n  induction n",
+  "expected": [
+   [
+    25,
+    26
+   ]
+  ]
+ },
+ {
+  "conv": "C245",
+  "file": "Mathlib/Logic/Function/Defs.lean",
+  "lines": [
+   182,
+   184
+  ],
+  "lean": true,
+  "line": 184,
+  "frm": "Subsingleton.elim _ _",
+  "to": "@Subsingleton.elim _ _ _ _",
+  "expected": [
+   [
+    184,
+    184
+   ]
+  ]
+ },
+ {
+  "conv": "C247",
+  "file": "Mathlib/Logic/Function/Defs.lean",
+  "lines": [
+   186,
+   188
+  ],
+  "lean": true,
+  "line": 187,
+  "frm": "",
+  "to": "  ",
+  "expected": [
+   [
+    187,
+    187
+   ]
+  ]
+ },
+ {
+  "conv": "C250",
+  "file": "Mathlib/Logic/Function/Defs.lean",
+  "lines": [
+   172,
+   173
+  ],
+  "lean": true,
+  "line": 173,
+  "frm": "f x = x",
+  "to": "f x=x",
+  "expected": [
+   [
+    173,
+    173
+   ]
+  ]
+ },
+ {
+  "conv": "C251",
+  "file": "Mathlib/Logic/Function/Defs.lean",
+  "lines": [
+   186,
+   188
+  ],
+  "lean": true,
+  "line": 187,
+  "frm": "IsFixedPt id x :=",
+  "to": "IsFixedPt id (x) :=",
+  "expected": [
+   [
+    187,
+    187
+   ]
+  ]
+ },
+ {
+  "conv": "C267",
+  "file": "Mathlib/Data/Int/Cast/Pi.lean",
+  "lines": [
+   31,
+   33
+  ],
+  "lean": true,
+  "line": 32,
+  "frm": "i = n :=",
+  "to": "i = Int.cast n :=",
+  "expected": [
+   [
+    32,
+    32
+   ]
+  ]
+ },
+ {
+  "conv": "C273",
+  "file": "Mathlib/Data/Set/Pairwise/Chain.lean",
+  "lines": [
+   28,
+   29
+  ],
+  "lean": true,
+  "line": 28,
+  "frm": "∀ s ∈ c, s.Pairwise r",
+  "to": "∀ s, s ∈ c → s.Pairwise r",
+  "expected": [
+   [
+    28,
+    28
+   ]
+  ]
+ },
+ {
+  "conv": "C284",
+  "file": "Mathlib/Tactic/OfNat.lean",
+  "lines": [
+   14,
+   22
+  ],
+  "lean": true,
+  "line": 14,
+  "frm": "",
+  "to": "set_option hygiene false in\n",
+  "expected": [
+   [
+    14,
+    14
+   ]
+  ]
+ },
+ {
+  "conv": "C285",
+  "file": "Mathlib/Logic/Function/Defs.lean",
+  "lines": [
+   186,
+   188
+  ],
+  "lean": true,
+  "line": 186,
+  "frm": "",
+  "to": "-- theorem isFixedPt_id' (x : α) : id x = x := rfl\n",
+  "expected": [
+   [
+    186,
+    186
+   ]
+  ]
+ },
+ {
+  "conv": "C294",
+  "file": "Archive/Imo/Imo2020Q2.lean",
+  "lines": [
+   6,
+   42
+  ],
+  "lean": true,
+  "line": 6,
+  "frm": "import Mathlib.Analysis.MeanInequalities",
+  "to": "import Mathlib",
+  "expected": [
+   [
+    6,
+    6
+   ]
+  ]
+ },
+ {
+  "conv": "C303",
+  "file": "Mathlib/Logic/Function/Defs.lean",
+  "lines": [
+   182,
+   184
+  ],
+  "lean": true,
+  "line": 183,
+  "frm": "",
+  "to": "\n",
+  "expected": [
+   [
+    182,
+    182
+   ]
+  ]
+ },
+ {
+  "conv": "C305",
+  "file": "Mathlib/Logic/Function/Defs.lean",
+  "lines": [
+   155,
+   158
+  ],
+  "lean": true,
+  "line": 155,
+  "frm": "local notation",
+  "to": "notation",
+  "expected": [
+   [
+    155,
+    155
+   ]
+  ]
+ },
+ {
+  "conv": "C308",
+  "file": "Mathlib/Logic/Function/Defs.lean",
+  "lines": [
+   190,
+   192
+  ],
+  "lean": true,
+  "line": 192,
+  "frm": "fun h ↦",
+  "to": "λ h ↦",
+  "expected": [
+   [
+    192,
+    192
+   ]
+  ]
+ }
+]

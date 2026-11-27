@@ -1,0 +1,28 @@
+{
+  "convention": "C285",
+  "checking_for": "Remove dead code and duplicates",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 53,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 53,
+    "mathlib_line": 53,
+    "what": "`-- def x : Id Nat := id 1` inside the doc comment's example is the shown output of `#print x`, not commented-out code"
+  },
+  "graded_lines": [
+    42,
+    60
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Tactic/Clean.lean",
+    "lines": [
+      42,
+      60
+    ]
+  }
+}

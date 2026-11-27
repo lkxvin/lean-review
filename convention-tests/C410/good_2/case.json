@@ -1,0 +1,28 @@
+{
+  "convention": "C410",
+  "checking_for": "Document notation in module docs and relevant declaration docs",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 13,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 13,
+    "mathlib_line": 13,
+    "what": "the module docstring has no `## Notation` heading, but the whole file and its title `# Set Notation` are about the two scoped notations, which the docstring describes."
+  },
+  "graded_lines": [
+    1,
+    38
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Data/Set/Notation.lean",
+    "lines": [
+      1,
+      38
+    ]
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "convention": "C183",
+  "checking_for": "Prefer `let` for data and `have` for propositions",
+  "case": "bad_2",
+  "level": 2,
+  "label": "bad",
+  "key_line": 3,
+  "changed": true,
+  "edit": {
+    "test_line": 3,
+    "mathlib_line": 54,
+    "what": "'let e :' -> 'have e :'",
+    "from": "let e :",
+    "to": "have e :"
+  },
+  "edit_compiles": true,
+  "expected_flags": [
+    {
+      "lines": [
+        3,
+        7
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Data/Nat/Totient.lean",
+    "lines": [
+      52,
+      59
+    ]
+  }
+}

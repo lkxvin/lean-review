@@ -1,0 +1,37 @@
+{
+  "convention": "C299",
+  "checking_for": "Give top-level `def`s explicit return types",
+  "case": "bad_2",
+  "level": 2,
+  "label": "bad",
+  "key_line": 100,
+  "changed": true,
+  "edit": {
+    "test_line": 100,
+    "mathlib_line": 100,
+    "what": "' (a : α) : ℕ∞ :=' -> '\\n    (a : α) :='",
+    "from": " (a : α) : ℕ∞ :=",
+    "to": "\n    (a : α) :="
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    81,
+    101
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        90,
+        101
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/KrullDimension.lean",
+    "lines": [
+      81,
+      100
+    ]
+  }
+}

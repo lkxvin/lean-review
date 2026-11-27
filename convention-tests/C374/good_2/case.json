@@ -1,0 +1,28 @@
+{
+  "convention": "C374",
+  "checking_for": "Prefer American English and usually ASCII in identifiers",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 443,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 443,
+    "mathlib_line": 443,
+    "what": "`pairwise_disjoint_fiber` uses the American `fiber`, and `pairwise` ends in `-wise`, not the British `-ise` of words like `normalise`"
+  },
+  "graded_lines": [
+    443,
+    444
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Data/Set/Pairwise/Basic.lean",
+    "lines": [
+      443,
+      444
+    ]
+  }
+}

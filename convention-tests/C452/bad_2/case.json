@@ -1,0 +1,40 @@
+{
+  "convention": "C452",
+  "checking_for": "Open namespaces and notation only at the narrowest useful scope",
+  "case": "bad_2",
+  "level": 2,
+  "label": "bad",
+  "key_line": 89,
+  "changed": true,
+  "edit": {
+    "test_line": 89,
+    "mathlib_line": 89,
+    "what": "inserted 'open Classical Function\\n' before this line",
+    "from": "",
+    "to": "open Classical Function\n"
+  },
+  "excerpt": {
+    "choice": "level 1"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    89,
+    90
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        89,
+        89
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/Defs/PartialOrder.lean",
+    "lines": [
+      89,
+      89
+    ]
+  }
+}

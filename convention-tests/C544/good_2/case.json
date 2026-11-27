@@ -1,0 +1,28 @@
+{
+  "convention": "C544",
+  "checking_for": "Avoid syntactic tautology lemmas",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 67,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 67,
+    "mathlib_line": 67,
+    "what": "`lemma le_rfl : a ≤ a` has the same term on both sides of `≤`, but it is reflexivity of the order, a real fact, not an equation between identical sides"
+  },
+  "graded_lines": [
+    66,
+    67
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/Defs/PartialOrder.lean",
+    "lines": [
+      66,
+      67
+    ]
+  }
+}

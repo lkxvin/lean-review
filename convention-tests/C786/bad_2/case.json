@@ -1,0 +1,40 @@
+{
+  "convention": "C786",
+  "checking_for": "Prefer direct expression construction over `mkAppM` in hot metaprogramming code",
+  "case": "bad_2",
+  "level": 2,
+  "label": "bad",
+  "key_line": 71,
+  "changed": true,
+  "edit": {
+    "test_line": 71,
+    "mathlib_line": 71,
+    "what": "'mkAppN (.const ``Prod.fst [u,v]) #[fst.getType, snd.getType, t]' -> '(← mkAppOptM ``Prod.fst #[some fst.getType, some snd.getType, some t])'",
+    "from": "mkAppN (.const ``Prod.fst [u,v]) #[fst.getType, snd.getType, t]",
+    "to": "(← mkAppOptM ``Prod.fst #[some fst.getType, some snd.getType, some t])"
+  },
+  "excerpt": {
+    "choice": "level 1"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    62,
+    73
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        71,
+        71
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Tactic/ProdAssoc.lean",
+    "lines": [
+      62,
+      73
+    ]
+  }
+}

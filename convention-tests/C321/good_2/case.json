@@ -1,0 +1,28 @@
+{
+  "convention": "C321",
+  "checking_for": "Follow Mathlib casing conventions",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 722,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 722,
+    "mathlib_line": 722,
+    "what": "`Preorder.lift` returns a `Preorder` structure and starts with an uppercase part, but that part is the namespace `Preorder`; the definition itself is term-level data, named lowerCamelCase (`lift`) as required"
+  },
+  "graded_lines": [
+    717,
+    725
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/Basic.lean",
+    "lines": [
+      717,
+      725
+    ]
+  }
+}

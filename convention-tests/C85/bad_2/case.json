@@ -1,0 +1,40 @@
+{
+  "convention": "C85",
+  "checking_for": "Introduce binders directly in local facts when natural",
+  "case": "bad_2",
+  "level": 2,
+  "label": "bad",
+  "key_line": 25,
+  "changed": true,
+  "edit": {
+    "test_line": 25,
+    "mathlib_line": 25,
+    "what": "'have (i : _) : Nonempty (R i) := ⟨a i⟩' -> 'have :\\n      ∀ i, Nonempty (R i) := fun i ↦ ⟨a i⟩'",
+    "from": "have (i : _) : Nonempty (R i) := ⟨a i⟩",
+    "to": "have :\n      ∀ i, Nonempty (R i) := fun i ↦ ⟨a i⟩"
+  },
+  "excerpt": {
+    "choice": "level 1"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    23,
+    26
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        25,
+        26
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Algebra/Regular/Pi.lean",
+    "lines": [
+      23,
+      25
+    ]
+  }
+}

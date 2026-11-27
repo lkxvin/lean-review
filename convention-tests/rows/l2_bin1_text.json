@@ -1,0 +1,200 @@
+[
+ {
+  "conv": "C116",
+  "level": 2,
+  "file": "Mathlib/CategoryTheory/Shift/CommShift.lean",
+  "lines": [
+   162,
+   183
+  ],
+  "line": 183,
+  "frm": "subst h; rw [",
+  "to": "subst h; erw [",
+  "expected": [
+   [
+    22,
+    22
+   ]
+  ]
+ },
+ {
+  "conv": "C183",
+  "level": 2,
+  "file": "Mathlib/Data/Nat/Totient.lean",
+  "lines": [
+   52,
+   59
+  ],
+  "line": 54,
+  "frm": "let e :",
+  "to": "have e :",
+  "expected": [
+   [
+    3,
+    7
+   ]
+  ]
+ },
+ {
+  "conv": "C199",
+  "level": 2,
+  "file": "Mathlib/Algebra/Homology/HomotopyCategory/Pretriangulated.lean",
+  "lines": [
+   57,
+   80
+  ],
+  "line": 77,
+  "frm": "simp only [",
+  "to": "simp? only [",
+  "expected": [
+   [
+    21,
+    24
+   ]
+  ]
+ },
+ {
+  "conv": "C222",
+  "level": 2,
+  "file": "Mathlib/Data/Nat/Prime/Defs.lean",
+  "lines": [
+   152,
+   197
+  ],
+  "line": 197,
+  "frm": "(by decide)",
+  "to": "(by decide +native)",
+  "expected": [
+   [
+    46,
+    46
+   ]
+  ]
+ },
+ {
+  "conv": "C264",
+  "level": 2,
+  "file": "Mathlib/Algebra/Ring/BooleanRing.lean",
+  "lines": [
+   75,
+   85
+  ],
+  "line": 79,
+  "frm": "-a + -a + a :=",
+  "to": "-a + -a\n      + a :=",
+  "expected": [
+   [
+    6,
+    6
+   ]
+  ]
+ },
+ {
+  "conv": "C292",
+  "level": 2,
+  "file": "Mathlib/Order/OmegaCompletePartialOrder.lean",
+  "lines": [
+   581,
+   588
+  ],
+  "line": 588,
+  "frm": "hf <| ",
+  "to": "hf $\n    ",
+  "expected": [
+   [
+    8,
+    9
+   ]
+  ]
+ },
+ {
+  "conv": "C298",
+  "level": 2,
+  "file": "Mathlib/Analysis/Complex/ExponentialBounds.lean",
+  "lines": [
+   47,
+   56
+  ],
+  "line": 48,
+  "frm": "Int.floor_eq_iff.mpr ⟨",
+  "to": "Int.floor_eq_iff |>.2 ⟨",
+  "expected": [
+   [
+    2,
+    2
+   ]
+  ]
+ },
+ {
+  "conv": "C388",
+  "level": 2,
+  "file": "Mathlib/Data/Set/Function.lean",
+  "lines": [
+   35,
+   46
+  ],
+  "line": 40,
+  "frm": "/-- This lemma",
+  "to": "/-! This lemma",
+  "expected": [
+   [
+    6,
+    6
+   ]
+  ]
+ },
+ {
+  "conv": "C614",
+  "level": 2,
+  "file": "Mathlib/Order/Antisymmetrization.lean",
+  "lines": [
+   180,
+   217
+  ],
+  "line": 188,
+  "frm": "",
+  "to": "attribute [trans] lt_of_lt_of_antisymmRel\n",
+  "expected": [
+   [
+    9,
+    9
+   ]
+  ]
+ },
+ {
+  "conv": "C735",
+  "level": 2,
+  "file": "Mathlib/Computability/Language.lean",
+  "lines": [
+   1,
+   25
+  ],
+  "line": 13,
+  "frm": "",
+  "to": "public import «Mathlib».Data.Set.Lattice\n",
+  "expected": [
+   [
+    10,
+    13
+   ]
+  ]
+ },
+ {
+  "conv": "C753",
+  "level": 2,
+  "file": "Mathlib/Lean/ContextInfo.lean",
+  "lines": [
+   1,
+   25
+  ],
+  "line": 12,
+  "frm": "",
+  "to": "set_option autoImplicit false\n",
+  "expected": [
+   [
+    0,
+    0
+   ]
+  ]
+ }
+]

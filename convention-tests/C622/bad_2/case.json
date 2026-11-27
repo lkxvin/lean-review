@@ -1,0 +1,40 @@
+{
+  "convention": "C622",
+  "checking_for": "State definitions and lemmas at the greatest natural generality",
+  "case": "bad_2",
+  "level": 2,
+  "label": "bad",
+  "key_line": 70,
+  "changed": true,
+  "edit": {
+    "test_line": 70,
+    "mathlib_line": 70,
+    "what": "'(ha : 2 ≤ a)' -> '(ha : 2 ≤ a)\\n    {b : ℕ} (hb : a ≤ b)'",
+    "from": "(ha : 2 ≤ a)",
+    "to": "(ha : 2 ≤ a)\n    {b : ℕ} (hb : a ≤ b)"
+  },
+  "excerpt": {
+    "choice": "level 1"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    70,
+    72
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        70,
+        71
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Data/Nat/Basic.lean",
+    "lines": [
+      70,
+      71
+    ]
+  }
+}

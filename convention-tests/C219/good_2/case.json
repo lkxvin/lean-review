@@ -1,0 +1,28 @@
+{
+  "convention": "C219",
+  "checking_for": "Prefer `rfl` for definitional equalities",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 89,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 89,
+    "mathlib_line": 89,
+    "what": "`| m, 0 => by simp` closes `m ! * (m + 1) ^ 0 ≤ (m + 0)!`, which is not definitional (`m ! * 1` unfolds to `0 + m !`), so `rfl` cannot replace the `simp`"
+  },
+  "graded_lines": [
+    88,
+    92
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Data/Nat/Factorial/Basic.lean",
+    "lines": [
+      88,
+      92
+    ]
+  }
+}

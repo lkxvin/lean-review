@@ -1,0 +1,28 @@
+{
+  "convention": "C61",
+  "checking_for": "Use descriptive names for local hypotheses and facts",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 102,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 102,
+    "mathlib_line": 102,
+    "what": "`p.1.1`, `p.1.2` are projections of a pair of pairs (data), not of a hypothesis; that is the normal way to take apart nested pairs"
+  },
+  "graded_lines": [
+    99,
+    103
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Logic/Equiv/Prod.lean",
+    "lines": [
+      99,
+      103
+    ]
+  }
+}

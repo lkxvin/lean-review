@@ -1,0 +1,40 @@
+{
+  "convention": "C224",
+  "checking_for": "Use `field_simp` or `field` only when denominators are the issue",
+  "case": "bad_2",
+  "level": 2,
+  "label": "bad",
+  "key_line": 121,
+  "changed": true,
+  "edit": {
+    "test_line": 121,
+    "mathlib_line": 121,
+    "what": "'by field_simp; ring' -> 'by rw [← add_div]; field'",
+    "from": "by field_simp; ring",
+    "to": "by rw [← add_div]; field"
+  },
+  "excerpt": {
+    "choice": "level 1"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    105,
+    121
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        121,
+        121
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Analysis/Complex/BorelCaratheodory.lean",
+    "lines": [
+      105,
+      121
+    ]
+  }
+}

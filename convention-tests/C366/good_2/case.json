@@ -1,0 +1,28 @@
+{
+  "convention": "C366",
+  "checking_for": "Use `₀` only for established zero-variant families",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 239,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 239,
+    "mathlib_line": 239,
+    "what": "`mul_inv_cancel₀` uses `₀` for the established group-with-zero variant of `mul_inv_cancel`."
+  },
+  "graded_lines": [
+    238,
+    239
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Algebra/GroupWithZero/Defs.lean",
+    "lines": [
+      238,
+      239
+    ]
+  }
+}

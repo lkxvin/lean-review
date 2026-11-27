@@ -1,0 +1,326 @@
+[
+ {
+  "conv": "C40",
+  "file": "Mathlib/Order/Defs/LinearOrder.lean",
+  "lines": [
+   234,
+   239
+  ],
+  "lean": true,
+  "line": 237,
+  "frm": "exact h1",
+  "to": "apply h1",
+  "expected": [
+   [
+    237,
+    237
+   ]
+  ]
+ },
+ {
+  "conv": "C130",
+  "file": "Mathlib/Data/Nat/BinaryRec.lean",
+  "lines": [
+   33,
+   33
+  ],
+  "lean": true,
+  "line": 33,
+  "frm": ":= rfl",
+  "to": ":= by simp [Nat.shiftRight_eq_div_pow]",
+  "expected": [
+   [
+    33,
+    33
+   ]
+  ]
+ },
+ {
+  "conv": "C133",
+  "file": "Mathlib/Data/Nat/Fib/Basic.lean",
+  "lines": [
+   74,
+   76
+  ],
+  "lean": true,
+  "line": 76,
+  "frm": "",
+  "to": "  rw [Nat.add_comm (fib n), Nat.add_comm (fib (n + 1))]\n",
+  "expected": [
+   [
+    76,
+    76
+   ]
+  ]
+ },
+ {
+  "conv": "C137",
+  "file": "Mathlib/Order/Radical.lean",
+  "lines": [
+   40,
+   50
+  ],
+  "lean": true,
+  "line": 45,
+  "frm": "rfl",
+  "to": "simp",
+  "expected": [
+   [
+    45,
+    45
+   ]
+  ]
+ },
+ {
+  "conv": "C181",
+  "file": "Mathlib/Order/Antichain.lean",
+  "lines": [
+   76,
+   81
+  ],
+  "lean": true,
+  "line": 80,
+  "frm": "exact hab",
+  "to": "simpa using hab",
+  "expected": [
+   [
+    80,
+    80
+   ]
+  ]
+ },
+ {
+  "conv": "C217",
+  "file": "Mathlib/Analysis/Convex/Slope.lean",
+  "lines": [
+   26,
+   38
+  ],
+  "lean": true,
+  "line": 32,
+  "frm": "by positivity",
+  "to": "div_nonneg hyz.le hxz.le",
+  "expected": [
+   [
+    32,
+    32
+   ]
+  ]
+ },
+ {
+  "conv": "C218",
+  "file": "Mathlib/Data/Nat/Basic.lean",
+  "lines": [
+   46,
+   48
+  ],
+  "lean": true,
+  "line": 48,
+  "frm": ":= inferInstance",
+  "to": ":= instLinearOrder.toPartialOrder",
+  "expected": [
+   [
+    48,
+    48
+   ]
+  ]
+ },
+ {
+  "conv": "C219",
+  "file": "Mathlib/Data/Nat/Factorial/Basic.lean",
+  "lines": [
+   117,
+   125
+  ],
+  "lean": true,
+  "line": 122,
+  "frm": "rfl",
+  "to": "omega",
+  "expected": [
+   [
+    122,
+    122
+   ]
+  ]
+ },
+ {
+  "conv": "C261",
+  "file": "Mathlib/Logic/Function/Defs.lean",
+  "lines": [
+   70,
+   72
+  ],
+  "lean": true,
+  "line": 72,
+  "frm": "prod_inj",
+  "to": "Function.prod_inj",
+  "expected": [
+   [
+    72,
+    72
+   ]
+  ]
+ },
+ {
+  "conv": "C269",
+  "file": "Mathlib/Order/Defs/PartialOrder.lean",
+  "lines": [
+   66,
+   67
+  ],
+  "lean": true,
+  "line": 67,
+  "frm": ":= le_refl a",
+  "to": ":= @le_refl _ _ a",
+  "expected": [
+   [
+    67,
+    67
+   ]
+  ]
+ },
+ {
+  "conv": "C279",
+  "file": "Mathlib/Order/Defs/PartialOrder.lean",
+  "lines": [
+   66,
+   67
+  ],
+  "lean": true,
+  "line": 67,
+  "frm": ":= le_refl a",
+  "to": ":= _root_.le_refl a",
+  "expected": [
+   [
+    67,
+    67
+   ]
+  ]
+ },
+ {
+  "conv": "C282",
+  "file": "Mathlib/Data/Nat/BinaryRec.lean",
+  "lines": [
+   28,
+   31
+  ],
+  "lean": true,
+  "line": 30,
+  "frm": "def bit",
+  "to": "noncomputable def bit",
+  "expected": [
+   [
+    30,
+    30
+   ]
+  ]
+ },
+ {
+  "conv": "C302",
+  "file": "Mathlib/Order/Defs/PartialOrder.lean",
+  "lines": [
+   89,
+   89
+  ],
+  "lean": true,
+  "line": 89,
+  "frm": ":= fun h",
+  "to": ":= by exact fun h",
+  "expected": [
+   [
+    89,
+    89
+   ]
+  ]
+ },
+ {
+  "conv": "C452",
+  "file": "Mathlib/Order/Defs/PartialOrder.lean",
+  "lines": [
+   89,
+   89
+  ],
+  "lean": true,
+  "line": 89,
+  "frm": "",
+  "to": "open Function\n",
+  "expected": [
+   [
+    89,
+    89
+   ]
+  ]
+ },
+ {
+  "conv": "C495",
+  "file": "Mathlib/Order/Defs/PartialOrder.lean",
+  "lines": [
+   89,
+   89
+  ],
+  "lean": true,
+  "line": 89,
+  "frm": "",
+  "to": "meta section\n",
+  "expected": [
+   [
+    89,
+    90
+   ]
+  ]
+ },
+ {
+  "conv": "C525",
+  "file": "Mathlib/Order/Filter/Ultrafilter/Basic.lean",
+  "lines": [
+   58,
+   59
+  ],
+  "lean": true,
+  "line": 58,
+  "frm": "[Finite α]",
+  "to": "[Fintype α]",
+  "expected": [
+   [
+    58,
+    59
+   ]
+  ]
+ },
+ {
+  "conv": "C544",
+  "file": "Mathlib/Order/Defs/PartialOrder.lean",
+  "lines": [
+   89,
+   89
+  ],
+  "lean": true,
+  "line": 89,
+  "frm": "",
+  "to": "theorem eq_refl_self (a : α) : a = a := rfl\n",
+  "expected": [
+   [
+    89,
+    89
+   ]
+  ]
+ },
+ {
+  "conv": "C613",
+  "file": "Mathlib/Probability/Moments/ComplexMGF.lean",
+  "lines": [
+   74,
+   78
+  ],
+  "lean": true,
+  "line": 74,
+  "frm": "(hX : AEMeasurable X μ)",
+  "to": "(hX : Measurable X)",
+  "expected": [
+   [
+    74,
+    78
+   ]
+  ]
+ }
+]

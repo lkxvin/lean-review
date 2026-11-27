@@ -1,0 +1,28 @@
+{
+  "convention": "C117",
+  "checking_for": "Keep `dsimp` targeted",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 125,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 125,
+    "mathlib_line": 125,
+    "what": "`dsimp at e` has no `only`, but targets one hypothesis, which the convention names as acceptable (`dsimp at h`)."
+  },
+  "graded_lines": [
+    121,
+    127
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Logic/Small/Defs.lean",
+    "lines": [
+      121,
+      127
+    ]
+  }
+}

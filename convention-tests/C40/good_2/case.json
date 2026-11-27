@@ -1,0 +1,28 @@
+{
+  "convention": "C40",
+  "checking_for": "Prefer `exact` when you already have the term, and `refine` when you want visible subgoals",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 433,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 433,
+    "mathlib_line": 433,
+    "what": "`apply Nat.mul_le_mul_left` does not close the goal: it leaves one subgoal, proved by the `exact` below, so `exact` could not replace it"
+  },
+  "graded_lines": [
+    429,
+    435
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Data/Nat/Factorial/Basic.lean",
+    "lines": [
+      429,
+      435
+    ]
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "convention": "C341",
+  "checking_for": "Use established names for standard operation families",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 942,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 942,
+    "mathlib_line": 942,
+    "what": "a hypothesis named `himg` inside a proof: a local name, not a declaration name"
+  },
+  "graded_lines": [
+    938,
+    944
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Data/Set/Finite/Basic.lean",
+    "lines": [
+      938,
+      944
+    ]
+  }
+}

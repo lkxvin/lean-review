@@ -1,0 +1,28 @@
+{
+  "convention": "C276",
+  "checking_for": "Prefer `Type*` unless explicit universe control is needed",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 124,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 124,
+    "mathlib_line": 124,
+    "what": "`~q(@Eq ($α : Type _) $x $y)` is a Qq match pattern inside a tactic's code, where `_` matches any universe; it is not a binder of a declaration, and `Type*` (which adds a universe parameter to the declaration) cannot be written there"
+  },
+  "graded_lines": [
+    100,
+    164
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Tactic/Order/CollectFacts.lean",
+    "lines": [
+      100,
+      164
+    ]
+  }
+}

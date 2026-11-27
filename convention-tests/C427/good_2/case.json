@@ -1,0 +1,28 @@
+{
+  "convention": "C427",
+  "checking_for": "Keep author and copyright metadata minimal, standard, and accurate",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 5,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 5,
+    "mathlib_line": 5,
+    "what": "the authors list continues on a second, indented line; the standard header allows a wrapped authors line."
+  },
+  "graded_lines": [
+    1,
+    34
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Algebra/Group/Hom/End.lean",
+    "lines": [
+      1,
+      34
+    ]
+  }
+}

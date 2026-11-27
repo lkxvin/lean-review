@@ -1,0 +1,544 @@
+[
+ {
+  "conv": "C40",
+  "level": 2,
+  "file": "Mathlib/Order/Defs/LinearOrder.lean",
+  "lines": [
+   234,
+   239
+  ],
+  "lean": true,
+  "line": 239,
+  "frm": "exact le_antisymm (not_lt.1 h2) (not_lt.1 h1)",
+  "to": "apply le_antisymm (not_lt.1 h2)\n      (not_lt.1 h1)",
+  "expected": [
+   [
+    239,
+    240
+   ]
+  ],
+  "excerpt": "level 1",
+  "good": {
+   "file": "Mathlib/Data/Nat/Factorial/Basic.lean",
+   "lines": [
+    429,
+    435
+   ],
+   "near_miss_line": 433,
+   "near_miss": "`apply Nat.mul_le_mul_left` does not close the goal: it leaves one subgoal, proved by the `exact` below, so `exact` could not replace it"
+  },
+  "note": "the goal-closing `apply` has a compound argument that runs onto a second line (the level 1 `apply h1` was one word)"
+ },
+ {
+  "conv": "C130",
+  "level": 2,
+  "file": "Mathlib/Data/Nat/BinaryRec.lean",
+  "lines": [
+   33,
+   33
+  ],
+  "lean": true,
+  "line": 33,
+  "frm": ":= rfl",
+  "to": ":= by\n  rw [Nat.shiftRight_eq_div_pow, Nat.pow_one]",
+  "expected": [
+   [
+    33,
+    34
+   ]
+  ],
+  "excerpt": "level 1",
+  "good": {
+   "file": "Mathlib/Data/Nat/Factorial/Basic.lean",
+   "lines": [
+    342,
+    343
+   ],
+   "near_miss_line": 342,
+   "near_miss": "`(0 : ℕ).descFactorial (k + 1) = 0` looks like an unfolding of the definition but is not definitional (`0 - k` does not reduce for a variable `k`), so its tactic proof cannot be `rfl`"
+  },
+  "note": "the definitional lemma is proved by a two-step `rw` block on the next line (not a one-line `by simp`); `rfl` still proves it"
+ },
+ {
+  "conv": "C133",
+  "level": 2,
+  "file": "Mathlib/Data/Nat/Fib/Basic.lean",
+  "lines": [
+   74,
+   76
+  ],
+  "lean": true,
+  "line": 76,
+  "frm": "",
+  "to": "  rw [Nat.add_comm (fib n),\n    ← Nat.add_comm (fib n)]\n",
+  "expected": [
+   [
+    76,
+    77
+   ]
+  ],
+  "excerpt": "level 1",
+  "good": {
+   "file": "Mathlib/Order/Radical.lean",
+   "lines": [
+    40,
+    50
+   ],
+   "near_miss_line": 48,
+   "near_miss": "`rw [h, top_le_iff] at q` changes `q` to `m = ⊤`, which the next line `simpa using c.1 q` needs; deleting it breaks the proof"
+  },
+  "note": "the no-op `rw` is written over two lines, the second rewrite undoing the first with `←` (level 1: one line, two `add_comm`s)"
+ },
+ {
+  "conv": "C137",
+  "level": 2,
+  "file": "Mathlib/Order/Radical.lean",
+  "lines": [
+   40,
+   50
+  ],
+  "lean": true,
+  "line": 45,
+  "frm": "rfl",
+  "to": "simp [h]",
+  "expected": [
+   [
+    45,
+    45
+   ]
+  ],
+  "excerpt": "level 1",
+  "good": {
+   "file": "Mathlib/Data/Nat/Factorial/Basic.lean",
+   "lines": [
+    345,
+    345
+   ],
+   "near_miss_line": 345,
+   "near_miss": "`n.descFactorial 1 = n` closed by `simp` looks definitional, but it unfolds to `(n - 0) * 1 = n`, i.e. `0 + n = n`, which is not definitional for a variable `n`, so `rfl` cannot replace the `simp`"
+  },
+  "note": "the gratuitous `simp` closing `⊤ = ⊤` is given a lemma argument (`simp [h]`), so it looks like it does real work"
+ },
+ {
+  "conv": "C181",
+  "level": 2,
+  "file": "Mathlib/Order/Antichain.lean",
+  "lines": [
+   76,
+   81
+  ],
+  "lean": true,
+  "line": 81,
+  "frm": "exact h.eq' ha hb hab",
+  "to": "simpa using\n      h.eq' ha hb hab",
+  "expected": [
+   [
+    81,
+    82
+   ]
+  ],
+  "excerpt": "level 1",
+  "good": {
+   "file": "Mathlib/Order/Filter/Ultrafilter/Basic.lean",
+   "lines": [
+    49,
+    51
+   ],
+   "near_miss_line": 51,
+   "near_miss": "`simpa using eventually_exists_mem_iff ... Set.finite_univ` needs simp (to turn `∃ a ∈ univ` into `∃ a`), so `exact` would not do"
+  },
+  "note": "the needless `simpa using` has its term on the next line and the term is an application, not a bare hypothesis name"
+ },
+ {
+  "conv": "C217",
+  "level": 2,
+  "file": "Mathlib/Analysis/Convex/Slope.lean",
+  "lines": [
+   26,
+   38
+  ],
+  "lean": true,
+  "line": 32,
+  "frm": "have ha : 0 ≤ (z - y) / (z - x) := by positivity",
+  "to": "have ha : (z - y) / (z - x) ≥ 0 := div_nonneg hyz.le hxz.le",
+  "expected": [
+   [
+    32,
+    32
+   ]
+  ],
+  "excerpt": "level 1",
+  "good": {
+   "file": "Mathlib/Analysis/SpecialFunctions/ContinuousFunctionalCalculus/Abs.lean",
+   "lines": [
+    119,
+    121
+   ],
+   "near_miss_line": 120,
+   "near_miss": "the side goal `0 ≤ a` (default proof of `ha`) is closed by `cfc_tac`, not `positivity`; `a` is an arbitrary element of a C*-algebra with nothing known about it, so positivity cannot prove it"
+  },
+  "note": "the nonnegativity goal is written `_ ≥ 0` instead of `0 ≤ _`"
+ },
+ {
+  "conv": "C218",
+  "level": 2,
+  "file": "Mathlib/Data/Nat/Basic.lean",
+  "lines": [
+   46,
+   48
+  ],
+  "lean": true,
+  "line": 48,
+  "frm": ":= inferInstance",
+  "to": ":= { instLinearOrder with }",
+  "expected": [
+   [
+    48,
+    48
+   ]
+  ],
+  "excerpt": "level 1",
+  "good": {
+   "file": "Mathlib/Data/Fintype/Option.lean",
+   "lines": [
+    29,
+    30
+   ],
+   "near_miss_line": 29,
+   "near_miss": "`instance [Fintype α] : Fintype (Option α) := ⟨Finset.insertNone univ, ...⟩` is built by hand, but no other instance gives `Fintype (Option α)`, so `inferInstance` cannot replace it"
+  },
+  "note": "the manual instance is a structure-update term `{ instLinearOrder with }` (level 1: a projection `instLinearOrder.toPartialOrder`)"
+ },
+ {
+  "conv": "C219",
+  "level": 2,
+  "file": "Mathlib/Data/Nat/Factorial/Basic.lean",
+  "lines": [
+   109,
+   125
+  ],
+  "lean": true,
+  "line": 115,
+  "frm": "<;> rfl",
+  "to": "<;> simp",
+  "expected": [
+   [
+    115,
+    115
+   ]
+  ],
+  "excerpt": "same file",
+  "excerpt_why": "the level 1 excerpt (lines 117-125) has only one goal closed by `rfl`, the bulleted `· rfl` on its own line (used at level 1); the trickier form, automation run on several goals after `<;>`, needs a `... <;> rfl` line, which this file has at line 115, just above",
+  "good": {
+   "file": "Mathlib/Data/Nat/Factorial/Basic.lean",
+   "lines": [
+    88,
+    92
+   ],
+   "near_miss_line": 89,
+   "near_miss": "`| m, 0 => by simp` closes `m ! * (m + 1) ^ 0 ≤ (m + 0)!`, which is not definitional (`m ! * 1` unfolds to `0 + m !`), so `rfl` cannot replace the `simp`"
+  },
+  "note": "the automation closes several goals at once after `<;>` (level 1: a bulleted `· omega` on its own line)"
+ },
+ {
+  "conv": "C261",
+  "level": 2,
+  "file": "Mathlib/Logic/Function/Defs.lean",
+  "lines": [
+   125,
+   127
+  ],
+  "lean": true,
+  "line": 127,
+  "frm": "Injective f ∧",
+  "to": "Function.Injective f ∧",
+  "expected": [
+   [
+    127,
+    127
+   ]
+  ],
+  "excerpt": "same file",
+  "excerpt_why": "the level 1 excerpt (lines 70-72) mentions no capitalized constant of namespace `Function`, so a redundant qualifier on a type name has no natural place there; `def Bijective` (line 127) uses `Injective` inside `namespace Function`",
+  "good": {
+   "file": "Mathlib/Logic/Function/Defs.lean",
+   "lines": [
+    77,
+    77
+   ],
+   "near_miss_line": 77,
+   "near_miss": "`Prod.fst ∘ Function.prod f g`: `Prod.fst` is needed (the file is in namespace `Function`, not `Prod`), and Mathlib keeps `Function.prod` qualified (the same drop already fails at line 61 in the level 1 run)"
+  },
+  "note": "the redundant qualifier is on a type name (`Function.Injective`, capitalized) in a definition's body, not on a lemma name in a proof"
+ },
+ {
+  "conv": "C269",
+  "level": 2,
+  "file": "Mathlib/Order/Defs/PartialOrder.lean",
+  "lines": [
+   66,
+   67
+  ],
+  "lean": true,
+  "line": 67,
+  "frm": ":= le_refl a",
+  "to": ":= @le_refl α _ a",
+  "expected": [
+   [
+    67,
+    67
+   ]
+  ],
+  "excerpt": "level 1",
+  "good": {
+   "file": "Mathlib/Order/Defs/Unbundled.lean",
+   "lines": [
+    103,
+    107
+   ],
+   "near_miss_line": 105,
+   "near_miss": "`symm := @Eq.symm _`: the `@` is needed, because the field wants `∀ a b, a = b → b = a` with explicit `a b`, while `Eq.symm` takes them implicitly"
+  },
+  "note": "the implicit type argument is written out (`@le_refl α _ a`) instead of all `_`"
+ },
+ {
+  "conv": "C279",
+  "level": 2,
+  "file": "Mathlib/Order/Defs/PartialOrder.lean",
+  "lines": [
+   66,
+   67
+  ],
+  "lean": true,
+  "line": 67,
+  "frm": "lemma le_rfl",
+  "to": "nonrec lemma le_rfl",
+  "expected": [
+   [
+    67,
+    67
+   ]
+  ],
+  "excerpt": "level 1",
+  "good": {
+   "file": "Mathlib/Order/WellFoundedSet.lean",
+   "lines": [
+    225,
+    225
+   ],
+   "near_miss_line": 225,
+   "near_miss": "`protected nonrec theorem IsWF.union ... := hs.union ht`: the `nonrec` is needed, since `hs.union` would otherwise refer to `Set.IsWF.union` itself (the theorem being defined)"
+  },
+  "note": "the needless keyword is `nonrec` on a declaration (level 1: a `_root_.` in a proof term)"
+ },
+ {
+  "conv": "C282",
+  "level": 2,
+  "file": "Mathlib/Data/Nat/BinaryRec.lean",
+  "lines": [
+   28,
+   31
+  ],
+  "lean": true,
+  "line": 30,
+  "frm": "def bit",
+  "to": "noncomputable\ndef bit",
+  "expected": [
+   [
+    30,
+    31
+   ]
+  ],
+  "excerpt": "level 1",
+  "good": {
+   "file": "Mathlib/Order/CompleteLatticeIntervals.lean",
+   "lines": [
+    37,
+    46
+   ],
+   "near_miss_line": 42,
+   "near_miss": "`noncomputable def subsetSupSet` really needs it: its `if ht : t.Nonempty ∧ ...` decides a proposition with classical logic (`open scoped Classical in`)"
+  },
+  "note": "`noncomputable` stands on its own line above `def` (a common Mathlib layout)"
+ },
+ {
+  "conv": "C302",
+  "level": 2,
+  "file": "Mathlib/Order/Defs/PartialOrder.lean",
+  "lines": [
+   89,
+   89
+  ],
+  "lean": true,
+  "line": 89,
+  "frm": ":= fun h",
+  "to": ":= by\n  exact fun h",
+  "expected": [
+   [
+    89,
+    90
+   ]
+  ],
+  "excerpt": "level 1",
+  "good": {
+   "file": "Mathlib/Order/Antichain.lean",
+   "lines": [
+    76,
+    81
+   ],
+   "near_miss_line": 79,
+   "near_miss": "`· exact h.eq ha hb hab` is an `exact` inside a real tactic proof (after `rintro` and `obtain`), the use the convention allows; it is not a `by` block holding a single `exact`"
+  },
+  "note": "the `by` and the `exact` are on different lines"
+ },
+ {
+  "conv": "C452",
+  "level": 2,
+  "file": "Mathlib/Order/Defs/PartialOrder.lean",
+  "lines": [
+   89,
+   89
+  ],
+  "lean": true,
+  "line": 89,
+  "frm": "",
+  "to": "open Classical Function\n",
+  "expected": [
+   [
+    89,
+    89
+   ]
+  ],
+  "excerpt": "level 1",
+  "good": {
+   "file": "Mathlib/Order/CompleteLatticeIntervals.lean",
+   "lines": [
+    37,
+    46
+   ],
+   "near_miss_line": 37,
+   "near_miss": "`open scoped Classical in` opens the namespace for the next declaration only, the narrow form the convention asks for"
+  },
+  "note": "one file-wide `open` of two unused namespaces, one of which (`Classical`) brings instances, not just names"
+ },
+ {
+  "conv": "C495",
+  "level": 2,
+  "file": "Mathlib/Order/Defs/PartialOrder.lean",
+  "lines": [
+   89,
+   89
+  ],
+  "lean": true,
+  "line": 89,
+  "frm": "lemma lt_irrefl (a : α) : ¬a < a := fun h ↦ not_le_of_gt h le_rfl",
+  "to": "meta section Irrefl\nlemma lt_irrefl (a : α) : ¬a < a := fun h ↦ not_le_of_gt h le_rfl\nend Irrefl",
+  "expected": [
+   [
+    89,
+    91
+   ]
+  ],
+  "excerpt": "level 1",
+  "good": {
+   "file": "Mathlib/Tactic/WithoutCDot.lean",
+   "lines": [
+    15,
+    58
+   ],
+   "near_miss_line": 15,
+   "near_miss": "`public meta section` in a tactic file whose declarations are all parsers and elaborators, which must be `meta`"
+  },
+  "note": "a named `meta section` closed by `end`, around one ordinary lemma that needs no `meta` (level 1: an unnamed `meta section` to the end of the file)"
+ },
+ {
+  "conv": "C525",
+  "level": 2,
+  "file": "Mathlib/Order/Filter/Ultrafilter/Basic.lean",
+  "lines": [
+   58,
+   59
+  ],
+  "lean": true,
+  "line": 58,
+  "frm": "[Finite α]",
+  "to": "[hα : Fintype α]",
+  "expected": [
+   [
+    58,
+    59
+   ]
+  ],
+  "excerpt": "level 1",
+  "good": {
+   "file": "Mathlib/Data/Fintype/Option.lean",
+   "lines": [
+    36,
+    37
+   ],
+   "near_miss_line": 36,
+   "near_miss": "`[Fintype α]` in `univ_option` is needed: the statement is about the `Finset` `univ`, which only exists with a `Fintype` instance"
+  },
+  "note": "the `Fintype` binder is named (`[hα : Fintype α]`)"
+ },
+ {
+  "conv": "C544",
+  "level": 2,
+  "file": "Mathlib/Order/Defs/PartialOrder.lean",
+  "lines": [
+   89,
+   89
+  ],
+  "lean": true,
+  "line": 89,
+  "frm": "",
+  "to": "lemma le_iff_le_self : a ≤ b ↔ a ≤ b := Iff.rfl\n",
+  "expected": [
+   [
+    89,
+    89
+   ]
+  ],
+  "excerpt": "level 1",
+  "good": {
+   "file": "Mathlib/Order/Defs/PartialOrder.lean",
+   "lines": [
+    66,
+    67
+   ],
+   "near_miss_line": 67,
+   "near_miss": "`lemma le_rfl : a ≤ a` has the same term on both sides of `≤`, but it is reflexivity of the order, a real fact, not an equation between identical sides"
+  },
+  "note": "the tautology is an `↔` with the same proposition on both sides, proved by `Iff.rfl` (level 1: an `=` proved by `rfl`)"
+ },
+ {
+  "conv": "C613",
+  "level": 2,
+  "file": "Mathlib/Probability/Moments/ComplexMGF.lean",
+  "lines": [
+   74,
+   78
+  ],
+  "lean": true,
+  "line": 74,
+  "frm": "(hX : AEMeasurable X μ) (h : ¬ Integrable (fun ω ↦ rexp (z.re * X ω)) μ) :",
+  "to": "(h : ¬ Integrable (fun ω ↦ rexp (z.re * X ω)) μ)\n    (hX : Measurable X) :",
+  "expected": [
+   [
+    74,
+    79
+   ]
+  ],
+  "excerpt": "level 1",
+  "good": {
+   "file": "Mathlib/MeasureTheory/MeasurableSpace/Basic.lean",
+   "lines": [
+    305,
+    308
+   ],
+   "near_miss_line": 306,
+   "near_miss": "`(hf : Measurable f)` in `measurableSet_preimage` is needed: there is no measure, and the conclusion `MeasurableSet (f ⁻¹' t)` fails for an a.e.-measurable `f`"
+  },
+  "note": "the `Measurable` hypothesis is the second binder, on the header's continuation line"
+ }
+]

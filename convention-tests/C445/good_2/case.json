@@ -1,0 +1,28 @@
+{
+  "convention": "C445",
+  "checking_for": "Group shared assumptions with `section` and `variable`",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 70,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 70,
+    "mathlib_line": 70,
+    "what": "Two consecutive lemmas with binders, but the shared `n`, `a` come from the file's `variable` line and their hypotheses (`n ≠ 0`, `2 ≤ a`) differ."
+  },
+  "graded_lines": [
+    67,
+    71
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Data/Nat/Basic.lean",
+    "lines": [
+      67,
+      71
+    ]
+  }
+}

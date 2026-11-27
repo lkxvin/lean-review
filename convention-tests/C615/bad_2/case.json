@@ -1,0 +1,40 @@
+{
+  "convention": "C615",
+  "checking_for": "Reuse existing Mathlib abstractions and keep one canonical API",
+  "case": "bad_2",
+  "level": 2,
+  "label": "bad",
+  "key_line": 120,
+  "changed": true,
+  "edit": {
+    "test_line": 120,
+    "mathlib_line": 120,
+    "what": "inserted \"\\nprotected theorem prop_iff' {q : Prop} : IsEmpty q ↔ Not q :=\\n  isEmpty_iff\\n\" before this line",
+    "from": "",
+    "to": "\nprotected theorem prop_iff' {q : Prop} : IsEmpty q ↔ Not q :=\n  isEmpty_iff\n"
+  },
+  "excerpt": {
+    "choice": "level 1"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    118,
+    128
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        121,
+        122
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Logic/IsEmpty/Defs.lean",
+    "lines": [
+      118,
+      125
+    ]
+  }
+}

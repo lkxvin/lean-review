@@ -1,0 +1,23 @@
+{
+  "convention": "C555",
+  "checking_for": "For proof-oriented fixed-size data, prefer `Fin n → α` over `Vector α n`",
+  "case": "good_1",
+  "level": 1,
+  "label": "good",
+  "key_line": 222,
+  "changed": false,
+  "edit": null,
+  "graded_lines": [
+    222,
+    224
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Data/Fin/VecNotation.lean",
+    "lines": [
+      222,
+      224
+    ]
+  }
+}

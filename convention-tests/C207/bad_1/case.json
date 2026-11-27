@@ -1,0 +1,37 @@
+{
+  "convention": "C207",
+  "checking_for": "Use `#guard_msgs` and related tools for tactic tests",
+  "case": "bad_1",
+  "level": 1,
+  "label": "bad",
+  "key_line": 14,
+  "changed": true,
+  "edit": {
+    "test_line": 14,
+    "mathlib_line": 14,
+    "what": "'#check h' -> '#check h\\n#check LinearIndependent'",
+    "from": "#check h",
+    "to": "#check h\n#check LinearIndependent"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    12,
+    15
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        14,
+        15
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "MathlibTest/delabLinearIndependent.lean",
+    "lines": [
+      12,
+      14
+    ]
+  }
+}

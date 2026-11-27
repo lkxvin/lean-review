@@ -1,0 +1,37 @@
+{
+  "convention": "C328",
+  "checking_for": "Use `_iff` only for actual `↔` lemmas",
+  "case": "bad_1",
+  "level": 1,
+  "label": "bad",
+  "key_line": 615,
+  "changed": true,
+  "edit": {
+    "test_line": 615,
+    "mathlib_line": 615,
+    "what": "'theorem le_update_iff' -> 'theorem le_update'",
+    "from": "theorem le_update_iff",
+    "to": "theorem le_update"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    614,
+    616
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        614,
+        616
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/Basic.lean",
+    "lines": [
+      614,
+      616
+    ]
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "convention": "C267",
+  "checking_for": "Use standard coercion notation and avoid unnecessary coercions",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 24,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 24,
+    "mathlib_line": 24,
+    "what": "`Nat.cast n = WithTop.some n` must name `Nat.cast`: `↑n` into `WithTop ℕ` would mean `WithTop.some`, and the lemma says the two coercions agree"
+  },
+  "graded_lines": [
+    24,
+    25
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Data/Nat/Cast/WithTop.lean",
+    "lines": [
+      24,
+      25
+    ]
+  }
+}

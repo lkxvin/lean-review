@@ -1,0 +1,41 @@
+{
+  "convention": "C600",
+  "checking_for": "Prefer `Nonempty` over `Inhabited` for mere existence",
+  "case": "bad_2",
+  "level": 2,
+  "label": "bad",
+  "key_line": 518,
+  "changed": true,
+  "edit": {
+    "test_line": 518,
+    "mathlib_line": 518,
+    "what": "'[Nonempty α]' -> '[Inhabited α]'",
+    "from": "[Nonempty α]",
+    "to": "[Inhabited α]"
+  },
+  "excerpt": {
+    "choice": "same file",
+    "why": "This form puts `Inhabited` in the section's `variable` line (518), which is before the level 1 excerpt (520-525); the excerpt runs to `invFun_eq`, the declaration that uses it."
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    518,
+    528
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        518,
+        528
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Logic/Function/Basic.lean",
+    "lines": [
+      518,
+      528
+    ]
+  }
+}

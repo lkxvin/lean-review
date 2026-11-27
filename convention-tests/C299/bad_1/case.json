@@ -1,0 +1,37 @@
+{
+  "convention": "C299",
+  "checking_for": "Give top-level `def`s explicit return types",
+  "case": "bad_1",
+  "level": 1,
+  "label": "bad",
+  "key_line": 581,
+  "changed": true,
+  "edit": {
+    "test_line": 581,
+    "mathlib_line": 581,
+    "what": "' : Prop :=' -> ' :='",
+    "from": " : Prop :=",
+    "to": " :="
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    579,
+    582
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        579,
+        582
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/Basic.lean",
+    "lines": [
+      579,
+      582
+    ]
+  }
+}

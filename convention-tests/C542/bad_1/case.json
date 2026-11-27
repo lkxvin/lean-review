@@ -1,0 +1,37 @@
+{
+  "convention": "C542",
+  "checking_for": "Shape simp lemmas to be canonical and composable",
+  "case": "bad_1",
+  "level": 1,
+  "label": "bad",
+  "key_line": 657,
+  "changed": true,
+  "edit": {
+    "test_line": 657,
+    "mathlib_line": 657,
+    "what": "'theorem' -> '@[simp] theorem'",
+    "from": "theorem",
+    "to": "@[simp] theorem"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    657,
+    658
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        657,
+        658
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Logic/Basic.lean",
+    "lines": [
+      657,
+      658
+    ]
+  }
+}

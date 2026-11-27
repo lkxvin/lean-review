@@ -1,0 +1,28 @@
+{
+  "convention": "C659",
+  "checking_for": "Do not add new axioms to fill API gaps",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 805,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 805,
+    "mathlib_line": 805,
+    "what": "`alias axiom_of_choice := axiomOfChoice` has `axiom` in its name, but it is an alias of a theorem, not an `axiom` declaration"
+  },
+  "graded_lines": [
+    805,
+    805
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Logic/Basic.lean",
+    "lines": [
+      805,
+      805
+    ]
+  }
+}

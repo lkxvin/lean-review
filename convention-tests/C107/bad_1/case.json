@@ -1,0 +1,33 @@
+{
+  "convention": "C107",
+  "checking_for": "Keep simp lemma left-hand sides in simp-normal form",
+  "case": "bad_1",
+  "level": 1,
+  "label": "bad",
+  "key_line": 1,
+  "changed": true,
+  "edit": {
+    "test_line": 1,
+    "mathlib_line": 121,
+    "what": "'@[simp]' -> '@[simp, nolint simpNF]'",
+    "from": "@[simp]",
+    "to": "@[simp, nolint simpNF]"
+  },
+  "edit_compiles": true,
+  "expected_flags": [
+    {
+      "lines": [
+        1,
+        1
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/Basic.lean",
+    "lines": [
+      121,
+      122
+    ]
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "convention": "C303",
+  "checking_for": "Add useful standard attributes, and place them directly above the declaration",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 113,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 113,
+    "mathlib_line": 113,
+    "what": "`attribute [simp] Nat.testBit_bitwise` is for a lemma from Lean core, which cannot carry `@[simp]` in this file"
+  },
+  "graded_lines": [
+    109,
+    113
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Data/Nat/Bitwise.lean",
+    "lines": [
+      109,
+      113
+    ]
+  }
+}

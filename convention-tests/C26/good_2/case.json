@@ -1,0 +1,28 @@
+{
+  "convention": "C26",
+  "checking_for": "Prefer `obtain`/`rcases` for witnesses and `let` for data",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 751,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 751,
+    "mathlib_line": 751,
+    "what": "`have : Nonempty ι := ⟨i⟩` binds a value built with an anonymous constructor, like data, but its type `Nonempty ι` is a proposition, so `have` is right"
+  },
+  "graded_lines": [
+    747,
+    752
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Logic/Basic.lean",
+    "lines": [
+      747,
+      752
+    ]
+  }
+}

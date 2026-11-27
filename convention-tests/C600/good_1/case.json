@@ -1,0 +1,23 @@
+{
+  "convention": "C600",
+  "checking_for": "Prefer `Nonempty` over `Inhabited` for mere existence",
+  "case": "good_1",
+  "level": 1,
+  "label": "good",
+  "key_line": 523,
+  "changed": false,
+  "edit": null,
+  "graded_lines": [
+    520,
+    525
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Logic/Function/Basic.lean",
+    "lines": [
+      520,
+      525
+    ]
+  }
+}

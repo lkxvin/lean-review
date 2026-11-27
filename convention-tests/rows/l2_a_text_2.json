@@ -1,0 +1,780 @@
+[
+ {
+  "conv": "C230",
+  "level": 2,
+  "file": "Mathlib/Data/Fin/SuccPredOrder.lean",
+  "lines": [
+   24,
+   34
+  ],
+  "lean": true,
+  "line": 33,
+  "frm": "obtain rfl : i = Fin.last n := by simpa using! hi",
+  "to": "obtain h : i = Fin.last n := by simpa using! hi\n        rw [h]",
+  "expected": [
+   [
+    33,
+    34
+   ]
+  ],
+  "excerpt": "level 1",
+  "good": {
+   "file": "Mathlib/Algebra/Order/Sub/Defs.lean",
+   "lines": [
+    315,
+    316
+   ],
+   "near_miss_line": 315,
+   "near_miss": "`(h : a = c + b)` is a hypothesis of the lemma's statement, not an equality carried around inside a proof: the lemma is about that hypothesis, and substituting it would turn it into a different lemma (`add_tsub_cancel_right`)."
+  }
+ },
+ {
+  "conv": "C232",
+  "level": 2,
+  "file": "Mathlib/Order/Partition/Equipartition.lean",
+  "lines": [
+   101,
+   122
+  ],
+  "lean": true,
+  "line": 122,
+  "frm": "by_cases hc : #p = #s / #P.parts + 1 <;> simp [hc]",
+  "to": "wlog! hc : #p ≠ #s / #P.parts + 1 with H\n  · simp [hc]\n  simp [hc]",
+  "expected": [
+   [
+    122,
+    124
+   ]
+  ],
+  "excerpt": "level 1",
+  "good": {
+   "file": "Mathlib/Order/RelSeries.lean",
+   "lines": [
+    1081,
+    1086
+   ],
+   "near_miss_line": 1084,
+   "near_miss": "`wlog hl : i < j generalizing i j` is a genuine symmetry reduction: the side goal is closed by applying `this` to `j i` with the hypotheses swapped."
+  },
+  "note": "The `wlog!` form with `with H`: the reduction hypothesis `H` is never used, the two goals are just the two cases of a `by_cases`."
+ },
+ {
+  "conv": "C241",
+  "level": 2,
+  "file": "Mathlib/Logic/Function/Basic.lean",
+  "lines": [
+   49,
+   51
+  ],
+  "lean": true,
+  "line": 51,
+  "frm": "h ▸ rfl",
+  "to": "by\n    have := congr_arg (const α) h\n    exact this",
+  "expected": [
+   [
+    51,
+    53
+   ]
+  ],
+  "excerpt": "level 1",
+  "good": {
+   "file": "Mathlib/Logic/Function/Basic.lean",
+   "lines": [
+    1094,
+    1095
+   ],
+   "near_miss_line": 1095,
+   "near_miss": "`congr_arg₂ f h1 h2` applies a two-argument function to two equalities at once, which `apply_fun` cannot do; it is not the one-function `congrArg`/`congr_arg` the convention replaces."
+  }
+ },
+ {
+  "conv": "C242",
+  "level": 2,
+  "file": "Mathlib/Order/SupClosed.lean",
+  "lines": [
+   188,
+   189
+  ],
+  "lean": true,
+  "line": 189,
+  "frm": "fun h ↦ ⟨h.2, h.1⟩",
+  "to": "fun | ⟨h₁, h₂⟩ => ⟨h₂, h₁⟩",
+  "expected": [
+   [
+    189,
+    189
+   ]
+  ],
+  "excerpt": "level 1",
+  "good": {
+   "file": "Mathlib/Order/Bounds/Basic.lean",
+   "lines": [
+    151,
+    156
+   ],
+   "near_miss_line": 154,
+   "near_miss": "`obtain ⟨z, hz, hxz, hyz⟩ := ...` destructures an existential (`∃ z ∈ t, ...`), which has no `.1`/`.2` projections to use instead, and every piece is used."
+  }
+ },
+ {
+  "conv": "C258",
+  "level": 2,
+  "file": "Mathlib/Order/PropInstances.lean",
+  "lines": [
+   39,
+   41
+  ],
+  "lean": true,
+  "line": 41,
+  "frm": "rfl",
+  "to": "rfl\n\nattribute [nolint simpNF] Prop.bot_eq_false",
+  "expected": [
+   [
+    43,
+    43
+   ]
+  ],
+  "excerpt": "level 1",
+  "good": {
+   "file": "Mathlib/Logic/Function/FromTypes.lean",
+   "lines": [
+    28,
+    32
+   ],
+   "near_miss_line": 28,
+   "near_miss": "`set_option linter.style.whitespace false in` is limited to the one definition whose pattern columns are deliberately aligned, and the reason is given in a comment."
+  },
+  "note": "A `nolint` added after the fact with the `attribute [...]` command, with no reason, for a linter that does not even fire here."
+ },
+ {
+  "conv": "C277",
+  "level": 2,
+  "file": "Mathlib/Tactic/PNatToNat.lean",
+  "lines": [
+   49,
+   50
+  ],
+  "lean": true,
+  "line": 50,
+  "frm": ":= by simp",
+  "to": ":= by\n  -- `simp` knows `PNat.coe_inj`\n  simp",
+  "expected": [
+   [
+    50,
+    52
+   ]
+  ],
+  "excerpt": "level 1",
+  "good": {
+   "file": "Mathlib/Order/WithBot.lean",
+   "lines": [
+    178,
+    178
+   ],
+   "near_miss_line": 178,
+   "near_miss": "`by cases a <;> rfl` is a tiny one-line proof with one `<;>`, not a dense semicolon chain."
+  },
+  "note": "The one-tactic proof is spread over three lines with a comment line between `by` and `simp`."
+ },
+ {
+  "conv": "C288",
+  "level": 2,
+  "file": "Mathlib/Logic/Function/Basic.lean",
+  "lines": [
+   39,
+   40
+  ],
+  "lean": true,
+  "line": 39,
+  "frm": "(f : ∀ x, β x) : eval x f = f x :=",
+  "to": ": (f : ∀ x, β x) → eval x f = f x :=\n  fun _ ↦",
+  "expected": [
+   [
+    39,
+    39
+   ]
+  ],
+  "excerpt": "level 1",
+  "good": {
+   "file": "Mathlib/Logic/Function/Basic.lean",
+   "lines": [
+    245,
+    250
+   ],
+   "near_miss_line": 246,
+   "near_miss": "`{f : {a : α // p a} → β}`: the braces after the colon are a subtype, so `{a : α // p a} → β` is an ordinary (non-dependent) function type, not a dependent arrow binder."
+  },
+  "note": "The binder `f` moved after the colon as `(f : ∀ x, β x) → ...`: an arrow encoding of `∀ f, ...` whose binder type itself uses `∀`."
+ },
+ {
+  "conv": "C297",
+  "level": 2,
+  "file": "Mathlib/Order/Preorder/Finsupp.lean",
+  "lines": [
+   32,
+   32
+  ],
+  "lean": true,
+  "line": 32,
+  "frm": "f i ≤ g i",
+  "to": "GE.ge (g i) (f i)",
+  "expected": [
+   [
+    32,
+    32
+   ]
+  ],
+  "excerpt": "level 1",
+  "good": {
+   "file": "Mathlib/Order/MinMax.lean",
+   "lines": [
+    158,
+    158
+   ],
+   "near_miss_line": 158,
+   "near_miss": "the `>` in the tactic combinator `<;>` is not an inequality."
+  },
+  "note": "`GE.ge (g i) (f i)` is `g i ≥ f i` written as the function behind `≥`."
+ },
+ {
+  "conv": "C301",
+  "level": 2,
+  "file": "Mathlib/Tactic/PNatToNat.lean",
+  "lines": [
+   49,
+   50
+  ],
+  "lean": true,
+  "line": 50,
+  "frm": ":= by simp",
+  "to": ":= by simpa only [PNat.coe_inj]",
+  "expected": [
+   [
+    50,
+    50
+   ]
+  ],
+  "excerpt": "level 1",
+  "good": {
+   "file": "Mathlib/Logic/Basic.lean",
+   "lines": [
+    886,
+    889
+   ],
+   "near_miss_line": 888,
+   "near_miss": "`simp only [exists_prop]` is not terminal (an `exact` follows), and Mathlib asks for non-terminal simps to be `simp only`."
+  },
+  "note": "`simpa only [...]` without `using` is a terminal `simp only` spelled with `simpa`."
+ },
+ {
+  "conv": "C307",
+  "level": 2,
+  "file": "Mathlib/Logic/Function/Basic.lean",
+  "lines": [
+   75,
+   77
+  ],
+  "lean": true,
+  "line": 77,
+  "frm": "antisymm_of r hab hba",
+  "to": "antisymm_of r hab hba -- `hinj : f a = f b → a = b` pulls back to α",
+  "expected": [
+   [
+    77,
+    77
+   ]
+  ],
+  "excerpt": "level 1",
+  "good": {
+   "file": "Mathlib/Order/Nat.lean",
+   "lines": [
+    21,
+    30
+   ],
+   "near_miss_line": 21,
+   "near_miss": "line 21 is 101 characters but holds a URL (https://github.com/...), the exception the convention names; Mathlib's long-line linter skips lines containing `http`."
+  },
+  "note": "Line 77 becomes exactly 101 characters (104 bytes: `→` and `α` take several bytes), the long part in a trailing comment."
+ },
+ {
+  "conv": "C395",
+  "level": 2,
+  "file": "Mathlib/Data/Nat/Dist.lean",
+  "lines": [
+   22,
+   24
+  ],
+  "lean": true,
+  "line": 22,
+  "frm": "between natural numbers. -/",
+  "to": "between natural numbers.\nIt satisfies the triangle inequality `dist.triangle_inequality`. -/",
+  "expected": [
+   [
+    23,
+    23
+   ]
+  ],
+  "excerpt": "level 1",
+  "good": {
+   "file": "Mathlib/Order/Part.lean",
+   "lines": [
+    63,
+    67
+   ],
+   "near_miss_line": 63,
+   "near_miss": "the docstring's only reference, `Part.bind`, is already fully qualified."
+  },
+  "note": "`dist.triangle_inequality` is dotted, so it looks qualified, but the full name is `Nat.dist.triangle_inequality`."
+ },
+ {
+  "conv": "C411",
+  "level": 2,
+  "file": "Mathlib/Order/Preorder/Finsupp.lean",
+  "lines": [
+   43,
+   46
+  ],
+  "lean": true,
+  "line": 43,
+  "frm": "/-- `equivFunOnFinite` as an order isomorphism. -/",
+  "to": "@[inherit_doc equivFunOnFinite]",
+  "expected": [
+   [
+    43,
+    43
+   ]
+  ],
+  "excerpt": "level 1",
+  "good": {
+   "file": "Mathlib/Order/InitialSeg.lean",
+   "lines": [
+    63,
+    64
+   ],
+   "near_miss_line": 63,
+   "near_miss": "`@[inherit_doc]` on notation is the standard deliberate use: the notation `≼i` gets the docstring of `InitialSeg`, which it stands for."
+  },
+  "note": "The docstring is replaced by `@[inherit_doc equivFunOnFinite]`, which borrows the docstring of a different declaration (the plain equivalence) to silence the missing-doc linter."
+ },
+ {
+  "conv": "C420",
+  "level": 2,
+  "file": "Mathlib/Order/PropInstances.lean",
+  "lines": [
+   47,
+   48
+  ],
+  "lean": true,
+  "line": 47,
+  "frm": "",
+  "to": "library_note «Prop order instances»\n/--\n`Prop.le_total` below is proved by case analysis with `by_cases`. -/\n\n",
+  "expected": [
+   [
+    47,
+    49
+   ]
+  ],
+  "excerpt": "level 1",
+  "good": {
+   "file": "Mathlib/Logic/Basic.lean",
+   "lines": [
+    234,
+    241
+   ],
+   "near_miss_line": 234,
+   "near_miss": "`library_note «decidable namespace»` is library-wide design guidance, cited across Mathlib with `See note [decidable namespace]`."
+  },
+  "note": "A general-sounding note name, the doc comment on the following lines, but the rationale only concerns the next instance."
+ },
+ {
+  "conv": "C429",
+  "level": 2,
+  "file": "Mathlib/Order/PropInstances.lean",
+  "lines": [
+   76,
+   78
+  ],
+  "lean": true,
+  "line": 76,
+  "frm": "theorem codisjoint_iff [∀ i, OrderTop (α' i)] {f g : ∀ i, α' i} :",
+  "to": "variable [∀ i, OrderTop (α' i)] in\nexample {f g : ∀ i, α' i} :",
+  "expected": [
+   [
+    76,
+    77
+   ]
+  ],
+  "excerpt": "level 1",
+  "good": {
+   "file": "Mathlib/Order/Heyting/Boundary.lean",
+   "lines": [
+    87,
+    94
+   ],
+   "near_miss_line": 91,
+   "near_miss": "this `example` is a documented demonstration (its docstring says why the proof must be intuitionistic), the use the convention allows."
+  },
+  "note": "The library lemma `Pi.codisjoint_iff` becomes an `example` under `variable ... in`."
+ },
+ {
+  "conv": "C465",
+  "level": 2,
+  "file": "Mathlib/Order/Preorder/Finsupp.lean",
+  "lines": [
+   43,
+   46
+  ],
+  "lean": true,
+  "line": 43,
+  "frm": "",
+  "to": "public noncomputable section\n\n",
+  "expected": [
+   [
+    43,
+    43
+   ]
+  ],
+  "excerpt": "level 1",
+  "good": {
+   "file": "Mathlib/Tactic/ITauto.lean",
+   "lines": [
+    109,
+    110
+   ],
+   "near_miss_line": 110,
+   "near_miss": "`@[match_pattern, expose]`: in this non-exposed `public meta section`, the body must be exposed so that downstream files can use `IProp.and` as a match pattern."
+  },
+  "note": "The file is already `@[expose] public section` (line 17) and `noncomputable section` (line 21), so the extra `public noncomputable section` around one definition adds exposure machinery that ordinary visibility already gives."
+ },
+ {
+  "conv": "C476",
+  "level": 2,
+  "file": "Mathlib/Order/PropInstances.lean",
+  "lines": [
+   63,
+   74
+  ],
+  "lean": true,
+  "line": 63,
+  "frm": "",
+  "to": "export Function (Injective.comp\n  Surjective.comp)\n",
+  "expected": [
+   [
+    63,
+    64
+   ]
+  ],
+  "excerpt": "level 1",
+  "good": {
+   "file": "Mathlib/Order/Notation.lean",
+   "lines": [
+    42,
+    48
+   ],
+   "near_miss_line": 48,
+   "near_miss": "`export Compl (compl)` right after the class is the intentional re-export of the class's operation, part of the module's API."
+  },
+  "note": "An `export` of two lemmas, split over two lines, inside `namespace Pi`, with no reason to re-export them."
+ },
+ {
+  "conv": "C490",
+  "level": 2,
+  "file": "Mathlib/Tactic/ProdAssoc.lean",
+  "lines": [
+   45,
+   48
+  ],
+  "lean": true,
+  "line": 45,
+  "frm": "",
+  "to": "/-- Creates the cache below. -/\ndef mkProdTreeSizeCache : IO (IO.Ref (Array Nat)) := IO.mkRef #[]\n\n@[init mkProdTreeSizeCache] opaque prodTreeSizeCache : IO.Ref (Array Nat)\n\n",
+  "expected": [
+   [
+    45,
+    48
+   ]
+  ],
+  "excerpt": "level 1",
+  "good": {
+   "file": "Mathlib/Tactic/ReduceModChar/Ext.lean",
+   "lines": [
+    21,
+    25
+   ],
+   "near_miss_line": 23,
+   "near_miss": "this `initialize` registers a simp attribute, which is an environment extension: the pattern the convention asks for."
+  },
+  "note": "A global `IO.Ref` made with `@[init ...] opaque`, which is what `initialize x : IO.Ref _ ← IO.mkRef _` expands to."
+ },
+ {
+  "conv": "C491",
+  "level": 2,
+  "file": "Mathlib/Order/Preorder/Finsupp.lean",
+  "lines": [
+   43,
+   46
+  ],
+  "lean": true,
+  "line": 44,
+  "frm": "def orderIsoFunOnFinite",
+  "to": "noncomputable\ndef orderIsoFunOnFinite",
+  "expected": [
+   [
+    44,
+    45
+   ]
+  ],
+  "excerpt": "level 1",
+  "good": {
+   "file": "Mathlib/Analysis/SpecialFunctions/Artanh.lean",
+   "lines": [
+    40,
+    53
+   ],
+   "near_miss_line": 40,
+   "near_miss": "`noncomputable section` wraps a whole file of real-valued definitions (`artanh` via `log` and `√`), where noncomputability genuinely applies to the whole block."
+  },
+  "note": "`noncomputable` on its own line before `def`, inside a file that is already `noncomputable section` (line 21)."
+ },
+ {
+  "conv": "C537",
+  "level": 2,
+  "file": "Mathlib/Analysis/RCLike/Basic.lean",
+  "lines": [
+   268,
+   270
+  ],
+  "lean": true,
+  "line": 269,
+  "frm": "lemma ofReal_balance {ι : Type*} [Fintype ι] (f : ι → ℝ) (i : ι) :",
+  "to": "lemma ofReal_balance {n : ℕ} (f : ∀ _ : Fin (n + 1), ℝ) (i : Fin (n + 1)) :",
+  "expected": [
+   [
+    269,
+    269
+   ]
+  ],
+  "excerpt": "level 1",
+  "good": {
+   "file": "Mathlib/Algebra/BigOperators/Fin.lean",
+   "lines": [
+    72,
+    78
+   ],
+   "near_miss_line": 76,
+   "near_miss": "`Fin.prod_univ_succ` is about splitting off the index `0` of `Fin (n + 1)`, so fixed-size indexing is essential."
+  },
+  "note": "The family is written as a Pi type `∀ _ : Fin (n + 1), ℝ` instead of an arrow. (A `variable ... in` form was tried first: it cannot sit between `@[norm_cast]` and the lemma.)"
+ },
+ {
+  "conv": "C555",
+  "level": 2,
+  "file": "Mathlib/Data/Fin/VecNotation.lean",
+  "lines": [
+   222,
+   224
+  ],
+  "lean": true,
+  "line": 222,
+  "frm": "",
+  "to": "theorem vector_map_id' {β : Type*} {k : ℕ} (v : {l : List β // l.length = k}) :\n    v.1.map id = v.1 := by\n  simp\n\n",
+  "expected": [
+   [
+    222,
+    224
+   ]
+  ],
+  "excerpt": "level 1",
+  "good": {
+   "file": "Mathlib/Data/Vector/Basic.lean",
+   "lines": [
+    176,
+    178
+   ],
+   "near_miss_line": 177,
+   "near_miss": "`Equiv.vectorEquivFin : Vector α n ≃ (Fin n → α)` is the conversion between the two views, which the convention asks for."
+  },
+  "note": "`{l : List β // l.length = k}` is `List.Vector β k` written out (it is its definition)."
+ },
+ {
+  "conv": "C590",
+  "level": 2,
+  "file": "Mathlib/Logic/Function/Basic.lean",
+  "lines": [
+   66,
+   67
+  ],
+  "lean": true,
+  "line": 66,
+  "frm": "instance [Std.Refl r]",
+  "to": "@[instance] theorem instReflOnFun [Std.Refl r]",
+  "expected": [
+   [
+    66,
+    66
+   ]
+  ],
+  "excerpt": "level 1",
+  "good": {
+   "file": "Mathlib/Logic/Relation.lean",
+   "lines": [
+    380,
+    385
+   ],
+   "near_miss_line": 380,
+   "near_miss": "the instance is named `stdSymm` because it is referred to by name, in the deprecated alias on line 385."
+  },
+  "note": "A named instance declared with `@[instance] theorem` instead of `instance`; the name is never used."
+ },
+ {
+  "conv": "C601",
+  "level": 2,
+  "file": "Mathlib/Algebra/Algebra/Basic.lean",
+  "lines": [
+   254,
+   258
+  ],
+  "lean": true,
+  "line": 256,
+  "frm": "(f : A →ₗ[R] B)",
+  "to": "{F : Type*} [FunLike F A B] [LinearMapClass F R A B] (f : F)",
+  "expected": [
+   [
+    256,
+    256
+   ]
+  ],
+  "excerpt": "other file",
+  "excerpt_why": "The level 1 lemma (Algebra/Ring/GeomSum.lean) is about ring homs, whose class is `RingHomClass` (the level 1 form), and GeomSum.lean has no linear maps; the morphism class whose name does not end in `HomClass` (`LinearMapClass`) needs a lemma about linear maps.",
+  "good": {
+   "file": "Mathlib/Algebra/Group/Hom/Defs.lean",
+   "lines": [
+    324,
+    327
+   ],
+   "near_miss_line": 326,
+   "near_miss": "`map_mul [MulHomClass F M N] (f : F)` is the generic simp lemma that must hold for every type of multiplicative map, so the class abstraction is genuinely needed."
+  },
+  "note": "`LinearMapClass` is a morphism class like `...HomClass`, under another name."
+ },
+ {
+  "conv": "C665",
+  "level": 2,
+  "file": "Mathlib/Data/Nat/Dist.lean",
+  "lines": [
+   22,
+   24
+  ],
+  "lean": true,
+  "line": 24,
+  "frm": "n - m + (m - n)",
+  "to": "n - m + (m - n)\n\nattribute [implemented_by Nat.lcm] dist",
+  "expected": [
+   [
+    26,
+    26
+   ]
+  ],
+  "excerpt": "level 1",
+  "good": {
+   "file": "Mathlib/Tactic/Translate/Core.lean",
+   "lines": [
+    431,
+    440
+   ],
+   "near_miss_line": 438,
+   "near_miss": "`@[implemented_by shouldTranslateUnsafe]` on an `opaque` gives it a fast unsafe implementation (pointer-based caching) without a second API: the use the convention allows."
+  },
+  "note": "`implemented_by` added after the definition with the `attribute [...]` command, to a function (`Nat.lcm`) with different values."
+ },
+ {
+  "conv": "C729",
+  "level": 2,
+  "file": "Mathlib/Order/PropInstances.lean",
+  "lines": [
+   1,
+   30
+  ],
+  "lean": true,
+  "line": 9,
+  "frm": "",
+  "to": "import Batteries.Data.List\n",
+  "expected": [
+   [
+    9,
+    9
+   ]
+  ],
+  "excerpt": "level 1",
+  "good": {
+   "file": "Mathlib/Tactic/Common.lean",
+   "lines": [
+    7,
+    12
+   ],
+   "near_miss_line": 10,
+   "near_miss": "`Mathlib/Tactic/Common.lean` is itself an intentional umbrella file (its job is to import the common tactics), the exception the convention names."
+  },
+  "note": "`Batteries.Data.List` is an import-only umbrella file (it only imports `Batteries.Data.List.*`)."
+ },
+ {
+  "conv": "C768",
+  "level": 2,
+  "file": "Mathlib/Order/Filter/Defs.lean",
+  "lines": [
+   154,
+   157
+  ],
+  "lean": true,
+  "line": 155,
+  "frm": "scoped notation \"𝓟\" => Filter.principal",
+  "to": "prefix:max \"𝓟\" => Filter.principal",
+  "expected": [
+   [
+    155,
+    155
+   ]
+  ],
+  "excerpt": "level 1",
+  "good": {
+   "file": "Mathlib/Order/Notation.lean",
+   "lines": [
+    58,
+    59
+   ],
+   "near_miss_line": 59,
+   "near_miss": "`postfix:1024 \"ᶜ\" => compl` is global notation for the operation of the notation class `Compl`, which is meant to be global."
+  },
+  "note": "Global notation `𝓟` introduced with `prefix:max` instead of `notation`. `macro` and `notation3` forms were tried first: with them the `@[inherit_doc]` on line 154 cannot find a doc source, so the file does not compile."
+ },
+ {
+  "conv": "C786",
+  "level": 2,
+  "file": "Mathlib/Tactic/ProdAssoc.lean",
+  "lines": [
+   62,
+   73
+  ],
+  "lean": true,
+  "line": 71,
+  "frm": "mkAppN (.const ``Prod.fst [u,v]) #[fst.getType, snd.getType, t]",
+  "to": "(← mkAppOptM ``Prod.fst #[some fst.getType, some snd.getType, some t])",
+  "expected": [
+   [
+    71,
+    71
+   ]
+  ],
+  "excerpt": "level 1",
+  "good": {
+   "file": "Mathlib/Tactic/Abel.lean",
+   "lines": [
+    92,
+    102
+   ],
+   "near_miss_line": 95,
+   "near_miss": "`mkAppM` runs once per `abel` call to build the class to synthesize, where the universe of `α` is not yet known: not a hot path, and the arguments are not all known."
+  },
+  "note": "`mkAppOptM` (the optional-argument form of `mkAppM`) although the universes `u, v` and both types are known."
+ }
+]

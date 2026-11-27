@@ -1,0 +1,37 @@
+{
+  "convention": "C401",
+  "checking_for": "Document tactics, commands, attributes, and tools at the user-facing entry point",
+  "case": "bad_1",
+  "level": 1,
+  "label": "bad",
+  "key_line": 21,
+  "changed": true,
+  "edit": {
+    "test_line": 21,
+    "mathlib_line": 21,
+    "what": "'/-- Deprecated: this functionality exists in `subst` now. -/\\n' -> ''",
+    "from": "/-- Deprecated: this functionality exists in `subst` now. -/\n",
+    "to": ""
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    21,
+    21
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        21,
+        21
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Tactic/Substs.lean",
+    "lines": [
+      21,
+      22
+    ]
+  }
+}

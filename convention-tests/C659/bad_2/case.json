@@ -1,0 +1,40 @@
+{
+  "convention": "C659",
+  "checking_for": "Do not add new axioms to fill API gaps",
+  "case": "bad_2",
+  "level": 2,
+  "label": "bad",
+  "key_line": 118,
+  "changed": true,
+  "edit": {
+    "test_line": 118,
+    "mathlib_line": 118,
+    "what": "inserted '@[instance] axiom decidable (γ : Sort*) : Decidable (IsEmpty γ)\\n\\n' before this line",
+    "from": "",
+    "to": "@[instance] axiom decidable (γ : Sort*) : Decidable (IsEmpty γ)\n\n"
+  },
+  "excerpt": {
+    "choice": "level 1"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    118,
+    121
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        118,
+        118
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Logic/IsEmpty/Defs.lean",
+    "lines": [
+      118,
+      119
+    ]
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "convention": "C85",
+  "checking_for": "Introduce binders directly in local facts when natural",
+  "case": "good_1",
+  "level": 1,
+  "label": "good",
+  "key_line": 25,
+  "changed": false,
+  "edit": null,
+  "graded_lines": [
+    23,
+    25
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Algebra/Regular/Pi.lean",
+    "lines": [
+      23,
+      25
+    ]
+  }
+}

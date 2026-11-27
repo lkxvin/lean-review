@@ -1,0 +1,28 @@
+{
+  "convention": "C395",
+  "checking_for": "Prefer fully qualified names in docstring references",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 63,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 63,
+    "mathlib_line": 63,
+    "what": "the docstring's only reference, `Part.bind`, is already fully qualified."
+  },
+  "graded_lines": [
+    63,
+    67
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/Part.lean",
+    "lines": [
+      63,
+      67
+    ]
+  }
+}

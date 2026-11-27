@@ -1,0 +1,40 @@
+{
+  "convention": "C424",
+  "checking_for": "Use precise, informative error messages in user-facing metaprograms",
+  "case": "bad_2",
+  "level": 2,
+  "label": "bad",
+  "key_line": 25,
+  "changed": true,
+  "edit": {
+    "test_line": 25,
+    "mathlib_line": 25,
+    "what": "'throwError \"expected {n.getNat} goals but found {numGoals}\"' -> 'throwErrorAt n \"failed\"'",
+    "from": "throwError \"expected {n.getNat} goals but found {numGoals}\"",
+    "to": "throwErrorAt n \"failed\""
+  },
+  "excerpt": {
+    "choice": "level 1"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    21,
+    25
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        25,
+        25
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Tactic/GuardGoalNums.lean",
+    "lines": [
+      21,
+      25
+    ]
+  }
+}

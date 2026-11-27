@@ -1,0 +1,37 @@
+{
+  "convention": "C307",
+  "checking_for": "Keep lines within project limits",
+  "case": "bad_1",
+  "level": 1,
+  "label": "bad",
+  "key_line": 76,
+  "changed": true,
+  "edit": {
+    "test_line": 76,
+    "mathlib_line": 76,
+    "what": "'(hinj : f.Injective)' -> '(hinj : Function.Injective f)'",
+    "from": "(hinj : f.Injective)",
+    "to": "(hinj : Function.Injective f)"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    75,
+    77
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        76,
+        76
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Logic/Function/Basic.lean",
+    "lines": [
+      75,
+      77
+    ]
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "convention": "C83",
+  "checking_for": "Prefer `rw`/`simp` over `▸`, and avoid `erw`",
+  "case": "bad_1",
+  "level": 1,
+  "label": "bad",
+  "key_line": 117,
+  "changed": true,
+  "edit": {
+    "test_line": 117,
+    "mathlib_line": 117,
+    "what": "'rw [' -> 'erw ['",
+    "from": "rw [",
+    "to": "erw ["
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    115,
+    117
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        117,
+        117
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Algebra/Group/Basic.lean",
+    "lines": [
+      115,
+      117
+    ]
+  }
+}

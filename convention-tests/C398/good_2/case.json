@@ -1,0 +1,28 @@
+{
+  "convention": "C398",
+  "checking_for": "Explain non-obvious parameters, fields, and return values",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 40,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 40,
+    "mathlib_line": 40,
+    "what": "`@[deprecated] alias isNNRealtoReal := getNNRealToRealArg?` is an `Option`-valued public declaration with no `/--` docstring, but it is a deprecated alias of a documented function (line 35), not new API"
+  },
+  "graded_lines": [
+    34,
+    40
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Tactic/Linarith/NNRealPreprocessor.lean",
+    "lines": [
+      34,
+      40
+    ]
+  }
+}

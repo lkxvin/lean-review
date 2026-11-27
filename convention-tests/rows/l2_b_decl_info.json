@@ -1,0 +1,754 @@
+[
+ {
+  "conv": "C354",
+  "level": 2,
+  "lean": true,
+  "excerpt": "other file",
+  "excerpt_why": "Category/Preord.lean declares no `class`; this form is a data field of a class (`class Top`), which is a structure too",
+  "file": "Mathlib/Order/Notation.lean",
+  "lines": [
+   180,
+   184
+  ],
+  "line": 184,
+  "frm": "  top : α",
+  "to": "  top_elem : α",
+  "expected": [
+   [
+    180,
+    184
+   ]
+  ],
+  "good": {
+   "file": "Mathlib/Logic/Equiv/Defs.lean",
+   "lines": [
+    68,
+    79
+   ],
+   "near_miss_line": 78,
+   "near_miss": "`left_inv` has an underscore, but it is a proof field (its type `LeftInverse invFun toFun` is a proposition); proof fields are named like theorems, so snake_case is right there"
+  },
+  "note": "the field is data (`top_elem : α`); the program finds the structure's line by searching the text for `structure Top`, which a `class` does not have"
+ },
+ {
+  "conv": "C160",
+  "level": 2,
+  "lean": true,
+  "excerpt": "level 1",
+  "file": "Mathlib/Logic/IsEmpty/Defs.lean",
+  "lines": [
+   123,
+   125
+  ],
+  "line": 124,
+  "frm": "(∀ a, p a) ↔ True :=",
+  "to": "(∀ a, p a) =\n    True := propext <|",
+  "expected": [
+   [
+    123,
+    126
+   ]
+  ],
+  "good": {
+   "file": "Mathlib/Data/Bool/Basic.lean",
+   "lines": [
+    65,
+    65
+   ],
+   "near_miss_line": 65,
+   "near_miss": "`coe_true : ↑true = True` has the `= True` shape, but it is not a `@[simp]` lemma, and the convention is about simp lemmas"
+  },
+  "note": "the same `P = True` statement as level 1, with a line break after `=`; also breaks C507 (an equality of propositions)"
+ },
+ {
+  "conv": "C165",
+  "level": 2,
+  "lean": true,
+  "excerpt": "level 1",
+  "file": "Mathlib/Order/Basic.lean",
+  "lines": [
+   212,
+   216
+  ],
+  "line": 214,
+  "frm": "",
+  "to": "\ntheorem not_lt_iff_not_ne (h : a ≤ b) : ¬a < b ↔ ¬a ≠ b := Iff.not h.lt_iff_ne\n",
+  "expected": [
+   [
+    215,
+    215
+   ]
+  ],
+  "good": {
+   "file": "Mathlib/GroupTheory/OrderOfElement.lean",
+   "lines": [
+    654,
+    655
+   ],
+   "near_miss_line": 655,
+   "near_miss": "`infinite_powers : (powers a : Set G).Infinite ↔ ¬IsOfFinOrder a := finite_powers.not` is proved with `.not`, but its left side is the named predicate `Set.Infinite`, not a `¬`; `finite_powers.not` would not rewrite `s.Infinite`, so this simp lemma is needed API"
+  },
+  "note": "`Iff.not h` is `h.not` written as a function (Logic/Basic.lean:278, `alias Iff.not := not_congr`)"
+ },
+ {
+  "conv": "C266",
+  "level": 2,
+  "lean": true,
+  "excerpt": "level 1",
+  "file": "Mathlib/Logic/IsEmpty/Defs.lean",
+  "lines": [
+   132,
+   133
+  ],
+  "line": 132,
+  "frm": "instance (priority := 100) : Subsingleton α :=",
+  "to": "@[instance 100] def instSubsingleton : Subsingleton α :=",
+  "expected": [
+   [
+    132,
+    133
+   ]
+  ],
+  "good": {
+   "file": "Mathlib/Order/Defs/PartialOrder.lean",
+   "lines": [
+    141,
+    144
+   ],
+   "near_miss_line": 143,
+   "near_miss": "`def decidableLTOfDecidableLE … : DecidableLT α` is about a proposition (`<`), but its type is `Decidable …`, which is data, so `def` is right"
+  },
+  "note": "`Subsingleton α` is a proposition: a `def` of a proposition, made an instance with the attribute instead of `instance`; also breaks C661"
+ },
+ {
+  "conv": "C274",
+  "level": 2,
+  "lean": true,
+  "excerpt": "level 1",
+  "file": "Mathlib/Order/Circular.lean",
+  "lines": [
+   163,
+   164
+  ],
+  "line": 163,
+  "frm": "theorem btw_rfl",
+  "to": "theorem Btw._btw_rfl",
+  "expected": [
+   [
+    163,
+    164
+   ]
+  ],
+  "good": {
+   "file": "Mathlib/Order/InitialSeg.lean",
+   "lines": [
+    519,
+    524
+   ],
+   "near_miss_line": 519,
+   "near_miss": "`private theorem collapseF_lt`: a helper hidden the right way; Lean's internal name for it starts with `_private.`, which looks like a leading underscore"
+  },
+  "note": "the leading underscore is on the last part of a namespaced name (`Btw._btw_rfl`)"
+ },
+ {
+  "conv": "C322",
+  "level": 2,
+  "lean": true,
+  "excerpt": "level 1",
+  "file": "Mathlib/Order/Bounds/OrderIso.lean",
+  "lines": [
+   44,
+   49
+  ],
+  "line": 46,
+  "frm": "",
+  "to": "\ntheorem isGLB_image'' : ∀ {s : Set α} {x : α}, IsGLB (f '' s) (f x) ↔ IsGLB s x :=\n  f.dual.isLUB_image'\n",
+  "expected": [
+   [
+    47,
+    48
+   ]
+  ],
+  "good": {
+   "file": "Mathlib/Order/Defs/PartialOrder.lean",
+   "lines": [
+    64,
+    67
+   ],
+   "near_miss_line": 67,
+   "near_miss": "`le_rfl : a ≤ a` states what `le_refl : ∀ a, a ≤ a` states, but with `a` implicit instead of explicit; Mathlib keeps both on purpose (the docstring says so), they are used differently"
+  },
+  "note": "a copy of `isGLB_image'` (line 44) with its binders written after the colon as `∀ {s} {x},`; Lean gives it the same type"
+ },
+ {
+  "conv": "C329",
+  "level": 2,
+  "lean": true,
+  "excerpt": "same file",
+  "excerpt_why": "the level 1 excerpt holds only a structure; this form is a data-carrying `class` (it has the field `cSup`), on line 53",
+  "file": "Mathlib/Order/BourbakiWitt.lean",
+  "lines": [
+   51,
+   59
+  ],
+  "line": 53,
+  "frm": "class ChainCompletePartialOrder",
+  "to": "class IsChainCompletePartialOrder",
+  "expected": [
+   [
+    51,
+    59
+   ]
+  ],
+  "good": {
+   "file": "Mathlib/Algebra/Order/Monoid/Defs.lean",
+   "lines": [
+    26,
+    30
+   ],
+   "near_miss_line": 27,
+   "near_miss": "`class IsOrderedAddMonoid` has no `: Prop` written, but Lean makes it a proposition (all its fields are proofs; Mathlib proves instances of it with `lemma`, e.g. Analysis/RCLike/Basic.lean:953)"
+  }
+ },
+ {
+  "conv": "C341",
+  "level": 2,
+  "lean": true,
+  "excerpt": "same file",
+  "excerpt_why": "the level 1 lemma `isLUB_preimage` has no prime; this form is the primed name `isLUB_preimage'` (line 51) shortened to `isLUB_preimg'`",
+  "file": "Mathlib/Order/Bounds/OrderIso.lean",
+  "lines": [
+   51,
+   52
+  ],
+  "line": 51,
+  "frm": "theorem isLUB_preimage'",
+  "to": "theorem isLUB_preimg'",
+  "expected": [
+   [
+    51,
+    52
+   ]
+  ],
+  "good": {
+   "file": "Mathlib/Data/Set/Finite/Basic.lean",
+   "lines": [
+    938,
+    944
+   ],
+   "near_miss_line": 942,
+   "near_miss": "a hypothesis named `himg` inside a proof: a local name, not a declaration name"
+  }
+ },
+ {
+  "conv": "C352",
+  "level": 2,
+  "lean": true,
+  "excerpt": "level 1",
+  "file": "Mathlib/Order/Rel/GaloisConnection.lean",
+  "lines": [
+   82,
+   88
+  ],
+  "line": 84,
+  "frm": "def equivFixedPoints : R.leftFixedPoints ≃ R.rightFixedPoints where",
+  "to": "def isoFixedPoints : Equiv R.leftFixedPoints R.rightFixedPoints where",
+  "expected": [
+   [
+    82,
+    88
+   ]
+  ],
+  "good": {
+   "file": "Mathlib/Order/RelIso/Basic.lean",
+   "lines": [
+    620,
+    622
+   ],
+   "near_miss_line": 621,
+   "near_miss": "`RelIso.symm` has `Iso` in its name and `≃r` in its statement, but `≃r` is a relation isomorphism, whose established Mathlib name is `RelIso`; it is not an `≃`"
+  },
+  "note": "the type `Equiv A B` is `A ≃ B` written without the symbol"
+ },
+ {
+  "conv": "C372",
+  "level": 2,
+  "lean": true,
+  "excerpt": "level 1",
+  "file": "Mathlib/Order/Antisymmetrization.lean",
+  "lines": [
+   149,
+   152
+  ],
+  "line": 150,
+  "frm": "protected theorem Antisymmetrization.induction_on",
+  "to": "protected def Antisymmetrization.inductionOn",
+  "expected": [
+   [
+    149,
+    152
+   ]
+  ],
+  "good": {
+   "file": "Mathlib/Data/Nat/Init.lean",
+   "lines": [
+    282,
+    286
+   ],
+   "near_miss_line": 283,
+   "near_miss": "`decreasingInduction_self` contains `Induction` in camelCase, but it is a computation lemma about the data-valued recursor `Nat.decreasingInduction` (a `def` into `Sort*`, line 274), whose camelCase name it must repeat; it is not an induction principle"
+  },
+  "note": "still an induction principle for a proposition (motive `p : … → Prop`, result `p a`), declared with `def`; also breaks C266/C661"
+ },
+ {
+  "conv": "C381",
+  "level": 2,
+  "lean": true,
+  "excerpt": "level 1",
+  "file": "Mathlib/Order/Antisymmetrization.lean",
+  "lines": [
+   130,
+   132
+  ],
+  "line": 130,
+  "frm": "/-- Turn an element into its antisymmetrization. -/",
+  "to": "/- Turn an element into its antisymmetrization. -/",
+  "expected": [
+   [
+    130,
+    132
+   ]
+  ],
+  "good": {
+   "file": "Mathlib/Logic/Basic.lean",
+   "lines": [
+    295,
+    298
+   ],
+   "near_miss_line": 298,
+   "near_miss": "`@[deprecated] alias Xor' := Xor` is a public definition with no `/--` docstring, but it is a deprecated alias, not new user-facing API (and `alias` writes its own docstring)"
+  },
+  "note": "`/-` (one dash) is an ordinary comment, not a docstring: hover and the docs show nothing"
+ },
+ {
+  "conv": "C398",
+  "level": 2,
+  "lean": true,
+  "excerpt": "other file",
+  "excerpt_why": "Data/UInt.lean has no structure; this form is a `Bool` structure field (`Push.Config.distrib`), whose docstring is deleted",
+  "file": "Mathlib/Tactic/Push.lean",
+  "lines": [
+   70,
+   73
+  ],
+  "line": 72,
+  "frm": "  /-- If `true` (default `false`), rewrite `¬ (p ∧ q)` into `¬ p ∨ ¬ q` instead of `p → ¬ q`. -/\n",
+  "to": "",
+  "expected": [
+   [
+    70,
+    72
+   ]
+  ],
+  "good": {
+   "file": "Mathlib/Tactic/Linarith/NNRealPreprocessor.lean",
+   "lines": [
+    34,
+    40
+   ],
+   "near_miss_line": 40,
+   "near_miss": "`@[deprecated] alias isNNRealtoReal := getNNRealToRealArg?` is an `Option`-valued public declaration with no `/--` docstring, but it is a deprecated alias of a documented function (line 35), not new API"
+  },
+  "note": "the public field `distrib : Bool := false` is left without a docstring, so nothing says what `true` does"
+ },
+ {
+  "conv": "C405",
+  "level": 2,
+  "lean": true,
+  "excerpt": "other file",
+  "excerpt_why": "Order/Sublattice.lean declares no coercion function; this form is a coercion (`@[coe] def val`) instead of an instance",
+  "file": "Mathlib/Order/Heyting/Regular.lean",
+  "lines": [
+   103,
+   105
+  ],
+  "line": 103,
+  "frm": "/-- The coercion `Regular α → α` -/\n",
+  "to": "",
+  "expected": [
+   [
+    103,
+    104
+   ]
+  ],
+  "good": {
+   "file": "Mathlib/Data/Nat/ModEq.lean",
+   "lines": [
+    73,
+    74
+   ],
+   "near_miss_line": 74,
+   "near_miss": "the `Decidable (ModEq n a b)` instance has no docstring, but the comment right above it explains it (why the instance is needed); the B sentence allows an adjacent comment"
+  }
+ },
+ {
+  "conv": "C422",
+  "level": 2,
+  "lean": true,
+  "excerpt": "other file",
+  "excerpt_why": "Order/JordanHolder.lean has no `deriving` clause; this form names an instance made by `deriving` (Interval/Basic.lean:288), whose name Lean generates (`instOrderBotInterval`, read from Mathlib's compiled file)",
+  "file": "Mathlib/Order/Interval/Basic.lean",
+  "lines": [
+   281,
+   288
+  ],
+  "line": 285,
+  "frm": "`Interval α → Set α`. -/",
+  "to": "`Interval α → Set α`.\nIts bottom element `⊥` comes from the derived instance `instOrderBotInterval`. -/",
+  "expected": [
+   [
+    286,
+    286
+   ]
+  ],
+  "good": {
+   "file": "Mathlib/Order/RelClasses.lean",
+   "lines": [
+    565,
+    573
+   ],
+   "near_miss_line": 571,
+   "near_miss": "the docstring names `instReflLe` and `instReflGe`, which look auto-generated, but both are explicit names (`instance instReflLe` and `@[to_dual instReflGe]`, lines 565-566)"
+  }
+ },
+ {
+  "conv": "C494",
+  "level": 2,
+  "lean": true,
+  "excerpt": "level 1",
+  "file": "Mathlib/Logic/IsEmpty/Defs.lean",
+  "lines": [
+   123,
+   129
+  ],
+  "line": 127,
+  "frm": "",
+  "to": "theorem forall_iff' {p : α → Prop} : (∀ a, p a) ↔ True := by exact IsEmpty.forall_iff\n\n",
+  "expected": [
+   [
+    127,
+    127
+   ]
+  ],
+  "good": {
+   "file": "Mathlib/Logic/Basic.lean",
+   "lines": [
+    284,
+    285
+   ],
+   "near_miss_line": 285,
+   "near_miss": "`Iff.ne` is proved by the single name `Iff.not`, but its statement is a special case (`≠` in place of `¬ =`), not the same statement"
+  },
+  "note": "the proof is still just `IsEmpty.forall_iff`, written `by exact …`; also breaks C322/C615/C669/C671"
+ },
+ {
+  "conv": "C507",
+  "level": 2,
+  "lean": true,
+  "excerpt": "level 1",
+  "file": "Mathlib/Order/Circular.lean",
+  "lines": [
+   181,
+   182
+  ],
+  "line": 181,
+  "frm": "sbtw a b c ↔ btw a b c ∧ ¬btw c b a :=",
+  "to": "(btw a b c ∧ ¬btw c b a) = sbtw a b c :=\n    propext <| Iff.symm <|",
+  "expected": [
+   [
+    181,
+    183
+   ]
+  ],
+  "good": {
+   "file": "Mathlib/Order/PropInstances.lean",
+   "lines": [
+    54,
+    56
+   ],
+   "near_miss_line": 55,
+   "near_miss": "`sup_Prop_eq : (· ⊔ ·) = (· ∨ ·)` is an equality, but between two functions `Prop → Prop → Prop`, not two propositions; it cannot be an `↔`"
+  },
+  "note": "the same equality of propositions as level 1, sides swapped"
+ },
+ {
+  "conv": "C615",
+  "level": 2,
+  "lean": true,
+  "excerpt": "level 1",
+  "file": "Mathlib/Logic/IsEmpty/Defs.lean",
+  "lines": [
+   118,
+   125
+  ],
+  "line": 120,
+  "frm": "",
+  "to": "\nprotected theorem prop_iff' {q : Prop} : IsEmpty q ↔ Not q :=\n  isEmpty_iff\n",
+  "expected": [
+   [
+    121,
+    122
+   ]
+  ],
+  "good": {
+   "file": "Mathlib/Order/Circular.lean",
+   "lines": [
+    184,
+    187
+   ],
+   "near_miss_line": 187,
+   "near_miss": "`alias SBtw.sbtw.btw := btw_of_sbtw` gives an existing theorem a second name, which is the bridge the convention asks for"
+  },
+  "note": "a copy of `IsEmpty.prop_iff` (line 118) with the variable renamed and `¬q` written as `Not q`"
+ },
+ {
+  "conv": "C618",
+  "level": 2,
+  "lean": true,
+  "excerpt": "level 1",
+  "file": "Mathlib/Order/WellFounded.lean",
+  "lines": [
+   121,
+   124
+  ],
+  "line": 122,
+  "frm": "H.min s h ∈ s",
+  "to": "(H.has_min s h).choose ∈ s",
+  "expected": [
+   [
+    121,
+    124
+   ]
+  ],
+  "good": {
+   "file": "Mathlib/Logic/Basic.lean",
+   "lines": [
+    784,
+    785
+   ],
+   "near_miss_line": 785,
+   "near_miss": "`Classical.some_spec₂` states `q (choose h)`, but it is a characterization lemma of `Classical.choose` itself (the foundational API the convention asks for), not a user-facing statement leaking it"
+  },
+  "note": "`h.choose` is `Exists.choose h`, a reducible definition equal to `Classical.choose h`, there to allow this dot notation (Lean core, Init/Classical.lean)"
+ },
+ {
+  "conv": "C623",
+  "level": 2,
+  "lean": true,
+  "excerpt": "level 1",
+  "file": "Mathlib/Order/WellFounded.lean",
+  "lines": [
+   113,
+   124
+  ],
+  "line": 124,
+  "frm": "  h",
+  "to": "  h\n\n/-- A minimal element of a nonempty type with a well-founded relation. -/\nnoncomputable def minOfNonempty {r : α → α → Prop} (H : WellFounded r) [Nonempty α] : α :=\n  H.min Set.univ Set.univ_nonempty\n\ntheorem exists_forall_not_rel {r : α → α → Prop} (H : WellFounded r) [Nonempty α] :\n    ∃ a, ∀ b, ¬r b a :=\n  ⟨H.minOfNonempty, fun b =>\n    (Classical.choose_spec (H.has_min Set.univ Set.univ_nonempty)).2 b (Set.mem_univ b)⟩",
+  "expected": [
+   [
+    126,
+    128
+   ]
+  ],
+  "good": {
+   "file": "Mathlib/Order/Antisymmetrization.lean",
+   "lines": [
+    118,
+    121
+   ],
+   "near_miss_line": 120,
+   "near_miss": "`AntisymmRel.setoid` has no hand-written lemma, but `@[simps]` generates its API lemma (a statement about it)"
+  },
+  "note": "the new def is used in the next theorem's proof, but no statement mentions it"
+ },
+ {
+  "conv": "C659",
+  "level": 2,
+  "lean": true,
+  "excerpt": "level 1",
+  "file": "Mathlib/Logic/IsEmpty/Defs.lean",
+  "lines": [
+   118,
+   119
+  ],
+  "line": 118,
+  "frm": "",
+  "to": "@[instance] axiom decidable (γ : Sort*) : Decidable (IsEmpty γ)\n\n",
+  "expected": [
+   [
+    118,
+    118
+   ]
+  ],
+  "good": {
+   "file": "Mathlib/Logic/Basic.lean",
+   "lines": [
+    805,
+    805
+   ],
+   "near_miss_line": 805,
+   "near_miss": "`alias axiom_of_choice := axiomOfChoice` has `axiom` in its name, but it is an alias of a theorem, not an `axiom` declaration"
+  },
+  "note": "an axiom made an instance (`IsEmpty.decidable`) to fill a missing `Decidable` instance"
+ },
+ {
+  "conv": "C661",
+  "level": 2,
+  "lean": true,
+  "excerpt": "same file",
+  "excerpt_why": "the level 1 lemma states an `↔`; this form needs a proposition with a predicate head (`IsEmpty α`), as `Function.isEmpty` (line 45) has",
+  "file": "Mathlib/Logic/IsEmpty/Defs.lean",
+  "lines": [
+   45,
+   46
+  ],
+  "line": 45,
+  "frm": "protected theorem Function.isEmpty",
+  "to": "protected def Function.isEmpty",
+  "expected": [
+   [
+    45,
+    46
+   ]
+  ],
+  "good": {
+   "file": "Mathlib/Order/Max.lean",
+   "lines": [
+    141,
+    149
+   ],
+   "near_miss_line": 148,
+   "near_miss": "`def IsMin (a : α) : Prop` is a `def` that involves a proposition, but its type is `Prop` (it defines a predicate), not a proposition, so `def` is right"
+  }
+ },
+ {
+  "conv": "C669",
+  "level": 2,
+  "lean": true,
+  "excerpt": "level 1",
+  "file": "Mathlib/Order/Bounds/OrderIso.lean",
+  "lines": [
+   29,
+   35
+  ],
+  "line": 31,
+  "frm": "",
+  "to": "\nvariable {t : Set α} in\ntheorem lowerBounds_image' : lowerBounds (f '' t) = f '' lowerBounds t :=\n  @upperBounds_image αᵒᵈ βᵒᵈ _ _ f.dual _\n",
+  "expected": [
+   [
+    32,
+    34
+   ]
+  ],
+  "good": {
+   "file": "Mathlib/Order/Bounds/OrderIso.lean",
+   "lines": [
+    40,
+    42
+   ],
+   "near_miss_line": 41,
+   "near_miss": "`isGLB_image` is proved by reusing `isLUB_image` on the order dual, so it looks like a copy, but its statement (`IsGLB`) is not the same as `isLUB_image`'s (`IsLUB`)"
+  },
+  "note": "a copy of `lowerBounds_image` (line 29) whose set variable comes from `variable … in`; Lean gives it the same type"
+ },
+ {
+  "conv": "C671",
+  "level": 2,
+  "lean": true,
+  "excerpt": "level 1",
+  "file": "Mathlib/Order/Circular.lean",
+  "lines": [
+   163,
+   172
+  ],
+  "line": 165,
+  "frm": "",
+  "to": "\ntheorem btw_self {β : Type*} [CircularPreorder β] {x : β} :\n    btw x x x :=\n  btw_rfl\n",
+  "expected": [
+   [
+    166,
+    168
+   ]
+  ],
+  "good": {
+   "file": "Mathlib/Order/Comparable.lean",
+   "lines": [
+    55,
+    57
+   ],
+   "near_miss_line": 56,
+   "near_miss": "`CompRel.of_rel` restates `SymmGen.of_rel` for an old name, but it is `@[deprecated]`, the allowed way to keep an old name"
+  },
+  "note": "a copy of `btw_rfl` (line 163) with its own type variable and universe instead of the section's"
+ },
+ {
+  "conv": "C731",
+  "level": 2,
+  "lean": true,
+  "excerpt": "level 1",
+  "file": "Mathlib/Order/Circular.lean",
+  "lines": [
+   163,
+   172
+  ],
+  "line": 165,
+  "frm": "",
+  "to": "\ntheorem le_self' {β : Type*} [Preorder β] {b : β} : b ≤ b :=\n  le_rfl\n",
+  "expected": [
+   [
+    166,
+    167
+   ]
+  ],
+  "good": {
+   "file": "Mathlib/Logic/Basic.lean",
+   "lines": [
+    278,
+    278
+   ],
+   "near_miss_line": 278,
+   "near_miss": "`alias Iff.not := not_congr` has the same statement as Lean core's `not_congr`, but it is an alias (a second name for dot notation `h.not`), not a restated theorem"
+  },
+  "note": "a copy of Mathlib's `le_rfl` (Order/Defs/PartialOrder.lean:67, another file) with every name changed"
+ },
+ {
+  "conv": "C752",
+  "level": 2,
+  "lean": true,
+  "excerpt": "level 1",
+  "file": "Mathlib/Order/Circular.lean",
+  "lines": [
+   184,
+   194
+  ],
+  "line": 193,
+  "frm": "",
+  "to": "@[deprecated (since := \"2026-11-01\")]\nalias btw_of_sbtw' := btw_of_sbtw\n",
+  "expected": [
+   [
+    193,
+    194
+   ]
+  ],
+  "good": {
+   "file": "Mathlib/Order/Bounds/Basic.lean",
+   "lines": [
+    452,
+    457
+   ],
+   "near_miss_line": 457,
+   "near_miss": "`alias le_glb_Ioi := le_of_isGLB_Ioi` is not right after a declaration named `le_of_isGLB_Ioi`, but that theorem is made by `@[to_dual]` on line 452, so both deprecated aliases do sit right after their originals"
+  },
+  "note": "a deprecated alias, attribute on its own line, placed after other declarations instead of after `btw_of_sbtw` (line 184)"
+ }
+]

@@ -1,0 +1,33 @@
+{
+  "convention": "C183",
+  "checking_for": "Prefer `let` for data and `have` for propositions",
+  "case": "bad_1",
+  "level": 1,
+  "label": "bad",
+  "key_line": 4,
+  "changed": true,
+  "edit": {
+    "test_line": 4,
+    "mathlib_line": 134,
+    "what": "'have h0' -> 'let h0'",
+    "from": "have h0",
+    "to": "let h0"
+  },
+  "edit_compiles": true,
+  "expected_flags": [
+    {
+      "lines": [
+        4,
+        4
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Data/Nat/Multiplicity.lean",
+    "lines": [
+      131,
+      135
+    ]
+  }
+}

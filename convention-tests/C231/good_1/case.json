@@ -1,0 +1,23 @@
+{
+  "convention": "C231",
+  "checking_for": "Prefer `choose` for uniform existential witnesses",
+  "case": "good_1",
+  "level": 1,
+  "label": "good",
+  "key_line": 580,
+  "changed": false,
+  "edit": null,
+  "graded_lines": [
+    577,
+    581
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/Monotone/Basic.lean",
+    "lines": [
+      577,
+      581
+    ]
+  }
+}

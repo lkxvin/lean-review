@@ -1,0 +1,276 @@
+/-
+Copyright (c) 2017 Johannes Hölzl. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Mario Carneiro, Floris van Doorn, Violeta Hernández Palacios
+-/
+module
+
+public import Mathlib.Data.Sum.Order
+public import Mathlib.Order.Hom.Lex
+public import Mathlib.Order.RelIso.Set
+public import Mathlib.Order.UpperLower.Basic
+public import Mathlib.Order.WellFounded
+
+/-!
+# Initial and principal segments
+
+This file defines initial and principal segment embeddings. Though these definitions make sense for
+arbitrary relations, they're intended for use with well orders.
+
+An initial segment is simply a lower set, i.e. if `x` belongs to the range, then any `y < x` also
+belongs to the range. A principal segment is a set of the form `Set.Iio x` for some `x`.
+
+An initial segment embedding `r ≼i s` is an order embedding `r ↪ s` such that its range is an
+initial segment. Likewise, a principal segment embedding `r ≺i s` has a principal segment for a
+range.
+
+## Main definitions
+
+* `InitialSeg r s`: Type of initial segment embeddings of `r` into `s`, denoted by `r ≼i s`.
+* `PrincipalSeg r s`: Type of principal segment embeddings of `r` into `s`, denoted by `r ≺i s`.
+
+The lemmas `Ordinal.type_le_iff` and `Ordinal.type_lt_iff` tell us that `≼i` corresponds to the `≤`
+relation on ordinals, while `≺i` corresponds to the `<` relation. This prompts us to think of
+`PrincipalSeg` as a "strict" version of `InitialSeg`.
+
+## Notation
+
+These notations belong to the `InitialSeg` locale.
+
+* `r ≼i s`: the type of initial segment embeddings of `r` into `s`.
+* `r ≺i s`: the type of principal segment embeddings of `r` into `s`.
+* `α ≤i β` is an abbreviation for `(· < ·) ≼i (· < ·)`.
+* `α <i β` is an abbreviation for `(· < ·) ≺i (· < ·)`.
+-/
+
+@[expose] public section
+
+/-! ### Initial segment embeddings -/
+
+universe u
+
+variable {α β γ : Type*} {r : α → α → Prop} {s : β → β → Prop} {t : γ → γ → Prop}
+
+open Function
+
+/-- If `r` is a relation on `α` and `s` in a relation on `β`, then `f : r ≼i s` is an order
+embedding whose `Set.range` is a lower set. That is, whenever `b < f a` in `β` then `b` is in the
+range of `f`. -/
+structure InitialSeg {α β : Type*} (r : α → α → Prop) (s : β → β → Prop) extends r ↪r s where
+  /-- The order embedding is an initial segment -/
+  mem_range_of_rel' : ∀ a b, s b (toRelEmbedding a) → b ∈ Set.range toRelEmbedding
+
+@[inherit_doc]
+scoped[InitialSeg] infixl:25 " ≼i " => InitialSeg
+
+/-- An `InitialSeg` between the `<` relations of two types. -/
+notation3:25 α:24 " ≤i " β:25 => @InitialSeg α β (· < ·) (· < ·)
+
+namespace InitialSeg
+
+instance : Coe (r ≼i s) (r ↪r s) :=
+  ⟨InitialSeg.toRelEmbedding⟩
+
+instance : FunLike (r ≼i s) α β where
+  coe f := f.toFun
+  coe_injective := by
+    rintro ⟨f, hf⟩ ⟨g, hg⟩ h
+    congr with x
+    exact congr_fun h x
+
+instance : EmbeddingLike (r ≼i s) α β where
+  injective' f := f.inj'
+
+instance : RelHomClass (r ≼i s) r s where
+  map_rel f := f.map_rel_iff.2
+
+/-- An initial segment embedding between the `<` relations of two partial orders is an order
+embedding. -/
+def toOrderEmbedding [PartialOrder α] [PartialOrder β] (f : α ≤i β) : α ↪o β :=
+  f.orderEmbeddingOfLTEmbedding
+
+@[simp]
+theorem toOrderEmbedding_apply [PartialOrder α] [PartialOrder β] (f : α ≤i β) (x : α) :
+    f.toOrderEmbedding x = f x :=
+  rfl
+
+@[simp]
+theorem coe_toOrderEmbedding [PartialOrder α] [PartialOrder β] (f : α ≤i β) :
+    (f.toOrderEmbedding : α → β) = f :=
+  rfl
+
+instance [PartialOrder α] [PartialOrder β] : OrderHomClass (α ≤i β) α β where
+  map_rel f := f.toOrderEmbedding.map_rel_iff.2
+
+@[ext] lemma ext {f g : r ≼i s} (h : ∀ x, f x = g x) : f = g :=
+  DFunLike.ext f g h
+
+@[simp]
+theorem coe_coe_fn (f : r ≼i s) : ((f : r ↪r s) : α → β) = f :=
+  rfl
+
+theorem mem_range_of_rel (f : r ≼i s) {a : α} {b : β} : s b (f a) → b ∈ Set.range f :=
+  f.mem_range_of_rel' _ _
+
+theorem map_rel_iff {a b : α} (f : r ≼i s) : s (f a) (f b) ↔ r a b :=
+  f.map_rel_iff'
+
+theorem inj (f : r ≼i s) {a b : α} : f a = f b ↔ a = b :=
+  f.toRelEmbedding.inj
+
+theorem exists_eq_iff_rel (f : r ≼i s) {a : α} {b : β} : s b (f a) ↔ ∃ a', f a' = b ∧ r a' a :=
+  ⟨fun h => by
+    rcases f.mem_range_of_rel h with ⟨a', rfl⟩
+    exact ⟨a', rfl, f.map_rel_iff.1 h⟩,
+    fun ⟨_, e, h⟩ => e ▸ f.map_rel_iff.2 h⟩
+
+/-- A relation isomorphism is an initial segment embedding -/
+@[simps!]
+def _root_.RelIso.toInitialSeg (f : r ≃r s) : r ≼i s :=
+  ⟨f, by simp⟩
+
+/-- The identity function shows that `≼i` is reflexive -/
+@[refl]
+protected def refl (r : α → α → Prop) : r ≼i r :=
+  (RelIso.refl r).toInitialSeg
+
+instance (r : α → α → Prop) : Inhabited (r ≼i r) :=
+  ⟨InitialSeg.refl r⟩
+
+/-- Composition of functions shows that `≼i` is transitive -/
+@[trans]
+protected def trans (f : r ≼i s) (g : s ≼i t) : r ≼i t :=
+  ⟨f.1.trans g.1, fun a c h => by
+    simp only [RelEmbedding.coe_trans, coe_coe_fn, comp_apply] at h ⊢
+    rcases g.2 _ _ h with ⟨b, rfl⟩; have h := g.map_rel_iff.1 h
+    rcases f.2 _ _ h with ⟨a', rfl⟩; exact ⟨a', rfl⟩⟩
+
+@[simp]
+theorem refl_apply (x : α) : InitialSeg.refl r x = x :=
+  rfl
+
+@[simp]
+theorem trans_apply (f : r ≼i s) (g : s ≼i t) (a : α) : (f.trans g) a = g (f a) :=
+  rfl
+
+instance subsingleton_of_trichotomous_of_irrefl [Std.Trichotomous s] [Std.Irrefl s]
+    [IsWellFounded α r] : Subsingleton (r ≼i s) where
+  allEq f g := by
+    ext a
+    refine IsWellFounded.induction r a fun b IH =>
+      extensional_of_trichotomous_of_irrefl s fun x => ?_
+    rw [f.exists_eq_iff_rel, g.exists_eq_iff_rel]
+    exact exists_congr fun x => and_congr_left fun hx => IH _ hx ▸ Iff.rfl
+
+/-- Given a well order `s`, there is at most one initial segment embedding of `r` into `s`. -/
+instance [IsWellOrder β s] : Subsingleton (r ≼i s) :=
+  ⟨fun a => have := a.isWellFounded; Subsingleton.elim a⟩
+
+protected theorem eq [IsWellOrder β s] (f g : r ≼i s) (a) : f a = g a := by
+  rw [Subsingleton.elim f g]
+
+theorem eq_relIso [IsWellOrder β s] (f : r ≼i s) (g : r ≃r s) (a : α) : g a = f a :=
+  InitialSeg.eq g.toInitialSeg f a
+
+/-- If we have order embeddings between `α` and `β` whose ranges are initial segments, and `β` is a
+well order, then `α` and `β` are order-isomorphic. -/
+def antisymm [IsWellOrder β s] (f : r ≼i s) (g : s ≼i r) : r ≃r s :=
+  have := f.toRelEmbedding.isWellOrder
+  ⟨⟨f, g, (f.trans g).eq (InitialSeg.refl _), (g.trans f).eq (InitialSeg.refl _)⟩, f.map_rel_iff'⟩
+
+@[simp]
+theorem antisymm_toFun [IsWellOrder β s] (f : r ≼i s) (g : s ≼i r) : (antisymm f g : α → β) = f :=
+  rfl
+
+@[simp]
+theorem antisymm_symm [IsWellOrder α r] [IsWellOrder β s] (f : r ≼i s) (g : s ≼i r) :
+    (antisymm f g).symm = antisymm g f :=
+  RelIso.coe_fn_injective rfl
+
+/-- An initial segment embedding is either an isomorphism, or a principal segment embedding.
+
+See also `InitialSeg.ltOrEq`. -/
+theorem eq_or_principal [IsWellOrder β s] (f : r ≼i s) :
+    Surjective f ∨ ∃ b, ∀ x, x ∈ Set.range f ↔ s x b := by
+  apply or_iff_not_imp_right.2
+  intro h b
+  push Not at h
+  apply IsWellFounded.induction s b
+  intro x IH
+  obtain ⟨y, ⟨hy, hs⟩ | ⟨hy, hs⟩⟩ := h x
+  · obtain (rfl | h) := (trichotomous y x).resolve_left hs
+    · exact hy
+    · obtain ⟨z, rfl⟩ := hy
+      exact f.mem_range_of_rel h
+  · obtain ⟨z, rfl⟩ := IH y hs
+    cases hy (Set.mem_range_self z)
+
+/-- Restrict the codomain of an initial segment -/
+def codRestrict (p : Set β) (f : r ≼i s) (H : ∀ a, f a ∈ p) : r ≼i Subrel s (· ∈ p) :=
+  ⟨RelEmbedding.codRestrict p f H, fun a ⟨b, m⟩ h =>
+    let ⟨a', e⟩ := f.mem_range_of_rel h
+    ⟨a', by subst e; rfl⟩⟩
+
+@[simp]
+theorem codRestrict_apply (p) (f : r ≼i s) (H a) : codRestrict p f H a = ⟨f a, H a⟩ :=
+  rfl
+
+/-- Initial segment embedding from an empty type. -/
+def ofIsEmpty (r : α → α → Prop) (s : β → β → Prop) [IsEmpty α] : r ≼i s :=
+  ⟨RelEmbedding.ofIsEmpty r s, isEmptyElim⟩
+
+/-- Initial segment embedding of an order `r` into the disjoint union of `r` and `s`. -/
+def leAdd (r : α → α → Prop) (s : β → β → Prop) : r ≼i Sum.Lex r s :=
+  ⟨⟨⟨Sum.inl, fun _ _ => Sum.inl.inj⟩, Sum.lex_inl_inl⟩, fun a b => by
+    cases b <;> [exact fun _ => ⟨_, rfl⟩; exact False.elim ∘ Sum.lex_inr_inl]⟩
+
+@[simp]
+theorem leAdd_apply (r : α → α → Prop) (s : β → β → Prop) (a) : leAdd r s a = Sum.inl a :=
+  rfl
+
+protected theorem acc (f : r ≼i s) (a : α) : Acc r a ↔ Acc s (f a) :=
+  ⟨by
+    refine fun h => Acc.recOn h fun a _ ha => Acc.intro _ fun b hb => ?_
+    obtain ⟨a', rfl⟩ := f.mem_range_of_rel hb
+    exact ha _ (f.map_rel_iff.mp hb), f.toRelEmbedding.acc a⟩
+
+end InitialSeg
+
+/-! ### Principal segments -/
+
+/-- If `r` is a relation on `α` and `s` in a relation on `β`, then `f : r ≺i s` is an initial
+segment embedding whose range is `Set.Iio x` for some element `x`. If `β` is a well order, this is
+equivalent to the embedding not being surjective. -/
+structure PrincipalSeg {α β : Type*} (r : α → α → Prop) (s : β → β → Prop) extends r ↪r s where
+  /-- The supremum of the principal segment -/
+  top : β
+  /-- The range of the order embedding is the set of elements `b` such that `s b top` -/
+  mem_range_iff_rel' : ∀ b, b ∈ Set.range toRelEmbedding ↔ s b top
+
+@[inherit_doc]
+scoped[InitialSeg] infixl:25 " ≺i " => PrincipalSeg
+
+/-- A `PrincipalSeg` between the `<` relations of two types. -/
+notation3:25 α:24 " <i " β:25 => @PrincipalSeg α β (· < ·) (· < ·)
+
+open scoped InitialSeg
+
+namespace PrincipalSeg
+
+instance : CoeOut (r ≺i s) (r ↪r s) :=
+  ⟨PrincipalSeg.toRelEmbedding⟩
+
+instance : CoeFun (r ≺i s) fun _ => α → β :=
+  ⟨fun f => f⟩
+
+theorem toRelEmbedding_injective [Std.Irrefl s] [Std.Trichotomous s] :
+    Function.Injective (@toRelEmbedding α β r s) := by
+  rintro ⟨f, a, hf⟩ ⟨g, b, hg⟩ rfl
+  congr
+  refine extensional_of_trichotomous_of_irrefl s fun x ↦ ?_
+  rw [← hf, hg]
+
+@[simp]
+theorem toRelEmbedding_injective' [Std.Irrefl s] [Std.Trichotomous s] {f g : r ≺i s} :
+    f.toRelEmbedding = g.toRelEmbedding ↔ f = g :=
+  toRelEmbedding_injective.eq_iff

@@ -1,0 +1,28 @@
+{
+  "convention": "C364",
+  "checking_for": "Reserve `ext` for genuine extensionality lemmas",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 124,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 124,
+    "mathlib_line": 124,
+    "what": "a lemma named plain `ext` with `@[ext]`, but it is in namespace `Equiv` (full name `Equiv.ext`) and characterizes equality of equivalences by their values: a genuine extensionality lemma in its namespace"
+  },
+  "graded_lines": [
+    124,
+    124
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Logic/Equiv/Defs.lean",
+    "lines": [
+      124,
+      124
+    ]
+  }
+}

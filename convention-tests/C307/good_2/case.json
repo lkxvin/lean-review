@@ -1,0 +1,28 @@
+{
+  "convention": "C307",
+  "checking_for": "Keep lines within project limits",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 21,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 21,
+    "mathlib_line": 21,
+    "what": "line 21 is 101 characters but holds a URL (https://github.com/...), the exception the convention names; Mathlib's long-line linter skips lines containing `http`."
+  },
+  "graded_lines": [
+    21,
+    30
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/Nat.lean",
+    "lines": [
+      21,
+      30
+    ]
+  }
+}

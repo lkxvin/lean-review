@@ -1,0 +1,37 @@
+{
+  "convention": "C60",
+  "checking_for": "Put binders and hypotheses in the statement when natural",
+  "case": "bad_1",
+  "level": 1,
+  "label": "bad",
+  "key_line": 187,
+  "changed": true,
+  "edit": {
+    "test_line": 187,
+    "mathlib_line": 187,
+    "what": "'theorem isFixedPt_id (x : α) : IsFixedPt id x :=' -> 'theorem isFixedPt_id : ∀ x : α, IsFixedPt id x := fun _ =>'",
+    "from": "theorem isFixedPt_id (x : α) : IsFixedPt id x :=",
+    "to": "theorem isFixedPt_id : ∀ x : α, IsFixedPt id x := fun _ =>"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    186,
+    188
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        187,
+        188
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Logic/Function/Defs.lean",
+    "lines": [
+      186,
+      188
+    ]
+  }
+}

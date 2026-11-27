@@ -1,0 +1,37 @@
+{
+  "convention": "C162",
+  "checking_for": "Use public coercion syntax in simp lemmas",
+  "case": "bad_1",
+  "level": 1,
+  "label": "bad",
+  "key_line": 89,
+  "changed": true,
+  "edit": {
+    "test_line": 89,
+    "mathlib_line": 89,
+    "what": "'(↑(⊥ : L) : α)' -> '(⊥ : L).val'",
+    "from": "(↑(⊥ : L) : α)",
+    "to": "(⊥ : L).val"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    89,
+    89
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        89,
+        89
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/CompleteSublattice.lean",
+    "lines": [
+      89,
+      89
+    ]
+  }
+}

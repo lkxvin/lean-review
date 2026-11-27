@@ -1,0 +1,37 @@
+{
+  "convention": "C263",
+  "checking_for": "Use `let` for data, `have` for propositions, and `letI`/`haveI` for instances",
+  "case": "bad_1",
+  "level": 1,
+  "label": "bad",
+  "key_line": 583,
+  "changed": true,
+  "edit": {
+    "test_line": 583,
+    "mathlib_line": 583,
+    "what": "'have help' -> 'let help'",
+    "from": "have help",
+    "to": "let help"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    581,
+    586
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        583,
+        583
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Data/Nat/ModEq.lean",
+    "lines": [
+      581,
+      586
+    ]
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "convention": "C490",
+  "checking_for": "Use environment extensions for persistent tooling state",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 23,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 23,
+    "mathlib_line": 23,
+    "what": "this `initialize` registers a simp attribute, which is an environment extension: the pattern the convention asks for."
+  },
+  "graded_lines": [
+    21,
+    25
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Tactic/ReduceModChar/Ext.lean",
+    "lines": [
+      21,
+      25
+    ]
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "convention": "C219",
+  "checking_for": "Prefer `rfl` for definitional equalities",
+  "case": "bad_2",
+  "level": 2,
+  "label": "bad",
+  "key_line": 115,
+  "changed": true,
+  "edit": {
+    "test_line": 115,
+    "mathlib_line": 115,
+    "what": "'<;> rfl' -> '<;> simp'",
+    "from": "<;> rfl",
+    "to": "<;> simp"
+  },
+  "excerpt": {
+    "choice": "same file",
+    "why": "the level 1 excerpt (lines 117-125) has only one goal closed by `rfl`, the bulleted `· rfl` on its own line (used at level 1); the trickier form, automation run on several goals after `<;>`, needs a `... <;> rfl` line, which this file has at line 115, just above"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    109,
+    125
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        115,
+        115
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Data/Nat/Factorial/Basic.lean",
+    "lines": [
+      109,
+      125
+    ]
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "convention": "C284",
+  "checking_for": "For metaprogramming, keep syntax lightweight and implementation structured",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 36,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 36,
+    "mathlib_line": 36,
+    "what": "the user-visible name `this` is made with `HygieneInfo.mkIdent`, the structured hygiene API, instead of turning hygiene off"
+  },
+  "graded_lines": [
+    34,
+    36
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Tactic/Have.lean",
+    "lines": [
+      34,
+      36
+    ]
+  }
+}

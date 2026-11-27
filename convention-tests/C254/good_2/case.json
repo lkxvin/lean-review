@@ -1,0 +1,28 @@
+{
+  "convention": "C254",
+  "checking_for": "Put parameters and hypotheses in binder form before the colon",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 118,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 118,
+    "mathlib_line": 118,
+    "what": "`ℕ → ℕ` after the colon, but it is the type of a function defined by pattern matching, which needs its argument after the colon"
+  },
+  "graded_lines": [
+    115,
+    120
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Data/Nat/Bits.lean",
+    "lines": [
+      115,
+      120
+    ]
+  }
+}

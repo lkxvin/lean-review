@@ -1,0 +1,41 @@
+{
+  "convention": "C329",
+  "checking_for": "Use predicate-style names for Prop-valued declarations",
+  "case": "bad_2",
+  "level": 2,
+  "label": "bad",
+  "key_line": 53,
+  "changed": true,
+  "edit": {
+    "test_line": 53,
+    "mathlib_line": 53,
+    "what": "'class ChainCompletePartialOrder' -> 'class IsChainCompletePartialOrder'",
+    "from": "class ChainCompletePartialOrder",
+    "to": "class IsChainCompletePartialOrder"
+  },
+  "excerpt": {
+    "choice": "same file",
+    "why": "the level 1 excerpt holds only a structure; this form is a data-carrying `class` (it has the field `cSup`), on line 53"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    51,
+    59
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        51,
+        59
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/BourbakiWitt.lean",
+    "lines": [
+      51,
+      59
+    ]
+  }
+}

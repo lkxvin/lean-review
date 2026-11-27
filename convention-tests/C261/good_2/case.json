@@ -1,0 +1,28 @@
+{
+  "convention": "C261",
+  "checking_for": "Drop redundant namespace qualifiers",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 77,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 77,
+    "mathlib_line": 77,
+    "what": "`Prod.fst ∘ Function.prod f g`: `Prod.fst` is needed (the file is in namespace `Function`, not `Prod`), and Mathlib keeps `Function.prod` qualified (the same drop already fails at line 61 in the level 1 run)"
+  },
+  "graded_lines": [
+    77,
+    77
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Logic/Function/Defs.lean",
+    "lines": [
+      77,
+      77
+    ]
+  }
+}

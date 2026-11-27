@@ -1,0 +1,28 @@
+{
+  "convention": "C226",
+  "checking_for": "Avoid unnecessary explicit instance arguments",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 78,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 78,
+    "mathlib_line": 78,
+    "what": "`comm (b := 0) (r := R)` names arguments, but `b` and `r` are a point and a relation, not instances."
+  },
+  "graded_lines": [
+    76,
+    78
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Logic/Pairwise.lean",
+    "lines": [
+      76,
+      78
+    ]
+  }
+}

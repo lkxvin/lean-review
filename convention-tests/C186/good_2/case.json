@@ -1,0 +1,28 @@
+{
+  "convention": "C186",
+  "checking_for": "Prefer the canonical Lean 4 / Mathlib tactic",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 37,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 37,
+    "mathlib_line": 37,
+    "what": "`split_ifs` is the canonical tactic; only the word starts like `split`."
+  },
+  "graded_lines": [
+    34,
+    37
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Logic/Lemmas.lean",
+    "lines": [
+      34,
+      37
+    ]
+  }
+}

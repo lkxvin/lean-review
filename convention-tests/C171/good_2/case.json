@@ -1,0 +1,28 @@
+{
+  "convention": "C171",
+  "checking_for": "Use controlled simplification when stability matters",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 146,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 146,
+    "mathlib_line": 146,
+    "what": "`· simp` is a bare `simp` followed by more tactics, but it closes its bullet's goal (terminal); the next line `ext i` works on the other goal"
+  },
+  "graded_lines": [
+    144,
+    170
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Data/Int/Interval.lean",
+    "lines": [
+      144,
+      170
+    ]
+  }
+}

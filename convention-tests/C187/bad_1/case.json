@@ -1,0 +1,37 @@
+{
+  "convention": "C187",
+  "checking_for": "Use `erw` only as a last resort",
+  "case": "bad_1",
+  "level": 1,
+  "label": "bad",
+  "key_line": 35,
+  "changed": true,
+  "edit": {
+    "test_line": 35,
+    "mathlib_line": 35,
+    "what": "'by rw [' -> 'by erw ['",
+    "from": "by rw [",
+    "to": "by erw ["
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    35,
+    35
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        35,
+        35
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Logic/Basic.lean",
+    "lines": [
+      35,
+      35
+    ]
+  }
+}

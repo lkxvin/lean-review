@@ -1,0 +1,28 @@
+{
+  "convention": "C163",
+  "checking_for": "Use `simp [h]` after `by_cases`",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 89,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 89,
+    "mathlib_line": 89,
+    "what": "`simp only [not_lt] at h` in a by_cases branch that is needed (the next lines need `h : s ≤ n - s * s`)"
+  },
+  "graded_lines": [
+    84,
+    91
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Data/Nat/Pairing.lean",
+    "lines": [
+      84,
+      91
+    ]
+  }
+}

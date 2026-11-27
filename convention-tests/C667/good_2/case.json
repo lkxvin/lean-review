@@ -1,0 +1,28 @@
+{
+  "convention": "C667",
+  "checking_for": "Prefer pure return types for metaprogramming helpers when effects are unnecessary",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 181,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 181,
+    "mathlib_line": 181,
+    "what": "`mkConst'` returns `MetaM Expr`, but needs the effects: it reads the environment (`getConstInfo`) and makes fresh level metavariables."
+  },
+  "graded_lines": [
+    180,
+    182
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Lean/Expr/Basic.lean",
+    "lines": [
+      180,
+      182
+    ]
+  }
+}

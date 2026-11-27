@@ -1,0 +1,28 @@
+{
+  "convention": "C590",
+  "checking_for": "Usually leave instances unnamed, but name them if they must be referenced",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 380,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 380,
+    "mathlib_line": 380,
+    "what": "the instance is named `stdSymm` because it is referred to by name, in the deprecated alias on line 385."
+  },
+  "graded_lines": [
+    380,
+    385
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Logic/Relation.lean",
+    "lines": [
+      380,
+      385
+    ]
+  }
+}

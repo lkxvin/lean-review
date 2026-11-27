@@ -1,0 +1,23 @@
+{
+  "convention": "C333",
+  "checking_for": "Do not use underscores in definition names",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 98,
+  "changed": false,
+  "edit": null,
+  "graded_lines": [
+    87,
+    98
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/BourbakiWitt.lean",
+    "lines": [
+      87,
+      98
+    ]
+  }
+}

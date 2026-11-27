@@ -1,0 +1,33 @@
+{
+  "convention": "C264",
+  "checking_for": "Keep `:=`, `by`, and infix operators at the end of the previous line",
+  "case": "bad_1",
+  "level": 1,
+  "label": "bad",
+  "key_line": 2,
+  "changed": true,
+  "edit": {
+    "test_line": 2,
+    "mathlib_line": 238,
+    "what": "'a ≠ b :=' -> 'a ≠ b\\n    :='",
+    "from": "a ≠ b :=",
+    "to": "a ≠ b\n    :="
+  },
+  "edit_compiles": true,
+  "expected_flags": [
+    {
+      "lines": [
+        3,
+        3
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/Basic.lean",
+    "lines": [
+      237,
+      239
+    ]
+  }
+}

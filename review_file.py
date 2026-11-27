@@ -1,0 +1,274 @@
+#!/usr/bin/env python3
+"""Lean Review: review ONE file of a local git repo against the 347 mechanical conventions.
+
+Replaces TauCeti's runner/cli.py for this use: no GitHub, no PR, no roadmap, no posting. Steps:
+  1. take a repo path and a file path (relative to the repo, or absolute inside it), and
+     `lake build` the file's module: only files that compile enter Lean Review. A file that does
+     not compile stops here, before any copy, program or AI call, with exit code 3 and no report
+     folder;
+  2. build a throwaway workspace: code/ = copy of the repo, mathlib/ = the repo's own
+     .lake/packages/mathlib source (so the AI can search Mathlib; not made with --no-ai);
+  3. programs, before any AI:
+     a. (the build is step 1);
+     b. four Lean steps, at the same time (--sequential: one after another):
+        export_decls.py (declaration data), trial_edits.py, lean_linters.py, info_checks.py;
+     c. program_checks.py: the study's programs for every bin, with the results of (b) merged in;
+     d. ai_tasks.py: the AI's task list (Part 1 / Part 2 / no AI), written into a per-run
+        rubrics folder as references/conventions-tasks.md;
+     --no-ai stops here (free; outputs stay in the workspace);
+  4. the AI: the whole file with every line numbered (ai_review.number_lines), given to ai_review.py: one Claude call with the
+     conventions rubric (it sends the prompt TauCeti's engine sent; no TauCeti code is run);
+  5. report folder reports/<file>_<date>[_n]/: every step's output (not ext_types.tsv), the AI's
+     answer (logs/conventions.json), reviewed.txt (seconds per step) and conventions.md
+     (conventions_report.py).
+
+Usage (from lean-review/; standard Python only):
+  python3 review_file.py <repo> <file> [--no-ai] [--model M] [--sequential]
+                                       [--jobs N] [--no-program-checks] [--keep-work]
+"""
+import argparse
+import atexit
+import concurrent.futures as cf
+import datetime
+import json
+import pathlib
+import shutil
+import signal
+import subprocess
+import sys
+import tempfile
+import time
+
+HERE = pathlib.Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+from ai_review import number_lines                                # noqa: E402
+from conventions_report import main as write_conventions_report   # noqa: E402
+from export_decls import module_name                              # noqa: E402
+from trial_edits import not_run as trials_not_run                    # noqa: E402
+
+REPORTS = HERE / "reports"
+SKIP = shutil.ignore_patterns(".git", ".lake", "build", ".cache")
+NOT_COMPILED = 3    # exit code: the file does not compile, so it was not reviewed (run_all.sh)
+
+
+def program_inputs(out, export_ok):
+    """program_checks.py's input options from the Lean steps' files in `out`. The export's files
+    (decls.jsonl, ext_types.tsv) only if the export succeeded: a failed export can leave a partial
+    file, which would read as "this declaration is not there". Without them the declaration programs are "not run"."""
+    args = []
+    if export_ok and (out / "decls.jsonl").exists():
+        args += ["--decls", str(out / "decls.jsonl")]
+        if (out / "ext_types.tsv").exists():
+            args += ["--ext-types", str(out / "ext_types.tsv")]
+    for name in ("lean_linters.json", "info_checks.json"):
+        if (out / name).exists():
+            args += ["--lint", str(out / name)]
+    if (out / "trial_edits.json").exists():
+        args += ["--trial", str(out / "trial_edits.json")]
+    return args
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("repo", help="path to the git repo that holds the file")
+    ap.add_argument("file", help="the file to review, relative to the repo")
+    ap.add_argument("--keep-work", action="store_true", help="do not delete the workspace")
+    ap.add_argument("--no-program-checks", action="store_true",
+                    help="skip the four Lean steps (text programs still run; the build check still runs)")
+    ap.add_argument("--jobs", type=int, default=0,
+                    help="trial edits checked at once (default: trial_edits.py's own default)")
+    ap.add_argument("--sequential", action="store_true",
+                    help="run the four Lean steps one after another (less RAM; same results)")
+    ap.add_argument("--model", default="",
+                    help="Claude model for the AI step, e.g. claude-sonnet-5-5 (default: "
+                         "ai_review.py's, claude-opus-5-5)")
+    ap.add_argument("--build-time-limit", type=int, default=3600,
+                    help="seconds `lake build` may take (default 3600); past it, the file counts as "
+                         "not compiling and is not reviewed")
+    ap.add_argument("--no-ai", action="store_true",
+                    help="stop after the task list: programs only, no Claude call, no report "
+                         "folder (the workspace is kept and its path printed)")
+    a = ap.parse_args()
+
+    # seconds per step, written to reviewed.txt
+    t_start = time.time()
+    timings, t_last = [], [t_start]
+
+    def step_done(name):
+        now = time.time()
+        timings.append((name, now - t_last[0]))
+        t_last[0] = now
+
+    # 1. inputs
+    repo = pathlib.Path(a.repo).resolve()
+    f = pathlib.Path(a.file)
+    f = (f if f.is_absolute() else repo / f).resolve()
+    rel = f.relative_to(repo).as_posix()          # fails loudly if the file is outside the repo
+    if not f.is_file():
+        sys.exit(f"no such file: {f}")
+    head = subprocess.run(["git", "-C", str(repo), "rev-parse", "HEAD"],
+                          capture_output=True, text=True).stdout.strip()
+
+    # 1b. only files that compile enter Lean Review. The build also
+    #     compiles the file's imports, which the Lean steps below need. Time limit: a build
+    #     normally takes seconds, or minutes the first time a folder of the repo is built; past it, the file counts as not compiling.
+    module = module_name(rel)
+    print(f"building {module}…", file=sys.stderr)
+    try:
+        b = subprocess.run(["lake", "build", module], cwd=repo, capture_output=True,
+                           text=True, timeout=a.build_time_limit)
+        why, build_log = ("" if b.returncode == 0 else "lake build failed"), b.stdout + b.stderr
+    except subprocess.TimeoutExpired:
+        why, build_log = f"lake build ran past the {a.build_time_limit} s limit", ""
+    if why:
+        print(build_log[-3000:], file=sys.stderr)
+        print(f"not reviewed: {rel} does not compile ({why}); only files that compile enter "
+              "Lean Review")
+        sys.exit(NOT_COMPILED)
+    step_done("lake build")
+
+    # 2. workspace: code/ + mathlib/ (no roadmap, no .git, no build output). Only the AI reads
+    #    them, so --no-ai makes no copies (they are about 170 MB per file). A run that stops before its end (an error, Ctrl-C, a kill
+    #    with SIGTERM) deletes the workspace unless --keep-work.
+    work = pathlib.Path(tempfile.mkdtemp(prefix="review-file-"))
+    print(f"workspace: {work}", file=sys.stderr)
+    finished = []                       # set at the two normal ends below
+
+    def clean_up_if_stopped():
+        if not finished and not a.keep_work:
+            shutil.rmtree(work, ignore_errors=True)
+    atexit.register(clean_up_if_stopped)
+    signal.signal(signal.SIGTERM, lambda *_: sys.exit(143))   # so atexit runs on a kill too
+    mathlib_args = []
+    if not a.no_ai:
+        shutil.copytree(repo, work / "code", ignore=SKIP)
+        ml = repo / ".lake" / "packages" / "mathlib"
+        if ml.is_dir():
+            shutil.copytree(ml, work / "mathlib", ignore=SKIP)
+            mathlib_args = ["--mathlib-path", "mathlib"]
+        else:
+            print(f"note: {ml} missing (run `lake exe cache get` in the repo); "
+                  "reviewing without Mathlib source", file=sys.stderr)
+    step_done("workspace copy")
+
+    # 2b. deterministic program checks, BEFORE the AI (the file's module was built in 1b).
+    out = work / "out"
+    out.mkdir()
+    trial_json = out / "trial_edits.json"
+    decls = out / "decls.jsonl"
+    export_ok = False
+    # Four Lean steps. Each reads only the repo and writes its own file, so they run at the same
+    # time (--sequential: one after another, the old way; same output files).
+    lint_json = out / "lean_linters.json"
+    info_json = out / "info_checks.json"
+    together = ""
+    if not a.no_program_checks:
+        py = sys.executable
+        steps = [   # (name in reviewed.txt, command)
+            ("declaration export", [py, str(HERE / "export_decls.py"), str(repo), rel, str(decls)]),
+            ("trial edits", [py, str(HERE / "trial_edits.py"), str(repo), rel,
+                             *(["--jobs", str(a.jobs)] if a.jobs else []),
+                             "--out", str(trial_json)]),
+            ("Lean linters", [py, str(HERE / "lean_linters.py"), str(repo), rel,
+                              "--out", str(lint_json)]),
+            ("info tree", [py, str(HERE / "info_checks.py"), str(repo), rel,
+                           "--out", str(info_json)])]
+
+        def run_step(name, cmd):
+            t0 = time.time()
+            # the export prints only a summary line; its errors are shown below
+            r = subprocess.run(cmd, capture_output=(name == "declaration export"), text=True)
+            return name, time.time() - t0, r
+
+        print("running the Lean steps: declaration export (study's ExportDecls.lean), trial "
+              "edits, Lean linters, info tree…", file=sys.stderr)
+        t0 = time.time()
+        with cf.ThreadPoolExecutor(1 if a.sequential else len(steps)) as pool:
+            done = list(pool.map(lambda s: run_step(*s), steps))
+        for name, secs, r in done:
+            timings.append((name, secs))
+            if name == "declaration export":
+                export_ok = r.returncode == 0
+                if not export_ok:
+                    print(f"note: export failed; declaration checks not run\n{r.stderr[-400:]}",
+                          file=sys.stderr)
+            # trial_edits.py itself crashed: its conventions are "not run" with the reason,
+            # not "unsupported"
+            if name == "trial edits" and (r.returncode != 0 or not trial_json.exists()):
+                crash = f"trial_edits.py stopped with an error (exit code {r.returncode})"
+                print(f"note: {crash}; its conventions are not run", file=sys.stderr)
+                trial_json.write_text(json.dumps(trials_not_run(crash)))
+        if not a.sequential:
+            together = (f"; the four steps after `lake build` ran at the same time, "
+                        f"{time.time() - t0:.0f} s together")
+        t_last[0] = time.time()
+    # The study's violation programs, by bin (full / A / B). Text programs need no build;
+    # declaration programs run only if the export above succeeded.
+    print("running the study's violation programs (bins 1-4)…", file=sys.stderr)
+    subprocess.run([sys.executable, str(HERE / "program_checks.py"), str(repo), rel,
+                    *program_inputs(out, export_ok),
+                    "--out", str(out / "program_checks.json")], check=True)
+    step_done("study programs")
+    # ext_types.tsv (8 MB: every theorem outside the file) is read only by the programs above, so
+    # it is not kept in the workspace or the report (it adds up to many GB over a large project).
+    # --keep-work keeps it.
+    if not a.keep_work:
+        (out / "ext_types.tsv").unlink(missing_ok=True)
+    # The per-run rubrics folder: this folder's rubrics/ (TauCeti's shared protocol _common.md,
+    # edited for one file, and the conventions rubric), with the AI's task list (ai_tasks.py) as
+    # references/conventions-tasks.md.
+    rubrics_dir = work / "rubrics"
+    shutil.copytree(HERE / "rubrics", rubrics_dir)
+    subprocess.run([sys.executable, str(HERE / "ai_tasks.py"), str(out / "program_checks.json"),
+                    str(rubrics_dir / "references" / "conventions-tasks.md"),
+                    str(out / "ai_tasks.json")], check=True)
+
+    # 3. the whole file, every line numbered, so the AI never has to count lines itself
+    (work / "numbered.txt").write_text(number_lines(f.read_text()))
+
+    # 4. the AI: one Claude call (ai_review.py), its answer into out/logs/
+    cmd = [sys.executable, str(HERE / "ai_review.py"), str(work), rel,
+           "--repo-name", f"local/{repo.name}", *mathlib_args, "--out", str(out / "logs"),
+           *(["--model", a.model] if a.model else [])]
+    print("running ai_review.py (one claude call; takes a few minutes)…", file=sys.stderr)
+    step_done("task list and numbered file")
+
+    def write_meta(folder, rc):
+        total = time.time() - t_start
+        (folder / "reviewed.txt").write_text(
+            f"repo: {repo}\nfile: {rel}\ncommit: {head}\n"
+            f"model: {a.model or 'default (claude-opus-5-5)'}\nAI step exit code: {rc}\n"
+            f"seconds per step (total {total:.0f}{together}):\n"
+            + "".join(f"  {name}: {s:.1f}\n" for name, s in timings))
+
+    if a.no_ai:
+        write_meta(out, "not run (--no-ai)")
+        print(f"programs only (--no-ai); outputs kept in: {out}")
+        finished.append(True)
+        sys.exit(0)
+    rc = subprocess.run(cmd).returncode
+    step_done("AI review (ai_review.py)")
+
+    # 5. report folder: <file stem>_<date>[_n]
+    base = REPORTS / f"{f.stem}_{datetime.date.today().isoformat()}"
+    dest, n = base, 1
+    while dest.exists():
+        n += 1
+        dest = base.with_name(f"{base.name}_{n}")
+    dest.mkdir(parents=True)
+    shutil.copytree(out, dest, dirs_exist_ok=True)
+    # conventions.md: program results + the AI's findings with their convention ids.
+    # It quotes reviewed.txt at its top, so that is written first (and again with the last step).
+    write_meta(dest, rc)
+    write_conventions_report(dest)
+    step_done("report")
+    write_meta(dest, rc)
+    if not a.keep_work:
+        shutil.rmtree(work, ignore_errors=True)
+    finished.append(True)
+    print(f"report: {dest}")
+    sys.exit(rc)
+
+
+if __name__ == "__main__":
+    main()

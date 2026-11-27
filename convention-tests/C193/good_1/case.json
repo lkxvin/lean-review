@@ -1,0 +1,23 @@
+{
+  "convention": "C193",
+  "checking_for": "Avoid `convert` unless it clearly simplifies reuse",
+  "case": "good_1",
+  "level": 1,
+  "label": "good",
+  "key_line": 53,
+  "changed": false,
+  "edit": null,
+  "graded_lines": [
+    48,
+    53
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Data/List/Perm/Basic.lean",
+    "lines": [
+      48,
+      53
+    ]
+  }
+}

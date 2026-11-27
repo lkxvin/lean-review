@@ -1,0 +1,33 @@
+{
+  "convention": "C298",
+  "checking_for": "Prefer named projections over numeric projections",
+  "case": "bad_2",
+  "level": 2,
+  "label": "bad",
+  "key_line": 2,
+  "changed": true,
+  "edit": {
+    "test_line": 2,
+    "mathlib_line": 48,
+    "what": "'Int.floor_eq_iff.mpr ⟨' -> 'Int.floor_eq_iff |>.2 ⟨'",
+    "from": "Int.floor_eq_iff.mpr ⟨",
+    "to": "Int.floor_eq_iff |>.2 ⟨"
+  },
+  "edit_compiles": true,
+  "expected_flags": [
+    {
+      "lines": [
+        2,
+        2
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Analysis/Complex/ExponentialBounds.lean",
+    "lines": [
+      47,
+      56
+    ]
+  }
+}

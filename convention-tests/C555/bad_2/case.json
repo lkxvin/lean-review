@@ -1,0 +1,40 @@
+{
+  "convention": "C555",
+  "checking_for": "For proof-oriented fixed-size data, prefer `Fin n → α` over `Vector α n`",
+  "case": "bad_2",
+  "level": 2,
+  "label": "bad",
+  "key_line": 222,
+  "changed": true,
+  "edit": {
+    "test_line": 222,
+    "mathlib_line": 222,
+    "what": "inserted \"theorem vector_map_id' {β : Type*} {k : ℕ} (v : {l : List β // l.length = k}) :\\n    v.1.map id = v.1 := by\\n  simp\\n\\n\" before this line",
+    "from": "",
+    "to": "theorem vector_map_id' {β : Type*} {k : ℕ} (v : {l : List β // l.length = k}) :\n    v.1.map id = v.1 := by\n  simp\n\n"
+  },
+  "excerpt": {
+    "choice": "level 1"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    222,
+    228
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        222,
+        224
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Data/Fin/VecNotation.lean",
+    "lines": [
+      222,
+      224
+    ]
+  }
+}

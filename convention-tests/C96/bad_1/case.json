@@ -1,0 +1,37 @@
+{
+  "convention": "C96",
+  "checking_for": "Mark genuinely useful canonical lemmas with `@[simp]`",
+  "case": "bad_1",
+  "level": 1,
+  "label": "bad",
+  "key_line": 77,
+  "changed": true,
+  "edit": {
+    "test_line": 77,
+    "mathlib_line": 77,
+    "what": "':= rfl' -> ':= funext fun _ => rfl'",
+    "from": ":= rfl",
+    "to": ":= funext fun _ => rfl"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    77,
+    78
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        77,
+        77
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Logic/Function/Defs.lean",
+    "lines": [
+      77,
+      78
+    ]
+  }
+}

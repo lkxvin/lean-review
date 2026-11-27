@@ -1,0 +1,28 @@
+{
+  "convention": "C291",
+  "checking_for": "Do not commit placeholders or non-source artifacts",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 141,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 141,
+    "mathlib_line": 141,
+    "what": "`sorry_if_sorry` is a tactic whose name contains `sorry`; it closes a goal only when the goal already contains a `sorry`, so it adds no placeholder"
+  },
+  "graded_lines": [
+    140,
+    149
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/CategoryTheory/Category/Basic.lean",
+    "lines": [
+      140,
+      149
+    ]
+  }
+}

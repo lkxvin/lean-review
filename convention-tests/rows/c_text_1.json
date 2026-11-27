@@ -1,0 +1,347 @@
+[
+ {
+  "conv": "C30",
+  "file": "Mathlib/Order/Bounds/Basic.lean",
+  "lines": [
+   378,
+   382
+  ],
+  "lean": true,
+  "line": 382,
+  "frm": "fun ⟨hf, hg⟩ ↦ bbdAbove_range_sup hf hg",
+  "to": "fun h ↦ bbdAbove_range_sup h.1 h.2",
+  "expected": [
+   [
+    382,
+    382
+   ]
+  ]
+ },
+ {
+  "conv": "C83",
+  "file": "Mathlib/Algebra/Group/Basic.lean",
+  "lines": [
+   115,
+   117
+  ],
+  "lean": true,
+  "line": 117,
+  "frm": "rw [",
+  "to": "erw [",
+  "expected": [
+   [
+    117,
+    117
+   ]
+  ]
+ },
+ {
+  "conv": "C88",
+  "file": "Mathlib/Order/Bounded.lean",
+  "lines": [
+   259,
+   264
+  ],
+  "lean": true,
+  "line": 262,
+  "frm": "rintro ⟨b, hb⟩",
+  "to": "intro h\n  obtain ⟨b, hb⟩ := h",
+  "expected": [
+   [
+    262,
+    263
+   ]
+  ]
+ },
+ {
+  "conv": "C115",
+  "file": "Mathlib/Order/Hom/CompleteLattice.lean",
+  "lines": [
+   500,
+   503
+  ],
+  "lean": true,
+  "line": 501,
+  "frm": "@[simp]",
+  "to": "@[simp, nolint simpNF]",
+  "expected": [
+   [
+    501,
+    501
+   ]
+  ]
+ },
+ {
+  "conv": "C147",
+  "file": "Mathlib/Data/Nat/Basic.lean",
+  "lines": [
+   60,
+   61
+  ],
+  "lean": true,
+  "line": 61,
+  "frm": "rw [Nat.div_div_eq_div_mul, ",
+  "to": "rw [Nat.div_div_eq_div_mul]\n  rw [",
+  "expected": [
+   [
+    61,
+    62
+   ]
+  ]
+ },
+ {
+  "conv": "C168",
+  "file": "Mathlib/Data/Nat/ModEq.lean",
+  "lines": [
+   496,
+   502
+  ],
+  "lean": true,
+  "line": 502,
+  "frm": "by rw [zero_mul]",
+  "to": "by simp",
+  "expected": [
+   [
+    502,
+    502
+   ]
+  ]
+ },
+ {
+  "conv": "C171",
+  "file": "Mathlib/Data/Int/Interval.lean",
+  "lines": [
+   176,
+   180
+  ],
+  "lean": true,
+  "line": 179,
+  "frm": "simp only [mem_Icc, union_insert, union_singleton, mem_insert]",
+  "to": "simp",
+  "expected": [
+   [
+    179,
+    179
+   ]
+  ]
+ },
+ {
+  "conv": "C174",
+  "file": "Mathlib/Order/Minimal.lean",
+  "lines": [
+   135,
+   139
+  ],
+  "lean": true,
+  "line": 139,
+  "frm": "exact fun h ↦ hPQ h.prop",
+  "to": "intro h; exact hPQ h.prop",
+  "expected": [
+   [
+    139,
+    139
+   ]
+  ]
+ },
+ {
+  "conv": "C188",
+  "file": "Mathlib/Order/Bounded.lean",
+  "lines": [
+   259,
+   264
+  ],
+  "lean": true,
+  "line": 263,
+  "frm": "obtain ⟨m, hm⟩ := H a b",
+  "to": "rcases H a b with ⟨m, hm⟩",
+  "expected": [
+   [
+    263,
+    263
+   ]
+  ]
+ },
+ {
+  "conv": "C193",
+  "file": "Mathlib/Data/List/Perm/Basic.lean",
+  "lines": [
+   48,
+   53
+  ],
+  "lean": true,
+  "line": 53,
+  "frm": "exact Nat.le_sub_one_of_lt h",
+  "to": "convert Nat.le_sub_one_of_lt h",
+  "expected": [
+   [
+    53,
+    53
+   ]
+  ]
+ },
+ {
+  "conv": "C195",
+  "file": "Mathlib/Logic/Unique.lean",
+  "lines": [
+   49,
+   58
+  ],
+  "lean": true,
+  "line": 50,
+  "frm": "set_option genInjectivity false in",
+  "to": "set_option genInjectivity false",
+  "expected": [
+   [
+    50,
+    50
+   ]
+  ]
+ },
+ {
+  "conv": "C196",
+  "file": "Mathlib/Order/Quotient.lean",
+  "lines": [
+   47,
+   52
+  ],
+  "lean": true,
+  "line": 51,
+  "frm": "induction z using Quotient.inductionOn with | h z",
+  "to": "induction z using Quotient.inductionOn",
+  "expected": [
+   [
+    51,
+    51
+   ]
+  ],
+  "untested_sides": {
+   "B": "B flags only induction', which no Mathlib excerpt can contain: it is defined in Mathlib.Tactic.Cases, imported only by Mathlib/Tactic.lean"
+  }
+ },
+ {
+  "conv": "C197",
+  "file": "Mathlib/Order/BourbakiWitt.lean",
+  "lines": [
+   217,
+   228
+  ],
+  "lean": true,
+  "line": 224,
+  "frm": "use y",
+  "to": "existsi y",
+  "expected": [
+   [
+    224,
+    224
+   ]
+  ]
+ },
+ {
+  "conv": "C209",
+  "file": "Mathlib/Data/Int/Interval.lean",
+  "lines": [
+   127,
+   130
+  ],
+  "lean": true,
+  "line": 129,
+  "frm": "simp",
+  "to": "aesop",
+  "expected": [
+   [
+    129,
+    129
+   ]
+  ]
+ },
+ {
+  "conv": "C139",
+  "file": "Mathlib/Data/Nat/Basic.lean",
+  "lines": [
+   95,
+   107
+  ],
+  "lean": true,
+  "line": 101,
+  "frm": "rw [leRecOn_self]",
+  "to": "simp only [leRecOn_self]",
+  "expected": [
+   [
+    101,
+    101
+   ]
+  ]
+ },
+ {
+  "conv": "C223",
+  "file": "Mathlib/Logic/Function/Iterate.lean",
+  "lines": [
+   76,
+   78
+  ],
+  "lean": true,
+  "line": 77,
+  "frm": "rw [iterate_add f m n]",
+  "to": "conv => rw [iterate_add f m n]",
+  "expected": [
+   [
+    77,
+    77
+   ]
+  ]
+ },
+ {
+  "conv": "C309",
+  "file": "Mathlib/Order/Hom/Basic.lean",
+  "lines": [
+   618,
+   621
+  ],
+  "lean": true,
+  "line": 621,
+  "frm": "{ f with map_rel_iff'",
+  "to": "{ toEmbedding := f.toEmbedding, map_rel_iff'",
+  "expected": [
+   [
+    621,
+    621
+   ]
+  ]
+ },
+ {
+  "conv": "C313",
+  "file": "Mathlib/Computability/TuringMachine/Tape.lean",
+  "lines": [
+   541,
+   543
+  ],
+  "lean": true,
+  "line": 543,
+  "frm": "{ T with head := b }",
+  "to": "{ head := b, left := T.left, right := T.right }",
+  "expected": [
+   [
+    543,
+    543
+   ]
+  ]
+ },
+ {
+  "conv": "C318",
+  "file": "Mathlib/Data/Nat/Init.lean",
+  "lines": [
+   81,
+   83
+  ],
+  "lean": true,
+  "line": 83,
+  "frm": "",
+  "to": "alias exists_add_eq_of_le := le.dest\n\n",
+  "expected": [
+   [
+    83,
+    83
+   ]
+  ]
+ }
+]

@@ -1,0 +1,28 @@
+{
+  "convention": "C288",
+  "checking_for": "Use standard binder notation",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 246,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 246,
+    "mathlib_line": 246,
+    "what": "`{f : {a : α // p a} → β}`: the braces after the colon are a subtype, so `{a : α // p a} → β` is an ordinary (non-dependent) function type, not a dependent arrow binder."
+  },
+  "graded_lines": [
+    245,
+    250
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Logic/Function/Basic.lean",
+    "lines": [
+      245,
+      250
+    ]
+  }
+}

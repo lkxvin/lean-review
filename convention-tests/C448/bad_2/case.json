@@ -1,0 +1,40 @@
+{
+  "convention": "C448",
+  "checking_for": "Keep module structure coherent and well-scoped",
+  "case": "bad_2",
+  "level": 2,
+  "label": "bad",
+  "key_line": 39,
+  "changed": true,
+  "edit": {
+    "test_line": 39,
+    "mathlib_line": 39,
+    "what": "'end Matrix' -> '-- end Matrix'",
+    "from": "end Matrix",
+    "to": "-- end Matrix"
+  },
+  "excerpt": {
+    "choice": "level 1"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    22,
+    39
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        22,
+        22
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/LinearAlgebra/Matrix/ProjectiveSpecialLinearGroup.lean",
+    "lines": [
+      22,
+      39
+    ]
+  }
+}

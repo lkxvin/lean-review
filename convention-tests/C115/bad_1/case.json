@@ -1,0 +1,37 @@
+{
+  "convention": "C115",
+  "checking_for": "Treat `simpNF` linter failures as real issues",
+  "case": "bad_1",
+  "level": 1,
+  "label": "bad",
+  "key_line": 501,
+  "changed": true,
+  "edit": {
+    "test_line": 501,
+    "mathlib_line": 501,
+    "what": "'@[simp]' -> '@[simp, nolint simpNF]'",
+    "from": "@[simp]",
+    "to": "@[simp, nolint simpNF]"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    500,
+    503
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        501,
+        501
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/Hom/CompleteLattice.lean",
+    "lines": [
+      500,
+      503
+    ]
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "convention": "C664",
+  "checking_for": "Mark noncomputable definitions honestly, but preserve computability when possible",
+  "case": "bad_2",
+  "level": 2,
+  "label": "bad",
+  "key_line": 50,
+  "changed": true,
+  "edit": {
+    "test_line": 50,
+    "mathlib_line": 50,
+    "what": "'def intEquivNat' -> 'noncomputable\\ndef intEquivNat'",
+    "from": "def intEquivNat",
+    "to": "noncomputable\ndef intEquivNat"
+  },
+  "excerpt": {
+    "choice": "level 1"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    48,
+    52
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        50,
+        51
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Logic/Equiv/Nat.lean",
+    "lines": [
+      48,
+      51
+    ]
+  }
+}

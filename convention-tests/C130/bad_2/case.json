@@ -1,0 +1,40 @@
+{
+  "convention": "C130",
+  "checking_for": "Prove definitional equalities by `rfl`",
+  "case": "bad_2",
+  "level": 2,
+  "label": "bad",
+  "key_line": 33,
+  "changed": true,
+  "edit": {
+    "test_line": 33,
+    "mathlib_line": 33,
+    "what": "':= rfl' -> ':= by\\n  rw [Nat.shiftRight_eq_div_pow, Nat.pow_one]'",
+    "from": ":= rfl",
+    "to": ":= by\n  rw [Nat.shiftRight_eq_div_pow, Nat.pow_one]"
+  },
+  "excerpt": {
+    "choice": "level 1"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    33,
+    34
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        33,
+        34
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Data/Nat/BinaryRec.lean",
+    "lines": [
+      33,
+      33
+    ]
+  }
+}

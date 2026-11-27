@@ -1,0 +1,33 @@
+{
+  "convention": "C388",
+  "checking_for": "Use the correct doc comment form and placement",
+  "case": "bad_2",
+  "level": 2,
+  "label": "bad",
+  "key_line": 6,
+  "changed": true,
+  "edit": {
+    "test_line": 6,
+    "mathlib_line": 40,
+    "what": "'/-- This lemma' -> '/-! This lemma'",
+    "from": "/-- This lemma",
+    "to": "/-! This lemma"
+  },
+  "edit_compiles": true,
+  "expected_flags": [
+    {
+      "lines": [
+        6,
+        6
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Data/Set/Function.lean",
+    "lines": [
+      35,
+      46
+    ]
+  }
+}

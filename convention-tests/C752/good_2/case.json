@@ -1,0 +1,28 @@
+{
+  "convention": "C752",
+  "checking_for": "Put `@[simp]` lemmas and aliases in the core API location",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 457,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 457,
+    "mathlib_line": 457,
+    "what": "`alias le_glb_Ioi := le_of_isGLB_Ioi` is not right after a declaration named `le_of_isGLB_Ioi`, but that theorem is made by `@[to_dual]` on line 452, so both deprecated aliases do sit right after their originals"
+  },
+  "graded_lines": [
+    452,
+    457
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/Bounds/Basic.lean",
+    "lines": [
+      452,
+      457
+    ]
+  }
+}

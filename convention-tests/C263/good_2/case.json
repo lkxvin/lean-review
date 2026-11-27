@@ -1,0 +1,23 @@
+{
+  "convention": "C263",
+  "checking_for": "Use `let` for data, `have` for propositions, and `letI`/`haveI` for instances",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 69,
+  "changed": false,
+  "edit": null,
+  "graded_lines": [
+    67,
+    71
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/Bounded.lean",
+    "lines": [
+      67,
+      71
+    ]
+  }
+}

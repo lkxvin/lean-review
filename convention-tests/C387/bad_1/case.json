@@ -1,0 +1,37 @@
+{
+  "convention": "C387",
+  "checking_for": "Follow normal sentence-style punctuation and capitalization",
+  "case": "bad_1",
+  "level": 1,
+  "label": "bad",
+  "key_line": 47,
+  "changed": true,
+  "edit": {
+    "test_line": 47,
+    "mathlib_line": 47,
+    "what": "'If we have' -> 'if we have'",
+    "from": "If we have",
+    "to": "if we have"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    46,
+    51
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        46,
+        47
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Data/Fin/Pigeonhole.lean",
+    "lines": [
+      46,
+      51
+    ]
+  }
+}

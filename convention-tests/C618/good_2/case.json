@@ -1,0 +1,28 @@
+{
+  "convention": "C618",
+  "checking_for": "Hide implementation details behind user-facing lemmas",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 785,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 785,
+    "mathlib_line": 785,
+    "what": "`Classical.some_spec₂` states `q (choose h)`, but it is a characterization lemma of `Classical.choose` itself (the foundational API the convention asks for), not a user-facing statement leaking it"
+  },
+  "graded_lines": [
+    784,
+    785
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Logic/Basic.lean",
+    "lines": [
+      784,
+      785
+    ]
+  }
+}

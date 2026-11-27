@@ -1,0 +1,40 @@
+{
+  "convention": "C205",
+  "checking_for": "Use `norm_num` for concrete numerical goals",
+  "case": "bad_2",
+  "level": 2,
+  "label": "bad",
+  "key_line": 97,
+  "changed": true,
+  "edit": {
+    "test_line": 97,
+    "mathlib_line": 97,
+    "what": "'· norm_num [centralBinom, choose]' -> '· simp [centralBinom, choose]'",
+    "from": "· norm_num [centralBinom, choose]",
+    "to": "· simp [centralBinom, choose]"
+  },
+  "excerpt": {
+    "choice": "level 1"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    89,
+    104
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        97,
+        97
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Data/Nat/Choose/Central.lean",
+    "lines": [
+      89,
+      104
+    ]
+  }
+}

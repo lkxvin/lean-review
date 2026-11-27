@@ -1,0 +1,40 @@
+{
+  "convention": "C36",
+  "checking_for": "Keep proof style consistent within a proof",
+  "case": "bad_2",
+  "level": 2,
+  "label": "bad",
+  "key_line": 49,
+  "changed": true,
+  "edit": {
+    "test_line": 49,
+    "mathlib_line": 49,
+    "what": "'exact ⟨p, hp, hi⟩' -> 'exact ⟨p, hp,\\n    by assumption⟩'",
+    "from": "exact ⟨p, hp, hi⟩",
+    "to": "exact ⟨p, hp,\n    by assumption⟩"
+  },
+  "excerpt": {
+    "choice": "level 1"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    44,
+    50
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        49,
+        50
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Data/Nat/Prime/Infinite.lean",
+    "lines": [
+      44,
+      49
+    ]
+  }
+}

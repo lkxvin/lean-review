@@ -1,0 +1,41 @@
+{
+  "convention": "C376",
+  "checking_for": "Use `map_...` for homomorphism-preservation lemmas",
+  "case": "bad_2",
+  "level": 2,
+  "label": "bad",
+  "key_line": 670,
+  "changed": true,
+  "edit": {
+    "test_line": 670,
+    "mathlib_line": 670,
+    "what": "'protected theorem OneHom.map_one' -> 'protected theorem OneHom.apply_one'",
+    "from": "protected theorem OneHom.map_one",
+    "to": "protected theorem OneHom.apply_one"
+  },
+  "excerpt": {
+    "choice": "same file",
+    "why": "the level 1 excerpt (lines 678-680) holds only the `f (a * b) = f a * f b` lemma; this form is the constant shape `f 1 = 1` the convention also names, `OneHom.map_one` (lines 669-671)"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    669,
+    671
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        669,
+        671
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Algebra/Group/Hom/Defs.lean",
+    "lines": [
+      669,
+      671
+    ]
+  }
+}

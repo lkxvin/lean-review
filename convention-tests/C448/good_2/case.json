@@ -1,0 +1,28 @@
+{
+  "convention": "C448",
+  "checking_for": "Keep module structure coherent and well-scoped",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 33,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 33,
+    "mathlib_line": 33,
+    "what": "`namespace Mathlib.Tactic.Substs` is closed in two steps, `end Substs` then `end Mathlib.Tactic`; both match."
+  },
+  "graded_lines": [
+    1,
+    35
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Tactic/Substs.lean",
+    "lines": [
+      1,
+      35
+    ]
+  }
+}

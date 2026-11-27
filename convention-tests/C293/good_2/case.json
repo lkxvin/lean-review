@@ -1,0 +1,28 @@
+{
+  "convention": "C293",
+  "checking_for": "Omit names for typeclass binders unless needed",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 573,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 573,
+    "mathlib_line": 573,
+    "what": "`[ha : Nonempty α]` names an instance binder, but the proof uses the name (`let ⟨a⟩ := ha`), the exception the convention gives"
+  },
+  "graded_lines": [
+    573,
+    578
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Logic/Basic.lean",
+    "lines": [
+      573,
+      578
+    ]
+  }
+}

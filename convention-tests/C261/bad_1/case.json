@@ -1,0 +1,37 @@
+{
+  "convention": "C261",
+  "checking_for": "Drop redundant namespace qualifiers",
+  "case": "bad_1",
+  "level": 1,
+  "label": "bad",
+  "key_line": 72,
+  "changed": true,
+  "edit": {
+    "test_line": 72,
+    "mathlib_line": 72,
+    "what": "'prod_inj' -> 'Function.prod_inj'",
+    "from": "prod_inj",
+    "to": "Function.prod_inj"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    70,
+    72
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        72,
+        72
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Logic/Function/Defs.lean",
+    "lines": [
+      70,
+      72
+    ]
+  }
+}

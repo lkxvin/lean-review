@@ -1,0 +1,40 @@
+{
+  "convention": "C266",
+  "checking_for": "Use `def`, `lemma`, `theorem`, `abbrev`, and `instance` appropriately",
+  "case": "bad_2",
+  "level": 2,
+  "label": "bad",
+  "key_line": 132,
+  "changed": true,
+  "edit": {
+    "test_line": 132,
+    "mathlib_line": 132,
+    "what": "'instance (priority := 100) : Subsingleton α :=' -> '@[instance 100] def instSubsingleton : Subsingleton α :='",
+    "from": "instance (priority := 100) : Subsingleton α :=",
+    "to": "@[instance 100] def instSubsingleton : Subsingleton α :="
+  },
+  "excerpt": {
+    "choice": "level 1"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    132,
+    133
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        132,
+        133
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Logic/IsEmpty/Defs.lean",
+    "lines": [
+      132,
+      133
+    ]
+  }
+}

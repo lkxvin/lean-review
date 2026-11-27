@@ -1,0 +1,28 @@
+{
+  "convention": "C273",
+  "checking_for": "Use standard mathematical notation and statement forms",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 43,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 43,
+    "mathlib_line": 43,
+    "what": "`∀ x, x ∈ F ↔ ∀ y ⊆ x, y.Finite → y ∈ F` says when `x ∈ F` holds (an iff), so it is not a bounded `∀ x ∈ F`"
+  },
+  "graded_lines": [
+    41,
+    43
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/TeichmullerTukey.lean",
+    "lines": [
+      41,
+      43
+    ]
+  }
+}

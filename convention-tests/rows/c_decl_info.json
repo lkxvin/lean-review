@@ -1,0 +1,344 @@
+[
+ {
+  "lean": true,
+  "conv": "C26",
+  "file": "Mathlib/Logic/Small/List.lean",
+  "lines": [
+   28,
+   30
+  ],
+  "line": 29,
+  "frm": "let e",
+  "to": "have e",
+  "expected": [
+   [
+    29,
+    29
+   ]
+  ]
+ },
+ {
+  "lean": true,
+  "conv": "C39",
+  "file": "Mathlib/Order/PartialSups.lean",
+  "lines": [
+   145,
+   154
+  ],
+  "line": 153,
+  "frm": "· exact",
+  "to": "exact",
+  "expected": [
+   [
+    153,
+    153
+   ]
+  ]
+ },
+ {
+  "lean": true,
+  "conv": "C42",
+  "file": "Mathlib/Logic/Basic.lean",
+  "lines": [
+   573,
+   578
+  ],
+  "line": 573,
+  "frm": "[ha : Nonempty α] :",
+  "to": "[ha : Nonempty α]\n    [Decidable b] :",
+  "expected": [
+   [
+    573,
+    579
+   ]
+  ]
+ },
+ {
+  "lean": true,
+  "conv": "C80",
+  "file": "Mathlib/Data/Fintype/EquivFin.lean",
+  "lines": [
+   587,
+   588
+  ],
+  "line": 587,
+  "frm": "[Finite β]",
+  "to": "[Fintype β]",
+  "expected": [
+   [
+    587,
+    588
+   ]
+  ]
+ },
+ {
+  "lean": true,
+  "conv": "C157",
+  "file": "Mathlib/Logic/Equiv/Defs.lean",
+  "lines": [
+   274,
+   278
+  ],
+  "line": 274,
+  "frm": "theorem symm_trans_apply",
+  "to": "@[simp]\ntheorem symm_trans_apply",
+  "expected": [
+   [
+    274,
+    276
+   ]
+  ]
+ },
+ {
+  "lean": true,
+  "conv": "C167",
+  "file": "Mathlib/Data/Set/Basic.lean",
+  "lines": [
+   658,
+   659
+  ],
+  "line": 658,
+  "frm": "theorem subset_union_of_subset_left",
+  "to": "@[simp]\ntheorem subset_union_of_subset_left",
+  "expected": [
+   [
+    658,
+    660
+   ]
+  ]
+ },
+ {
+  "lean": true,
+  "conv": "C280",
+  "file": "Mathlib/Logic/Basic.lean",
+  "lines": [
+   298,
+   298
+  ],
+  "line": 298,
+  "frm": "(since := \"2026-04-27\")",
+  "to": "Xor",
+  "expected": [
+   [
+    298,
+    298
+   ]
+  ]
+ },
+ {
+  "lean": true,
+  "conv": "C293",
+  "file": "Mathlib/Logic/Nontrivial/Defs.lean",
+  "lines": [
+   61,
+   63
+  ],
+  "line": 61,
+  "frm": "[Nontrivial α]",
+  "to": "[hα : Nontrivial α]",
+  "expected": [
+   [
+    61,
+    63
+   ]
+  ]
+ },
+ {
+  "lean": true,
+  "conv": "C321",
+  "file": "Mathlib/Order/Basic.lean",
+  "lines": [
+   966,
+   969
+  ],
+  "line": 967,
+  "frm": "class DenselyOrdered",
+  "to": "class denselyOrdered",
+  "expected": [
+   [
+    966,
+    969
+   ]
+  ]
+ },
+ {
+  "lean": true,
+  "conv": "C330",
+  "file": "Mathlib/Order/Preorder/Chain.lean",
+  "lines": [
+   80,
+   81
+  ],
+  "line": 80,
+  "frm": "theorem isChain_of_trichotomous",
+  "to": "theorem IsChain_of_trichotomous",
+  "expected": [
+   [
+    80,
+    81
+   ]
+  ]
+ },
+ {
+  "lean": true,
+  "conv": "C332",
+  "file": "Mathlib/Order/Basic.lean",
+  "lines": [
+   1078,
+   1079
+  ],
+  "line": 1078,
+  "frm": "instance :",
+  "to": "instance denselyOrdered :",
+  "expected": [
+   [
+    1078,
+    1079
+   ]
+  ]
+ },
+ {
+  "lean": true,
+  "conv": "C364",
+  "file": "Mathlib/Logic/Small/Defs.lean",
+  "lines": [
+   58,
+   61
+  ],
+  "line": 59,
+  "frm": "theorem Shrink.ext",
+  "to": "theorem shrink_ext",
+  "expected": [
+   [
+    58,
+    61
+   ]
+  ]
+ },
+ {
+  "lean": true,
+  "conv": "C374",
+  "file": "Mathlib/Data/Set/Pairwise/Basic.lean",
+  "lines": [
+   352,
+   353
+  ],
+  "line": 352,
+  "frm": "pairwiseDisjoint_fiber",
+  "to": "pairwiseDisjoint_fibre",
+  "expected": [
+   [
+    352,
+    353
+   ]
+  ]
+ },
+ {
+  "lean": true,
+  "conv": "C376",
+  "file": "Mathlib/Algebra/Group/Hom/Defs.lean",
+  "lines": [
+   678,
+   680
+  ],
+  "line": 679,
+  "frm": "MulHom.map_mul [Mul M] [Mul N] (f : M →ₙ* N) (a b : M) : f (a * b)",
+  "to": "MulHom.apply_mul [Mul M] [Mul N] (f : M →ₙ* N) (a b : M) :\n    f (a * b)",
+  "expected": [
+   [
+    678,
+    681
+   ]
+  ]
+ },
+ {
+  "lean": true,
+  "conv": "C559",
+  "file": "Mathlib/Order/FixedPoints.lean",
+  "lines": [
+   89,
+   96
+  ],
+  "line": 94,
+  "frm": "have h :",
+  "to": "haveI h :",
+  "expected": [
+   [
+    94,
+    94
+   ]
+  ]
+ },
+ {
+  "lean": true,
+  "conv": "C566",
+  "file": "Mathlib/Logic/Function/Basic.lean",
+  "lines": [
+   918,
+   929
+  ],
+  "line": 918,
+  "frm": "[Nontrivial γ] :",
+  "to": "[Nontrivial γ] [DecidableEq α] :",
+  "expected": [
+   [
+    918,
+    929
+   ]
+  ]
+ },
+ {
+  "lean": true,
+  "conv": "C573",
+  "file": "Mathlib/Data/Fintype/EquivFin.lean",
+  "lines": [
+   344,
+   346
+  ],
+  "line": 345,
+  "frm": "[Finite α]",
+  "to": "[Fintype α]",
+  "expected": [
+   [
+    344,
+    346
+   ]
+  ]
+ },
+ {
+  "lean": true,
+  "conv": "C578",
+  "file": "Mathlib/Order/Zorn.lean",
+  "lines": [
+   194,
+   194
+  ],
+  "line": 194,
+  "frm": "instance :",
+  "to": "noncomputable instance :",
+  "expected": [
+   [
+    194,
+    194
+   ]
+  ]
+ },
+ {
+  "lean": true,
+  "conv": "C595",
+  "file": "Mathlib/Logic/Embedding/Basic.lean",
+  "lines": [
+   38,
+   40
+  ],
+  "line": 40,
+  "frm": "",
+  "to": "\n/-- Coercion of an embedding to its underlying function. -/\ninstance {α β : Sort*} : CoeFun (α ↪ β) fun _ ↦ α → β where\n  coe := Embedding.toFun\n",
+  "expected": [
+   [
+    41,
+    43
+   ]
+  ]
+ }
+]

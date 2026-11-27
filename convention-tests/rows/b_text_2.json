@@ -1,0 +1,416 @@
+[
+ {
+  "conv": "C362",
+  "file": "Mathlib/Tactic/ByCases.lean",
+  "lines": [
+   23,
+   31
+  ],
+  "lean": true,
+  "line": 31,
+  "frm": "(name := byCases!) ",
+  "to": "",
+  "expected": [
+   [
+    31,
+    31
+   ]
+  ]
+ },
+ {
+  "conv": "C385",
+  "file": "Mathlib/Topology/Spectral/Basic.lean",
+  "lines": [
+   1,
+   39
+  ],
+  "lean": true,
+  "line": 12,
+  "frm": "# Spectral spaces",
+  "to": "Spectral spaces",
+  "expected": [
+   [
+    1,
+    12
+   ]
+  ]
+ },
+ {
+  "conv": "C387",
+  "file": "Mathlib/Data/Fin/Pigeonhole.lean",
+  "lines": [
+   46,
+   51
+  ],
+  "lean": true,
+  "line": 47,
+  "frm": "If we have",
+  "to": "if we have",
+  "expected": [
+   [
+    46,
+    47
+   ]
+  ]
+ },
+ {
+  "conv": "C394",
+  "file": "Mathlib/Data/Fin/Pigeonhole.lean",
+  "lines": [
+   37,
+   44
+  ],
+  "lean": true,
+  "line": 39,
+  "frm": "`Fintype.card_lt_of_injective_of_notMem` for",
+  "to": "`Fintype.card_lt_of_injective_of_notMem for",
+  "expected": [
+   [
+    37,
+    41
+   ]
+  ]
+ },
+ {
+  "conv": "C401",
+  "file": "Mathlib/Tactic/Substs.lean",
+  "lines": [
+   21,
+   22
+  ],
+  "lean": true,
+  "line": 21,
+  "frm": "/-- Deprecated: this functionality exists in `subst` now. -/\n",
+  "to": "",
+  "expected": [
+   [
+    21,
+    21
+   ]
+  ]
+ },
+ {
+  "conv": "C402",
+  "file": "Mathlib/Order/Bounds/Lattice.lean",
+  "lines": [
+   45,
+   49
+  ],
+  "lean": true,
+  "line": 45,
+  "frm": "isGLB_iUnion_iff_of_isGLB ",
+  "to": "",
+  "expected": [
+   [
+    45,
+    45
+   ]
+  ]
+ },
+ {
+  "conv": "C404",
+  "file": "Mathlib/Data/NNRat/Order.lean",
+  "lines": [
+   21,
+   22
+  ],
+  "lean": true,
+  "line": 21,
+  "frm": ": `deriving instance OrderedSub for NNRat` doesn't work yet, so we add the instance manually",
+  "to": "",
+  "expected": [
+   [
+    21,
+    21
+   ]
+  ]
+ },
+ {
+  "conv": "C406",
+  "file": "Mathlib/LinearAlgebra/Matrix/ProjectiveSpecialLinearGroup.lean",
+  "lines": [
+   36,
+   37
+  ],
+  "lean": true,
+  "line": 36,
+  "frm": "/-- `PSL(n, R)` is the projective special linear group `SL(n, R)/Z(SL(n, R))`. -/",
+  "to": "/--\n`PSL(n, R)` is the projective special linear group `SL(n, R)/Z(SL(n, R))`.\n-/",
+  "expected": [
+   [
+    36,
+    38
+   ]
+  ]
+ },
+ {
+  "conv": "C409",
+  "file": "Mathlib/Tactic/Says.lean",
+  "lines": [
+   77,
+   88
+  ],
+  "lean": true,
+  "line": 83,
+  "frm": ": for example, `simp? [X] says simp only [X, Y, Z]`.",
+  "to": ".",
+  "expected": [
+   [
+    88,
+    88
+   ]
+  ]
+ },
+ {
+  "conv": "C410",
+  "file": "Mathlib/LinearAlgebra/Matrix/ProjectiveSpecialLinearGroup.lean",
+  "lines": [
+   1,
+   39
+  ],
+  "lean": true,
+  "line": 13,
+  "frm": "## Notation\n",
+  "to": "",
+  "expected": [
+   [
+    0,
+    0
+   ]
+  ]
+ },
+ {
+  "conv": "C416",
+  "file": "Mathlib/Data/Fintype/CardEmbedding.lean",
+  "lines": [
+   36,
+   53
+  ],
+  "lean": true,
+  "line": 37,
+  "frm": "Porting note:",
+  "to": "porting note:",
+  "expected": [
+   [
+    37,
+    37
+   ]
+  ]
+ },
+ {
+  "conv": "C419",
+  "file": "Mathlib/Algebra/Star/RingQuot.lean",
+  "lines": [
+   27,
+   37
+  ],
+  "lean": true,
+  "line": 27,
+  "frm": " -- manual alignment is not recognised",
+  "to": "",
+  "expected": [
+   [
+    27,
+    27
+   ]
+  ]
+ },
+ {
+  "conv": "C424",
+  "file": "Mathlib/Tactic/GuardGoalNums.lean",
+  "lines": [
+   21,
+   25
+  ],
+  "lean": true,
+  "line": 25,
+  "frm": "\"expected {n.getNat} goals but found {numGoals}\"",
+  "to": "\"failed\"",
+  "expected": [
+   [
+    25,
+    25
+   ]
+  ]
+ },
+ {
+  "conv": "C426",
+  "file": "Mathlib/Topology/Spectral/Basic.lean",
+  "lines": [
+   33,
+   39
+  ],
+  "lean": true,
+  "line": 37,
+  "frm": "08YG",
+  "to": "ZZZZ",
+  "expected": [
+   [
+    37,
+    37
+   ]
+  ]
+ },
+ {
+  "conv": "C427",
+  "file": "Mathlib/Topology/Spectral/Basic.lean",
+  "lines": [
+   1,
+   39
+  ],
+  "lean": true,
+  "line": 4,
+  "frm": "Authors:",
+  "to": "Author:",
+  "expected": [
+   [
+    1,
+    5
+   ]
+  ]
+ },
+ {
+  "conv": "C448",
+  "file": "Mathlib/LinearAlgebra/Matrix/ProjectiveSpecialLinearGroup.lean",
+  "lines": [
+   22,
+   39
+  ],
+  "lean": true,
+  "line": 39,
+  "frm": "end Matrix",
+  "to": "",
+  "expected": [
+   [
+    22,
+    22
+   ]
+  ]
+ },
+ {
+  "conv": "C472",
+  "file": "Mathlib/Data/NNRat/Order.lean",
+  "lines": [
+   19,
+   23
+  ],
+  "lean": true,
+  "line": 19,
+  "frm": "instance : IsStrictOrderedRing ℚ≥0 := Nonneg.isStrictOrderedRing",
+  "to": "section StrictOrderedRing\n\ninstance : IsStrictOrderedRing ℚ≥0 := Nonneg.isStrictOrderedRing\n\nend StrictOrderedRing",
+  "expected": [
+   [
+    19,
+    23
+   ]
+  ]
+ },
+ {
+  "conv": "C479",
+  "file": "Mathlib/Algebra/Star/RingQuot.lean",
+  "lines": [
+   23,
+   37
+  ],
+  "lean": true,
+  "line": 23,
+  "frm": "section StarRing",
+  "to": "section",
+  "expected": [
+   [
+    23,
+    23
+   ]
+  ]
+ },
+ {
+  "conv": "C681",
+  "file": "Mathlib/Data/Char.lean",
+  "lines": [
+   21,
+   35
+  ],
+  "lean": true,
+  "line": 34,
+  "frm": "inferInstance",
+  "to": "instDecidableEqChar",
+  "expected": [
+   [
+    34,
+    34
+   ]
+  ]
+ },
+ {
+  "conv": "C704",
+  "file": "Mathlib/Data/Fin/Pigeonhole.lean",
+  "lines": [
+   46,
+   51
+  ],
+  "lean": true,
+  "line": 50,
+  "frm": "Function.Surjective f",
+  "to": "∀ y, ∃ x, f x = y",
+  "expected": [
+   [
+    50,
+    50
+   ]
+  ]
+ },
+ {
+  "conv": "C737",
+  "file": "Mathlib/Order/Bounds/Lattice.lean",
+  "lines": [
+   34,
+   37
+  ],
+  "lean": true,
+  "line": 34,
+  "frm": "",
+  "to": "#check gc_upperBounds_lowerBounds\n\n",
+  "expected": [
+   [
+    34,
+    34
+   ]
+  ]
+ },
+ {
+  "conv": "C760",
+  "file": "Mathlib/Algebra/Star/RingQuot.lean",
+  "lines": [
+   39,
+   43
+  ],
+  "lean": true,
+  "line": 41,
+  "frm": "\n",
+  "to": "",
+  "expected": [
+   [
+    40,
+    41
+   ]
+  ]
+ },
+ {
+  "conv": "C238",
+  "file": "Mathlib/Order/CompletePartialOrder.lean",
+  "lines": [
+   83,
+   89
+  ],
+  "lean": true,
+  "line": 89,
+  "frm": "exact h hne hd",
+  "to": "specialize h hne hd\n  exact h",
+  "expected": [
+   [
+    89,
+    89
+   ]
+  ]
+ }
+]

@@ -1,0 +1,28 @@
+{
+  "convention": "C302",
+  "checking_for": "Prefer direct terms over redundant wrapper syntax",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 79,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 79,
+    "mathlib_line": 79,
+    "what": "`· exact h.eq ha hb hab` is an `exact` inside a real tactic proof (after `rintro` and `obtain`), the use the convention allows; it is not a `by` block holding a single `exact`"
+  },
+  "graded_lines": [
+    76,
+    81
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/Antichain.lean",
+    "lines": [
+      76,
+      81
+    ]
+  }
+}

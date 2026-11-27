@@ -1,0 +1,37 @@
+{
+  "convention": "C374",
+  "checking_for": "Prefer American English and usually ASCII in identifiers",
+  "case": "bad_1",
+  "level": 1,
+  "label": "bad",
+  "key_line": 352,
+  "changed": true,
+  "edit": {
+    "test_line": 352,
+    "mathlib_line": 352,
+    "what": "'pairwiseDisjoint_fiber' -> 'pairwiseDisjoint_fibre'",
+    "from": "pairwiseDisjoint_fiber",
+    "to": "pairwiseDisjoint_fibre"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    352,
+    353
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        352,
+        353
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Data/Set/Pairwise/Basic.lean",
+    "lines": [
+      352,
+      353
+    ]
+  }
+}

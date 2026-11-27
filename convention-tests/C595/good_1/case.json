@@ -1,0 +1,23 @@
+{
+  "convention": "C595",
+  "checking_for": "Avoid overlapping coercions to functions",
+  "case": "good_1",
+  "level": 1,
+  "label": "good",
+  "key_line": 40,
+  "changed": false,
+  "edit": null,
+  "graded_lines": [
+    38,
+    40
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Logic/Embedding/Basic.lean",
+    "lines": [
+      38,
+      40
+    ]
+  }
+}

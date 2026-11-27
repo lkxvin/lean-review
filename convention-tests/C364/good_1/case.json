@@ -1,0 +1,23 @@
+{
+  "convention": "C364",
+  "checking_for": "Reserve `ext` for genuine extensionality lemmas",
+  "case": "good_1",
+  "level": 1,
+  "label": "good",
+  "key_line": 59,
+  "changed": false,
+  "edit": null,
+  "graded_lines": [
+    58,
+    61
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Logic/Small/Defs.lean",
+    "lines": [
+      58,
+      61
+    ]
+  }
+}

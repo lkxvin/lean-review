@@ -1,0 +1,28 @@
+{
+  "convention": "C241",
+  "checking_for": "Prefer `apply_fun` for transporting equalities through functions",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 1095,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 1095,
+    "mathlib_line": 1095,
+    "what": "`congr_arg₂ f h1 h2` applies a two-argument function to two equalities at once, which `apply_fun` cannot do; it is not the one-function `congrArg`/`congr_arg` the convention replaces."
+  },
+  "graded_lines": [
+    1094,
+    1095
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Logic/Function/Basic.lean",
+    "lines": [
+      1094,
+      1095
+    ]
+  }
+}

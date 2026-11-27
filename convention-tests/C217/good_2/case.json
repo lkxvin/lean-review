@@ -1,0 +1,28 @@
+{
+  "convention": "C217",
+  "checking_for": "Use `positivity` for positivity and nonnegativity side goals",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 120,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 120,
+    "mathlib_line": 120,
+    "what": "the side goal `0 ≤ a` (default proof of `ha`) is closed by `cfc_tac`, not `positivity`; `a` is an arbitrary element of a C*-algebra with nothing known about it, so positivity cannot prove it"
+  },
+  "graded_lines": [
+    119,
+    121
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Analysis/SpecialFunctions/ContinuousFunctionalCalculus/Abs.lean",
+    "lines": [
+      119,
+      121
+    ]
+  }
+}

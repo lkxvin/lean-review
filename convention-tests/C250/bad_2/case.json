@@ -1,0 +1,40 @@
+{
+  "convention": "C250",
+  "checking_for": "Use standard spacing and avoid manual alignment",
+  "case": "bad_2",
+  "level": 2,
+  "label": "bad",
+  "key_line": 173,
+  "changed": true,
+  "edit": {
+    "test_line": 173,
+    "mathlib_line": 173,
+    "what": "'(f : α → α)' -> '(f : α→α)'",
+    "from": "(f : α → α)",
+    "to": "(f : α→α)"
+  },
+  "excerpt": {
+    "choice": "level 1"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    172,
+    173
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        173,
+        173
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Logic/Function/Defs.lean",
+    "lines": [
+      172,
+      173
+    ]
+  }
+}

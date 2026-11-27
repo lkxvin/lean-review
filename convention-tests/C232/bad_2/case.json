@@ -1,0 +1,40 @@
+{
+  "convention": "C232",
+  "checking_for": "Use `wlog` only for genuine without-loss-of-generality arguments",
+  "case": "bad_2",
+  "level": 2,
+  "label": "bad",
+  "key_line": 122,
+  "changed": true,
+  "edit": {
+    "test_line": 122,
+    "mathlib_line": 122,
+    "what": "'by_cases hc : #p = #s / #P.parts + 1 <;> simp [hc]' -> 'wlog! hc : #p ≠ #s / #P.parts + 1 with H\\n  · simp [hc]\\n  simp [hc]'",
+    "from": "by_cases hc : #p = #s / #P.parts + 1 <;> simp [hc]",
+    "to": "wlog! hc : #p ≠ #s / #P.parts + 1 with H\n  · simp [hc]\n  simp [hc]"
+  },
+  "excerpt": {
+    "choice": "level 1"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    101,
+    124
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        122,
+        124
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/Partition/Equipartition.lean",
+    "lines": [
+      101,
+      122
+    ]
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "convention": "C174",
+  "checking_for": "Keep tactic layout readable",
+  "case": "bad_2",
+  "level": 2,
+  "label": "bad",
+  "key_line": 132,
+  "changed": true,
+  "edit": {
+    "test_line": 132,
+    "mathlib_line": 132,
+    "what": "'· exact .inl ⟨h, fun y hy hyx ↦ hmin (Or.inl hy) hyx⟩' -> '· left; exact ⟨h, fun y hy hyx ↦ hmin (Or.inl hy) hyx⟩'",
+    "from": "· exact .inl ⟨h, fun y hy hyx ↦ hmin (Or.inl hy) hyx⟩",
+    "to": "· left; exact ⟨h, fun y hy hyx ↦ hmin (Or.inl hy) hyx⟩"
+  },
+  "excerpt": {
+    "choice": "same file",
+    "why": "the level 1 excerpt (lines 135-139) has no `·` bullet; the theorem just above it (lines 129-133) proves its goals in bullets"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    129,
+    133
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        132,
+        132
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/Minimal.lean",
+    "lines": [
+      129,
+      133
+    ]
+  }
+}

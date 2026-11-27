@@ -1,0 +1,23 @@
+{
+  "convention": "C591",
+  "checking_for": "Use `Fact` sparingly and usually locally",
+  "case": "good_1",
+  "level": 1,
+  "label": "good",
+  "key_line": 732,
+  "changed": false,
+  "edit": null,
+  "graded_lines": [
+    732,
+    732
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Logic/Basic.lean",
+    "lines": [
+      732,
+      732
+    ]
+  }
+}

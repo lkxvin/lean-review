@@ -1,0 +1,28 @@
+{
+  "convention": "C39",
+  "checking_for": "Keep one active goal at a time and discharge subgoals explicitly",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 442,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 442,
+    "mathlib_line": 442,
+    "what": "`all_goals exact bot_le` runs while the four goals made by `refine` are open, but `all_goals` is one of the ways the convention names to handle several goals"
+  },
+  "graded_lines": [
+    435,
+    444
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/Disjoint.lean",
+    "lines": [
+      435,
+      444
+    ]
+  }
+}
