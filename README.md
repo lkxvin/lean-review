@@ -19,6 +19,10 @@ file in it). On a Mac you can also right-click the file in Finder, hold the Opti
 "Copy … as Pathname", and paste it between the quotes. When it finishes, the last line is where
 your report is.
 
+To try it free (programs only, no AI, no cost; one file, no report), add `--free` after the path:
+
+    ./review.sh "PASTE PATHNAME HERE" --free
+
 A folder of many files takes hours (about 2 minutes per file). Start it inside `tmux` so it keeps
 running if the terminal closes (install it first if needed: `brew install tmux` on a Mac,
 `sudo apt install tmux` on Ubuntu): type `tmux`, then the two lines above; to leave it running, press
