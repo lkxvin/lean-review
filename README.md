@@ -7,9 +7,12 @@ The first time only, download Lean Review into your home folder:
     cd ~
     git clone https://github.com/lkxvin/lean-review.git
 
-Every time, go into its folder and run:
+Every time, go into its folder:
 
     cd ~/lean-review
+
+and run:
+
     ./review.sh "PASTE PATHNAME HERE"
 
 That's it. Replace PASTE PATHNAME HERE with the Lean file (or a folder of them) to review. It must
