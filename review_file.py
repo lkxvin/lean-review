@@ -250,7 +250,7 @@ def main():
     step_done("AI review (ai_review.py)")
 
     # 5. report folder: the file's folders inside the repo, then <file stem>_<date>[_n]
-    #    (PDE/Basics/Foo.lean -> reports/PDE/Basics/Foo_<date>/)
+    #    (MyProject/Basics/Foo.lean -> reports/MyProject/Basics/Foo_<date>/)
     base = REPORTS / pathlib.PurePosixPath(rel).parent / f"{f.stem}_{datetime.date.today().isoformat()}"
     dest, n = base, 1
     while dest.exists():
