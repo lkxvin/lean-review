@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Write conventions.md for one Lean Review report folder, organised by the study's bins.
+"""Write conventions.md for one Lean Review report folder, organised by the study's bins, and
+results.json with the same results for programs to read.
 
 Inputs in the report folder:
   program_checks.json  every program result by bin (program_checks.py)
@@ -34,6 +35,11 @@ No usable AI answer (the call failed, or no verdict after the marker): every con
 the AI is "AI did not make a judgement", never "satisfied"; a convention whose B program already
 confirmed lines stays violated (the program proved those lines). The answer read is the one
 ai_review.py already checked and saved (`verdict_obj`), so the two scripts cannot disagree on it.
+
+results.json holds the same results as conventions.md, computed in the same pass, with nothing
+new decided: one entry per convention (satisfied ones too, which the md counts but does not
+list), every line in full (the md cuts a list at 40), line 0 meaning the file as a whole. Its
+"summary" numbers are the md's Summary table. Layout: RESULTS_LAYOUT below.
 
 Usage: python conventions_report.py <report dir>
 """
@@ -98,6 +104,53 @@ def ai_findings(report):
     return v, found, unparsed
 
 
+BIN_NAME = {1: "1", 2: "A", 3: "B", 4: "C"}
+RESULTS_LAYOUT = """results.json, version 1
+  reviewed     the "key: value" lines of reviewed.txt (repo, file, commit, model, ...)
+  seconds      seconds per step, from reviewed.txt
+  summary      per bin "1", "A", "B", "C": conventions, violated, not_checked, no_judgement
+               (the md's Summary table; no_judgement is null for bin 1)
+  ai           verdict and summary (both null with no usable AI answer), part1 and part2 (how
+               many conventions the AI was asked to judge at flagged lines / to review), never_shown
+  conventions  one entry per convention:
+                 id, bin ("1", "A", "B", "C"), title,
+                 result: "violated", "satisfied", "not checked", "AI did not make a judgement",
+                         "not applicable" or "after the renaming" (the last three not counted),
+                 how: the md's "Method" (bin 1) or "How decided" (A, B, C),
+                 lines: the violating lines (bin 1: the program's flags; A-C: program_lines
+                        and ai_lines together),
+                 program_lines: lines a B program confirmed (bins B and C),
+                 ai_lines: lines the AI confirmed, or null if the AI was not asked,
+                 ai_part: 1 or 2 if the AI was asked, else null,
+                 note: the reason given for not checked / not applicable / after the renaming
+  programs_disagree  bin C lines B flagged and A did not: [{id, lines}]
+  ai_outside_lines   part 1 lines the AI named outside its list (not counted): [{id, lines}]
+  ai_unparsed        AI findings not in the required format (not counted): the findings as given
+  ai_not_asked       conventions the AI reported without being asked (ignored): [id]"""
+
+
+def reviewed_fields(meta):
+    """reviewed.txt as ({key: value}, {step: seconds})."""
+    fields, secs = {}, {}
+    for ln in meta.splitlines():
+        m = re.fullmatch(r"  (.+): ([\d.]+)", ln)
+        if m:
+            secs[m.group(1)] = float(m.group(2))
+            continue
+        m = re.fullmatch(r"([^\s:][^:]*): (.*)", ln)
+        if m and not ln.startswith("seconds per step"):
+            fields[m.group(1)] = m.group(2)
+    return fields, secs
+
+
+def entry(cid, b, title, result, how="", lines=(), program_lines=(), ai_lines=None, ai_part=None,
+          note=""):
+    return {"id": cid, "bin": BIN_NAME[b], "title": title, "result": result, "how": how,
+            "lines": sorted(lines), "program_lines": sorted(program_lines),
+            "ai_lines": None if ai_lines is None else sorted(ai_lines), "ai_part": ai_part,
+            "note": note}
+
+
 def cell(s):
     return str(s).replace("|", "\\|").replace("\n", " ")
 
@@ -130,12 +183,14 @@ def main(report):
     no_judgement = {2: 0, 3: 0, 4: 0}   # sent to the AI, but no usable AI answer
     off_list = []      # part 1: lines the AI named outside the listed candidates (finding 7)
     clash = []         # bin C: lines B flagged that A did not (a bug in A or B; still counted)
+    entries = []       # results.json: one per convention, the same results as the md
     for cid, c in pc.items():
         b, s = c["bin"], c["sides"]
         t = cell(c["title"])
         why = tasks.get("no_ai", {}).get(cid, "")
         if why.startswith("not applicable"):
             not_applicable.append((cid, b, c["title"], why))
+            entries.append(entry(cid, b, c["title"], "not applicable", note=why))
             continue
         if why.startswith("after the renaming"):
             # file paths and names: program results listed, not counted
@@ -144,6 +199,7 @@ def main(report):
                               else f"{x['status']}" + (f": {x.get('reason', '')}" if x.get("reason") else ""))
                    for k, x in s.items()]
             after_renaming.append((cid, b, c["title"], "; ".join(res)))
+            entries.append(entry(cid, b, c["title"], "after the renaming", note="; ".join(res)))
             continue
         if b == 1:
             full = s["full"]
@@ -152,18 +208,22 @@ def main(report):
                     and tr.get("baseline_ok"):
                 fl = tr["conventions"][cid]["flagged"]
                 method, res, where = "trial edit", ("**violated**" if fl else "satisfied"), fmt({f["line"] for f in fl})
+                flagged = {f["line"] for f in fl}
             elif full["status"] in ("pass", "flags"):
                 method = full["method"]
                 res = "**violated**" if full["status"] == "flags" else "satisfied"
                 where = fmt({f["line"] for f in full["flagged"]})
+                flagged = {f["line"] for f in full["flagged"]}
             else:
                 # no program (unsupported), or the program crashed / was not run / timed out here
                 why = full.get("reason", "")
                 not_checked.append((cid, c["title"], why if full["status"] == "unsupported"
                                     else f"{full['status']}: {why}".rstrip(": ")))
+                entries.append(entry(cid, b, c["title"], "not checked", note=not_checked[-1][2]))
                 continue
             violated[1] += res == "**violated**"
             rows[1].append(f"| {cid} | {t} | {method} | {res} | {where} |")
+            entries.append(entry(cid, b, c["title"], res.strip("*"), how=method, lines=flagged))
             continue
         conf = {f["line"] for f in s["B"]["flagged"]} if "B" in s and s["B"]["status"] == "flags" else set()
         A = s.get("A")
@@ -216,6 +276,9 @@ def main(report):
         violated[b] += bool(final)
         b_txt = fmt(conf) if b in (3, 4) else "—"
         rows[b].append(f"| {cid} | {t} | {path} | {b_txt} | {fmt(yes) if (cid in asked1 or cid in asked2) else '—'} | {res} |")
+        part = 1 if cid in asked1 else 2 if cid in asked2 else None
+        entries.append(entry(cid, b, c["title"], res.strip("*"), how=path, lines=final,
+                             program_lines=conf, ai_lines=yes if part else None, ai_part=part))
 
     n = {b: len(rows[b]) for b in rows}
     out = ["# Conventions report", "", "```", meta.strip(), "```", "",
@@ -305,6 +368,26 @@ def main(report):
                 ", ".join(stray), ""]
 
     (report / "conventions.md").write_text("\n".join(out))
+
+    fields, secs = reviewed_fields(meta)
+    results = {
+        "version": 1, "layout": RESULTS_LAYOUT.splitlines(), "reviewed": fields, "seconds": secs,
+        "summary": {BIN_NAME[b]: {"conventions": n[b] + (len(not_checked) if b == 1 else 0),
+                                  "violated": violated[b],
+                                  "not_checked": len(not_checked) if b == 1 else 0,
+                                  "no_judgement": None if b == 1 else no_judgement[b]}
+                    for b in (1, 2, 3, 4)},
+        "ai": {"verdict": v.get("verdict") if v is not None else None,
+               "summary": v.get("summary", "") if v is not None else None,
+               "part1": len(asked1), "part2": len(asked2),
+               "never_shown": len(tasks.get("no_ai", {}))},
+        "conventions": sorted(entries, key=lambda e: int(e["id"][1:])),
+        "programs_disagree": [{"id": cid, "lines": sorted(m)} for cid, _, m in clash],
+        "ai_outside_lines": [{"id": cid, "lines": sorted(x)} for cid, _, x in off_list],
+        "ai_unparsed": unparsed,
+        "ai_not_asked": stray,
+    }
+    (report / "results.json").write_text(json.dumps(results, indent=1, ensure_ascii=False))
     return report / "conventions.md"
 
 

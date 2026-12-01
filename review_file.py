@@ -19,7 +19,7 @@ Replaces TauCeti's runner/cli.py for this use: no GitHub, no PR, no roadmap, no 
   4. the AI: the whole file with every line numbered (ai_review.number_lines), given to ai_review.py: one Claude call with the
      conventions rubric (it sends the prompt TauCeti's engine sent; no TauCeti code is run);
   5. report folder reports/<folders of the file>/<file>_<date>[_n]/: every step's output (not ext_types.tsv), the AI's
-     answer (logs/conventions.json), reviewed.txt (seconds per step) and conventions.md
+     answer (logs/conventions.json), reviewed.txt (seconds per step), conventions.md and results.json
      (conventions_report.py).
 
 Usage (from lean-review/; standard Python only):

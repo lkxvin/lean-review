@@ -80,8 +80,9 @@ not reviewed (no AI call): it is listed in `runs/not_compiled.tsv`, is not count
 and is checked again on the next run. Its repo is `../lean-project` unless `LEAN_PROJECT=...` is set
 (`review.sh` sets it); `MODEL=...` picks the model.
 
-Reports go to `reports/<file>_<date>[_n]/`; the report is `conventions.md` in that folder. A report
-quotes the reviewed file, so it is as private as that file.
+Reports go to `reports/<file>_<date>[_n]/`; the report is `conventions.md` in that folder, with
+the same results in `results.json` for programs to read (layout: `RESULTS_LAYOUT` in
+`conventions_report.py`). A report quotes the reviewed file, so it is as private as that file.
 
 ## What is here
 
@@ -99,7 +100,7 @@ quotes the reviewed file, so it is as private as that file.
 | `rubrics/_common.md` | AI | the shared review protocol, adapted from TauCeti's (see below); put in front of the rubric |
 | `rubrics/conventions.md` | AI | what the AI is told: the conventions rubric and its findings format |
 | `rubrics/references/conventions-tasks.md` | AI | placeholder; each run replaces it with the task list from `ai_tasks.py` |
-| `conventions_report.py` | report | writes `conventions.md` from the program results and the AI's answer |
+| `conventions_report.py` | report | writes `conventions.md` and `results.json` from the program results and the AI's answer |
 
 Folders: [`lean/`](lean/README.md) (the two Lean programs), [`tests/`](tests/README.md) (unit tests),
 [`study/`](study/README.md) (the convention study's programs), [`convention-tests/`](convention-tests/README.md)
