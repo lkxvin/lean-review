@@ -124,6 +124,13 @@ def main():
         sys.exit(f"no such file: {f}")
     head = subprocess.run(["git", "-C", str(repo), "rev-parse", "HEAD"],
                           capture_output=True, text=True).stdout.strip()
+    # the version of Lean Review doing the review (its own git, separate from the reviewed repo's);
+    # "+ uncommitted changes" when its tracked files differ from that commit
+    lr_head = subprocess.run(["git", "-C", str(HERE), "rev-parse", "HEAD"],
+                             capture_output=True, text=True).stdout.strip() or "unknown (not a git clone)"
+    if subprocess.run(["git", "-C", str(HERE), "status", "--porcelain", "--untracked-files=no"],
+                      capture_output=True, text=True).stdout.strip():
+        lr_head += " + uncommitted changes"
 
     # 1b. only files that compile enter Lean Review. The build also
     #     compiles the file's imports, which the Lean steps below need. Time limit: a build
@@ -252,7 +259,7 @@ def main():
     def write_meta(folder, rc):
         total = time.time() - t_start
         (folder / "reviewed.txt").write_text(
-            f"repo: {repo}\nfile: {rel}\ncommit: {head}\n"
+            f"repo: {repo}\nfile: {rel}\ncommit: {head}\nlean review commit: {lr_head}\n"
             f"model: {a.model or 'default (claude-opus-5-5)'}\nAI step exit code: {rc}\n"
             f"seconds per step (total {total:.0f}{together}):\n"
             + "".join(f"  {name}: {s:.1f}\n" for name, s in timings))

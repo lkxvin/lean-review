@@ -106,7 +106,8 @@ def ai_findings(report):
 
 BIN_NAME = {1: "1", 2: "A", 3: "B", 4: "C"}
 RESULTS_LAYOUT = """results.json, version 1
-  reviewed     the "key: value" lines of reviewed.txt (repo, file, commit, model, ...)
+  reviewed     the "key: value" lines of reviewed.txt (repo, file, commit: the reviewed repo's,
+               lean review commit: the version of Lean Review that ran, model, ...)
   seconds      seconds per step, from reviewed.txt
   summary      per bin "1", "A", "B", "C": conventions, violated, not_checked, no_judgement
                (the md's Summary table; no_judgement is null for bin 1)
