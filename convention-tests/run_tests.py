@@ -24,7 +24,8 @@ whole file) holds exactly one flag and no flag is outside them, else FAIL.
 Bin A (may over-flag, must not miss), finding only: bad is ok if each expected violation holds at
 least one flag; flags elsewhere, and any flag on a good case, are for the AI judge ("to judge").
 Bin B (must not false-alarm, may miss): good is ok with no flag; bad is ok if each expected
-violation holds a flag and no flag is outside them. When case.json has
+violation holds a flag and no flag is outside them; a bad case with a violation unflagged and
+no flag outside is "missed (B may miss)", not FAIL. When case.json has
 `graded_lines` (cases for Lean programs: test.lean is the Mathlib file up to the excerpt), only
 flags on those lines are graded; the others are listed in `flagged_outside_excerpt`.
 
@@ -100,7 +101,7 @@ def grade(spans, flags, slot="full"):
     """full: every span holds exactly one flag and every flag is in a span. A: every span holds a
     flag; other flags go to the judge (a whole-file flag, line 0, covers every span: in a review it
     sends the whole file to the AI). B: every span holds a flag and every flag is in a
-    span."""
+    span; a span with no flag and no flag outside the spans is "missed (B may miss)"."""
     inside = lambda f, s: s[0] <= f <= s[1]
     held = [sum(inside(f, s) for f in flags) for s in spans]
     outside = [f for f in flags if not any(inside(f, s) for s in spans)]
@@ -110,7 +111,9 @@ def grade(spans, flags, slot="full"):
     if slot == "full":
         return "ok" if all(n == 1 for n in held) and not outside else "FAIL"
     if any(n == 0 for n in held):
-        return "FAIL"
+        # a B program may miss: a pure miss, with no flag outside the spans, is shown apart from a
+        # real FAIL (a B flag where there is no violation)
+        return "missed (B may miss)" if slot == "B" and not outside else "FAIL"
     if slot == "A":
         return "to judge" if outside else "ok"
     return "FAIL" if outside else "ok"
@@ -552,11 +555,13 @@ def main():
     fail = PatternFill("solid", fgColor="F4CCCC")
     judge = PatternFill("solid", fgColor="FFF2CC")
     test_gap = PatternFill("solid", fgColor="E7E6E6")
+    b_missed = PatternFill("solid", fgColor="F9CB9C")
     for r in rows:
         ws.append([r[c] for c in COLUMNS])
-        if r["result"] in ("FAIL", "to judge", "FAIL (test only)"):
+        if r["result"] in ("FAIL", "to judge", "FAIL (test only)", "missed (B may miss)"):
             for cell in ws[ws.max_row]:
-                cell.fill = {"FAIL": fail, "to judge": judge}.get(r["result"], test_gap)
+                cell.fill = {"FAIL": fail, "to judge": judge,
+                             "missed (B may miss)": b_missed}.get(r["result"], test_gap)
     for col, width in zip("ABCDEFGHIJKLMN", [11, 7, 40, 10, 6, 6, 8, 40, 14, 14, 22, 9, 22, 30]):
         ws.column_dimensions[col].width = width
     ws.freeze_panes = "A2"
@@ -565,7 +570,9 @@ def main():
     n_fail = sum(r["result"] == "FAIL" for r in rows)
     n_judge = sum(r["result"] == "to judge" for r in rows)
     n_test = sum(r["result"] == "FAIL (test only)" for r in rows)
-    print(f"{len(rows)} cases, {n_fail} FAIL, {n_test} FAIL (test only), {n_judge} to judge; "
+    n_missed = sum(r["result"] == "missed (B may miss)" for r in rows)
+    print(f"{len(rows)} cases, {n_fail} FAIL, {n_missed} missed (B may miss), "
+          f"{n_test} FAIL (test only), {n_judge} to judge; "
           "wrote results.csv and results.xlsx")
 
 
