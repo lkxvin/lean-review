@@ -112,6 +112,11 @@ RESULTS_LAYOUT = """results.json, version 1
                (the md's Summary table; no_judgement is null for bin 1)
   ai           verdict and summary (both null with no usable AI answer), part1 and part2 (how
                many conventions the AI was asked to judge at flagged lines / to review), never_shown
+  ai_call      the AI call, from logs/conventions.json (null if there is none): model, attempts,
+               cost_usd and secs (all attempts together), tokens (all attempts together: input,
+               cache_creation_input, cache_read_input, output, thinking; thinking is part of
+               output), tools_used (how many searches the AI ran), attempt_details (each
+               attempt as ai_review.py saved it, token counts in full)
   conventions  one entry per convention:
                  id, bin ("1", "A", "B", "C"), title,
                  result: "violated", "satisfied", "not checked", "AI did not make a judgement",
@@ -141,6 +146,25 @@ def reviewed_fields(meta):
         if m and not ln.startswith("seconds per step"):
             fields[m.group(1)] = m.group(2)
     return fields, secs
+
+
+def ai_call(report):
+    """Model, cost, time and tokens of the AI call (logs/conventions.json), or None."""
+    log = report / "logs" / "conventions.json"
+    if not log.exists():
+        return None
+    saved = json.loads(log.read_text())
+    att = saved.get("attempts") or []
+    tok = {"input": 0, "cache_creation_input": 0, "cache_read_input": 0, "output": 0, "thinking": 0}
+    for a in att:
+        u = a.get("usage") or {}
+        for k in ("input", "cache_creation_input", "cache_read_input", "output"):
+            tok[k] += u.get(k + "_tokens") or 0
+        tok["thinking"] += (u.get("output_tokens_details") or {}).get("thinking_tokens") or 0
+    return {"model": saved.get("model"), "attempts": len(att), "cost_usd": saved.get("cost_usd"),
+            "secs": round(sum(a.get("secs") or 0 for a in att), 1) if att else saved.get("secs"),
+            "tokens": tok if att else None, "tools_used": len(saved.get("tools_used") or []),
+            "attempt_details": att}
 
 
 def entry(cid, b, title, result, how="", lines=(), program_lines=(), ai_lines=None, ai_part=None,
@@ -381,6 +405,7 @@ def main(report):
                "summary": v.get("summary", "") if v is not None else None,
                "part1": len(asked1), "part2": len(asked2),
                "never_shown": len(tasks.get("no_ai", {}))},
+        "ai_call": ai_call(report),
         "conventions": sorted(entries, key=lambda e: int(e["id"][1:])),
         "programs_disagree": [{"id": cid, "lines": sorted(m)} for cid, _, m in clash],
         "ai_outside_lines": [{"id": cid, "lines": sorted(x)} for cid, _, x in off_list],
