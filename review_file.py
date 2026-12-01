@@ -20,7 +20,8 @@ Replaces TauCeti's runner/cli.py for this use: no GitHub, no PR, no roadmap, no 
      conventions rubric (it sends the prompt TauCeti's engine sent; no TauCeti code is run);
   5. report folder reports/<folders of the file>/<file>_<date>[_n]/: every step's output (not ext_types.tsv), the AI's
      answer (logs/conventions.json), reviewed.txt (seconds per step), conventions.md and results.json
-     (conventions_report.py).
+     (conventions_report.py); the last two are also copied to results/<folders of the file>/<file>.md
+     and .json (results only, no pipeline files) when the AI step succeeded.
 
 Usage (from lean-review/; standard Python only):
   python3 review_file.py <repo> <file> [--no-ai] [--model M] [--sequential]
@@ -47,8 +48,23 @@ from export_decls import module_name                              # noqa: E402
 from trial_edits import not_run as trials_not_run                    # noqa: E402
 
 REPORTS = HERE / "reports"
+# Results only: the reviewed repo's folders, and for each reviewed file its conventions.md and
+# results.json, named after the file (MyProject/Basics/Foo.lean -> results/MyProject/Basics/Foo.md
+# and Foo.json). Copies of the report's two files; the newest
+# successful review of a file replaces the older one.
+RESULTS = HERE / "results"
 SKIP = shutil.ignore_patterns(".git", ".lake", "build", ".cache")
 NOT_COMPILED = 3    # exit code: the file does not compile, so it was not reviewed (run_all.sh)
+
+
+def copy_to_results(report, rel):
+    """Copy a report's conventions.md and results.json to results/<rel's folders>/<stem>.md/.json."""
+    rel = pathlib.PurePosixPath(rel)
+    target = RESULTS / rel.parent
+    target.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(pathlib.Path(report) / "conventions.md", target / f"{rel.stem}.md")
+    shutil.copyfile(pathlib.Path(report) / "results.json", target / f"{rel.stem}.json")
+    return target / f"{rel.stem}.md"
 
 
 def program_inputs(out, export_ok):
@@ -264,6 +280,8 @@ def main():
     write_conventions_report(dest)
     step_done("report")
     write_meta(dest, rc)
+    if rc == 0:   # only a review with a usable AI answer replaces the file's results
+        copy_to_results(dest, rel)
     if not a.keep_work:
         shutil.rmtree(work, ignore_errors=True)
     finished.append(True)

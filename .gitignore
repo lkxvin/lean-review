@@ -1,5 +1,6 @@
 reports/
 runs/
+results/
 __pycache__/
 .DS_Store
 convention-tests/results.csv
