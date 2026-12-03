@@ -100,17 +100,26 @@ private and not in git.
 A convention **came up** in a file if the file contains what the convention is about, whether or
 not it breaks it. It is decided by the programs only, with no AI:
 
-- **yes** if the convention is violated, any of its programs flagged a place, or its plain A
-  search matched;
-- **no** if its plain A search ran and matched nothing;
+- **yes** if the convention is violated, any of its programs flagged a place, or its search
+  matched;
+- **no** if its search ran and matched nothing;
 - **unknown** otherwise.
+
+A convention's search is its **trigger** if it has one, or else its plain A search.
+
+A trigger (`triggers.json`) is one search per convention for the situation the convention governs,
+written broad: when in doubt, the broader search. C116 "Avoid `erw`" governs rewriting, so its
+trigger is any rewrite (`rw`, `erw`, `rwa`, …), not only `erw`. Triggers use the same kinds of
+search as the study's programs. So far the 36 bin 1 conventions with a program have one
+(`tests/test_triggers.py`: each fires on one made-up file and stays quiet on another).
 
 A plain A search is a convention's A program from the study when that program is a word,
 pattern, declaration or attribute search (or a union of these): it flags every match, not only
 bad ones, so a match means the file contains what the convention is about (C9: the word
-`unfold`). 144 conventions, all in bins A and C, have one. For the others a pass says nothing
-about whether the convention came up, so they are "yes" or "unknown". Its matches are saved
-(`program_checks.json`, `a_pattern_lines`) before any later step adds or removes flags.
+`unfold`). 144 conventions, all in bins A and C, have one. For conventions with neither a trigger
+nor a plain A search, a pass says nothing about whether the convention came up, so they are "yes"
+or "unknown". The matches are saved in `program_checks.json` (`trigger_lines`, and
+`a_pattern_lines` before any later step adds or removes flags).
 
 ## What is here
 
@@ -129,6 +138,7 @@ about whether the convention came up, so they are "yes" or "unknown". Its matche
 | `rubrics/conventions.md` | AI | what the AI is told: the conventions rubric and its findings format |
 | `rubrics/correctness.md` | AI | TauCeti's correctness rubric, edited for one file (see below) |
 | `rubrics/references/conventions-tasks.md` | AI | placeholder; each run replaces it with the task list from `ai_tasks.py` |
+| `triggers.json` | came up | one search per convention for the situation it governs (see "Came up") |
 | `conventions_report.py` | report | writes `conventions.md` and `results.json` from the program results and the AI's answers |
 
 Folders: [`lean/`](lean/README.md) (the two Lean programs), [`tests/`](tests/README.md) (unit tests),

@@ -40,7 +40,9 @@ the study):
 Came up: when a convention's A program (bins A and C) is a plain search (is_pattern), its matches
 are saved as "a_pattern_lines" right after it runs, before any step above adds or removes flags.
 Such a program flags every match, not only bad ones, so the lines say where the file contains what
-the convention is about; conventions_report.py reads them as "came up". Nothing else uses them.
+the convention is about. A convention with a trigger (triggers.json: a search for the situation it
+governs) also gets "trigger_lines", its trigger's matches. conventions_report.py reads both as
+"came up"; nothing else uses them.
 
 Time limit: each convention's programs on this file get TIME_LIMIT seconds
 in all (--time-limit). A slot with no result by then is "timed out", never "pass"; ai_tasks.py
@@ -66,6 +68,7 @@ sys.path.insert(0, str(HERE))
 from export_decls import module_name                         # noqa: E402
 
 MAPPING = STUDY / "violation_mapping.json"
+TRIGGERS = HERE / "triggers.json"      # came up: one search per convention (see the docstring)
 SORTED = STUDY / "conventions_sorted.json"
 SIDES = {1: ["full"], 2: ["A"], 3: ["B"], 4: ["A", "B"]}
 # New B checks that only approximate their program sentence, so their flags are not guaranteed
@@ -322,6 +325,7 @@ def main():
     sources = {rel: Source(root, rel)}
     idx = DeclIndex(load_decls(a.decls)) if a.decls else DeclIndex({})
     mapping = json.loads(MAPPING.read_text())
+    triggers = json.loads(TRIGGERS.read_text())["triggers"]
     lint, refine, exact, confirm = {}, {}, {}, {}
     for path in a.lint:
         lj = json.loads(pathlib.Path(path).read_text())
@@ -360,6 +364,15 @@ def main():
             # came up: the plain A search's matches, saved before later steps change the flags
             if s == "A" and is_pattern(m.get("A")) and res["status"] in ("pass", "flags"):
                 out["conventions"][cid]["a_pattern_lines"] = sorted({f["line"] for f in res["flagged"]})
+        # came up: the trigger's matches (no result, e.g. no declaration export: nothing saved)
+        if cid in triggers:
+            try:
+                with deadline(left()):
+                    res = run_side(triggers[cid]["search"], root, rel, sources, idx, bool(a.decls))
+            except TimedOut:
+                res = {"status": "timed out"}
+            if res["status"] in ("pass", "flags"):
+                out["conventions"][cid]["trigger_lines"] = sorted({f["line"] for f in res["flagged"]})
         # New (not in the study): Lean linters for slots the study marked [elaboration]
         for s_, res in lint.get(cid, {}).items():
             side = out["conventions"][cid]["sides"].get(s_)

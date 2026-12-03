@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Came up, on the test cases: every "bad" case of a convention with a plain A search must have a
-match, since a planted violation means the convention came up (see program_checks.is_pattern and
-conventions_report.came_up).
+"""Came up, on the test cases: every "bad" case of a convention with a search must have a match,
+since a planted violation means the convention came up (see conventions_report.came_up). A
+convention's search is its trigger (triggers.json), or else its plain A search
+(program_checks.is_pattern).
 
 Only the searches that read the text are run here, on each case's test.lean at its real Mathlib
 path: free, no Lean, a few seconds. Searches that need declaration data (`decl`, or a union with
@@ -23,14 +24,18 @@ from cov import DeclIndex, Source                                     # noqa: E4
 
 def main():
     mapping = json.loads(pc.MAPPING.read_text())
+    triggers = json.loads(pc.TRIGGERS.read_text())["triggers"]
     bins = {f"C{c['id']}": c["bin"] for c in json.loads(pc.SORTED.read_text())}
     n = {"ok": 0, "FAIL": 0, "needs Lean": 0, "good (no rule)": 0}
     for path in sorted(HERE.glob("C*/*/case.json")):
         case = json.loads(path.read_text())
         cid = case["convention"]
-        spec = mapping.get(cid[1:], {}).get("A")
-        if bins.get(cid) not in (2, 4) or not pc.is_pattern(spec):
-            continue
+        if cid in triggers:
+            spec, what = triggers[cid]["search"], "trigger"
+        else:
+            spec, what = mapping.get(cid[1:], {}).get("A"), "A search"
+            if bins.get(cid) not in (2, 4) or not pc.is_pattern(spec):
+                continue
         if case["label"] != "bad":
             n["good (no rule)"] += 1
             continue
@@ -44,9 +49,10 @@ def main():
             side = pc.run_side(spec, tmp, real, {real: Source(tmp, real)}, DeclIndex({}), False)
         if side["status"] == "flags":
             n["ok"] += 1
+            n[f"ok ({what})"] = n.get(f"ok ({what})", 0) + 1
         else:
             n["FAIL"] += 1
-            print(f"FAIL {cid} {path.parent.name}: its A search found nothing "
+            print(f"FAIL {cid} {path.parent.name}: its {what} found nothing "
                   f"({side['status']}{': ' + side.get('reason', '') if side.get('reason') else ''})")
     print(", ".join(f"{k}: {v}" for k, v in n.items()))
     return 1 if n["FAIL"] else 0

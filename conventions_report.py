@@ -6,8 +6,9 @@ counted in any convention number.
 
 "Came up" (results.json `came_up`, and three Summary columns): whether the file contains what a
 convention is about, from the programs only (no AI): yes if it is violated, any of its programs
-flagged a place, or its plain A search matched (program_checks.py "a_pattern_lines"); no if that
-search ran and matched nothing; unknown otherwise. See came_up().
+flagged a place, or its search matched; no if its search ran and matched nothing; unknown
+otherwise. Its search is its trigger (triggers.json; program_checks.py "trigger_lines"), or else
+its plain A search ("a_pattern_lines"). See came_up().
 
 Inputs in the report folder:
   program_checks.json  every program result by bin (program_checks.py)
@@ -144,7 +145,7 @@ RESULTS_LAYOUT = """results.json, version 3 (version 2 had no came_up; version 1
                  ai_part: 1 or 2 if the AI was asked, else null,
                  note: the reason given for not checked / not applicable / after the renaming,
                  came_up: "yes", "no" or "unknown" (null when not counted; see came_up()),
-                 came_up_lines: the lines its plain A search matched (else [])
+                 came_up_lines: the lines its search matched (trigger, else plain A search; else [])
   programs_disagree  bin C lines B flagged and A did not: [{id, lines}]
   ai_outside_lines   part 1 lines the AI named outside its list (not counted): [{id, lines}]
   ai_unparsed        AI findings not in the required format (not counted): the findings as given
@@ -219,8 +220,8 @@ def correctness_md(cr):
 
 def came_up(result, pattern, flagged):
     """Whether the file contains what a convention is about, from the programs only:
-    (value, lines). `result` is the convention's result here, `pattern` the lines its plain A
-    search matched (None if it has none or it did not run), `flagged` whether any of its
+    (value, lines). `result` is the convention's result here, `pattern` the lines its search
+    matched (its trigger, else its plain A search; None if it has neither or it did not run), `flagged` whether any of its
     programs flagged a place. Yes: violated, flagged, or the search matched. No: the search ran
     and matched nothing. Unknown: anything else (a pass of any other program proves nothing).
     Not counted (not applicable, after the renaming, not checked): (None, [])."""
@@ -374,7 +375,7 @@ def main(report):
     for e in entries:
         c = pc[e["id"]]
         e["came_up"], e["came_up_lines"] = came_up(
-            e["result"], c.get("a_pattern_lines"),
+            e["result"], c["trigger_lines"] if "trigger_lines" in c else c.get("a_pattern_lines"),
             any(x.get("status") == "flags" for x in c["sides"].values()))
         if e["came_up"]:
             cu[e["bin"]][e["came_up"]] += 1
@@ -411,10 +412,10 @@ def main(report):
            f"| (C) | {n[4]} | {violated[4]} | 0 | {no_judgement[4]} "
            f"| {cu['C']['yes']} | {cu['C']['no']} | {cu['C']['unknown']} |", "",
            "Came up: the file contains what the convention is about, from the programs only (no "
-           "AI). Yes: violated, a program flagged it, or its plain A search (a word, pattern or "
-           "declaration search that flags every match) found it. Did not come up: that search "
-           "found nothing. Unknown: no such search, and nothing flagged (a pass of any other "
-           "program does not say). Not-checked conventions are in none of the three.", "",
+           "AI). Yes: violated, a program flagged it, or its search found it (its trigger, a "
+           "search for the situation it governs, or else its plain A search). Did not come up: "
+           "that search found nothing. Unknown: no such search, and nothing flagged (a pass of any "
+           "other program does not say). Not-checked conventions are in none of the three.", "",
            f"AI: {len(asked1)} conventions to judge at flagged lines, {len(asked2)} to review; "
            f"{len(tasks.get('no_ai', {}))} never shown to the AI.", ""]
     if not_applicable:

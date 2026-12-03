@@ -1,0 +1,509 @@
+{
+ "about": [
+  "Triggers: for each convention, a search for the situation it governs (whether it",
+  "came up in a file), written broad: when in doubt, the broader search. Each search",
+  "is a program of the study's kinds (study/cov.py run_program); `file` with no",
+  "parameters matches every file (always). Read by program_checks.py."
+ ],
+ "triggers": {
+  "C68": {
+   "situation": "a tactic proof",
+   "search": {
+    "program": "token",
+    "params": {
+     "tokens": [
+      "by"
+     ]
+    }
+   }
+  },
+  "C101": {
+   "situation": "a @[simp] lemma",
+   "search": {
+    "program": "attribute",
+    "params": {
+     "names": [
+      "simp"
+     ]
+    }
+   }
+  },
+  "C105": {
+   "situation": "a simp call",
+   "search": {
+    "program": "token",
+    "params": {
+     "tokens": [
+      "simp",
+      "simpa",
+      "simp_all"
+     ]
+    }
+   }
+  },
+  "C107": {
+   "situation": "a @[simp] lemma, or nolint simpNF",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "attribute",
+       "params": {
+        "names": [
+         "simp"
+        ]
+       }
+      },
+      {
+       "program": "regex",
+       "params": {
+        "regex": "(?<![\\w.'])nolint(?![\\w'])[^\\]\\n]*(?<![\\w.'])simpNF(?![\\w'])"
+       }
+      }
+     ]
+    }
+   }
+  },
+  "C116": {
+   "situation": "a rewrite",
+   "search": {
+    "program": "token",
+    "params": {
+     "tokens": [
+      "rw",
+      "rwa",
+      "erw",
+      "rewrite",
+      "nth_rw",
+      "nth_rewrite"
+     ]
+    }
+   }
+  },
+  "C126": {
+   "situation": "a rewrite or simplification",
+   "search": {
+    "program": "token",
+    "params": {
+     "tokens": [
+      "rw",
+      "rwa",
+      "erw",
+      "rewrite",
+      "nth_rw",
+      "nth_rewrite",
+      "simp",
+      "simp_rw",
+      "dsimp",
+      "simpa"
+     ]
+    }
+   }
+  },
+  "C173": {
+   "situation": "an apply or refine",
+   "search": {
+    "program": "token",
+    "params": {
+     "tokens": [
+      "apply",
+      "refine",
+      "refine'"
+     ]
+    }
+   }
+  },
+  "C177": {
+   "situation": "a rw",
+   "search": {
+    "program": "token",
+    "params": {
+     "tokens": [
+      "rw",
+      "rewrite"
+     ]
+    }
+   }
+  },
+  "C183": {
+   "situation": "a local definition or fact",
+   "search": {
+    "program": "token",
+    "params": {
+     "tokens": [
+      "have",
+      "let",
+      "haveI",
+      "letI"
+     ]
+    }
+   }
+  },
+  "C190": {
+   "situation": "an introduction",
+   "search": {
+    "program": "token",
+    "params": {
+     "tokens": [
+      "intro",
+      "intros",
+      "rintro"
+     ]
+    }
+   }
+  },
+  "C199": {
+   "situation": "a tactic proof",
+   "search": {
+    "program": "token",
+    "params": {
+     "tokens": [
+      "by"
+     ]
+    }
+   }
+  },
+  "C204": {
+   "situation": "an apply",
+   "search": {
+    "program": "token",
+    "params": {
+     "tokens": [
+      "apply"
+     ]
+    }
+   }
+  },
+  "C222": {
+   "situation": "a decision procedure",
+   "search": {
+    "program": "token",
+    "params": {
+     "tokens": [
+      "decide",
+      "native_decide"
+     ]
+    }
+   }
+  },
+  "C259": {
+   "situation": "a lambda",
+   "search": {
+    "program": "regex",
+    "params": {
+     "regex": "(?<![\\w.'])(?:fun(?![\\w'])|λ)"
+    }
+   }
+  },
+  "C263": {
+   "situation": "a local definition, fact or instance",
+   "search": {
+    "program": "token",
+    "params": {
+     "tokens": [
+      "have",
+      "let",
+      "haveI",
+      "letI"
+     ]
+    }
+   }
+  },
+  "C264": {
+   "situation": "always",
+   "search": {
+    "program": "file",
+    "params": {}
+   }
+  },
+  "C281": {
+   "situation": "two or more top-level declarations",
+   "search": {
+    "program": "regex",
+    "params": {
+     "regex": "^(?:@\\[(?:[^\\[\\]]|\\[[^\\[\\]]*\\])*\\]\\s*)*(?:(?:private|protected|noncomputable|nonrec|partial|unsafe|public|meta|scoped|local)\\s+)*(?:theorem|lemma|def|abbrev|instance|structure|class|inductive|opaque|axiom|example|alias|irreducible_def)(?![\\w'])[\\s\\S]*?^(?:@\\[(?:[^\\[\\]]|\\[[^\\[\\]]*\\])*\\]\\s*)*(?:(?:private|protected|noncomputable|nonrec|partial|unsafe|public|meta|scoped|local)\\s+)*(?:theorem|lemma|def|abbrev|instance|structure|class|inductive|opaque|axiom|example|alias|irreducible_def)(?![\\w'])"
+    }
+   }
+  },
+  "C292": {
+   "situation": "an application operator ($, <|, |>)",
+   "search": {
+    "program": "regex",
+    "params": {
+     "regex": "\\$|<\\||\\|>"
+    }
+   }
+  },
+  "C298": {
+   "situation": "a projection (.1, .2, .fst, .snd, .val, .prop, .property)",
+   "search": {
+    "program": "regex",
+    "params": {
+     "regex": "\\.(?:\\d+|fst|snd|val|prop|property)(?![\\w'])"
+    }
+   }
+  },
+  "C299": {
+   "situation": "a top-level def",
+   "search": {
+    "program": "decl",
+    "params": {
+     "filter": {
+      "kind": [
+       "def"
+      ]
+     }
+    }
+   }
+  },
+  "C300": {
+   "situation": "a proof by rfl (:= rfl or := by rfl)",
+   "search": {
+    "program": "regex",
+    "params": {
+     "regex": ":=\\s*(?:by\\s+)?rfl(?![\\w'])"
+    }
+   }
+  },
+  "C328": {
+   "situation": "a theorem with iff in its name or ↔ as its conclusion",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "decl",
+       "params": {
+        "filter": {
+         "kind": [
+          "theorem"
+         ],
+         "name_regex": "(?:^|[._])iff(?:[._']|$)"
+        }
+       }
+      },
+      {
+       "program": "decl",
+       "params": {
+        "filter": {
+         "kind": [
+          "theorem"
+         ],
+         "concl_in": [
+          "Iff"
+         ]
+        }
+       }
+      }
+     ]
+    }
+   }
+  },
+  "C333": {
+   "situation": "a def, abbrev or opaque",
+   "search": {
+    "program": "decl",
+    "params": {
+     "filter": {
+      "kind": [
+       "def",
+       "abbrev",
+       "opaque"
+      ]
+     }
+    }
+   }
+  },
+  "C345": {
+   "situation": "a theorem named with inj/surj, or concluding Injective/Surjective",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "decl",
+       "params": {
+        "filter": {
+         "kind": [
+          "theorem"
+         ],
+         "name_regex": "(?:^|[._])(?:inj|injective|surj|surjective)(?:[._']|$)"
+        }
+       }
+      },
+      {
+       "program": "decl",
+       "params": {
+        "filter": {
+         "kind": [
+          "theorem"
+         ],
+         "concl_in": [
+          "Function.Injective",
+          "Function.Surjective"
+         ]
+        }
+       }
+      }
+     ]
+    }
+   }
+  },
+  "C369": {
+   "situation": "a public declaration",
+   "search": {
+    "program": "decl",
+    "params": {
+     "filter": {
+      "public": true
+     }
+    }
+   }
+  },
+  "C388": {
+   "situation": "a doc comment (/-- or /-!)",
+   "search": {
+    "program": "comment",
+    "params": {
+     "regex": "/--|/-!"
+    }
+   }
+  },
+  "C432": {
+   "situation": "a def, abbrev, theorem or lemma",
+   "search": {
+    "program": "decl",
+    "params": {
+     "filter": {
+      "kind": [
+       "def",
+       "abbrev",
+       "theorem"
+      ]
+     }
+    }
+   }
+  },
+  "C568": {
+   "situation": "a declaration with an instance argument",
+   "search": {
+    "program": "decl",
+    "params": {
+     "filter": {
+      "binder": {
+       "bi": [
+        "inst"
+       ]
+      }
+     }
+    }
+   }
+  },
+  "C598": {
+   "situation": "a declaration with an instance argument",
+   "search": {
+    "program": "decl",
+    "params": {
+     "filter": {
+      "binder": {
+       "bi": [
+        "inst"
+       ]
+      }
+     }
+    }
+   }
+  },
+  "C605": {
+   "situation": "an instance",
+   "search": {
+    "program": "decl",
+    "params": {
+     "filter": {
+      "kind": [
+       "instance"
+      ]
+     }
+    }
+   }
+  },
+  "C609": {
+   "situation": "a structure or class extending two or more parents",
+   "search": {
+    "program": "regex",
+    "params": {
+     "regex": "(?<![\\w.'])extends(?![\\w'])[^\\n]*,"
+    }
+   }
+  },
+  "C614": {
+   "situation": "a transitivity registration (@[trans] or Trans)",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "attribute",
+       "params": {
+        "names": [
+         "trans"
+        ]
+       }
+      },
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "Trans"
+        ]
+       }
+      }
+     ]
+    }
+   }
+  },
+  "C660": {
+   "situation": "a public def, theorem or lemma",
+   "search": {
+    "program": "decl",
+    "params": {
+     "filter": {
+      "kind": [
+       "def",
+       "theorem"
+      ],
+      "public": true
+     }
+    }
+   }
+  },
+  "C735": {
+   "situation": "an import",
+   "search": {
+    "program": "token",
+    "params": {
+     "tokens": [
+      "import"
+     ]
+    }
+   }
+  },
+  "C753": {
+   "situation": "always",
+   "search": {
+    "program": "file",
+    "params": {}
+   }
+  },
+  "C770": {
+   "situation": "a ∀ or Π binder",
+   "search": {
+    "program": "regex",
+    "params": {
+     "regex": "[∀Π]|(?<![\\w.'])forall(?![\\w'])"
+    }
+   }
+  }
+ }
+}

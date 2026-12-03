@@ -19,6 +19,7 @@ Each test builds a small made-up input and checks one program's flags.
 | `test_c471.py` | C471: the study's `checks.manual_namespace_prefix` |
 | `test_c623.py` | C623: `program_checks.bare_public_defs` |
 | `test_came_up.py` | "came up": the rule (`conventions_report.came_up`), which A programs are plain searches (`program_checks.is_pattern`), and that a search's matches are saved before a Lean refinement removes flags |
+| `test_triggers.py` | every trigger in `triggers.json` fires on one made-up file (or declaration) and stays quiet on another |
 | `test_correctness.py` | the correctness check: its prompt (`ai_review.build_prompt`) and how the report reads its answer (`conventions_report.correctness`) |
 | `test_step_finished.py` | a Lean step's "no warnings" counts as "pass" only if the step finished (`lean_linters`, `info_checks`, `review_file`) |
 | `helpers.py` | import paths and small builders shared by the tests |

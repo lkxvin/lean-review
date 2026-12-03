@@ -6,7 +6,7 @@ how a case is built, so grading is automatic.
 
     python3 convention-tests/make_cases.py     # from lean-review/; (re)makes every case, compile-checks the edits
     python3 convention-tests/run_tests.py      # runs each program on each case; writes results.csv and results.xlsx
-    python3 convention-tests/check_came_up.py  # every bad case "came up" (its plain A search matches); no Lean, under a second
+    python3 convention-tests/check_came_up.py  # every bad case "came up" (its trigger or plain A search matches); no Lean, under a second
 
 ## Layout
 
@@ -16,7 +16,7 @@ convention-tests/
 ├── make_cases.py        the table CASES (bin 1 rows) and the code that builds the folders
 ├── rows/*.json          rows for bin A and bin B conventions (same keys as CASES)
 ├── run_tests.py         runs the programs, grades them, writes results.csv / results.xlsx
-├── check_came_up.py     checks that each bad case of a convention with a plain A search has a match
+├── check_came_up.py     checks that each bad case of a convention with a search (trigger or plain A search) has a match
 ├── results.csv          one row per case, written by run_tests.py (same table as results.xlsx)
 ├── results.xlsx
 └── C116/                one folder per convention
