@@ -85,7 +85,8 @@ and is checked again on the next run. Its repo is `../lean-project` unless `LEAN
 (`review.sh` sets it); `MODEL=...` picks the model.
 
 Reports go to `reports/<file>_<date>[_n]/`; the report is `conventions.md` in that folder (the
-correctness check is its first section), with the same results in `results.json` for programs to read (layout: `RESULTS_LAYOUT` in
+correctness check is its first section; its Summary also says, per bin, how many conventions came
+up in the file: see "Came up" below), with the same results in `results.json` for programs to read (layout: `RESULTS_LAYOUT` in
 `conventions_report.py`). A report quotes the reviewed file, so it is as private as that file.
 
 `results/` holds the results only, in the reviewed repo's folders: for each reviewed file its
@@ -93,6 +94,23 @@ correctness check is its first section), with the same results in `results.json`
 `results/MyProject/Basics/Foo.md` and `Foo.json`). They are copies of the report's two files, made when
 both AI calls succeeded; a newer review of the same file replaces them. Like `reports/`, it is
 private and not in git.
+
+## Came up
+
+A convention **came up** in a file if the file contains what the convention is about, whether or
+not it breaks it. It is decided by the programs only, with no AI:
+
+- **yes** if the convention is violated, any of its programs flagged a place, or its plain A
+  search matched;
+- **no** if its plain A search ran and matched nothing;
+- **unknown** otherwise.
+
+A plain A search is a convention's A program from the study when that program is a word,
+pattern, declaration or attribute search (or a union of these): it flags every match, not only
+bad ones, so a match means the file contains what the convention is about (C9: the word
+`unfold`). 144 conventions, all in bins A and C, have one. For the others a pass says nothing
+about whether the convention came up, so they are "yes" or "unknown". Its matches are saved
+(`program_checks.json`, `a_pattern_lines`) before any later step adds or removes flags.
 
 ## What is here
 

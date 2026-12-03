@@ -4,6 +4,11 @@ results.json with the same results for programs to read. When the report has a c
 check (logs/correctness.json), both also show it, in a section of its own at the top; it is not
 counted in any convention number.
 
+"Came up" (results.json `came_up`, and three Summary columns): whether the file contains what a
+convention is about, from the programs only (no AI): yes if it is violated, any of its programs
+flagged a place, or its plain A search matched (program_checks.py "a_pattern_lines"); no if that
+search ran and matched nothing; unknown otherwise. See came_up().
+
 Inputs in the report folder:
   program_checks.json  every program result by bin (program_checks.py)
   trial_edits.json     trial edits (trial_edits.py); read here only for the bin-1
@@ -109,12 +114,12 @@ def ai_findings(report):
 
 
 BIN_NAME = {1: "1", 2: "A", 3: "B", 4: "C"}
-RESULTS_LAYOUT = """results.json, version 2 (version 1 had no "correctness")
+RESULTS_LAYOUT = """results.json, version 3 (version 2 had no came_up; version 1 no correctness)
   reviewed     the "key: value" lines of reviewed.txt (repo, file, commit: the reviewed repo's,
                lean review commit: the version of Lean Review that ran, model, ...)
   seconds      seconds per step, from reviewed.txt
-  summary      per bin "1", "A", "B", "C": conventions, violated, not_checked, no_judgement
-               (the md's Summary table; no_judgement is null for bin 1)
+  summary      per bin "1", "A", "B", "C": conventions, violated, not_checked, no_judgement,
+               came_up {yes, no, unknown} (the md's Summary table; no_judgement is null for bin 1)
   ai           verdict and summary (both null with no usable AI answer), part1 and part2 (how
                many conventions the AI was asked to judge at flagged lines / to review), never_shown
   correctness  the correctness check (TauCeti's correctness rubric, its own AI call; null if the
@@ -137,7 +142,9 @@ RESULTS_LAYOUT = """results.json, version 2 (version 1 had no "correctness")
                  program_lines: lines a B program confirmed (bins B and C),
                  ai_lines: lines the AI confirmed, or null if the AI was not asked,
                  ai_part: 1 or 2 if the AI was asked, else null,
-                 note: the reason given for not checked / not applicable / after the renaming
+                 note: the reason given for not checked / not applicable / after the renaming,
+                 came_up: "yes", "no" or "unknown" (null when not counted; see came_up()),
+                 came_up_lines: the lines its plain A search matched (else [])
   programs_disagree  bin C lines B flagged and A did not: [{id, lines}]
   ai_outside_lines   part 1 lines the AI named outside its list (not counted): [{id, lines}]
   ai_unparsed        AI findings not in the required format (not counted): the findings as given
@@ -208,6 +215,21 @@ def correctness_md(cr):
         out.append(f"- **{where}**: {cell(f.get('issue', ''))} Fix: {cell(f.get('fix', ''))} "
                    f"Evidence: {cell(f.get('evidence', ''))}")
     return out + ([""] if cr["findings"] else ["No findings.", ""])
+
+
+def came_up(result, pattern, flagged):
+    """Whether the file contains what a convention is about, from the programs only:
+    (value, lines). `result` is the convention's result here, `pattern` the lines its plain A
+    search matched (None if it has none or it did not run), `flagged` whether any of its
+    programs flagged a place. Yes: violated, flagged, or the search matched. No: the search ran
+    and matched nothing. Unknown: anything else (a pass of any other program proves nothing).
+    Not counted (not applicable, after the renaming, not checked): (None, [])."""
+    if result not in ("violated", "satisfied", "AI did not make a judgement"):
+        return None, []
+    lines = sorted(pattern or [])
+    if result == "violated" or flagged or lines:
+        return "yes", lines
+    return ("no" if pattern is not None else "unknown"), []
 
 
 def entry(cid, b, title, result, how="", lines=(), program_lines=(), ai_lines=None, ai_part=None,
@@ -348,6 +370,14 @@ def main(report):
                              program_lines=conf, ai_lines=yes if part else None, ai_part=part))
 
     n = {b: len(rows[b]) for b in rows}
+    cu = {b: {"yes": 0, "no": 0, "unknown": 0} for b in BIN_NAME.values()}
+    for e in entries:
+        c = pc[e["id"]]
+        e["came_up"], e["came_up_lines"] = came_up(
+            e["result"], c.get("a_pattern_lines"),
+            any(x.get("status") == "flags" for x in c["sides"].values()))
+        if e["came_up"]:
+            cu[e["bin"]][e["came_up"]] += 1
     cr = correctness(report)
     out = ["# Conventions report", "", "```", meta.strip(), "```", ""]
     if cr is not None:
@@ -370,11 +400,21 @@ def main(report):
            "in a file with no `erw`); a pass does not say which of the two, and neither is a "
            "violation. This is not the \"Not applicable\" list under the summary.", "",
            "## Summary", "",
-           f"| Bin | Conventions | Violated | Not checked | {NO_AI} |", "|---|---|---|---|---|",
-           f"| (1) fully mechanical | {n[1] + len(not_checked)} | {violated[1]} | {len(not_checked)} | — |",
-           f"| (A) | {n[2]} | {violated[2]} | 0 | {no_judgement[2]} |",
-           f"| (B) | {n[3]} | {violated[3]} | 0 | {no_judgement[3]} |",
-           f"| (C) | {n[4]} | {violated[4]} | 0 | {no_judgement[4]} |", "",
+           f"| Bin | Conventions | Violated | Not checked | {NO_AI} | Came up | Did not come up "
+           "| Came up: unknown |", "|---|---|---|---|---|---|---|---|",
+           f"| (1) fully mechanical | {n[1] + len(not_checked)} | {violated[1]} | {len(not_checked)} | — "
+           f"| {cu['1']['yes']} | {cu['1']['no']} | {cu['1']['unknown']} |",
+           f"| (A) | {n[2]} | {violated[2]} | 0 | {no_judgement[2]} "
+           f"| {cu['A']['yes']} | {cu['A']['no']} | {cu['A']['unknown']} |",
+           f"| (B) | {n[3]} | {violated[3]} | 0 | {no_judgement[3]} "
+           f"| {cu['B']['yes']} | {cu['B']['no']} | {cu['B']['unknown']} |",
+           f"| (C) | {n[4]} | {violated[4]} | 0 | {no_judgement[4]} "
+           f"| {cu['C']['yes']} | {cu['C']['no']} | {cu['C']['unknown']} |", "",
+           "Came up: the file contains what the convention is about, from the programs only (no "
+           "AI). Yes: violated, a program flagged it, or its plain A search (a word, pattern or "
+           "declaration search that flags every match) found it. Did not come up: that search "
+           "found nothing. Unknown: no such search, and nothing flagged (a pass of any other "
+           "program does not say). Not-checked conventions are in none of the three.", "",
            f"AI: {len(asked1)} conventions to judge at flagged lines, {len(asked2)} to review; "
            f"{len(tasks.get('no_ai', {}))} never shown to the AI.", ""]
     if not_applicable:
@@ -442,11 +482,12 @@ def main(report):
 
     fields, secs = reviewed_fields(meta)
     results = {
-        "version": 2, "layout": RESULTS_LAYOUT.splitlines(), "reviewed": fields, "seconds": secs,
+        "version": 3, "layout": RESULTS_LAYOUT.splitlines(), "reviewed": fields, "seconds": secs,
         "summary": {BIN_NAME[b]: {"conventions": n[b] + (len(not_checked) if b == 1 else 0),
                                   "violated": violated[b],
                                   "not_checked": len(not_checked) if b == 1 else 0,
-                                  "no_judgement": None if b == 1 else no_judgement[b]}
+                                  "no_judgement": None if b == 1 else no_judgement[b],
+                                  "came_up": cu[BIN_NAME[b]]}
                     for b in (1, 2, 3, 4)},
         "ai": {"verdict": v.get("verdict") if v is not None else None,
                "summary": v.get("summary", "") if v is not None else None,

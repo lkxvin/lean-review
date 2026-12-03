@@ -37,6 +37,11 @@ the study):
   B_INTO_A: an A slot also gets its B program's flags (C544);
   then the five approximate B checks in APPROX_B_TO_A are moved to the A side.
 
+Came up: when a convention's A program (bins A and C) is a plain search (is_pattern), its matches
+are saved as "a_pattern_lines" right after it runs, before any step above adds or removes flags.
+Such a program flags every match, not only bad ones, so the lines say where the file contains what
+the convention is about; conventions_report.py reads them as "came up". Nothing else uses them.
+
 Time limit: each convention's programs on this file get TIME_LIMIT seconds
 in all (--time-limit). A slot with no result by then is "timed out", never "pass"; ai_tasks.py
 treats it like a slot with no program (bin 2/4: the AI reviews the whole file; bin 1: not checked).
@@ -183,6 +188,18 @@ def underscore_names(root, rel, decls_path):
         if re.search(r"(?<![\w'])" + re.escape(parts[-1]) + r"(?![\w'])", src):
             out.add((d["line"], d["col"]))
     return out
+
+
+# The study's plain searches: each flags every match of what it searches for, with no further
+# filtering (a `check` is a custom program that may filter, so it is not one)
+PLAIN = {"token", "regex", "decl", "union", "line", "attribute", "comment", "file"}
+
+
+def is_pattern(spec):
+    """True if `spec` is a plain search, or a union made only of plain searches."""
+    if not spec or spec.get("program") not in PLAIN:
+        return False
+    return spec["program"] != "union" or all(is_pattern(x) for x in spec["params"]["parts"])
 
 
 def needs_decls(spec):
@@ -340,6 +357,9 @@ def main():
             except TimedOut:
                 res = timed_out(a.time_limit)
             out["conventions"][cid]["sides"][s] = res
+            # came up: the plain A search's matches, saved before later steps change the flags
+            if s == "A" and is_pattern(m.get("A")) and res["status"] in ("pass", "flags"):
+                out["conventions"][cid]["a_pattern_lines"] = sorted({f["line"] for f in res["flagged"]})
         # New (not in the study): Lean linters for slots the study marked [elaboration]
         for s_, res in lint.get(cid, {}).items():
             side = out["conventions"][cid]["sides"].get(s_)
