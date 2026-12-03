@@ -9,4 +9,5 @@ This project includes material from:
 
 - TauCeti's reviewer (TauCetiReview), Apache License 2.0.
   rubrics/_common.md is its shared review protocol (upstream 69d02fa), modified for a one-file
-  conventions review as described in README.md ("Credits").
+  conventions review, and rubrics/correctness.md is its correctness rubric (last changed upstream
+  in 31ec848), modified for one file; both as described in README.md ("Credits").

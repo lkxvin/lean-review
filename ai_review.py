@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The AI step of Lean Review: one Claude call on one file, without TauCeti's engine.
+"""The AI step of Lean Review: one Claude call on one file with one rubric, without TauCeti's engine.
 
 Replaces the call to runner/review.py (TauCeti's engine, upstream 69d02fa plus my
 --file change). Of that engine Lean Review used only one path: build the prompt, run the `claude`
@@ -8,17 +8,23 @@ none, and save the answer. This file does exactly that, with the same prompt tex
 `claude` flags (each part below names the engine lines it copies). Everything else in the engine
 (pull requests, ledger, budget, other AI providers, GitHub threads) is not used and not copied.
 
+Two rubrics (--rubric): conventions (the default) and correctness (TauCeti's correctness
+rubric, edited for one file: whether each statement and definition means what it should). Each is
+its own call with its own answer; review_file.py runs correctness first.
+
 Inputs, all from review_file.py's workspace:
   rubrics/   _common.md (TauCeti's shared protocol, edited for one file), conventions.md and
-             references/conventions-tasks.md (the task list from ai_tasks.py)
+             references/conventions-tasks.md (the task list from ai_tasks.py), correctness.md
   numbered.txt  the whole file, every line numbered (number_lines; review_file.py writes it)
   code/, mathlib/   what the AI may read with its tools
 
-Output: <out>/conventions.json, the record conventions_report.py reads ("text" is Claude's
-answer), plus cost, token use, the tools the AI called, and each attempt.
+Output: <out>/<rubric>.json (conventions.json or correctness.json), the record
+conventions_report.py reads ("text" is Claude's answer), plus cost, token use, the tools the AI
+called, and each attempt.
 
 Usage: python3 ai_review.py <workspace> <file> --repo-name NAME --out DIR [--model M]
-                            [--mathlib-path mathlib] [--prompt-only]
+                            [--rubric conventions|correctness] [--mathlib-path mathlib]
+                            [--prompt-only]
 """
 import argparse
 import hashlib
@@ -85,12 +91,12 @@ def context(work, rel, repo_name, mathlib_path):
             + notice + f"\n## File\n```\n{shown}```")
 
 
-def build_prompt(rubrics, ctx, marker):
-    """The shared protocol, the rubric, the task list, the file, and the answer instructions
-    (reviewers.py:273-291)."""
+def build_prompt(rubrics, ctx, marker, rubric="conventions"):
+    """The shared protocol, the rubric, the task list (conventions only), the file, and the answer
+    instructions (reviewers.py:273-291)."""
     common = (rubrics / "_common.md").read_text()
-    angle = (rubrics / "conventions.md").read_text()
-    refs = reference_block(rubrics, "references/conventions-tasks.md")
+    angle = (rubrics / f"{rubric}.md").read_text()
+    refs = reference_block(rubrics, "references/conventions-tasks.md") if rubric == "conventions" else ""
     return (f"{common}\n\n---\n\n{angle}{refs}\n\n---\n\n# The file\n\n{ctx}\n\n"
             "Produce your review now. After any analysis, end your response with this exact "
             f"marker alone on a line:\n\n{marker}\n\nand then, as the very last content with "
@@ -196,21 +202,24 @@ def main():
     ap.add_argument("work", help="review_file.py's workspace")
     ap.add_argument("file", help="the reviewed file, relative to the repo")
     ap.add_argument("--repo-name", required=True, help="named in the prompt, e.g. local/my_project")
-    ap.add_argument("--out", required=True, help="folder for conventions.json")
+    ap.add_argument("--out", required=True, help="folder for <rubric>.json")
+    ap.add_argument("--rubric", default="conventions", choices=("conventions", "correctness"),
+                    help="which rubric the AI judges (default conventions)")
     ap.add_argument("--model", default=MODEL)
     ap.add_argument("--mathlib-path", default="", help="Mathlib's folder inside the workspace")
     ap.add_argument("--time-limit", type=int, default=TIME_LIMIT,
                     help=f"seconds the claude call may take (default {TIME_LIMIT})")
     ap.add_argument("--prompt-only", action="store_true",
-                    help="write the prompt to <out>/prompt.txt and stop (no Claude call, free)")
+                    help="write the prompt to <out>/prompt.txt (correctness: correctness-prompt.txt) "
+                         "and stop (no Claude call, free)")
     a = ap.parse_args()
     work, out = pathlib.Path(a.work).resolve(), pathlib.Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     marker = "TAUCETI-VERDICT-" + secrets.token_hex(12)   # one-time token (review.py:347)
     prompt = build_prompt(work / "rubrics",
-                          context(work, a.file, a.repo_name, a.mathlib_path), marker)
+                          context(work, a.file, a.repo_name, a.mathlib_path), marker, a.rubric)
     if a.prompt_only:
-        (out / "prompt.txt").write_text(prompt)
+        (out / ("prompt.txt" if a.rubric == "conventions" else f"{a.rubric}-prompt.txt")).write_text(prompt)
         return 0
 
     # One retry when the answer has no verdict (review.py:398-400); every attempt is paid for.
@@ -225,7 +234,7 @@ def main():
     res.update(cost_usd=round(sum(x.get("cost_usd") or 0 for x in attempts), 6),
                attempts=attempts, verdict_obj=v,
                prompt_sha256=hashlib.sha256(prompt.encode()).hexdigest())
-    (out / "conventions.json").write_text(json.dumps(res, indent=2))
+    (out / f"{a.rubric}.json").write_text(json.dumps(res, indent=2))
     if v is None:
         print(f"no verdict from Claude: {res.get('error') or res['stderr'][-400:]}",
               file=sys.stderr)

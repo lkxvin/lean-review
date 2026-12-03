@@ -8,7 +8,11 @@ Replaces TauCeti's runner/cli.py for this use: no GitHub, no PR, no roadmap, no 
      folder;
   2. build a throwaway workspace: code/ = copy of the repo, mathlib/ = the repo's own
      .lake/packages/mathlib source (so the AI can search Mathlib; not made with --no-ai);
-  3. programs, before any AI:
+  2c. the correctness check, first: one Claude call (ai_review.py --rubric correctness) with
+     TauCeti's correctness rubric, edited for one file: does each statement and definition mean
+     what it should. Its answer goes to logs/correctness.json; it does not change and is not
+     shown to anything below (not run with --no-ai);
+  3. programs:
      a. (the build is step 1);
      b. four Lean steps, at the same time (--sequential: one after another):
         export_decls.py (declaration data), trial_edits.py, lean_linters.py, info_checks.py;
@@ -19,9 +23,9 @@ Replaces TauCeti's runner/cli.py for this use: no GitHub, no PR, no roadmap, no 
   4. the AI: the whole file with every line numbered (ai_review.number_lines), given to ai_review.py: one Claude call with the
      conventions rubric (it sends the prompt TauCeti's engine sent; no TauCeti code is run);
   5. report folder reports/<folders of the file>/<file>_<date>[_n]/: every step's output (not ext_types.tsv), the AI's
-     answer (logs/conventions.json), reviewed.txt (seconds per step), conventions.md and results.json
+     answers (logs/correctness.json, logs/conventions.json), reviewed.txt (seconds per step), conventions.md and results.json
      (conventions_report.py); the last two are also copied to results/<folders of the file>/<file>.md
-     and .json (results only, no pipeline files) when the AI step succeeded.
+     and .json (results only, no pipeline files) when both AI calls succeeded.
 
 Usage (from lean-review/; standard Python only):
   python3 review_file.py <repo> <file> [--no-ai] [--model M] [--sequential]
@@ -174,9 +178,32 @@ def main():
                   "reviewing without Mathlib source", file=sys.stderr)
     step_done("workspace copy")
 
-    # 2b. deterministic program checks, BEFORE the AI (the file's module was built in 1b).
+    # 2b. the per-run rubrics folder: this folder's rubrics/ (TauCeti's shared protocol
+    #     _common.md, edited for one file, the conventions rubric and the correctness rubric); the
+    #     AI's task list is added to it below. And the whole file, every line numbered, so the AI
+    #     never has to count lines itself.
+    rubrics_dir = work / "rubrics"
+    shutil.copytree(HERE / "rubrics", rubrics_dir)
+    (work / "numbered.txt").write_text(number_lines(f.read_text()))
     out = work / "out"
     out.mkdir()
+
+    def ai_cmd(rubric):
+        return [sys.executable, str(HERE / "ai_review.py"), str(work), rel, "--rubric", rubric,
+                "--repo-name", f"local/{repo.name}", *mathlib_args, "--out", str(out / "logs"),
+                *(["--model", a.model] if a.model else [])]
+
+    # 2c. the correctness check, first (one Claude call). Its answer is only reported: the
+    #     programs and the conventions call below neither wait on it nor see it.
+    rc_correct = "not run (--no-ai)"
+    if not a.no_ai:
+        print("running ai_review.py --rubric correctness (one claude call; takes a few minutes)…",
+              file=sys.stderr)
+        rc_correct = subprocess.run(ai_cmd("correctness")).returncode
+        step_done("AI correctness check (ai_review.py)")
+
+    # 3. deterministic program checks, before the conventions call (the file's module was built
+    #    in 1b).
     trial_json = out / "trial_edits.json"
     decls = out / "decls.jsonl"
     export_ok = False
@@ -237,30 +264,20 @@ def main():
     # --keep-work keeps it.
     if not a.keep_work:
         (out / "ext_types.tsv").unlink(missing_ok=True)
-    # The per-run rubrics folder: this folder's rubrics/ (TauCeti's shared protocol _common.md,
-    # edited for one file, and the conventions rubric), with the AI's task list (ai_tasks.py) as
+    # The AI's task list (ai_tasks.py), into the per-run rubrics folder as
     # references/conventions-tasks.md.
-    rubrics_dir = work / "rubrics"
-    shutil.copytree(HERE / "rubrics", rubrics_dir)
     subprocess.run([sys.executable, str(HERE / "ai_tasks.py"), str(out / "program_checks.json"),
                     str(rubrics_dir / "references" / "conventions-tasks.md"),
                     str(out / "ai_tasks.json")], check=True)
 
-    # 3. the whole file, every line numbered, so the AI never has to count lines itself
-    (work / "numbered.txt").write_text(number_lines(f.read_text()))
-
-    # 4. the AI: one Claude call (ai_review.py), its answer into out/logs/
-    cmd = [sys.executable, str(HERE / "ai_review.py"), str(work), rel,
-           "--repo-name", f"local/{repo.name}", *mathlib_args, "--out", str(out / "logs"),
-           *(["--model", a.model] if a.model else [])]
-    print("running ai_review.py (one claude call; takes a few minutes)…", file=sys.stderr)
-    step_done("task list and numbered file")
+    step_done("task list")
 
     def write_meta(folder, rc):
         total = time.time() - t_start
         (folder / "reviewed.txt").write_text(
             f"repo: {repo}\nfile: {rel}\ncommit: {head}\nlean review commit: {lr_head}\n"
             f"model: {a.model or 'default (claude-opus-5-5)'}\nAI step exit code: {rc}\n"
+            f"correctness AI step exit code: {rc_correct}\n"
             f"seconds per step (total {total:.0f}{together}):\n"
             + "".join(f"  {name}: {s:.1f}\n" for name, s in timings))
 
@@ -269,7 +286,10 @@ def main():
         print(f"programs only (--no-ai); outputs kept in: {out}")
         finished.append(True)
         sys.exit(0)
-    rc = subprocess.run(cmd).returncode
+    # 4. the AI: the conventions call (ai_review.py), its answer into out/logs/
+    print("running ai_review.py --rubric conventions (one claude call; takes a few minutes)…",
+          file=sys.stderr)
+    rc = subprocess.run(ai_cmd("conventions")).returncode
     step_done("AI review (ai_review.py)")
 
     # 5. report folder: the file's folders inside the repo, then <file stem>_<date>[_n]
@@ -287,7 +307,13 @@ def main():
     write_conventions_report(dest)
     step_done("report")
     write_meta(dest, rc)
-    if rc == 0:   # only a review with a usable AI answer replaces the file's results
+    # only a review with usable answers from both AI calls replaces the file's results, and only
+    # it exits 0 (run_all.sh then counts the file as done)
+    if rc == 0 and rc_correct != 0:
+        print("note: the correctness call gave no usable answer (see logs/correctness.json)",
+              file=sys.stderr)
+        rc = rc_correct
+    if rc == 0:
         copy_to_results(dest, rel)
     if not a.keep_work:
         shutil.rmtree(work, ignore_errors=True)

@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Write conventions.md for one Lean Review report folder, organised by the study's bins, and
-results.json with the same results for programs to read.
+results.json with the same results for programs to read. When the report has a correctness
+check (logs/correctness.json), both also show it, in a section of its own at the top; it is not
+counted in any convention number.
 
 Inputs in the report folder:
   program_checks.json  every program result by bin (program_checks.py)
@@ -9,6 +11,8 @@ Inputs in the report folder:
                        already inside program_checks.json
   ai_tasks.json        exactly what the AI was asked (ai_tasks.py)
   reviewed.txt         repo, file, commit, seconds per step (review_file.py)
+  logs/correctness.json  the correctness call's answer (ai_review.py --rubric correctness);
+                       reports from before it have none
   logs/conventions.json  the AI's answer (ai_review.py; older reports made with TauCeti's
                        engine have it at logs/0/1/conventions.json); each
                        finding's evidence starts "C<id>; part <n>; lines <l1>, <l2>, ..."
@@ -105,7 +109,7 @@ def ai_findings(report):
 
 
 BIN_NAME = {1: "1", 2: "A", 3: "B", 4: "C"}
-RESULTS_LAYOUT = """results.json, version 1
+RESULTS_LAYOUT = """results.json, version 2 (version 1 had no "correctness")
   reviewed     the "key: value" lines of reviewed.txt (repo, file, commit: the reviewed repo's,
                lean review commit: the version of Lean Review that ran, model, ...)
   seconds      seconds per step, from reviewed.txt
@@ -113,7 +117,12 @@ RESULTS_LAYOUT = """results.json, version 1
                (the md's Summary table; no_judgement is null for bin 1)
   ai           verdict and summary (both null with no usable AI answer), part1 and part2 (how
                many conventions the AI was asked to judge at flagged lines / to review), never_shown
-  ai_call      the AI call, from logs/conventions.json (null if there is none): model, attempts,
+  correctness  the correctness check (TauCeti's correctness rubric, its own AI call; null if the
+               report has none): verdict ("approve", "request_changes" or "block"; null with no
+               usable answer), summary, findings (as the AI gave them: file, line, issue, fix,
+               evidence; line 0 means the file as a whole), call (as ai_call, from
+               logs/correctness.json). Not counted in summary or conventions.
+  ai_call      the conventions AI call, from logs/conventions.json (null if there is none): model, attempts,
                cost_usd and secs (all attempts together), tokens (all attempts together: input,
                cache_creation_input, cache_read_input, output, thinking; thinking is part of
                output), tools_used (how many searches the AI ran), attempt_details (each
@@ -149,9 +158,9 @@ def reviewed_fields(meta):
     return fields, secs
 
 
-def ai_call(report):
-    """Model, cost, time and tokens of the AI call (logs/conventions.json), or None."""
-    log = report / "logs" / "conventions.json"
+def ai_call(report, rubric="conventions"):
+    """Model, cost, time and tokens of an AI call (logs/<rubric>.json), or None."""
+    log = report / "logs" / f"{rubric}.json"
     if not log.exists():
         return None
     saved = json.loads(log.read_text())
@@ -166,6 +175,39 @@ def ai_call(report):
             "secs": round(sum(a.get("secs") or 0 for a in att), 1) if att else saved.get("secs"),
             "tokens": tok if att else None, "tools_used": len(saved.get("tools_used") or []),
             "attempt_details": att}
+
+
+def correctness(report):
+    """The correctness check's verdict, summary, findings and call (logs/correctness.json), or
+    None. The verdict is the one ai_review.py already checked and saved (`verdict_obj`)."""
+    log = report / "logs" / "correctness.json"
+    if not log.exists():
+        return None
+    v = json.loads(log.read_text()).get("verdict_obj")
+    return {"verdict": v.get("verdict") if v else None, "summary": v.get("summary", "") if v else None,
+            "findings": (v.get("findings") or []) if v else [], "call": ai_call(report, "correctness")}
+
+
+def correctness_md(cr):
+    """The correctness section of conventions.md."""
+    out = ["## Correctness (TauCeti's correctness rubric)", "",
+           "One AI call of its own, run before the convention checks, with TauCeti's correctness "
+           "rubric edited for one file (rubrics/correctness.md): does each statement and "
+           "definition mean what it should. Not counted in any convention number below.", ""]
+    if cr["verdict"] is None:
+        return out + ["**AI did not make a judgement**: no usable answer (the call failed, or no "
+                      "verdict after the marker; see logs/correctness.json).", ""]
+    out += [f"Verdict: `{cr['verdict']}`. {cell(cr['summary'])}", ""]
+    def line(f):           # the AI may give the line as a number or as text; 0 = the whole file
+        try:
+            return int(f.get("line") or 0)
+        except (TypeError, ValueError):
+            return 0
+    for f in sorted(cr["findings"], key=line):
+        where = "file" if line(f) == 0 else f"line {line(f)}"
+        out.append(f"- **{where}**: {cell(f.get('issue', ''))} Fix: {cell(f.get('fix', ''))} "
+                   f"Evidence: {cell(f.get('evidence', ''))}")
+    return out + ([""] if cr["findings"] else ["No findings.", ""])
 
 
 def entry(cid, b, title, result, how="", lines=(), program_lines=(), ai_lines=None, ai_part=None,
@@ -306,7 +348,11 @@ def main(report):
                              program_lines=conf, ai_lines=yes if part else None, ai_part=part))
 
     n = {b: len(rows[b]) for b in rows}
-    out = ["# Conventions report", "", "```", meta.strip(), "```", "",
+    cr = correctness(report)
+    out = ["# Conventions report", "", "```", meta.strip(), "```", ""]
+    if cr is not None:
+        out += correctness_md(cr)
+    out += [
            "Every convention is checked the way its bin says. The bins, quoted from the convention "
            "study's rubric:",
            "- \"**Fully mechanical:** a program exists that returns pass if and only if the "
@@ -396,7 +442,7 @@ def main(report):
 
     fields, secs = reviewed_fields(meta)
     results = {
-        "version": 1, "layout": RESULTS_LAYOUT.splitlines(), "reviewed": fields, "seconds": secs,
+        "version": 2, "layout": RESULTS_LAYOUT.splitlines(), "reviewed": fields, "seconds": secs,
         "summary": {BIN_NAME[b]: {"conventions": n[b] + (len(not_checked) if b == 1 else 0),
                                   "violated": violated[b],
                                   "not_checked": len(not_checked) if b == 1 else 0,
@@ -406,6 +452,7 @@ def main(report):
                "summary": v.get("summary", "") if v is not None else None,
                "part1": len(asked1), "part2": len(asked2),
                "never_shown": len(tasks.get("no_ai", {}))},
+        "correctness": cr,
         "ai_call": ai_call(report),
         "conventions": sorted(entries, key=lambda e: int(e["id"][1:])),
         "programs_disagree": [{"id": cid, "lines": sorted(m)} for cid, _, m in clash],

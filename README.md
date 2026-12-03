@@ -34,7 +34,7 @@ To pick the Claude model (default `claude-opus-5-5`; a cheaper one is `claude-so
 The AI step uses the account the `claude` command is logged in to (`claude`, then `/status` to see
 it; `/login` to change it).
 
-A folder of many files takes hours (about 2 minutes per file). Start it inside `tmux` so it keeps
+A folder of many files takes hours (a few minutes per file). Start it inside `tmux` so it keeps
 running if the terminal closes (install it first if needed: `brew install tmux` on a Mac,
 `sudo apt install tmux` on Ubuntu): type `tmux`, then the two lines above; to leave it running, press
 Ctrl-b then d; to come back, `tmux attach`. If it stops, run the same `./review.sh` line again:
@@ -47,9 +47,13 @@ Lean installs itself on the first run. To get the latest version later: `git pul
 
 ## More
 
-Lean Review checks ONE Lean file against the 347 mechanical conventions of a study of Mathlib's
-conventions. The study's programs run first (a copy of them is in `study/`), and the AI is asked
-only what the study's bins leave to it.
+Lean Review checks ONE Lean file in two ways. First, a correctness check: one AI call with
+TauCeti's correctness rubric (`rubrics/correctness.md`), asking whether each statement and
+definition means what it should (a proof can compile and still prove the wrong statement). Then
+the 347 mechanical conventions of a study of Mathlib's conventions: the study's programs run
+first (a copy of them is in `study/`), and a second AI call is asked only what the study's bins
+leave to it. The two calls are separate: neither sees the other's answer, and the correctness
+findings are not counted in any convention number.
 
 This folder is self-contained: everything Lean Review needs to run is in it. From outside it needs
 only the Lean project the file is in (any project with a `lakefile.lean` or `lakefile.toml` that
@@ -67,7 +71,7 @@ folder (`run_all.sh`, skipping `.lake/`). A file that does not compile is not re
 
 The scripts underneath, from this folder:
 
-    python3 review_file.py <repo> <file>            # one file, one Claude call
+    python3 review_file.py <repo> <file>            # one file, two Claude calls
     python3 review_file.py <repo> <file> --no-ai    # programs only, free
     ./run_all.sh <folders or files in the repo>     # many files, one at a time, with the AI
     ./setup.sh                                      # one-time setup for a Lean project at ../lean-project
@@ -80,14 +84,14 @@ not reviewed (no AI call): it is listed in `runs/not_compiled.tsv`, is not count
 and is checked again on the next run. Its repo is `../lean-project` unless `LEAN_PROJECT=...` is set
 (`review.sh` sets it); `MODEL=...` picks the model.
 
-Reports go to `reports/<file>_<date>[_n]/`; the report is `conventions.md` in that folder, with
-the same results in `results.json` for programs to read (layout: `RESULTS_LAYOUT` in
+Reports go to `reports/<file>_<date>[_n]/`; the report is `conventions.md` in that folder (the
+correctness check is its first section), with the same results in `results.json` for programs to read (layout: `RESULTS_LAYOUT` in
 `conventions_report.py`). A report quotes the reviewed file, so it is as private as that file.
 
 `results/` holds the results only, in the reviewed repo's folders: for each reviewed file its
 `conventions.md` and `results.json`, named after the file (`MyProject/Basics/Foo.lean` ->
 `results/MyProject/Basics/Foo.md` and `Foo.json`). They are copies of the report's two files, made when
-the AI step succeeded; a newer review of the same file replaces them. Like `reports/`, it is
+both AI calls succeeded; a newer review of the same file replaces them. Like `reports/`, it is
 private and not in git.
 
 ## What is here
@@ -95,18 +99,19 @@ private and not in git.
 | File | Step | What it does |
 |---|---|---|
 | `review.sh` | all | the one command: finds the Lean project from a pasted path, sets up Lean and Mathlib the first time, runs `review_file.py` (a file) or `run_all.sh` (a folder) |
-| `review_file.py` | all | the driver: workspace, `lake build`, the steps below, the AI call, the report folder |
+| `review_file.py` | all | the driver: `lake build`, workspace, the correctness call, the steps below, the conventions call, the report folder |
 | `export_decls.py` | programs | exports the file's declarations with the study's `ExportDecls.lean` (and `ext_types.tsv`); also holds `module_name` |
 | `trial_edits.py` | programs | edits a copy and recompiles, for 35 conventions; engine `lean/TrialRunner.lean` |
 | `lean_linters.py` | programs | compiles with extra linters on and runs `#lint`; maps warnings to conventions |
 | `info_checks.py` | programs | facts from Lean's info tree and syntax (`lean/InfoFacts.lean`) plus three text checks; "refine" (C26, C166, C98, C38, C201), "exact" (C36) and "confirm" (C261) |
 | `program_checks.py` | programs | runs the study's programs for every bin and merges in the four results above |
 | `ai_tasks.py` | bins | applies the bin definitions: what goes to the AI (Part 1 flagged lines, Part 2 whole file) and what does not |
-| `ai_review.py` | AI | the one Claude call: builds the prompt, runs `claude` with read-only tools, keeps the answer (`logs/conventions.json`) |
+| `ai_review.py` | AI | one Claude call with one rubric (`--rubric conventions` or `correctness`): builds the prompt, runs `claude` with read-only tools, keeps the answer (`logs/conventions.json`, `logs/correctness.json`) |
 | `rubrics/_common.md` | AI | the shared review protocol, adapted from TauCeti's (see below); put in front of the rubric |
 | `rubrics/conventions.md` | AI | what the AI is told: the conventions rubric and its findings format |
+| `rubrics/correctness.md` | AI | TauCeti's correctness rubric, edited for one file (see below) |
 | `rubrics/references/conventions-tasks.md` | AI | placeholder; each run replaces it with the task list from `ai_tasks.py` |
-| `conventions_report.py` | report | writes `conventions.md` and `results.json` from the program results and the AI's answer |
+| `conventions_report.py` | report | writes `conventions.md` and `results.json` from the program results and the AI's answers |
 
 Folders: [`lean/`](lean/README.md) (the two Lean programs), [`tests/`](tests/README.md) (unit tests),
 [`study/`](study/README.md) (the convention study's programs), [`convention-tests/`](convention-tests/README.md)
@@ -122,7 +127,13 @@ Folders: [`lean/`](lean/README.md) (the two Lean programs), [`tests/`](tests/REA
   (Mathlib's C280, C402, C454, C532 ask for the deprecated aliases it forbids), "do not file taste
   preferences" and "do not re-report what CI enforces", the PR description, contested findings,
   "when unsure, omit it" and "a short review with three real findings beats a long one"; "PR"
-  became "the file".
+  became "the file". `rubrics/correctness.md` is TauCeti's correctness rubric (last changed
+  upstream in `31ec848`), with its pull-request wording made to fit one file in a repo: "in this
+  PR or already on `main`" became "in this file or elsewhere in the repo", "require the witness or
+  consumer in the same PR" became "ask for the witness or consumer to be added", "If the PR needs"
+  became "If the file needs", "the scope agent's job, not yours" became "not your concern" (there
+  is no scope agent here), and "every new statement and definition" became "every statement and
+  definition in the file".
 - **The convention study.** The conventions, their bins and their programs come from a study of
   Mathlib's review conventions; Lean Review has its own copy in [`study/`](study/README.md), with
   its changes listed there.
