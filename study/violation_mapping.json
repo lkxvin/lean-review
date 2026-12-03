@@ -874,7 +874,7 @@
      {
       "program": "regex",
       "params": {
-       "regex": "^[ \\t]*(?:·[ \\t]+)?(?:simp|dsimp|rw)(?![\\w'?!])[^\\n]*\\n[ \\t]*(?:simp|dsimp|rw)(?![\\w'?!])"
+       "regex": "^[ \\t]*(?:·[ \\t]+)?(?:simp|dsimp|rw)(?![\\w'?!])(?:[^\\n\\[]|\\[[^\\]]*\\])*\\n[ \\t]*(?:simp|dsimp|rw)(?![\\w'?!])"
       }
      },
      {
@@ -885,7 +885,7 @@
      }
     ]
    },
-   "approx": "Uses adjacent lines (any indentation) or `;` instead of same-goal information; misses pairs whose first call spans several lines."
+   "approx": "Uses adjacent lines (any indentation) or `;` instead of same-goal information; a call whose `[...]` list spans several lines counts as ending where the list ends."
   },
   "B": {
    "program": "regex",

@@ -2957,6 +2957,18 @@
      "text": "theorem foo (h : a = b) : a + 0 = b := by\n  rw [add_zero, h]\n",
      "flags": [],
      "why": "one combined rewrite"
+    },
+    {
+     "text": "theorem foo (a b : ℕ) (h : a = b) : a + 0 * 1 = b := by\n  rw [Nat.add_zero,\n    Nat.mul_one]\n  rw [h]\n",
+     "flags": [
+      2
+     ],
+     "why": "two consecutive rw, the first over two lines"
+    },
+    {
+     "text": "theorem foo (a b : ℕ) (h : a = b) : a + 0 = b := by\n  rw [Nat.add_zero,\n    h]\n  exact rfl\n",
+     "flags": [],
+     "why": "one rw over two lines, then another tactic: not flagged"
     }
    ],
    "B": [
