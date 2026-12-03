@@ -428,7 +428,9 @@ def ab_candidates(text, code, too_many=None):
             for c in convs:
                 too_many[c] = max(too_many.get(c, 0), kinds[k])
 
-    # whole proof -> rfl (C130, C544; C96 if @[simp])
+    spans = decl_spans(code, text)
+
+    # whole proof -> rfl (C130, C544; C96 if @[simp], on its line or the lines above: simp_attr)
     for m in RX_DECL.finditer(code):
         if m.group(1) not in ("theorem", "lemma"):
             continue
@@ -439,7 +441,7 @@ def ab_candidates(text, code, too_many=None):
         body = code[ps + 2:pe].strip()
         if body in ("rfl", "by rfl"):
             continue
-        convs = ["C130", "C544"] + (["C96"] if "simp" in code[m.start():m.end()] else [])
+        convs = ["C130", "C544"] + (["C96"] if decl_is_simp(spans, m.start(1)) else [])
         new = text[:ps] + ":= rfl" + "\n" * text.count("\n", ps, pe) + text[pe:]
         add(convs, m.start(), "proof → rfl", new)
 
@@ -453,8 +455,6 @@ def ab_candidates(text, code, too_many=None):
         pe = decl_body_end(code, ps, text)
         add(["C218"], m.start(), "instance body → inferInstance",
             text[:ps] + ":= inferInstance" + "\n" * text.count("\n", ps, pe) + text[pe:])
-
-    spans = decl_spans(code, text)
 
     def branch_goes_on(ls, le):
         """Is the next code line after offset `le` indented deeper than the line starting at `ls`?
