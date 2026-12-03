@@ -3897,6 +3897,32 @@
      "text": "theorem foo (a b : ℕ) (h : a = b) : a + 0 = b := by\n  calc a + 0 = a := Nat.add_zero a\n    _ = b := h\n",
      "flags": [],
      "why": "good: precise justifications"
+    },
+    {
+     "text": "theorem foo (a b : ℕ) (h : a = b) : a + 0 = b := by\n  calc a + 0 = a := by\n        rw [Nat.add_zero]\n        simp\n    _ = b := h\n",
+     "flags": [
+      2
+     ],
+     "why": "simp on the second line of a calc step's by-block (flagged at the step)"
+    },
+    {
+     "text": "theorem foo (a b : ℕ) (h : a = b) : a + 0 = b := by\n  calc a + 0 = a := by\n        rw [Nat.add_zero]\n    _ = b := h\n  simp\n",
+     "flags": [],
+     "why": "a simp after the calc, outside its steps: not flagged"
+    },
+    {
+     "text": "theorem foo (a b : ℕ) (h : a = b) : a + 0 = b := by\n  calc\n    a + 0 = a := by simp\n    _ = b := h\n",
+     "flags": [
+      2
+     ],
+     "why": "first step on the line after a bare `calc`: its simp is found (flagged at the calc)"
+    },
+    {
+     "text": "theorem foo (a b : ℕ) (h : a = b) : a + 0 = b := by\n  calc\n    a + 0 = a := by\n      rw [Nat.add_zero]\n      simp\n    _ = b := h\n",
+     "flags": [
+      2
+     ],
+     "why": "same, simp deeper in that first step's by-block"
     }
    ],
    "B": [

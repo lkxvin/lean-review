@@ -1107,12 +1107,18 @@
      {
       "program": "regex",
       "params": {
-       "regex": "^[ \\t]*(?:calc\\b|_[ \\t])[^\\n]*:=[ \\t]*by[ \\t]*\\n[^\\n]*?(?<![\\w.'])simp(?![\\w'])"
+       "regex": "^([ \\t]*)(?:calc\\b|_[ \\t])[^\\n]*:=[ \\t]*by[ \\t]*\\n(?:\\1[ \\t]+[^\\n]*\\n)*?\\1[ \\t]+[^\\n]*?(?<![\\w.'])simp(?![\\w'])"
+      }
+     },
+     {
+      "program": "regex",
+      "params": {
+       "regex": "^[ \\t]*calc[ \\t]*\\n([ \\t]+)(?:[^\\n]*?(?<![\\w.'])simp(?![\\w'])|[^\\n]*:=[ \\t]*by[ \\t]*\\n(?:\\1[ \\t]+[^\\n]*\\n)*?\\1[ \\t]+[^\\n]*?(?<![\\w.'])simp(?![\\w']))"
       }
      }
     ]
    },
-   "approx": "Only finds simp on the calc step's own line or the first line of its by-block; simp deeper in a multi-line step proof is missed."
+   "approx": "Finds simp on a calc step's own line or on any line of its by-block (the lines indented deeper than the step), also for a first step on the line after a bare `calc` (flagged at the `calc`)."
   },
   "B": {
    "program": "union",
