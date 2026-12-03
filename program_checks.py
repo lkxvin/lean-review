@@ -319,7 +319,12 @@ def main():
     ap.add_argument("--time-limit", type=float, default=TIME_LIMIT,
                     help=f"seconds per convention on this file (default {TIME_LIMIT:g}); a slot with "
                          "no result by then is reported 'timed out'")
+    ap.add_argument("--only", default="",
+                    help="comma-separated convention ids (C36,C116): run only these. Each convention "
+                         "is handled on its own, so its result is the same as in a full run "
+                         "(used by tests/programs/test_programs.py)")
     a = ap.parse_args()
+    only = set(a.only.split(",")) if a.only else None
     root = str(pathlib.Path(a.repo).resolve())
     rel = a.file
     sources = {rel: Source(root, rel)}
@@ -344,6 +349,8 @@ def main():
         if b not in SIDES:                          # judgemental: not part of the 347
             continue
         cid = f"C{c['id']}"
+        if only is not None and cid not in only:
+            continue
         m = mapping.get(str(c["id"]), {})
         out["conventions"][cid] = {
             "bin": b, "bin_name": BIN_NAMES[b], "title": c["title"], "body": c["body"],
