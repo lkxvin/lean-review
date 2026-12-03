@@ -3976,7 +3976,8 @@
   "B": {
    "program": "line",
    "params": {
-    "regex": "\\bthrow(?:Error)?\\s+(?:m!|f!|s!)?\\\"[ \\t]*(?:[Ff]ailed|[Ff]ail|[Ee]rror)?[ \\t.!]*\\\""
+    "regex": "\\bthrow(?:Error)?\\s+(?:m!|f!|s!)?\\\"[ \\t]*(?:[Ff]ailed|[Ff]ail|[Ee]rror)?[ \\t.!]*\\\"",
+    "skip_comments": true
    }
   }
  },

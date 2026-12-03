@@ -11106,6 +11106,18 @@
      "text": "def check (e : Expr) : MetaM Unit := do\n  unless e.isApp do\n    throwError m!\"check: expected an application, got {e}\"\n",
      "flags": [],
      "why": "specific message"
+    },
+    {
+     "text": "def foo : MetaM Unit := do\n  -- throwError \"failed\"\n  pure ()\n",
+     "flags": [],
+     "why": "a commented-out throwError is not a throw call"
+    },
+    {
+     "text": "def foo : MetaM Unit := do\n  /- old: throwError \"failed\" -/\n  throwError \"failed\"\n",
+     "flags": [
+      3
+     ],
+     "why": "the commented-out one is skipped, the real one on line 3 is flagged"
     }
    ]
   },

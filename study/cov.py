@@ -346,8 +346,17 @@ def run_program(spec, files, sources, idx, root):
                             locs.add((f,) + s.pos(off + am.start()))
             elif prog == "line":
                 for i, ln in enumerate(s.text.split("\n"), 1):
-                    if rx is None or rx.search(ln):
+                    if rx is None:
                         locs.add((f, i, 0))
+                        continue
+                    for m in rx.finditer(ln):
+                        # `skip_comments` (C424): the line program reads the raw text (it needs string
+                        # contents), so skip a match that starts inside a comment (blank in the code)
+                        if p.get("skip_comments") and m.end() > m.start() and \
+                                not s.code[s.line_starts[i - 1] + m.start()].strip():
+                            continue
+                        locs.add((f, i, 0))
+                        break
             else:
                 hay = s.comments if prog == "comment" else s.code
                 for m in rx.finditer(hay):
