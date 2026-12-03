@@ -497,9 +497,10 @@ def ab_candidates(text, code, too_many=None):
         stop = le if line_step else e
         if " at " not in code[a:stop] and tac != "simpa" \
                 and not (where == "=>" and tac in ("decide", "trivial")):   # also terms
-            # C137 B: "in declarations not tagged @[simp]" (only the new places check it)
+            # C137: not in declarations tagged @[simp] (B: "in declarations not tagged @[simp]";
+            # the convention: "unless you are intentionally proving a simp lemma")
             convs = ["C219"] + (["C137"] if tac.startswith("simp")
-                                and (line_step or not decl_is_simp(spans, a)) else [])
+                                and not decl_is_simp(spans, a) else [])
             add(convs, a, f"{tac} → rfl",
                 text[:a] + "rfl" + "\n" * text.count("\n", a, stop) + text[stop:])
         # delete a simp/dsimp step (C133; C163 if `simp … at` after a by_cases)

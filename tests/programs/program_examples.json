@@ -2803,6 +2803,14 @@
      "text": "theorem foo (n : ℕ) : 0 + n = n := by\n  simp\n",
      "flags": [],
      "why": "rfl fails"
+    },
+    {
+     "text": "@[simp]\ntheorem foo : (1 : ℕ) + 0 = 1 := by\n  simp\n",
+     "trials_compile": [
+      3
+     ],
+     "flags": [],
+     "why": "inside a @[simp] lemma the convention allows simp (\"unless you are intentionally proving a simp lemma\")"
     }
    ],
    "B": [
@@ -2828,6 +2836,24 @@
      ],
      "flags": [],
      "why": "in a @[simp] lemma: excluded by the B sentence"
+    },
+    {
+     "text": "@[simp]\ntheorem foo : (1 : ℕ) + 0 = 1 := by\n  simp\n",
+     "trials_compile": [
+      3
+     ],
+     "flags": [],
+     "why": "a simp inside a @[simp] lemma (simp on its own line): the convention allows it"
+    },
+    {
+     "text": "theorem foo : (1 : ℕ) + 0 = 1 := by\n  simp\n",
+     "trials_compile": [
+      2
+     ],
+     "flags": [
+      2
+     ],
+     "why": "the same proof in a lemma not tagged @[simp]: rfl compiles, flagged"
     }
    ]
   },
