@@ -2891,6 +2891,14 @@
       2
      ],
      "why": "the same proof in a lemma not tagged @[simp]: rfl compiles, flagged"
+    },
+    {
+     "text": "theorem foo (n : ℕ) (h : n = n) : n + 0 = n := by\n  simpa using h\n",
+     "trials_compile": [
+      2
+     ],
+     "flags": [],
+     "why": "simpa is left to C219 (C137 is about simp)"
     }
    ]
   },
@@ -5260,6 +5268,21 @@
      "text": "theorem foo (h : 1 = 2) : False := by\n  simp at h\n",
      "flags": [],
      "why": "near miss: `simp at h` works on a hypothesis (goal False is not definitional); not tried"
+    },
+    {
+     "text": "theorem foo (n : ℕ) (h : n = n) : n + 0 = n := by\n  simpa using h\n",
+     "trials_compile": [
+      2
+     ],
+     "flags": [
+      2
+     ],
+     "why": "a closing simpa that rfl replaces"
+    },
+    {
+     "text": "theorem foo (n : ℕ) (h : n = 1) : n + 0 = 1 := by\n  simpa using h\n",
+     "flags": [],
+     "why": "rfl does not compile (the goal needs h): not flagged"
     }
    ],
    "B": [
@@ -5282,6 +5305,16 @@
      "text": "theorem foo (h : 1 = 2) : False := by\n  simp at h\n",
      "flags": [],
      "why": "near miss: `simp at h` works on a hypothesis (goal False is not definitional); not tried"
+    },
+    {
+     "text": "theorem foo (n : ℕ) (h : n = n) : n + 0 = n := by\n  simpa using h\n",
+     "trials_compile": [
+      2
+     ],
+     "flags": [
+      2
+     ],
+     "why": "rfl compiles in place of the simpa: a confirmed violation"
     }
    ]
   },

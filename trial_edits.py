@@ -510,11 +510,11 @@ def ab_candidates(text, code, too_many=None):
         # automation step closing a goal -> rfl (C219; C137 if it is a simp). At the start of a
         # line, everything after it on the line goes too (as before); elsewhere, the call only.
         stop = le if line_step else e
-        if " at " not in code[a:stop] and tac != "simpa" \
+        if " at " not in code[a:stop] \
                 and not (where == "=>" and tac in ("decide", "trivial")):   # also terms
             # C137: not in declarations tagged @[simp] (B: "in declarations not tagged @[simp]";
-            # the convention: "unless you are intentionally proving a simp lemma")
-            convs = ["C219"] + (["C137"] if tac.startswith("simp")
+            # the convention: "unless you are intentionally proving a simp lemma"); not simpa
+            convs = ["C219"] + (["C137"] if tac.startswith("simp") and tac != "simpa"
                                 and not decl_is_simp(spans, a) else [])
             add(convs, a, f"{tac} → rfl",
                 text[:a] + "rfl" + "\n" * text.count("\n", a, stop) + text[stop:])
