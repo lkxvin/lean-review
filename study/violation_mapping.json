@@ -1841,7 +1841,9 @@
    "program": "token",
    "params": {
     "tokens": [
-     "conv"
+     "conv",
+     "conv_lhs",
+     "conv_rhs"
     ]
    }
   },

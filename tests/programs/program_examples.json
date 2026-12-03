@@ -5408,6 +5408,20 @@
       2
      ],
      "why": "`conv_lhs => rw […]`: `rw […]` alone compiles"
+    },
+    {
+     "text": "theorem foo (a b : ℕ) : a + b = b + a := by\n  conv_lhs => rw [Nat.add_comm]\n",
+     "flags": [
+      2
+     ],
+     "why": "conv_lhs is a conv"
+    },
+    {
+     "text": "theorem foo (a b : ℕ) : a + b = b + a := by\n  conv_rhs => rw [Nat.add_comm]\n",
+     "flags": [
+      2
+     ],
+     "why": "conv_rhs is a conv"
     }
    ]
   },
