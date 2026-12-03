@@ -1,6 +1,6 @@
 # tests/: all of Lean Review's tests
 
-    python3 tests/run.py                          # from lean-review/; every unit test; no Lean, no AI, under a second
+    python3 tests/run.py                          # from lean-review/; every unit test; no Lean, no AI, about 10 seconds
     python3 tests/triggers/check_came_up.py       # each Mathlib bad case's trigger fires; no Lean, a few seconds
     python3 tests/programs/excerpts/run_tests.py   # each program on each Mathlib case; needs Lean, 2-3 hours
 
@@ -12,7 +12,8 @@ tests/
 ├── test_*.py                 unit tests of parts of Lean Review that are not one convention (table below)
 ├── compare_trial_engines.py  not a unit test (needs Lean, about two minutes; see the end)
 ├── programs/                 tests of the conventions' programs
-│   ├── test_*.py             unit tests, made-up inputs (table below)
+│   ├── test_programs.py      unit test: every program on its made-up examples (below)
+│   ├── program_examples.json those examples: for every program, a bad one and a good one or more
 │   └── excerpts/             good/bad excerpts of real Mathlib files: see excerpts/README.md
 └── triggers/                 tests of the triggers (triggers.json)
     ├── test_triggers.py      unit test: every trigger fires on one made-up file and stays quiet on another
@@ -32,22 +33,21 @@ Each unit test builds a small made-up input and checks one program's flags or on
 | `test_correctness.py` | the correctness check: its prompt (`ai_review.build_prompt`) and how the report reads its answer (`conventions_report.correctness`) |
 | `test_step_finished.py` | a Lean step's "no warnings" counts as "pass" only if the step finished (`lean_linters`, `info_checks`, `review_file`) |
 
-## Unit tests of conventions' programs (tests/programs/)
+## Unit test of the conventions' programs (tests/programs/)
 
-| File | What it tests |
+`test_programs.py` runs every program the review runs (bin 1 `full`, A, B; bin C has A and B;
+all 347 conventions `program_checks.py` runs) on made-up examples in `program_examples.json`:
+365 programs, 1,131 examples. Each example is a small Lean file plus any made-up Lean output the
+program needs (declarations, info-tree facts, linter warnings, `#lint` output, which trial edits
+still compile), and the exact lines the program must flag. It is run as a review runs a file:
+the review's own code, with only the Lean calls replaced by the example's made-up output.
+
+| Test | What it checks |
 |---|---|
-| `test_c26_refine.py` | C26: `info_checks.sort_facts` and `program_checks.apply_refine` |
-| `test_rewrite_refine.py` | C166, C98, C38: which `rw`/`simp` steps `sort_facts` allows to be removed |
-| `test_c36.py` | C36: `info_checks.nested_by`, and that it gives nothing when Lean and the text disagree |
-| `test_c107.py` | C107: which Batteries simpNF reports say a left-hand side simplifies (`lean_linters.lhs_simplifies`) |
-| `test_c201.py` | C201: `sort_facts` removes an arithmetic-tactic flag only when Lean shows a goal not over ℕ or ℤ |
-| `test_c205.py` | C205: `sort_facts` flags the last step on a concrete numeral goal, except a written `norm_num` |
-| `test_c261.py` | C261: `info_checks.redundant_qualifiers`, which lines' "drop X." trial edits Lean confirms |
-| `test_c283.py` | C283: `sort_facts` flags a numeral typed ℕ by default, but not an exponent (after `^`) |
-| `test_c60.py` | C60: the study's `checks.proof_starts_with_intro`, and that its flags stay within the old regex |
-| `test_c289.py` | C289: the study's `checks.untyped_binders`, and that its flags stay within the old regex |
-| `test_c471.py` | C471: the study's `checks.manual_namespace_prefix` |
-| `test_c623.py` | C623: `program_checks.bare_public_defs` |
+| `test_examples` | each example flags exactly its lines (and, where given, exact columns) |
+| `test_each_program_has_a_bad_and_a_good_example` | each program has an example where it flags and one where it does not |
+| `test_every_program_has_examples` | every program has examples; the 53 slots with no program (`ai_only`, judged by the AI alone) are marked "unsupported" by the review |
+| `TestSteps` | steps inside a program that flagged lines cannot show: `info_checks.sort_facts` (C26, C166/C98/C38, C201, C283), `program_checks.apply_refine`, `info_checks.redundant_qualifiers` (C261), `info_checks.nested_by` (C36), `lean_linters.lhs_simplifies` (C107), and that the study's checks for C60 and C289 flag nothing outside the regex they replaced |
 
 The Mathlib test cases (good and bad excerpts; known misses fail on purpose, so not run by
 `run.py`): see [`programs/excerpts/README.md`](programs/excerpts/README.md).
