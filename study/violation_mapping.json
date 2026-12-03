@@ -4903,16 +4903,11 @@
  },
  "605": {
   "full": {
-   "program": "decl",
+   "program": "check",
    "params": {
-    "filter": {
-     "kind": [
-      "instance"
-     ],
-     "header_regex": "\\blet\\b"
-    }
+    "name": "lets_in_instances"
    },
-   "approx": "Flags each instance containing a `let` once rather than each `let`, and omits `letI` with a non-class type."
+   "approx": "Omits `letI` with a non-class type (needs elaboration). Until 2026-12-03 a decl program (kind instance, header_regex \\blet\\b) that flagged each such instance once, at the instance."
   }
  },
  "609": {

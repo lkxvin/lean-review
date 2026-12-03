@@ -14072,9 +14072,9 @@
       }
      ],
      "flags": [
-      1
+      2
      ],
-     "why": "`let` in an instance body"
+     "why": "`let` in an instance body (flagged at the let)"
     },
     {
      "text": "instance : Inhabited ℕ := ⟨3⟩\n",
@@ -14104,6 +14104,39 @@
      ],
      "flags": [],
      "why": "`let` in a def, not an instance"
+    },
+    {
+     "text": "instance : Inhabited ℕ :=\n  let x := 3\n  let y := x + 1\n  ⟨y⟩\n",
+     "decls": [
+      {
+       "name": "instInhabitedNat",
+       "kind": "def",
+       "line": 1,
+       "end_line": 4,
+       "instance": true,
+       "end_col": 5
+      }
+     ],
+     "flags": [
+      2,
+      3
+     ],
+     "why": "every `let` in an instance body, each at its own line"
+    },
+    {
+     "text": "instance : Inhabited ℕ :=\n  -- let x := 3 would be clearer?\n  letI : Inhabited ℕ := ⟨2⟩\n  ⟨3⟩\n",
+     "decls": [
+      {
+       "name": "instInhabitedNat",
+       "kind": "def",
+       "line": 1,
+       "end_line": 4,
+       "instance": true,
+       "end_col": 5
+      }
+     ],
+     "flags": [],
+     "why": "a `let` in a comment and a `letI` of a class: not flagged"
     }
    ]
   },
