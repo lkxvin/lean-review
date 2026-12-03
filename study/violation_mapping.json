@@ -3699,7 +3699,8 @@
   "B": {
    "program": "comment",
    "params": {
-    "regex": "\\A(?:[^/]|/(?!-!))*/-!(?!\\s*#)"
+    "regex": "\\A(?:[^/]|/(?!-!))*(/-!)(?!\\s*#)",
+    "report_group": 1
    },
    "approx": "Treats the first `/-!` comment of the file as the module docstring."
   }
@@ -5247,9 +5248,10 @@
   "B": {
    "program": "regex",
    "params": {
-    "regex": "^[ \\t]*import[ \\t][^\\n]*\\n(?:[ \\t]*(?:(?:public|meta)[ \\t]+)*import[ \\t]+(?:all[ \\t]+)?[^\\n]*\\n|[ \\t]*\\n)*[ \\t]*public[ \\t]+(?:meta[ \\t]+)?import\\b"
+    "regex": "^[ \\t]*import[ \\t][^\\n]*\\n(?:[ \\t]*(?:(?:public|meta)[ \\t]+)*import[ \\t]+(?:all[ \\t]+)?[^\\n]*\\n|[ \\t]*\\n)*?[ \\t]*(public)[ \\t]+(?:meta[ \\t]+)?import\\b",
+    "report_group": 1
    },
-   "approx": "Reports the location at the earlier ordinary import rather than at the offending `public import`."
+   "approx": "One flag per block of imports: the first `public import` after an ordinary import; later ones in the same block are missed."
   }
  },
  "729": {

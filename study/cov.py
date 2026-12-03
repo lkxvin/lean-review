@@ -365,6 +365,11 @@ def run_program(spec, files, sources, idx, root):
                     # blank in code may hold a comment; this tells a truly blank line from a comment line.
                     if p.get("blank_in_text") and s.text[m.start():m.end()].strip():
                         continue
+                    # `report_group` (C385, C726): report where this group of the match starts (the
+                    # offending part), not where the match starts (context the pattern had to read first)
+                    if p.get("report_group"):
+                        locs.add((f,) + s.pos(m.start(p["report_group"])))
+                        continue
                     # report the first non-blank character, not leading whitespace a pattern like ^\s* consumed
                     g = m.group(0)
                     locs.add((f,) + s.pos(m.start() + (len(g) - len(g.lstrip()) if g.strip() else 0)))

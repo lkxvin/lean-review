@@ -10594,6 +10594,13 @@
      "text": "import Mathlib.Data.Nat.Basic\n\n/-!\n# Foo\n\nLemmas about foo.\n-/\n\ntheorem foo : True := trivial\n",
      "flags": [],
      "why": "module docstring with a title"
+    },
+    {
+     "text": "/-\nCopyright (c) 2026 A. Author. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\n-/\nimport Mathlib.Data.Nat.Basic\n\n/-!\nLemmas about foo.\n-/\n\ntheorem foo : True := trivial\n",
+     "flags": [
+      7
+     ],
+     "why": "with a copyright header: the flag is on the docstring (line 7), not on the header"
     }
    ]
   },
@@ -15374,9 +15381,9 @@
     {
      "text": "import Mathlib.Data.Nat.Basic\npublic import Mathlib.Tactic\n",
      "flags": [
-      1
+      2
      ],
-     "why": "bad: public import after an ordinary one (reported at the ordinary import)"
+     "why": "bad: public import after an ordinary one (flagged at the public import)"
     },
     {
      "text": "import Mathlib.Tactic\nimport Mathlib.Data.Nat.Basic\n",
@@ -15387,6 +15394,20 @@
      "text": "public import Mathlib.Tactic\nimport Mathlib.Data.Nat.Basic\n",
      "flags": [],
      "why": "good"
+    },
+    {
+     "text": "import Mathlib.Data.Nat.Basic\nimport Mathlib.Order.Basic\n\npublic import Mathlib.Tactic\n",
+     "flags": [
+      4
+     ],
+     "why": "the flag is on the public import that comes after the ordinary ones"
+    },
+    {
+     "text": "import Mathlib.Data.Nat.Basic\npublic import Mathlib.Order.Basic\npublic import Mathlib.Tactic\n",
+     "flags": [
+      2
+     ],
+     "why": "two public imports after an ordinary one: the first is flagged (B may miss the second)"
     }
    ]
   },
