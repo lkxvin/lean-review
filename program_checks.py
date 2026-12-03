@@ -162,10 +162,12 @@ def timed_out(limit):
 LINT_ADDS = {"C150": "B", "C107": "full", "C205": "A"}
 # Slots whose trial-edit result (trial_edits.py) is added to the program already there (Lean
 # linter or study), and why
-TRIAL_ADDS = {"C157": "AB"}
+TRIAL_ADDS = {"C157": "AB", "C130": "A"}
 TRIAL_ADDS_WHY = {"C157": "simp proves the lemma's statement without its @[simp] (Batteries' "
                           "simpNF never reports a lemma proved by `rfl` as provable: "
-                          "Batteries/Tactic/Lint/Simp.lean:156-163, 177)"}
+                          "Batteries/Tactic/Lint/Simp.lean:156-163, 177)",
+                  "C130": "every other lemma proof that `rfl` can replace (the text search finds "
+                          "the `by rfl` proofs, which the trial skips)"}
 # A slots that must flag everything their B program flags, and why
 B_INTO_A = {"C544": "a lemma whose two sides are written the same is a violation, also when its "
                     "proof is already `rfl` (the A trial skips those) or `Iff.rfl`"}

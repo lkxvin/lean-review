@@ -120,7 +120,7 @@ export; if the export fails, the trigger does not run.
 A plain A search is a convention's A program from the study when that program is a word,
 pattern, declaration or attribute search (or a union of these): it flags every match, not only
 bad ones, so a match means the file contains what the convention is about (C9: the word
-`unfold`). 144 conventions, all in bins A and C, have one; now that the counted ones all have a
+`unfold`). 145 conventions, all in bins A and C, have one; now that the counted ones all have a
 trigger, it is used only where a trigger is missing. For conventions with neither a trigger
 nor a plain A search, a pass says nothing about whether the convention came up, so they are "yes"
 or "unknown". The matches are saved in `program_checks.json` (`trigger_lines`, and

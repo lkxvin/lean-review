@@ -2679,6 +2679,35 @@
      ],
      "flags": [],
      "why": "already term-mode rfl"
+    },
+    {
+     "text": "theorem foo (n : ℕ) : n + 0 = n := by rfl\n",
+     "flags": [
+      1
+     ],
+     "why": "`by rfl`: the convention says write `:= rfl`, \"usually even\" instead of `by rfl`"
+    },
+    {
+     "text": "theorem foo (n : ℕ) :\n    n + 0 = n := by\n  rfl\n",
+     "flags": [
+      1
+     ],
+     "why": "`by` / `rfl` over two lines, statement over two lines: flagged at the theorem"
+    },
+    {
+     "text": "theorem foo (n : ℕ) : n + 0 = n := by\n  have h : 0 = 0 := by rfl\n  simp\n",
+     "flags": [],
+     "why": "a `by rfl` inside the proof (a `have`), not the lemma's proof: not this"
+    },
+    {
+     "text": "theorem foo (n : ℕ) : n + 0 = n := by simp\n",
+     "trials_compile": [
+      1
+     ],
+     "flags": [
+      1
+     ],
+     "why": "the trial still runs: `by simp` replaced by `rfl` compiles"
     }
    ],
    "B": [
@@ -2714,6 +2743,14 @@
      ],
      "flags": [],
      "why": "already term-mode rfl"
+    },
+    {
+     "text": "theorem foo (n : ℕ) : n + 0 = n := by rfl\n",
+     "trials_compile": [
+      1
+     ],
+     "flags": [],
+     "why": "B: `by rfl` is not a non-rfl tactic"
     }
    ]
   },

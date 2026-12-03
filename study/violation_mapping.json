@@ -808,7 +808,11 @@
  },
  "130": {
   "A": {
-   "unsupported": "[trial-edit] Replace each non-`rfl` lemma proof with `rfl` and check it compiles."
+   "program": "regex",
+   "params": {
+    "regex": "^(?:@\\[[^\\]\\n]*\\][ \\t]*)?(?:(?:private|protected|nonrec)[ \\t]+)*(?:theorem|lemma)\\b(?:(?!:=)[^\\n])*(?:\\n[ \\t]+(?:(?!:=)[^\\n])*)*?:=[ \\t]*by\\s+rfl[ \\t]*$"
+   },
+   "approx": "Lemmas proved `by rfl` (the `by rfl` may be on the next line; a statement over several lines without `:=` before the proof); program_checks.py adds the trial edit (every other proof that `rfl` can replace, TRIAL_ADDS). Until 2026-12-03 the trial edit alone, which skips `by rfl` proofs."
   },
   "B": {
    "unsupported": "[trial-edit] Replace each tactic-proved lemma's proof with `rfl` and check it compiles."

@@ -44,11 +44,11 @@ class TestIsPattern(unittest.TestCase):
         self.assertFalse(pc.is_pattern(None))
 
     def test_count(self):
-        """144 conventions in bins A and C have a plain A search (study/violation_mapping.json)."""
+        """145 conventions in bins A and C have a plain A search (study/violation_mapping.json)."""
         m = json.loads(pc.MAPPING.read_text())
         bins = {str(c["id"]): c["bin"] for c in json.loads(pc.SORTED.read_text())}
         self.assertEqual(sum(1 for k, s in m.items() if bins.get(k) in (2, 4)
-                             and pc.is_pattern(s.get("A"))), 144)
+                             and pc.is_pattern(s.get("A"))), 145)
 
 
 class TestSavedBeforeRefine(unittest.TestCase):

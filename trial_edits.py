@@ -454,7 +454,7 @@ def ab_candidates(text, code, too_many=None):
             continue
         pe = decl_body_end(code, ps, text)
         body = code[ps + 2:pe].strip()
-        if body in ("rfl", "by rfl"):
+        if " ".join(body.split()) in ("rfl", "by rfl"):     # also `by` / `rfl` on two lines
             continue
         convs = ["C130", "C544"] + (["C96"] if decl_is_simp(spans, m.start(1)) else [])
         new = text[:ps] + ":= rfl" + "\n" * text.count("\n", ps, pe) + text[pe:]
