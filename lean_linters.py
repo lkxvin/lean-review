@@ -41,7 +41,9 @@ from trial_edits import RX_DECL, header_end, mask_code   # noqa: E402  (same hea
 MAP = {
     # "every theorem hypothesis / typeclass binder that appears in neither the statement nor the proof"
     "C8": ("B", ["binder"]), "C458": ("B", ["binder"]), "C499": ("B", ["binder"]),
-    "C558": ("B", ["binder"]), "C622": ("B", ["binder"]), "C694": ("B", ["binder"]),
+    "C622": ("B", ["binder"]), "C694": ("B", ["binder"]),
+    # "every typeclass binder that does not appear in the statement and is not used in the proof"
+    "C558": ("B", ["binder-inst"]),
     "C751": ("B", ["binder"]), "C511": ("B", ["binder"]),
     # "every unused variable, hypothesis, local have/let" (binders and proof-local names)
     "C214": ("B", ["binder", "local"]), "C252": ("B", ["binder", "local"]),
@@ -124,6 +126,35 @@ def binder_spans(text):
     """(start offset, end offset) of each declaration's binder region (keyword .. statement colon)."""
     code, _ = mask_code(text)
     return [(m.start(), header_end(code, m.end())) for m in RX_DECL.finditer(code)]
+
+
+def in_inst_binder(text, spans, off):
+    """Is offset `off` inside a typeclass binder `[...]` of a declaration's binder region?"""
+    for a, e in spans:
+        if a <= off < e:
+            stack = []
+            for ch in text[a:off]:
+                if ch in "([{⦃⟨":
+                    stack.append(ch)
+                elif ch in ")]}⦄⟩" and stack:
+                    stack.pop()
+            return bool(stack) and stack[-1] == "["
+    return False
+
+
+def inst_argument(text, spans, line_start, msg):
+    """Is the argument a #lint unusedArguments report names (`argument 3 inst✝ : Ring R`) a
+    typeclass binder? An anonymous one is named `inst✝…`; a named one is written `[name : …]` in
+    the binder region of the declaration starting on the reported line."""
+    m = re.search(r"argument \d+ (\S+) :", msg)
+    if not m:
+        return False
+    name = m.group(1)
+    if re.fullmatch(r"inst✝\S*", name):
+        return True
+    nxt = text.find("\n", line_start) + 1 or len(text)
+    written = re.compile(r"\[[ \t]*" + re.escape(name) + r"[ \t]*:")
+    return any(line_start <= a < nxt and written.search(text[a:e]) for a, e in spans)
 
 
 def compile_warnings(repo, rel, timeout):
@@ -312,6 +343,8 @@ def main():
             if k == "unusedVariables":
                 off = line_starts[line - 1] + col
                 k = "binder" if any(s <= off < e for s, e in spans) else "local"
+                if k == "binder" and in_inst_binder(text, spans, off):
+                    events.append(("binder-inst", line, col, msg.splitlines()[0][:200]))
             events.append((k, line, col, msg.splitlines()[0][:200]))
         lint, lint_out = batteries_lint(repo, module, a.timeout)
         problem = problem or lint_problem(lint_out, lint)
@@ -325,6 +358,8 @@ def main():
                 k = "simpNF-lhs"
             if linter == "unusedArguments":
                 k = "binder"
+                if line and inst_argument(text, spans, line_starts[line - 1], msg):
+                    events.append(("binder-inst", line, 0, f"#lint {linter}: {decl}: {msg}"[:200]))
             events.append((k, line, 0, f"#lint {linter}: {decl}: {msg}"[:200]))
     except SkipStep:
         pass

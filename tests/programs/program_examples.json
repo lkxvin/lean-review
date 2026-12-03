@@ -13252,6 +13252,44 @@
      ],
      "flags": [],
      "why": "near miss: an unused `have` in the proof is not a binder"
+    },
+    {
+     "text": "theorem t (p q : Prop) (hp : p) (hq : q) : p := hp\n",
+     "linter_warnings": [
+      [
+       1,
+       33,
+       "unused variable `hq`\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`"
+      ]
+     ],
+     "flags": [],
+     "why": "hq is a plain hypothesis, not a typeclass binder"
+    },
+    {
+     "text": "theorem t (p : Prop) (hp : p) (n : ℕ) : p := hp\n",
+     "lint": [
+      [
+       "unusedArguments",
+       "t",
+       "argument 3 n : ℕ"
+      ]
+     ],
+     "flags": [],
+     "why": "#lint unusedArguments on an explicit argument: not a typeclass binder"
+    },
+    {
+     "text": "theorem t {R : Type*} [Ring R] [h : Nontrivial R] (a : R) : a + 0 = a := add_zero a\n",
+     "lint": [
+      [
+       "unusedArguments",
+       "t",
+       "argument 3 h : Nontrivial R"
+      ]
+     ],
+     "flags": [
+      1
+     ],
+     "why": "a named typeclass binder [h : Nontrivial R], unused"
     }
    ]
   },
