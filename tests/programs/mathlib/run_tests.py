@@ -44,7 +44,7 @@ is checked in every bin A/B file's hand-off.
 
 Writes results.csv and results.xlsx (the same table) next to this script.
 
-Usage (from lean-review/): python3 convention-tests/run_tests.py [C123 ...]
+Usage (from lean-review/): python3 tests/programs/mathlib/run_tests.py [C123 ...]
   with conventions named: only their cases, printed, results.csv/xlsx not written
 """
 import concurrent.futures as cf
@@ -60,7 +60,8 @@ import sys
 import tempfile
 
 HERE = pathlib.Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE.parent))
+ROOT = HERE.parents[2]                         # lean-review/
+sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(HERE))
 import export_decls                                # noqa: E402
 import info_checks                                 # noqa: E402
@@ -73,7 +74,7 @@ from make_cases import MATHLIB, lean_slot          # noqa: E402
 from openpyxl import Workbook                      # noqa: E402
 from openpyxl.styles import Font, PatternFill      # noqa: E402
 
-PROJECT = pathlib.Path(os.environ.get("LEAN_PROJECT", HERE.parent.parent / "lean-project"))  # where `lake env lean` finds Mathlib
+PROJECT = pathlib.Path(os.environ.get("LEAN_PROJECT", ROOT.parent / "lean-project"))  # where `lake env lean` finds Mathlib
 COLUMNS = ["convention", "slot", "checking_for", "case", "level", "label", "changed", "edit",
            "expected_lines", "flagged_lines", "flagged_outside_excerpt", "result",
            "told_ai", "handoff"]
@@ -200,10 +201,10 @@ def trial_result(folder):
     return old["result"]
 
 
-CODE = [HERE.parent / n for n in ("program_checks.py", "export_decls.py", "trial_edits.py",
+CODE = [ROOT / n for n in ("program_checks.py", "export_decls.py", "trial_edits.py",
                                    "lean_linters.py", "info_checks.py", "lean/InfoFacts.lean",
                                    "lean/TrialRunner.lean", "ai_tasks.py", "ai_review.py")] \
-    + sorted((HERE.parent / "study").glob("*")) + sorted((HERE.parent / "rubrics").rglob("*.md"))
+    + sorted((ROOT / "study").glob("*")) + sorted((ROOT / "rubrics").rglob("*.md"))
 
 
 def review_programs(folder):
@@ -238,11 +239,11 @@ def review_programs(folder):
                                     "print(export_decls.export(*sys.argv[1:4]))",
                                     str(PROJECT), "test.lean", str(out / "decls.jsonl")]),
             ("trial edits", [py, trial_edits.__file__, str(PROJECT), rel, "--out", str(out / "trial.json")]),
-            ("Lean linters", [py, str(HERE.parent / "lean_linters.py"), str(PROJECT), rel,
+            ("Lean linters", [py, str(ROOT / "lean_linters.py"), str(PROJECT), rel,
                               "--module", "test", "--out", str(out / "lint.json")]),
-            ("info tree", [py, str(HERE.parent / "info_checks.py"), str(PROJECT), rel,
+            ("info tree", [py, str(ROOT / "info_checks.py"), str(PROJECT), rel,
                            "--out", str(out / "info.json")])]
-        env = {**os.environ, "LEAN_PATH": str(out), "PYTHONPATH": str(HERE.parent)}
+        env = {**os.environ, "LEAN_PATH": str(out), "PYTHONPATH": str(ROOT)}
         with cf.ThreadPoolExecutor(len(steps)) as pool:
             done = list(pool.map(lambda s: (s[0], subprocess.run(s[1], capture_output=True, text=True,
                                                                   env=env).returncode), steps))
@@ -263,7 +264,7 @@ def review_programs(folder):
         # the Lean steps are done with out/test.lean (compiled above); drop it so the folder holds
         # the file once, at its real path, as a repo does (C623 searches the other files for uses)
         (out / "test.lean").unlink()
-        args = [py, str(HERE.parent / "program_checks.py"), str(out), real]
+        args = [py, str(ROOT / "program_checks.py"), str(out), real]
         export_ok = dict(done)["declaration export"] == 0   # as review_file.program_inputs
         if dict(done)["trial edits"] != 0 or not (out / "trial.json").exists():   # as review_file
             (out / "trial.json").write_text(json.dumps(trial_edits.not_run(
@@ -305,12 +306,12 @@ def ai_handoff(out, test):
                  numbered.txt must hold all N)."""
     py = sys.executable
     rubrics = out / "rubrics"
-    shutil.copytree(HERE.parent / "rubrics", rubrics)
-    subprocess.run([py, str(HERE.parent / "ai_tasks.py"), str(out / "pc.json"),
+    shutil.copytree(ROOT / "rubrics", rubrics)
+    subprocess.run([py, str(ROOT / "ai_tasks.py"), str(out / "pc.json"),
                     str(rubrics / TASKS_REF), str(out / "ai_tasks.json")],
                    check=True, capture_output=True)
     (out / "numbered.txt").write_text(ai_review.number_lines(test.read_text()))
-    subprocess.run([py, str(HERE.parent / "ai_review.py"), str(out), "test.lean",
+    subprocess.run([py, str(ROOT / "ai_review.py"), str(out), "test.lean",
                     "--repo-name", f"local/{PROJECT.name}", "--mathlib-path", "mathlib",
                     "--out", str(out / "logs"), "--prompt-only"], check=True, capture_output=True)
     prompt = (out / "logs" / "prompt.txt").read_text()

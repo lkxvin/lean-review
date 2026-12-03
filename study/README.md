@@ -5,7 +5,7 @@ copy of the study's, byte-identical when copied:
 
 | File | In the study | Used by |
 |---|---|---|
-| `violation_mapping.json` | `3_coverage/violation_mapping.json` | `program_checks.py`, `tests/test_c289.py` |
+| `violation_mapping.json` | `3_coverage/violation_mapping.json` | `program_checks.py`, `tests/programs/test_c289.py` |
 | `cov.py` | `3_coverage/cov.py` | `program_checks.py`, `trial_edits.py` |
 | `checks.py` | `3_coverage/checks.py` | `cov.py` (custom checks) |
 | `ExportDecls.lean` | `3_coverage/lean/ExportDecls.lean` | `export_decls.py` (edits a temporary copy) |

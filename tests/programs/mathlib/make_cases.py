@@ -39,7 +39,7 @@ More rows are in rows/*.json, the same keys. Rows for bin A and bin B convention
 and 3) are all `lean=True` (their programs are run as a review runs them, which needs test.lean to
 compile); bin 1 rows there may be text rows.
 
-Usage (from lean-review/): python3 convention-tests/make_cases.py [C116 ...] [--level=2] [--no-compile]
+Usage (from lean-review/): python3 tests/programs/mathlib/make_cases.py [C116 ...] [--level=2] [--no-compile]
 (--level=N: only the rows of that level; the other levels' cases are left as they are)
 """
 import concurrent.futures
@@ -54,7 +54,7 @@ import tempfile
 import time
 
 HERE = pathlib.Path(__file__).resolve().parent
-LEAN_REVIEW = HERE.parent
+LEAN_REVIEW = HERE.parents[2]                  # lean-review/
 PROJECT = pathlib.Path(os.environ.get("LEAN_PROJECT", LEAN_REVIEW.parent / "lean-project"))
 MATHLIB = PROJECT / ".lake/packages/mathlib"
 COMMIT = "79d0395a1825a6264ad5d269e35e60537518955e"   # lean-project/lake-manifest.json

@@ -8,7 +8,7 @@ Only the searches that read the text are run here, on each case's test.lean at i
 path: free, no Lean, a few seconds. Searches that need declaration data (`decl`, or a union with
 a `decl` part) need Lean; they are counted and left out.
 
-Usage (from lean-review/): python3 convention-tests/check_came_up.py
+Usage (from lean-review/): python3 tests/triggers/check_came_up.py
 Prints one line per FAIL and a summary; exit code 1 if any FAIL. Writes nothing.
 """
 import json
@@ -17,7 +17,8 @@ import sys
 import tempfile
 
 HERE = pathlib.Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE.parent))
+CASES = HERE.parent / "programs/mathlib"       # the Mathlib test cases
+sys.path.insert(0, str(HERE.parents[1]))                              # lean-review/
 import program_checks as pc                                           # noqa: E402
 from cov import DeclIndex, Source                                     # noqa: E402  (the study's)
 
@@ -27,7 +28,7 @@ def main():
     triggers = json.loads(pc.TRIGGERS.read_text())["triggers"]
     bins = {f"C{c['id']}": c["bin"] for c in json.loads(pc.SORTED.read_text())}
     n = {"ok": 0, "FAIL": 0, "needs Lean": 0, "good (no rule)": 0}
-    for path in sorted(HERE.glob("C*/*/case.json")):
+    for path in sorted(CASES.glob("C*/*/case.json")):
         case = json.loads(path.read_text())
         cid = case["convention"]
         if cid in triggers:

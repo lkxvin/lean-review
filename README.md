@@ -76,7 +76,7 @@ The scripts underneath, from this folder:
     ./run_all.sh <folders or files in the repo>     # many files, one at a time, with the AI
     ./setup.sh                                      # one-time setup for a Lean project at ../lean-project
     python3 tests/run.py                            # unit tests, no Lean
-    python3 convention-tests/run_tests.py           # per-convention test cases (convention-tests/)
+    python3 tests/programs/mathlib/run_tests.py     # per-convention Mathlib test cases, needs Lean
 
 `run_all.sh` can be stopped and rerun with the same command: finished files (`runs/done.tsv`) are
 skipped, failed ones retried; it stops after 3 failures in a row. A file that does not compile is
@@ -111,7 +111,7 @@ A trigger (`triggers.json`) is one search per convention for the situation the c
 written broad: when in doubt, the broader search. C116 "Avoid `erw`" governs rewriting, so its
 trigger is any rewrite (`rw`, `erw`, `rwa`, …), not only `erw`. Triggers use the same kinds of
 search as the study's programs. Every counted convention has one: 323 (36 in bin 1, 96 in A,
-120 in B, 71 in C; `tests/test_triggers.py`: each fires on one made-up file and stays quiet on
+120 in B, 71 in C; `tests/triggers/test_triggers.py`: each fires on one made-up file and stays quiet on
 another). In bins A and C a trigger contains the convention's plain A search (below) when it has
 one, and in bin B its B program when that is a plain search (B flags only real violations), so it
 matches at least where that search does. A trigger with a declaration part needs the declaration
@@ -146,9 +146,9 @@ or "unknown". The matches are saved in `program_checks.json` (`trigger_lines`, a
 | `triggers.json` | came up | one search per convention for the situation it governs (see "Came up") |
 | `conventions_report.py` | report | writes `conventions.md` and `results.json` from the program results and the AI's answers |
 
-Folders: [`lean/`](lean/README.md) (the two Lean programs), [`tests/`](tests/README.md) (unit tests),
-[`study/`](study/README.md) (the convention study's programs), [`convention-tests/`](convention-tests/README.md)
-(per-convention test cases; they compile with a Lean project that uses Mathlib `79d0395a18`:
+Folders: [`lean/`](lean/README.md) (the two Lean programs), [`tests/`](tests/README.md) (all tests: unit tests,
+the triggers' tests, and [`tests/programs/mathlib/`](tests/programs/mathlib/README.md), per-convention
+Mathlib test cases; they compile with a Lean project that uses Mathlib `79d0395a18`:
 `../lean-project`, or the folder `LEAN_PROJECT=...` names).
 
 ## Credits
@@ -203,5 +203,5 @@ Folders: [`lean/`](lean/README.md) (the two Lean programs), [`tests/`](tests/REA
 
 ## License
 
-Apache License 2.0 ([`LICENSE`](LICENSE)). It includes Mathlib excerpts (convention-tests/) and
+Apache License 2.0 ([`LICENSE`](LICENSE)). It includes Mathlib excerpts (tests/programs/mathlib/) and
 TauCeti's review protocol (rubrics/_common.md), both Apache-2.0; see [`NOTICE`](NOTICE).

@@ -1,22 +1,23 @@
-# convention-tests/: test cases for each convention's program
+# tests/programs/mathlib/: Mathlib test cases for each convention's program
 
 Each convention's program is run on small Lean files whose answer is known: a real Mathlib excerpt
 left unchanged (good) and the same excerpt with one planted violation (bad). The label comes from
 how a case is built, so grading is automatic.
 
-    python3 convention-tests/make_cases.py     # from lean-review/; (re)makes every case, compile-checks the edits
-    python3 convention-tests/run_tests.py      # runs each program on each case; writes results.csv and results.xlsx
-    python3 convention-tests/check_came_up.py  # every bad case "came up" (its trigger or plain A search matches); no Lean, under a second
+    python3 tests/programs/mathlib/make_cases.py   # from lean-review/; (re)makes every case, compile-checks the edits
+    python3 tests/programs/mathlib/run_tests.py    # runs each program on each case; writes results.csv and results.xlsx
+
+The triggers are checked on these cases by `tests/triggers/check_came_up.py` (every bad case's
+trigger fires; no Lean, a few seconds).
 
 ## Layout
 
 ```
-convention-tests/
+tests/programs/mathlib/
 ├── README.md
 ├── make_cases.py        the table CASES (bin 1 rows) and the code that builds the folders
 ├── rows/*.json          rows for bin A and bin B conventions (same keys as CASES)
 ├── run_tests.py         runs the programs, grades them, writes results.csv / results.xlsx
-├── check_came_up.py     checks that each bad case of a convention with a search (trigger or plain A search) has a match
 ├── results.csv          one row per case, written by run_tests.py (same table as results.xlsx)
 ├── results.xlsx
 └── C116/                one folder per convention
@@ -29,7 +30,7 @@ convention-tests/
 - `test.lean` is the excerpt only (no imports), so it does not compile on its own. The text-only
   programs do not need it to.
 - Each bad edit is checked by compiling the whole Mathlib file with the edit (`lake env lean`, run
-  in a Lean project that uses Mathlib: `../../lean-project` next to `lean-review/`, or the folder
+  in a Lean project that uses Mathlib: `lean-project` next to `lean-review/`, or the folder
   `LEAN_PROJECT=...` names); `edit_compiles` in `case.json` records the result.
 - Mathlib: commit `79d0395a18` (that project must use this one).
 - Conventions whose program needs Lean (`lean=True` rows): `test.lean` is the Mathlib file from
