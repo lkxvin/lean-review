@@ -3589,14 +3589,27 @@
  },
  "369": {
   "full": {
-   "program": "decl",
+   "program": "union",
    "params": {
-    "filter": {
-     "public": true,
-     "name_regex": "_$"
-    }
+    "parts": [
+     {
+      "program": "decl",
+      "params": {
+       "filter": {
+        "public": true,
+        "name_regex": "_$"
+       }
+      }
+     },
+     {
+      "program": "check",
+      "params": {
+       "name": "case_only_names"
+      }
+     }
+    ]
    },
-   "approx": "Only the trailing-underscore part; names differing from another only by case are not detected (needs cross-declaration comparison)."
+   "approx": "Names differing only by case are compared within the files checked (in a review, the one file). Until 2026-12-03 only the trailing-underscore part (the decl program)."
   }
  },
  "370": {

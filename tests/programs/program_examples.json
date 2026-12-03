@@ -10255,6 +10255,73 @@
      ],
      "flags": [],
      "why": "good; a private name may end in _"
+    },
+    {
+     "text": "def foo : ℕ := 1\n\ndef Foo : ℕ := 2\n",
+     "decls": [
+      {
+       "name": "foo",
+       "kind": "def",
+       "line": 1,
+       "end_line": 1,
+       "end_col": 16
+      },
+      {
+       "name": "Foo",
+       "kind": "def",
+       "line": 3,
+       "end_line": 3,
+       "end_col": 16
+      }
+     ],
+     "flags": [
+      1,
+      3
+     ],
+     "why": "two public names differing only by case: both flagged"
+    },
+    {
+     "text": "def foo : ℕ := 1\n\nprivate def Foo : ℕ := 2\n",
+     "decls": [
+      {
+       "name": "foo",
+       "kind": "def",
+       "line": 1,
+       "end_line": 1,
+       "end_col": 16
+      },
+      {
+       "name": "_private.T.0.Foo",
+       "kind": "def",
+       "line": 3,
+       "end_line": 3,
+       "private": true,
+       "end_col": 24
+      }
+     ],
+     "flags": [],
+     "why": "the other one is private: not two public names"
+    },
+    {
+     "text": "def foo : ℕ := 1\n\ndef fooBar : ℕ := 2\n",
+     "decls": [
+      {
+       "name": "foo",
+       "kind": "def",
+       "line": 1,
+       "end_line": 1,
+       "end_col": 16
+      },
+      {
+       "name": "fooBar",
+       "kind": "def",
+       "line": 3,
+       "end_line": 3,
+       "end_col": 19
+      }
+     ],
+     "flags": [],
+     "why": "different names, not only by case"
     }
    ]
   },
