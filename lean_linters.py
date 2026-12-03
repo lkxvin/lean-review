@@ -54,8 +54,11 @@ MAP = {
     "C456": ("B", ["unusedSectionVars"]), "C515": ("B", ["unusedSectionVars"]),
     # uses of deprecated declarations
     "C675": ("B", ["deprecated"]),
+    # "every @[simp] lemma provable by simp from the other simp lemmas": only the simpNF reports
+    # that say other simp lemmas rewrite or prove it (lhs_simplifies)
+    "C152": ("B", ["simpNF-lhs"]),
     # simpNF (every report but a loop; "simpNF-lhs" is a part of "simpNF", see lhs_simplifies)
-    "C152": ("B", ["simpNF", "simpNF-lhs"]), "C157": ("AB", ["simpNF", "simpNF-lhs"]),
+    "C157": ("AB", ["simpNF", "simpNF-lhs"]),
     "C310": ("B", ["simpNF", "simpNF-lhs"]), "C542": ("B", ["simpNF", "simpNF-lhs"]),
     "C643": ("B", ["simpNF-loop"]),
     # "every @[simp] lemma whose left-hand side is simplified by existing simp lemmas": the simpNF

@@ -3017,6 +3017,30 @@
      ],
      "flags": [],
      "why": "near miss: a simp loop is not a lemma provable from the others"
+    },
+    {
+     "text": "@[simp] theorem foo_bar (n : ℕ) : foo (bar n) = n := by\n  simp [foo, bar]\n",
+     "lint": [
+      [
+       "simpNF",
+       "foo_bar",
+       "Left-hand side does not simplify, when using the simp lemma on itself. This usually means that it will never apply."
+      ]
+     ],
+     "flags": [],
+     "why": "the lemma never fires: says nothing about other simp lemmas"
+    },
+    {
+     "text": "@[simp] theorem foo_bar (n : ℕ) (h : bar n = n) : foo (bar n) = n := by\n  simp [foo, h]\n",
+     "lint": [
+      [
+       "simpNF",
+       "foo_bar",
+       "simp can prove this: by simp only [*] One of the lemmas above could be a duplicate."
+      ]
+     ],
+     "flags": [],
+     "why": "simp used only the lemma's own hypotheses (`*`), no other simp lemma"
     }
    ]
   },
