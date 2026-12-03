@@ -5099,6 +5099,14 @@
      ],
      "flags": [],
      "why": "already positivity: nothing to try"
+    },
+    {
+     "text": "theorem foo (x : ℝ) : True := by\n  have h : x ^ 2 + 1 ≠ 0 := by nlinarith [sq_nonneg x]\n  trivial\n",
+     "trials_compile": [
+      2
+     ],
+     "flags": [],
+     "why": "a `≠ 0` goal is not `0 ≤ _` or `0 < _`: not this convention"
     }
    ]
   },

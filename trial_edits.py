@@ -539,7 +539,7 @@ def ab_candidates(text, code, too_many=None):
                     r"DifferentiableOn|Measurable|AEMeasurable|ContDiff|ContDiffOn|ContDiffAt)\b", typ) \
                 and "fun_prop" not in prf:
             add(["C200"], a, "proof → by fun_prop", text[:a] + "by fun_prop" + text[b:])
-        if re.match(r"0[ \t]*(<|≤)|.*≠[ \t]*0[ \t]*$", typ) and "positivity" not in prf:
+        if re.match(r"0[ \t]*(<|≤)", typ) and "positivity" not in prf:   # C217: `0 ≤ _`, `0 < _` only
             add(["C217"], a, "proof → by positivity", text[:a] + "by positivity" + text[b:])
     # drop a namespace qualifier X. (C261)
     for m in RX_QUALIFIER.finditer(code):
