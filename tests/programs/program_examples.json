@@ -13323,6 +13323,18 @@
      "text": "theorem foo : (1 : ℕ) < 2 := by\n  haveI : Fact (1 < 2) := ⟨by norm_num⟩\n  exact Fact.out\n",
      "flags": [],
      "why": "near miss: a relation inside the class argument `Fact (1 < 2)`"
+    },
+    {
+     "text": "theorem foo (n : ℕ) : True := by\n  letI : Fintype {x // x ≤ n} := inferInstance\n  trivial\n",
+     "flags": [],
+     "why": "the ≤ is inside the subtype; the introduced type Fintype … is a class"
+    },
+    {
+     "text": "theorem foo (n : ℕ) : True := by\n  letI : Fintype (Fin n) := inferInstance\n  haveI h : n ≤ n + 1 := Nat.le_succ n\n  trivial\n",
+     "flags": [
+      3
+     ],
+     "why": "haveI of a ≤ fact (not a class) on line 3 still flagged"
     }
    ]
   },

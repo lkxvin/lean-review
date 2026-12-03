@@ -4619,9 +4619,9 @@
   "B": {
    "program": "regex",
    "params": {
-    "regex": "\\b(?:letI|haveI)[ \\t]+[\\w']*[ \\t]*:[ \\t]*[^()\\n:]*?[ \\t](?:=|≠|≤|<|∈|↔)[ \\t][^()\\n]*:="
+    "regex": "\\b(?:letI|haveI)[ \\t]+[\\w']*[ \\t]*:[ \\t]*[^(){}\\[\\]\\n:]*?[ \\t](?:=|≠|≤|<|∈|↔)[ \\t][^()\\n]*:="
    },
-   "approx": "Only catches letI/haveI whose written type is a relation (=, ≠, ≤, <, ∈, ↔) on one line without parentheses."
+   "approx": "Only catches letI/haveI whose written type is a relation (=, ≠, ≤, <, ∈, ↔) on one line without parentheses. The type before the relation may not contain brackets or braces (a relation inside `{x // x ≤ n}` is not the type's own)."
   }
  },
  "566": {
