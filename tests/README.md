@@ -2,7 +2,7 @@
 
     python3 tests/run.py                          # from lean-review/; every unit test; no Lean, no AI, under a second
     python3 tests/triggers/check_came_up.py       # each Mathlib bad case's trigger fires; no Lean, a few seconds
-    python3 tests/programs/mathlib/run_tests.py   # each program on each Mathlib case; needs Lean, 2-3 hours
+    python3 tests/programs/excerpts/run_tests.py   # each program on each Mathlib case; needs Lean, 2-3 hours
 
 ```
 tests/
@@ -13,11 +13,11 @@ tests/
 ├── compare_trial_engines.py  not a unit test (needs Lean, about two minutes; see the end)
 ├── programs/                 tests of the conventions' programs
 │   ├── test_*.py             unit tests, made-up inputs (table below)
-│   └── mathlib/              test cases from real Mathlib files: see mathlib/README.md
+│   └── excerpts/             good/bad excerpts of real Mathlib files: see excerpts/README.md
 └── triggers/                 tests of the triggers (triggers.json)
     ├── test_triggers.py      unit test: every trigger fires on one made-up file and stays quiet on another
     ├── trigger_examples.json those made-up files (or declarations), one pair per trigger
-    └── check_came_up.py      on the Mathlib cases in programs/mathlib/: every bad case's trigger fires
+    └── check_came_up.py      on the Mathlib cases in programs/excerpts/: every bad case's trigger fires
 ```
 
 Each unit test builds a small made-up input and checks one program's flags or one rule.
@@ -50,7 +50,7 @@ Each unit test builds a small made-up input and checks one program's flags or on
 | `test_c623.py` | C623: `program_checks.bare_public_defs` |
 
 The Mathlib test cases (good and bad excerpts; known misses fail on purpose, so not run by
-`run.py`): see [`programs/mathlib/README.md`](programs/mathlib/README.md).
+`run.py`): see [`programs/excerpts/README.md`](programs/excerpts/README.md).
 
 ## Not a unit test
 

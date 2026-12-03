@@ -76,7 +76,7 @@ The scripts underneath, from this folder:
     ./run_all.sh <folders or files in the repo>     # many files, one at a time, with the AI
     ./setup.sh                                      # one-time setup for a Lean project at ../lean-project
     python3 tests/run.py                            # unit tests, no Lean
-    python3 tests/programs/mathlib/run_tests.py     # per-convention Mathlib test cases, needs Lean
+    python3 tests/programs/excerpts/run_tests.py     # per-convention Mathlib test cases, needs Lean
 
 `run_all.sh` can be stopped and rerun with the same command: finished files (`runs/done.tsv`) are
 skipped, failed ones retried; it stops after 3 failures in a row. A file that does not compile is
@@ -147,7 +147,7 @@ or "unknown". The matches are saved in `program_checks.json` (`trigger_lines`, a
 | `conventions_report.py` | report | writes `conventions.md` and `results.json` from the program results and the AI's answers |
 
 Folders: [`lean/`](lean/README.md) (the two Lean programs), [`tests/`](tests/README.md) (all tests: unit tests,
-the triggers' tests, and [`tests/programs/mathlib/`](tests/programs/mathlib/README.md), per-convention
+the triggers' tests, and [`tests/programs/excerpts/`](tests/programs/excerpts/README.md), per-convention
 Mathlib test cases; they compile with a Lean project that uses Mathlib `79d0395a18`:
 `../lean-project`, or the folder `LEAN_PROJECT=...` names).
 
@@ -203,5 +203,5 @@ Mathlib test cases; they compile with a Lean project that uses Mathlib `79d0395a
 
 ## License
 
-Apache License 2.0 ([`LICENSE`](LICENSE)). It includes Mathlib excerpts (tests/programs/mathlib/) and
+Apache License 2.0 ([`LICENSE`](LICENSE)). It includes Mathlib excerpts (tests/programs/excerpts/) and
 TauCeti's review protocol (rubrics/_common.md), both Apache-2.0; see [`NOTICE`](NOTICE).

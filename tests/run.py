@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Run every unit test: tests/test_*.py, tests/programs/test_*.py and tests/triggers/test_*.py.
-No Lean, no AI; takes under a second. (The Mathlib test cases, tests/programs/mathlib/, are run
+No Lean, no AI; takes under a second. (The Mathlib test cases, tests/programs/excerpts/, are run
 by their own run_tests.py.)
 
 Usage (from lean-review/): python3 tests/run.py

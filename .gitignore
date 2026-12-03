@@ -3,10 +3,10 @@ runs/
 results/
 __pycache__/
 .DS_Store
-tests/programs/mathlib/results.csv
-tests/programs/mathlib/results.xlsx
-tests/programs/mathlib/C*/*/programs.json
-tests/programs/mathlib/C*/*/decls.json
-tests/programs/mathlib/C*/*/info_checks.json
-tests/programs/mathlib/C*/*/trial_edits.json
-tests/programs/mathlib/C*/*/test_trial_*.lean
+tests/programs/excerpts/results.csv
+tests/programs/excerpts/results.xlsx
+tests/programs/excerpts/C*/*/programs.json
+tests/programs/excerpts/C*/*/decls.json
+tests/programs/excerpts/C*/*/info_checks.json
+tests/programs/excerpts/C*/*/trial_edits.json
+tests/programs/excerpts/C*/*/test_trial_*.lean

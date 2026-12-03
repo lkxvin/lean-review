@@ -17,7 +17,7 @@ import sys
 import tempfile
 
 HERE = pathlib.Path(__file__).resolve().parent
-CASES = HERE.parent / "programs/mathlib"       # the Mathlib test cases
+CASES = HERE.parent / "programs/excerpts"       # the Mathlib test cases
 sys.path.insert(0, str(HERE.parents[1]))                              # lean-review/
 import program_checks as pc                                           # noqa: E402
 from cov import DeclIndex, Source                                     # noqa: E402  (the study's)

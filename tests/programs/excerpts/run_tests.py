@@ -44,7 +44,7 @@ is checked in every bin A/B file's hand-off.
 
 Writes results.csv and results.xlsx (the same table) next to this script.
 
-Usage (from lean-review/): python3 tests/programs/mathlib/run_tests.py [C123 ...]
+Usage (from lean-review/): python3 tests/programs/excerpts/run_tests.py [C123 ...]
   with conventions named: only their cases, printed, results.csv/xlsx not written
 """
 import concurrent.futures as cf

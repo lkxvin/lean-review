@@ -1,11 +1,11 @@
-# tests/programs/mathlib/: Mathlib test cases for each convention's program
+# tests/programs/excerpts/: Mathlib test cases for each convention's program
 
 Each convention's program is run on small Lean files whose answer is known: a real Mathlib excerpt
 left unchanged (good) and the same excerpt with one planted violation (bad). The label comes from
 how a case is built, so grading is automatic.
 
-    python3 tests/programs/mathlib/make_cases.py   # from lean-review/; (re)makes every case, compile-checks the edits
-    python3 tests/programs/mathlib/run_tests.py    # runs each program on each case; writes results.csv and results.xlsx
+    python3 tests/programs/excerpts/make_cases.py   # from lean-review/; (re)makes every case, compile-checks the edits
+    python3 tests/programs/excerpts/run_tests.py    # runs each program on each case; writes results.csv and results.xlsx
 
 The triggers are checked on these cases by `tests/triggers/check_came_up.py` (every bad case's
 trigger fires; no Lean, a few seconds).
@@ -13,7 +13,7 @@ trigger fires; no Lean, a few seconds).
 ## Layout
 
 ```
-tests/programs/mathlib/
+tests/programs/excerpts/
 ├── README.md
 ├── make_cases.py        the table CASES (bin 1 rows) and the code that builds the folders
 ├── rows/*.json          rows for bin A and bin B conventions (same keys as CASES)
