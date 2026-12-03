@@ -1420,6 +1420,35 @@
      "text": "theorem foo : True := by\n  have h : True := trivial\n  -- now close it\n  exact h\n\ntheorem bar : True := trivial\n",
      "flags": [],
      "why": "a comment line inside the proof is not empty; the blank line between declarations is outside proofs"
+    },
+    {
+     "text": "theorem foo : True := by\n  have h : True := trivial\n\n  -- close\n  exact h\n",
+     "flags": [
+      3
+     ],
+     "why": "an empty line followed by a comment line, inside the proof"
+    },
+    {
+     "text": "structure Foo where\n  a : Nat\n\n  b : Nat\n",
+     "flags": [],
+     "why": "an empty line inside a structure: not a proof"
+    },
+    {
+     "text": "@[ext] structure Foo where\n  a : Nat\n\n  b : Nat\n\ntheorem foo : True := by\n  have h : True := trivial\n\n  exact h\n",
+     "flags": [
+      8
+     ],
+     "why": "the structure's empty line is not flagged; the theorem's is"
+    },
+    {
+     "text": "@[simp] theorem foo : True := trivial\n\n@[to_additive /-- Additive version.\n\n  More text. -/]\ntheorem bar : True := trivial\n",
+     "flags": [],
+     "why": "an empty line inside a docstring is not in a proof"
+    },
+    {
+     "text": "theorem foo : True := trivial\n\n/-- Doc. -/\n  theorem bar : True := trivial\n",
+     "flags": [],
+     "why": "an empty line between declarations, followed by a docstring at column 0: not in a proof"
     }
    ]
   },

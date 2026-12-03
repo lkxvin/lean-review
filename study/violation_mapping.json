@@ -354,12 +354,11 @@
  },
  "68": {
   "full": {
-   "program": "regex",
+   "program": "check",
    "params": {
-    "regex": "^[ \\t]*\\n(?=[ \\t]+\\S)",
-    "blank_in_text": true
+    "name": "blank_lines_in_proofs"
    },
-   "approx": "Flags empty lines (also lines holding only spaces or tabs) followed by an indented code line, which approximates being inside a proof block (may include indented `where`/syntax blocks). A line blank in code but holding a comment is not empty (`blank_in_text`). An empty line followed by a comment line is not flagged."
+   "approx": "An empty line followed (possibly after indented comment lines) by an indented code line, except inside a block comment or docstring, or inside a structure, class, inductive type or syntax declaration; an indented line below any other declaration counts as inside a proof. Until 2026-12-03 the regex ^[ \\t]*\\n(?=[ \\t]+\\S) with blank_in_text, which missed an empty line followed by a comment line and flagged empty lines between structure fields and inside docstrings."
   }
  },
  "78": {
