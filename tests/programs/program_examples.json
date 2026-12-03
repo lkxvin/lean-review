@@ -7094,6 +7094,24 @@
      "text": "noncomputable def r : ℝ := Real.sqrt 2\n",
      "flags": [],
      "why": "Real.sqrt needs noncomputable: the edit fails"
+    },
+    {
+     "text": "noncomputable section\n\nnoncomputable def r : ℝ := Real.sqrt 2\n\nend\n",
+     "trials_compile": [
+      3
+     ],
+     "flags": [],
+     "why": "inside a `noncomputable section`, dropping the keyword compiles because the section covers it: says nothing about the def"
+    },
+    {
+     "text": "noncomputable section\n\ndef s : ℝ := Real.sqrt 2\n\nend\n\nnoncomputable def n : ℕ := 2\n",
+     "trials_compile": [
+      7
+     ],
+     "flags": [
+      7
+     ],
+     "why": "after the section's `end`, the def is outside it: tried and flagged"
     }
    ]
   },
@@ -14777,6 +14795,14 @@
      "trials_compile": [],
      "flags": [],
      "why": "really noncomputable"
+    },
+    {
+     "text": "namespace Foo\nnoncomputable section\n\nnoncomputable def r : ℝ := Real.sqrt 2\n\nend\nend Foo\n",
+     "trials_compile": [
+      4
+     ],
+     "flags": [],
+     "why": "inside a `noncomputable section` (within a namespace): not tried"
     }
    ]
   },

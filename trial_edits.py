@@ -412,6 +412,21 @@ def proof_start(code, decl_m):
     return None
 
 
+def noncomputable_sections(code):
+    """(start, end) offsets of each `noncomputable section … end` (to the end of the file when it is
+    not closed). Sections, namespaces and `mutual` blocks are matched with their `end`s."""
+    out, stack = [], []
+    for m in RX_SCOPE_OR_OPEN.finditer(code):
+        if m.group(1) in ("namespace", "section", "mutual"):
+            stack.append((m.start(), m.group(1) == "section" and "noncomputable" in m.group(0)))
+        elif m.group(1) == "end" and stack:
+            a, nc = stack.pop()
+            if nc:
+                out.append((a, m.end()))
+    out += [(a, len(code)) for a, nc in stack if nc]
+    return out
+
+
 def ab_candidates(text, code, too_many=None):
     """Only the first CAP places of each edit kind are tried. The conventions of a kind with more
     places are written to `too_many` ({convention: number of places}), so their slots can say they
@@ -550,8 +565,12 @@ def ab_candidates(text, code, too_many=None):
     # drop _root_. / nonrec (C279)
     for m in re.finditer(r"_root_\.|\bnonrec[ \t]+", code):
         add(["C279"], m.start(), f"drop {m.group(0).strip()}", text[:m.start()] + text[m.end():])
-    # drop noncomputable on a declaration (C282, C664) and meta (C495)
+    # drop noncomputable on a declaration (C282, C664) and meta (C495). Not inside a
+    # `noncomputable section`: there the edit compiles anyway, so it would say nothing.
+    in_nc = noncomputable_sections(code)
     for m in re.finditer(r"\bnoncomputable[ \t]+(?=(?:private[ \t]+|protected[ \t]+)*(?:def|instance|abbrev)\b)", code):
+        if any(a <= m.start() < b for a, b in in_nc):
+            continue
         add(["C282", "C664"], m.start(), "drop noncomputable", text[:m.start()] + text[m.end():])
     for m in re.finditer(r"\bmeta[ \t]+(?=(?:def|instance|abbrev|theorem|lemma)\b)", code):
         add(["C495"], m.start(), "drop meta", text[:m.start()] + text[m.end():])
