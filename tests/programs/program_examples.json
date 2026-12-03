@@ -4891,6 +4891,20 @@
      "file": "MathlibTest/Foo.lean",
      "flags": [],
      "why": "guarded by #guard_msgs"
+    },
+    {
+     "text": "theorem foo : True := trivial\n\n#check foo\n",
+     "file": "Mathlib/Foo.lean",
+     "flags": [],
+     "why": "a library file, not a test file: this convention is about tests"
+    },
+    {
+     "text": "theorem foo : True := trivial\n\n#check foo\n",
+     "file": "tests/Foo.lean",
+     "flags": [
+      3
+     ],
+     "why": "a project's tests/ folder counts as test files too"
     }
    ]
   },

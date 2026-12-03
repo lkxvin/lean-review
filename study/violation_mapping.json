@@ -1650,10 +1650,11 @@
   "B": {
    "program": "regex",
    "params": {
-    "regex": "(?<=\\S)(?<!\\bin)[ \\t]*\\n(?:[ \\t]*\\n)*(?:(?!#guard_msgs)(?=\\S)[^\\n]*(?:\\n[ \\t]+\\S[^\\n]*)*?\\bin[ \\t]*\\n(?:[ \\t]*\\n)*)*(?:#check|#print|#reduce|#synth)\\b"
+    "regex": "(?<=\\S)(?<!\\bin)[ \\t]*\\n(?:[ \\t]*\\n)*(?:(?!#guard_msgs)(?=\\S)[^\\n]*(?:\\n[ \\t]+\\S[^\\n]*)*?\\bin[ \\t]*\\n(?:[ \\t]*\\n)*)*(?:#check|#print|#reduce|#synth)\\b",
+    "path_regex": "^(?:MathlibTest|[Tt]ests?)/"
    },
    "scope": "MathlibTest",
-   "approx": "Only #check/#print/#reduce/#synth commands at the start of a line; one is guarded when the chain of `... in` commands right above it (each may continue on indented lines; blank and comment lines skipped) has one starting with `#guard_msgs`. The flag is on the first line of that chain (the command itself when there is none). Other message-emitting commands are missed."
+   "approx": "Only #check/#print/#reduce/#synth commands at the start of a line; one is guarded when the chain of `... in` commands right above it (each may continue on indented lines; blank and comment lines skipped) has one starting with `#guard_msgs`. The flag is on the first line of that chain (the command itself when there is none). Other message-emitting commands are missed. One file at a time (a review): only files under MathlibTest/, test/, tests/ or Test/ (path_regex), the test files of `scope`."
   }
  },
  "208": {
