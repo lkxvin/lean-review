@@ -5285,6 +5285,16 @@
      ],
      "flags": [],
      "why": "near miss: already `inferInstance` (not tried)"
+    },
+    {
+     "text": "instance instInhabitedMyNat : Inhabited MyNat where\n  default := ⟨0⟩\n",
+     "trials_compile": [
+      1
+     ],
+     "flags": [
+      1
+     ],
+     "why": "an instance given by `where` fields: the whole field list is replaced by `:= inferInstance`, which compiles"
     }
    ],
    "B": [
@@ -5311,6 +5321,16 @@
      ],
      "flags": [],
      "why": "near miss: already `inferInstance` (not tried)"
+    },
+    {
+     "text": "instance instInhabitedMyNat : Inhabited MyNat where\n  default := ⟨0⟩\n",
+     "trials_compile": [
+      1
+     ],
+     "flags": [
+      1
+     ],
+     "why": "same, B"
     }
    ]
   },

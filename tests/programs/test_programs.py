@@ -321,6 +321,21 @@ class TestSteps(unittest.TestCase):
         lines, _ = info_checks.sort_facts([_numeral(1, 14)], "")
         self.assertEqual(lines["C283"], {1})
 
+    def test_where_body_trials(self):
+        """A declaration given by `where` fields: its trial edits replace the whole field list (C218
+        `:= inferInstance`, C130/C544 `:= rfl`), and C567/C710's `#synth` gets the type alone;
+        line numbers stay the same."""
+        def edits(text):
+            code, _ = trial_edits.mask_code(text)
+            return {(c, desc): new for convs, _, desc, new in trial_edits.ab_candidates(text, code)
+                    for c in convs}
+        e = edits("instance : Inhabited Foo where\n  default := ⟨0⟩\n")
+        self.assertEqual(e[("C218", "instance body → inferInstance")],
+                         "instance : Inhabited Foo := inferInstance\n\n")
+        self.assertEqual(e[("C567", "delete instance, #synth its type")], "#synth Inhabited Foo\n\n")
+        e = edits("theorem foo : True ↔ True where\n  mp h := h\n  mpr h := h\n")
+        self.assertEqual(e[("C130", "proof → rfl")], "theorem foo : True ↔ True := rfl\n\n\n")
+
     def test_c107_lhs_simplifies(self):
         """C107 full: which Batteries simpNF reports say a left-hand side simplifies (messages as
         #lint printed them on a scratch file); `*` alone means the lemma's own hypotheses did it."""

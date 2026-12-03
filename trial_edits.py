@@ -395,8 +395,9 @@ def decl_body_end(code, a, text=None):
     return end
 
 
-def proof_start(code, decl_m):
-    """Offset of the top-level `:=` after the statement of the declaration matched by `decl_m`."""
+def body_start(code, decl_m):
+    """(offset, ":=" or "where") of the top-level `:=` or `where` after the statement of the
+    declaration matched by `decl_m`, or (None, None)."""
     i, depth = header_end(code, decl_m.end()), 0
     while i < len(code) - 1:
         ch = code[i]
@@ -405,11 +406,19 @@ def proof_start(code, decl_m):
         elif ch in ")]}⦄":
             depth -= 1
         elif depth == 0 and code.startswith(":=", i):
-            return i
-        elif depth == 0 and code.startswith("\nwhere", i - 0):
-            return None
+            return i, ":="
+        elif depth == 0 and re.match(r"where\b", code[i:i + 6]) and code[i - 1] in " \t\n":
+            return i, "where"
         i += 1
-    return None
+    return None, None
+
+
+def proof_start(code, decl_m):
+    """Offset of the top-level `:=` after the statement of the declaration matched by `decl_m`;
+    None for a declaration given by `where` fields (`instance : C α where …`): the `:=` there
+    belongs to a field, not to the declaration."""
+    i, kind = body_start(code, decl_m)
+    return i if kind == ":=" else None
 
 
 def noncomputable_sections(code):
@@ -449,22 +458,22 @@ def ab_candidates(text, code, too_many=None):
     for m in RX_DECL.finditer(code):
         if m.group(1) not in ("theorem", "lemma"):
             continue
-        ps = proof_start(code, m)
+        ps, kind = body_start(code, m)              # a proof by `where` fields is replaced whole
         if ps is None:
             continue
         pe = decl_body_end(code, ps, text)
-        body = code[ps + 2:pe].strip()
+        body = code[ps + len(kind):pe].strip()
         if " ".join(body.split()) in ("rfl", "by rfl"):     # also `by` / `rfl` on two lines
             continue
         convs = ["C130", "C544"] + (["C96"] if decl_is_simp(spans, m.start(1)) else [])
         new = text[:ps] + ":= rfl" + "\n" * text.count("\n", ps, pe) + text[pe:]
         add(convs, m.start(), "proof → rfl", new)
 
-    # instance body -> inferInstance (C218)
+    # instance body -> inferInstance (C218); `where` fields count as the body
     for m in RX_DECL.finditer(code):
         if m.group(1) != "instance":
             continue
-        ps = proof_start(code, m)
+        ps, _ = body_start(code, m)
         if ps is None or "inferInstance" in code[ps:decl_body_end(code, ps)]:
             continue
         pe = decl_body_end(code, ps, text)
