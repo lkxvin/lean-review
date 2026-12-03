@@ -6,6 +6,22 @@
   "parameters matches every file (always). Read by program_checks.py."
  ],
  "triggers": {
+  "C8": {
+   "situation": "a theorem or other declaration (it has hypotheses that could be unneeded)",
+   "search": {
+    "program": "token",
+    "params": {
+     "tokens": [
+      "theorem",
+      "lemma",
+      "example",
+      "instance",
+      "def",
+      "abbrev"
+     ]
+    }
+   }
+  },
   "C9": {
    "situation": "unfolding or rewriting a definition in a proof (unfold, delta, simp, rw, dsimp, show, change)",
    "search": {
@@ -72,6 +88,24 @@
       "lemma",
       "def",
       "abbrev"
+     ]
+    }
+   }
+  },
+  "C18": {
+   "situation": "a local binding in a proof or term: have, let, set, obtain and their instance forms",
+   "search": {
+    "program": "token",
+    "params": {
+     "tokens": [
+      "have",
+      "haveI",
+      "have!",
+      "let",
+      "letI",
+      "set",
+      "obtain",
+      "suffices"
      ]
     }
    }
@@ -418,12 +452,159 @@
     }
    }
   },
+  "C47": {
+   "situation": "a proof-local have/let, letI/haveI, or a local instance",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "regex",
+       "params": {
+        "regex": "(?<![\\w.'])(?:have|let)(?![\\w'?])[ \\t]+(?:[^\\W\\d][\\w']*[ \\t]*)?:[ \\t]*(?:Fact|Fintype|Finite|DecidableEq|DecidablePred|DecidableRel|Decidable|Nonempty|Inhabited|Unique|Subsingleton|Nontrivial|Infinite|Countable|Encodable|NeZero|CharP|IsDomain|NoZeroDivisors|Module|Algebra|IsScalarTower|SMul|MulAction|DistribMulAction|Group|CommGroup|AddGroup|AddCommGroup|Monoid|CommMonoid|Ring|CommRing|Field|Semiring|CommSemiring|TopologicalSpace|MetricSpace|MeasurableSpace|IsFiniteMeasure|IsProbabilityMeasure|SigmaFinite|CompleteSpace|NormedAddCommGroup|NormedSpace|InnerProductSpace|FiniteDimensional|Module\\.Finite|Module\\.Free|IsNoetherian|IsNoetherianRing|LinearOrder|PartialOrder|Preorder|Lattice|Category|Preadditive|HasLimits|Abelian)(?![\\w'.])"
+       },
+       "approx": "Recognises class types only from a fixed list of common class names written directly after the colon of a single-name `have`/`let`."
+      },
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "have",
+         "let",
+         "haveI",
+         "letI",
+         "inferInstance",
+         "inferInstanceAs",
+         "Fact"
+        ]
+       }
+      },
+      {
+       "program": "attribute",
+       "params": {
+        "names": [
+         "instance"
+        ]
+       }
+      }
+     ]
+    }
+   }
+  },
   "C60": {
    "situation": "a proof that introduces variables or hypotheses (intro, rintro, fun)",
    "search": {
     "program": "regex",
     "params": {
      "regex": "λ|(?<![\\w.'])(?:fun|intro|intros|introv|rintro)(?![\\w'])"
+    }
+   }
+  },
+  "C61": {
+   "situation": "naming hypotheses or local facts: a declaration's binders, have/obtain/intro/fun, `this`, projections like h.1",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "regex",
+       "params": {
+        "regex": "(?<![\\w.'])(?:[hH][\\w']*|this)(?:\\.(?:1|2|left|right)){2,}(?![\\w'])"
+       },
+       "approx": "Treats only identifiers starting with `h`/`H` or `this` as hypotheses."
+      },
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "theorem",
+         "lemma",
+         "def",
+         "abbrev",
+         "instance",
+         "example",
+         "structure",
+         "class",
+         "inductive",
+         "opaque",
+         "axiom",
+         "irreducible_def",
+         "have",
+         "haveI",
+         "let",
+         "letI",
+         "this",
+         "intro",
+         "intros",
+         "rintro",
+         "obtain",
+         "rcases",
+         "cases",
+         "cases'",
+         "induction",
+         "induction'",
+         "fun",
+         "λ",
+         "suffices",
+         "match",
+         "set",
+         "generalize",
+         "choose",
+         "by_contra",
+         "by_cases",
+         "variable"
+        ]
+       }
+      },
+      {
+       "program": "regex",
+       "params": {
+        "regex": "\\.(?:1|2|left|right)(?![\\w'])"
+       }
+      }
+     ]
+    }
+   }
+  },
+  "C63": {
+   "situation": "hypotheses or intermediate facts: a declaration with binders, or a local have/obtain/intro",
+   "search": {
+    "program": "token",
+    "params": {
+     "tokens": [
+      "theorem",
+      "lemma",
+      "def",
+      "abbrev",
+      "instance",
+      "example",
+      "structure",
+      "class",
+      "inductive",
+      "opaque",
+      "axiom",
+      "irreducible_def",
+      "alias",
+      "variable",
+      "have",
+      "haveI",
+      "have!",
+      "suffices",
+      "obtain",
+      "rcases",
+      "rintro",
+      "intro",
+      "intros",
+      "fun",
+      "λ",
+      "let",
+      "letI",
+      "set",
+      "choose",
+      "cases",
+      "induction",
+      "match"
+     ]
     }
    }
   },
@@ -963,6 +1144,40 @@
     }
    }
   },
+  "C96": {
+   "situation": "a theorem or lemma (a canonical lemma may lack @[simp]), or a simp attribute",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "theorem",
+         "lemma"
+        ]
+       }
+      },
+      {
+       "program": "attribute",
+       "params": {
+        "names": [
+         "simp",
+         "simps"
+        ]
+       }
+      },
+      {
+       "program": "regex",
+       "params": {
+        "regex": "(?:@\\[|(?<![\\w.'])attribute[ \\t]*\\[)[^\\]]*?(?<![\\w.'])simps?(?![\\w'])"
+       }
+      }
+     ]
+    }
+   }
+  },
   "C98": {
    "situation": "unfolding or rewriting with definitions (unfold, delta, change, show, rw/simp)",
    "search": {
@@ -1134,6 +1349,15 @@
        }
       }
      ]
+    }
+   }
+  },
+  "C108": {
+   "situation": "a simp lemma being added (simp or simps attribute)",
+   "search": {
+    "program": "regex",
+    "params": {
+     "regex": "(?:@\\[|(?<![\\w.'])attribute\\s*\\[)[^\\]]*?(?<![\\w.'])simps?(?![\\w'?])"
     }
    }
   },
@@ -1385,12 +1609,71 @@
     }
    }
   },
+  "C129": {
+   "situation": "simps projections or a coercion-to-function setup (initialize_simps_projections, simps, FunLike/CoeFun)",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "initialize_simps_projections",
+         "FunLike",
+         "DFunLike",
+         "CoeFun",
+         "EquivLike",
+         "SetLike",
+         "CoeFn",
+         "coe_fn",
+         "simps"
+        ]
+       }
+      },
+      {
+       "program": "attribute",
+       "params": {
+        "names": [
+         "simps"
+        ]
+       }
+      }
+     ]
+    }
+   }
+  },
   "C130": {
    "situation": "a theorem or lemma (any lemma could be definitionally true)",
    "search": {
     "program": "regex",
     "params": {
      "regex": "(?<![\\w.'])(?:theorem|lemma)(?![\\w'])"
+    }
+   }
+  },
+  "C131": {
+   "situation": "a simp attribute on a lemma",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "attribute",
+       "params": {
+        "names": [
+         "simp",
+         "simps"
+        ]
+       }
+      },
+      {
+       "program": "regex",
+       "params": {
+        "regex": "(?:@\\[|(?<![\\w.'])attribute[ \\t]*\\[)[^\\]]*?(?<![\\w.'])simps?(?![\\w'])"
+       }
+      }
+     ]
     }
    }
   },
@@ -1421,6 +1704,36 @@
       "field_simp",
       "norm_num",
       "unfold"
+     ]
+    }
+   }
+  },
+  "C134": {
+   "situation": "cast lemmas: a norm_cast/push_cast-type or simp attribute, or the cast tactics",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "regex",
+       "params": {
+        "regex": "(?:@\\[|(?<![\\w.'])attribute\\s*\\[)[^\\]]*?(?<![\\w.'])(?:norm_cast|push_cast|elim_cast|move_cast|squash_cast|coe|simps?)(?![\\w'?!])"
+       }
+      },
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "norm_cast",
+         "push_cast",
+         "pull_cast",
+         "exact_mod_cast",
+         "assumption_mod_cast",
+         "apply_mod_cast",
+         "rw_mod_cast"
+        ]
+       }
+      }
      ]
     }
    }
@@ -1475,6 +1788,74 @@
          "nth_rw",
          "nth_rewrite"
         ]
+       }
+      }
+     ]
+    }
+   }
+  },
+  "C140": {
+   "situation": "a new definition that may be a predicate or set-like construction, or an iff/membership characterization",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "def",
+         "abbrev",
+         "structure",
+         "class",
+         "inductive",
+         "opaque",
+         "irreducible_def",
+         "instance",
+         "SetLike",
+         "Set",
+         "Prop",
+         "Iff"
+        ]
+       }
+      },
+      {
+       "program": "regex",
+       "params": {
+        "regex": "↔"
+       }
+      }
+     ]
+    }
+   }
+  },
+  "C142": {
+   "situation": "a simp, norm_cast or push_cast lemma (coercion lemmas)",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "attribute",
+       "params": {
+        "names": [
+         "simp",
+         "simps",
+         "norm_cast",
+         "push_cast"
+        ]
+       }
+      },
+      {
+       "program": "regex",
+       "params": {
+        "regex": "(?:@\\[|(?<![\\w.'])attribute[ \\t]*\\[)[^\\]]*?(?<![\\w.'])simps?(?![\\w'])"
+       }
+      },
+      {
+       "program": "regex",
+       "params": {
+        "regex": "(?:@\\[|(?<![\\w.'])attribute[ \\t]*\\[)[^\\]]*?(?<![\\w.'])(?:norm_cast|push_cast)(?![\\w'])"
        }
       }
      ]
@@ -1538,6 +1919,63 @@
     }
    }
   },
+  "C150": {
+   "situation": "a simp lemma (simp or simps attribute)",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "regex",
+       "params": {
+        "regex": "(?<![\\w.'])nolint(?![\\w'])[^\\]\\n]*(?<![\\w.'])simpVarHead(?![\\w'])"
+       },
+       "approx": "Uses the CI-enforced simpVarHead linter suppressions, which cover variable heads but not lambda/metavariable heads."
+      },
+      {
+       "program": "regex",
+       "params": {
+        "regex": "(?:@\\[|(?<![\\w.'])attribute\\s*\\[)[^\\]]*?(?<![\\w.'])simps?(?![\\w'?])"
+       }
+      }
+     ]
+    }
+   }
+  },
+  "C152": {
+   "situation": "a simp lemma (simp or simps attribute)",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "attribute",
+       "params": {
+        "names": [
+         "simp",
+         "simps"
+        ]
+       }
+      },
+      {
+       "program": "regex",
+       "params": {
+        "regex": "(?:@\\[|(?<![\\w.'])attribute[ \\t]*\\[)[^\\]]*(?<![\\w.'])simps?(?![\\w'])"
+       }
+      },
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "register_simp_attr",
+         "simproc"
+        ]
+       }
+      }
+     ]
+    }
+   }
+  },
   "C157": {
    "situation": "a simp lemma (@[simp], @[simps], attr := simp, ...)",
    "search": {
@@ -1557,6 +1995,124 @@
        "program": "regex",
        "params": {
         "regex": "(?:@\\[|attribute[ \\t]*\\[)[^\\]]*?simps?(?![\\w'])"
+       }
+      }
+     ]
+    }
+   }
+  },
+  "C159": {
+   "situation": "a theorem or lemma statement, or a > / ≥ anywhere",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "regex",
+       "params": {
+        "regex": "^[ \\t]*(?:@\\[[^\\]\\n]*\\][ \\t]*)*(?:(?:private|protected|nonrec|noncomputable)[ \\t]+)*(?:theorem|lemma)\\b(?:[∀∃⋃⋂⨆⨅∑∏][^,\\n]*,|\\{[^|{}\\n]*\\||[^\\n:{∀∃⋃⋂⨆⨅∑∏]|\\{(?![^|{}\\n]*\\|)|:(?!=))*?(?<=\\s)(?<!· )[≥>](?=\\s)(?:[^\\n:]|:(?!=))*:="
+       },
+       "approx": "Only statements written on the same line as the theorem/lemma keyword (before :=) are checked; multi-line statements are missed. Only a `>`/`≥` with a space on both sides counts (Mathlib spaces comparisons; this skips `<$>`, `<*>`, `~>`, `𝓝[>]`, `ℝ≥0`, `R<x>`). Skipped too: a `>`/`≥` inside a binder group (`∀ ε > 0,`, `∃ x ≥ a,`, `⋃ i > 0,`, ... up to its comma, and `{ n > 0 | ...}`; binder predicates are Mathlib's standard form there) and the relation `(· > ·)`/`(· ≥ ·)`."
+      },
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "theorem",
+         "lemma"
+        ]
+       }
+      },
+      {
+       "program": "regex",
+       "params": {
+        "regex": "[>≥]"
+       }
+      }
+     ]
+    }
+   }
+  },
+  "C160": {
+   "situation": "a simp lemma (simp or simps attribute)",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "decl",
+       "params": {
+        "filter": {
+         "kind": [
+          "theorem"
+         ],
+         "simp": true,
+         "header_regex": "\\A(?:\\s*@\\[[^\\]]*\\])*(?:[^:]|:(?!=))*?(?<![:=<>≠!])=[ \\t]*(?:True|False|true|false)\\b"
+        }
+       }
+      },
+      {
+       "program": "regex",
+       "params": {
+        "regex": "(?:@\\[|(?<![\\w.'])attribute\\s*\\[)[^\\]]*?(?<![\\w.'])simps?(?![\\w'?])"
+       }
+      }
+     ]
+    }
+   }
+  },
+  "C161": {
+   "situation": "a simp call (possibly fragile) or a simp? / trace option",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "union",
+       "params": {
+        "parts": [
+         {
+          "program": "regex",
+          "params": {
+           "regex": "(?<![\\w.'])simp\\?(?![^\\n\\[]*(?:\\[[^\\]]*\\])?[^\\n]*?(?<![\\w.'])says(?![\\w']))|^[ \\t]*(?:·[ \\t]*)?(?:dsimp|simpa|simp_all|simp_arith)\\?!?(?![^\\n\\[]*(?:\\[[^\\]]*\\])?[^\\n]*?(?<![\\w.'])says(?![\\w']))"
+          }
+         },
+         {
+          "program": "regex",
+          "params": {
+           "regex": "\\bset_option[ \\t]+trace\\."
+          }
+         }
+        ]
+       },
+       "approx": "A `simp?` whose call is followed on its line (after a `[...]` list that may span lines) by `says` is Mathlib's checked `says` form, not an exploratory call, and is not flagged. `dsimp?`/`simpa?`/`simp_all?` are flagged only as the first tactic of a line (so not in `register_hint` or syntax quotations)."
+      },
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "simp",
+         "simp?",
+         "simp!",
+         "simp?!",
+         "simpa",
+         "simpa?",
+         "simpa!",
+         "simp_all",
+         "simp_all?",
+         "simp_rw",
+         "simp_arith",
+         "dsimp",
+         "dsimp?",
+         "simp_intro",
+         "field_simp"
+        ]
+       }
+      },
+      {
+       "program": "regex",
+       "params": {
+        "regex": "\\bset_option[ \\t]+trace\\b"
        }
       }
      ]
@@ -1588,6 +2144,73 @@
          "simps",
          "coe"
         ]
+       }
+      }
+     ]
+    }
+   }
+  },
+  "C163": {
+   "situation": "a case split (by_cases, split_ifs, if-then-else, rcases on em/Decidable)",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "by_cases",
+         "by_cases!",
+         "split_ifs",
+         "split",
+         "if",
+         "dite",
+         "ite",
+         "em",
+         "Classical.em",
+         "Decidable.em",
+         "byCases",
+         "Decidable.byCases",
+         "Classical.byCases",
+         "by_contra",
+         "rcases",
+         "obtain",
+         "cases"
+        ]
+       }
+      }
+     ]
+    }
+   }
+  },
+  "C165": {
+   "situation": "a negation (¬, Not, ≠, not_/ne_ names, .not, push_neg), where a negated rewrite may be stated",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "decl",
+       "params": {
+        "filter": {
+         "kind": [
+          "theorem"
+         ],
+         "concl_in": [
+          "Iff"
+         ],
+         "header_regex": "↔\\s*¬[\\s\\S]*:=\\s*[\\w.']+\\.not\\s*\\Z",
+         "statement_regex": "^\\s*(?:∀[^,]*,\\s*)?\\(?\\s*¬"
+        }
+       },
+       "approx": "Only recognizes proofs written as a single term `:= foo.not`; other spellings (e.g. `by exact foo.not`, `(foo _).not`) are missed.",
+       "note": "Revised (C165 good_2): the statement's left side must start with `¬` too (¬a ↔ ¬b); `s.Infinite ↔ ¬p := h.not` is not of that form."
+      },
+      {
+       "program": "regex",
+       "params": {
+        "regex": "[¬≠]|(?<![\\w.'])(?:Not|Ne)(?![\\w'])|(?<![\\w'])(?:not|ne)_[\\w']*|_(?:not|ne)(?![\\w'])|\\.(?:not|ne)(?![\\w'])|(?<![\\w'])push_neg(?![\\w'])"
        }
       }
      ]
@@ -1761,6 +2384,121 @@
     }
    }
   },
+  "C169": {
+   "situation": "automation tactics with lemma lists or catch-all stacking (grind, apply_rules, aesop, simp, linarith, first, <;>...)",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "grind",
+         "grind?",
+         "apply_rules",
+         "aesop",
+         "aesop?",
+         "tauto",
+         "omega",
+         "linarith",
+         "nlinarith",
+         "positivity",
+         "polyrith",
+         "norm_num",
+         "decide",
+         "solve_by_elim",
+         "exact?",
+         "apply?",
+         "continuity",
+         "measurability",
+         "fun_prop",
+         "bound",
+         "gcongr",
+         "field_simp",
+         "ring",
+         "ring_nf",
+         "abel",
+         "first",
+         "try",
+         "any_goals",
+         "all_goals",
+         "repeat",
+         "itauto",
+         "cc",
+         "duper",
+         "hint",
+         "lia",
+         "order",
+         "simp",
+         "simp?",
+         "simp!",
+         "simp?!",
+         "simpa",
+         "simpa?",
+         "simpa!",
+         "simp_all",
+         "simp_all?",
+         "simp_rw",
+         "simp_arith",
+         "dsimp",
+         "dsimp?",
+         "simp_intro",
+         "field_simp"
+        ]
+       }
+      },
+      {
+       "program": "regex",
+       "params": {
+        "regex": "<;>"
+       }
+      }
+     ]
+    }
+   }
+  },
+  "C170": {
+   "situation": "building a term with holes in a proof (refine, refine', apply, exact, use, constructor, ⟨⟩)",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "regex",
+       "params": {
+        "regex": "(?<![\\w.'])refine'(?![\\w'])[^\\n]*?(?<![\\w.?'])_(?![\\w'])"
+       },
+       "approx": "Flags single-line refine' calls containing a `_` hole; whether that `_` actually generates a goal (vs. being solved by unification) is not checked, and multi-line arguments are missed."
+      },
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "refine",
+         "refine'",
+         "apply",
+         "exact",
+         "use",
+         "constructor",
+         "fconstructor",
+         "existsi",
+         "exists",
+         "refine_lift",
+         "apply_rules"
+        ]
+       }
+      },
+      {
+       "program": "regex",
+       "params": {
+        "regex": "⟨"
+       }
+      }
+     ]
+    }
+   }
+  },
   "C171": {
    "situation": "a simp or dsimp call",
    "search": {
@@ -1858,6 +2596,32 @@
     }
    }
   },
+  "C175": {
+   "situation": "a tactic proof (`by`)",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "regex",
+       "params": {
+        "regex": "\\bby[ \\t]+(?:exact|apply)(?![\\w'?!])[^\\n;]*$",
+        "path_regex": "^(?!(?:MathlibTest|test|tests)/)"
+       },
+       "approx": "Only single-line `by exact`/`by apply` wrappers with nothing chained after them; `by` followed by a newline is missed. Files in a test folder (MathlibTest/, test/, tests/) are skipped: there the code is the thing under test (usually checked by `#guard_msgs`), not proof code or debugging left in."
+      },
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "by"
+        ]
+       }
+      }
+     ]
+    }
+   }
+  },
   "C177": {
    "situation": "a rw",
    "search": {
@@ -1866,6 +2630,77 @@
      "tokens": [
       "rw",
       "rewrite"
+     ]
+    }
+   }
+  },
+  "C180": {
+   "situation": "debugging/inspection tools in the file: trace/profiler/pp/diagnostics options, show_term, #check-style commands, ? tactics",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "union",
+       "params": {
+        "parts": [
+         {
+          "program": "regex",
+          "params": {
+           "regex": "\\bset_option[ \\t]+(?:trace\\.|profiler\\b)",
+           "path_regex": "^(?!(?:MathlibTest|test|tests)/)"
+          }
+         },
+         {
+          "program": "token",
+          "params": {
+           "tokens": [
+            "show_term"
+           ],
+           "path_regex": "^(?!(?:MathlibTest|test|tests)/)"
+          }
+         }
+        ]
+       },
+       "approx": "Files in a test folder (MathlibTest/, test/, tests/) are skipped: there the code is the thing under test (usually checked by `#guard_msgs`), not proof code or debugging left in."
+      },
+      {
+       "program": "regex",
+       "params": {
+        "regex": "\\bset_option[ \\t]+(?:trace|profiler|pp|diagnostics)\\b"
+       }
+      },
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "show_term",
+         "dbg_trace",
+         "trace_state",
+         "trace",
+         "#check",
+         "#print",
+         "#eval",
+         "#reduce",
+         "#synth",
+         "#exit",
+         "#help",
+         "#find",
+         "#guard_msgs",
+         "exact?",
+         "apply?",
+         "rw?",
+         "simp?",
+         "simp_all?",
+         "dsimp?",
+         "simpa?",
+         "aesop?",
+         "says",
+         "hint",
+         "observe"
+        ]
+       }
+      }
      ]
     }
    }
@@ -2333,6 +3168,32 @@
     }
    }
   },
+  "C200": {
+   "situation": "a function-property goal or lemma (continuity, measurability, differentiability, ...) or fun_prop",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "regex",
+       "params": {
+        "regex": "(?i:continuous|measurable|differentiable|contdiff|contmdiff|mdifferentiable|analytic|integrable|lipschitz|holder|smooth|hasderiv|hasfderiv|hasstrictderiv|hasstrictfderiv|fun_prop|continuity|measurability|bounded)"
+       }
+      },
+      {
+       "program": "attribute",
+       "params": {
+        "names": [
+         "fun_prop",
+         "continuity",
+         "measurability"
+        ]
+       }
+      }
+     ]
+    }
+   }
+  },
   "C201": {
    "situation": "an arithmetic tactic, or arithmetic over ℕ/ℤ",
    "search": {
@@ -2520,6 +3381,37 @@
     }
    }
   },
+  "C207": {
+   "situation": "a test file, or a message-emitting/test command (#check, #eval, #guard_msgs, fail_if_success, ...)",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "regex",
+       "params": {
+        "regex": "(?<=\\S)(?<!\\bin)[ \\t]*\\n(?:[ \\t]*\\n)*(?:(?!#guard_msgs)(?=\\S)[^\\n]*(?:\\n[ \\t]+\\S[^\\n]*)*?\\bin[ \\t]*\\n(?:[ \\t]*\\n)*)*(?:#check|#print|#reduce|#synth)\\b"
+       },
+       "scope": "MathlibTest",
+       "approx": "Only #check/#print/#reduce/#synth commands at the start of a line; one is guarded when the chain of `... in` commands right above it (each may continue on indented lines; blank and comment lines skipped) has one starting with `#guard_msgs`. The flag is on the first line of that chain (the command itself when there is none). Other message-emitting commands are missed."
+      },
+      {
+       "program": "regex",
+       "params": {
+        "regex": "^[ \\t]*#[A-Za-z_]|(?<![\\w'])in[ \\t]+#[A-Za-z_]|(?<![\\w'])(?:fail_if_success|success_if_fail_with_msg|guard_target|guard_hyp|guard_expr|fail_if_no_progress)(?![\\w'])"
+       }
+      },
+      {
+       "program": "regex",
+       "params": {
+        "regex": "\\S",
+        "path_regex": "(?:^|/)(?:MathlibTest|[Tt]ests?)/"
+       }
+      }
+     ]
+    }
+   }
+  },
   "C208": {
    "situation": "a call to automation (aesop, grind, exact?, tauto, decide, ...)",
    "search": {
@@ -2631,6 +3523,98 @@
          "Decidable.byContradiction",
          "Classical.em",
          "em"
+        ]
+       }
+      }
+     ]
+    }
+   }
+  },
+  "C213": {
+   "situation": "a ring/abel-family normalization tactic (or linear_combination, which calls ring)",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "union",
+       "params": {
+        "parts": [
+         {
+          "program": "regex",
+          "params": {
+           "regex": "^([ \\t]*)(?:ring|abel)(?![\\w'?!])[ \\t]*\\n\\1(?![\\s\\u00b7|]|case\\b|next\\b|where\\b|<;>)\\S"
+          }
+         },
+         {
+          "program": "regex",
+          "params": {
+           "regex": "^([ \\t]*)\\u00b7[ \\t]+(?:ring|abel)(?![\\w'?!])[ \\t]*\\n\\1[ \\t]{2}(?![\\s\\u00b7|]|case\\b|next\\b|where\\b|<;>)\\S"
+          }
+         }
+        ]
+       },
+       "approx": "Non-terminal is approximated as a ring/abel line followed by another tactic at the same block indentation."
+      },
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "ring",
+         "ring_nf",
+         "ring1",
+         "ring!",
+         "ring_nf!",
+         "ring1_nf",
+         "noncomm_ring",
+         "abel",
+         "abel_nf",
+         "abel1",
+         "abel!",
+         "abel_nf!",
+         "abel1!",
+         "linear_combination",
+         "linear_combination'",
+         "linear_combination2",
+         "module",
+         "match_scalars"
+        ]
+       }
+      }
+     ]
+    }
+   }
+  },
+  "C214": {
+   "situation": "a declaration, variable or local hypothesis/instance (a statement or local context)",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "theorem",
+         "lemma",
+         "def",
+         "abbrev",
+         "instance",
+         "structure",
+         "class",
+         "inductive",
+         "opaque",
+         "axiom",
+         "alias",
+         "irreducible_def",
+         "example",
+         "variable",
+         "have",
+         "haveI",
+         "letI",
+         "let",
+         "intro",
+         "obtain"
         ]
        }
       }
@@ -2853,6 +3837,45 @@
     }
    }
   },
+  "C224": {
+   "situation": "field_simp or field used",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "union",
+       "params": {
+        "parts": [
+         {
+          "program": "regex",
+          "params": {
+           "regex": "^([ \\t]*)(?:field_simp|field)(?![\\w'?!])[^\\n]*(?:\\Z|\\n(?:[ \\t]*\\n)*(?=[ \\t]*\\S)(?!\\1[^\\n]))"
+          }
+         },
+         {
+          "program": "regex",
+          "params": {
+           "regex": "\\bby[ \\t]+(?:field_simp|field)(?![\\w'?!])[^\\n;]*$"
+          }
+         }
+        ]
+       },
+       "approx": "Terminal is approximated as the last line of its tactic block (next non-blank line less indented) or a one-line `by field_simp`."
+      },
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "field_simp",
+         "field"
+        ]
+       }
+      }
+     ]
+    }
+   }
+  },
   "C226": {
    "situation": "an argument that may be an instance passed explicitly (@, named argument, ‹›, inferInstance, inst names, named instance binders)",
    "search": {
@@ -2916,6 +3939,41 @@
          "simpa",
          "simp_rw"
         ]
+       }
+      }
+     ]
+    }
+   }
+  },
+  "C229": {
+   "situation": "an induction proof, or a revert (which may stand in for generalizing)",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "regex",
+       "params": {
+        "regex": "^([ \\t]*)revert\\b[^\\n]*\\n\\1induction'?(?![\\w'?!])"
+       },
+       "approx": "Only revert immediately followed by induction at the same indentation; the re-intro is not checked."
+      },
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "induction",
+         "induction'",
+         "revert",
+         "generalizing",
+         "using"
+        ]
+       }
+      },
+      {
+       "program": "regex",
+       "params": {
+        "regex": "[\\w.]*(?:[Ii]nduction|\\.rec(?:On)?|[Ss]trongRec|strong_rec|\\.recursion)[\\w']*"
        }
       }
      ]
@@ -3072,6 +4130,34 @@
     }
    }
   },
+  "C238": {
+   "situation": "specialize, or an iff / hypothesis being applied (↔, Iff, .mp/.mpr, .1/.2, _iff lemma)",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "specialize",
+         "Iff",
+         "Iff.mp",
+         "Iff.mpr",
+         "propext"
+        ]
+       }
+      },
+      {
+       "program": "regex",
+       "params": {
+        "regex": "↔|\\.mpr?(?![\\w'])|\\.[12](?![\\w'])|_iff(?![\\w'])|<->"
+       }
+      }
+     ]
+    }
+   }
+  },
   "C240": {
    "situation": "a structure-valued definition or a hand-written projection/rfl lemma",
    "search": {
@@ -3178,6 +4264,218 @@
         ]
        }
       }
+     ]
+    }
+   }
+  },
+  "C245": {
+   "situation": "declarations with binders (implicit vs explicit choice), @-explicit applications or named arguments",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "regex",
+       "params": {
+        "regex": "(?<![\\w'])@(?!\\[)[\\w'.«»]+(?:\\s+_(?![\\w'])){2,}"
+       },
+       "approx": "Only flags @-applications followed directly by two or more `_` arguments."
+      },
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "theorem",
+         "lemma",
+         "def",
+         "abbrev",
+         "instance",
+         "example",
+         "structure",
+         "class",
+         "inductive",
+         "opaque",
+         "axiom",
+         "irreducible_def",
+         "variable"
+        ]
+       }
+      },
+      {
+       "program": "regex",
+       "params": {
+        "regex": "(?<![\\w'])@(?!\\[)[\\w'.«»]|\\(\\s*[\\w'.]+\\s*:="
+       }
+      }
+     ]
+    }
+   }
+  },
+  "C246": {
+   "situation": "a declaration with binders, or a variable/section/include block",
+   "search": {
+    "program": "token",
+    "params": {
+     "tokens": [
+      "theorem",
+      "lemma",
+      "def",
+      "abbrev",
+      "instance",
+      "example",
+      "structure",
+      "class",
+      "inductive",
+      "opaque",
+      "axiom",
+      "irreducible_def",
+      "alias",
+      "variable",
+      "include",
+      "omit",
+      "section",
+      "namespace"
+     ]
+    }
+   }
+  },
+  "C247": {
+   "situation": "always (every file has top-level commands and layout)",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "regex",
+       "params": {
+        "regex": "^[ \\t]+(?:(?:private|protected|noncomputable)\\s+)*(?:theorem|lemma|def|abbrev|structure|class|inductive|namespace|section|universe|variable)(?![\\w'])(?![^\\n]*\\n(?:[ \\t]*\\n|[ \\t]+\\S[^\\n]*\\n)*?[ \\t]+\\)+[ \\t]*(?:\\n|$))",
+        "path_regex": "^(?!Mathlib/(?:Tactic|Lean|Util)/)"
+       },
+       "approx": "Only flags indented top-level command keywords (outside metaprogramming folders); proof-body indentation is not checked. A command in an indented block that ends with a line of only closing parentheses is taken to be inside a quotation (`elabCommand (← `( ... ))`) and is not flagged."
+      },
+      {
+       "program": "file",
+       "params": {}
+      }
+     ]
+    }
+   }
+  },
+  "C248": {
+   "situation": "an open / open scoped / export, or notation whose scope matters",
+   "search": {
+    "program": "token",
+    "params": {
+     "tokens": [
+      "open",
+      "scoped",
+      "export",
+      "notation",
+      "notation3",
+      "infix",
+      "infixl",
+      "infixr",
+      "prefix",
+      "postfix"
+     ]
+    }
+   }
+  },
+  "C250": {
+   "situation": "any Lean code (spacing applies everywhere)",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "union",
+       "params": {
+        "parts": [
+         {
+          "program": "regex",
+          "params": {
+           "regex": "[({⦃][^\\W\\d][\\w'₀-₉.]*(?:[ \\t]+[\\w'₀-₉.]+)*(?::(?![=:])(?!max\\b|arg\\b|lead\\b|min\\b|prec\\b|\\d)|[ \\t]+:(?=[^\\s=:)]))"
+          }
+         },
+         {
+          "program": "regex",
+          "params": {
+           "regex": "[\\w'₀-₉)\\]](?:\\+|\\*|=|∘|≫|≠|∣|\\^)[\\w(]"
+          }
+         },
+         {
+          "program": "regex",
+          "params": {
+           "regex": "(?<![\\w'])(?:rw|rwa|rewrite|erw|nth_rw|nth_rewrite|simp_rw)(?:[ \\t]+\\d+)?\\[|(?<![\\w'])(?:rw|rwa|rewrite|erw|nth_rw|nth_rewrite|simp_rw)(?:[ \\t]+\\d+)?[ \\t]*\\[[^\\]\\n]*,(?=\\S)"
+          }
+         },
+         {
+          "program": "regex",
+          "params": {
+           "regex": "(?<=[^\\s\\\"])(?:[ \\t]{2,4}(?=[^\\s\\\"])|[ \\t]{5,}(?=:=|=>))"
+          }
+         }
+        ]
+       },
+       "approx": "Colon spacing only checked in single-line binder groups, operator spacing only for a fixed operator set between identifier-like tokens, rw lists only for missing space before `[` or after commas. Interior runs of spaces are flagged only when 2 to 4 long, or longer right before `:=`/`=>` (alignment): cov.py blanks comments to spaces, and a block comment inside a line (`@[to_dual /-- ... -/]`) is at least 5 characters, so longer runs may be a blanked comment."
+      },
+      {
+       "program": "file",
+       "params": {}
+      }
+     ]
+    }
+   }
+  },
+  "C251": {
+   "situation": "parentheses, or operators whose precedence could be unclear (coercion arrows, →, ¬, unary minus)",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "regex",
+       "params": {
+        "regex": "(?<!fun )(?<!∀ )(?<!∃ )(?<![$.])(?<!variable )(?<![)}\\]⦄] )\\(\\s*(?!_\\s*\\))[\\w'.₀-₉]+\\s*\\)(?!(?:\\s*(?:\\([^()\\n]*\\)|\\{[^{}\\n]*\\}|\\[[^\\[\\]\\n]*\\]|⦃[^⦃⦄\\n]*⦄))*\\s*:(?!=))"
+       },
+       "approx": "Skips parentheses directly after another bracket group or `variable` (to avoid binder-update syntax), and may still flag untyped binders like `(x)`. Not flagged either, as binder syntax rather than grouping: `(x)` followed only by more binder groups and then `:` (an untyped binder in a signature, `def sortedUniv (α) [Fintype α] : ...`), and `fun (x)`, `∀ (x)`, `∃ (x)`."
+      },
+      {
+       "program": "regex",
+       "params": {
+        "regex": "[()↑⇑↥→¬]|->|(?<![\\w')\\]])-(?=[\\w(])"
+       }
+      }
+     ]
+    }
+   }
+  },
+  "C252": {
+   "situation": "a declaration, variable/universe, or local have/let (anything that has a context)",
+   "search": {
+    "program": "token",
+    "params": {
+     "tokens": [
+      "theorem",
+      "lemma",
+      "def",
+      "abbrev",
+      "instance",
+      "example",
+      "structure",
+      "class",
+      "inductive",
+      "opaque",
+      "axiom",
+      "irreducible_def",
+      "variable",
+      "universe",
+      "have",
+      "haveI",
+      "let",
+      "letI",
+      "set",
+      "obtain"
      ]
     }
    }
@@ -3356,6 +4654,124 @@
     }
    }
   },
+  "C266": {
+   "situation": "a def, theorem/lemma, abbrev or instance declaration (including an instance attribute)",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "union",
+       "params": {
+        "parts": [
+         {
+          "program": "decl",
+          "params": {
+           "filter": {
+            "kind": [
+             "def"
+            ],
+            "concl_in": [
+             "Eq",
+             "HEq",
+             "Iff",
+             "Exists",
+             "ExistsUnique",
+             "And",
+             "Or",
+             "Not",
+             "Ne",
+             "True",
+             "False",
+             "LE.le",
+             "LT.lt",
+             "Membership.mem",
+             "HasSubset.Subset",
+             "Function.Injective",
+             "Function.Surjective",
+             "Filter.Eventually",
+             "Continuous"
+            ]
+           }
+          }
+         },
+         {
+          "program": "decl",
+          "params": {
+           "filter": {
+            "kind": [
+             "theorem"
+            ],
+            "concl_in": [
+             "Sort"
+            ]
+           }
+          }
+         },
+         {
+          "program": "decl",
+          "params": {
+           "filter": {
+            "kind": [
+             "instance"
+            ],
+            "header_regex": "@\\[[^\\]]*(?<![\\w'])instance(?![\\w'])[^\\]]*\\]\\s*(?:(?:private|protected|nonrec)\\s+)*(?:theorem|lemma)(?![\\w'])"
+           }
+          }
+         }
+        ]
+       },
+       "approx": "`def` with Prop type is approximated by a conclusion head from a fixed list of Prop-valued constants."
+      },
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "def",
+         "theorem",
+         "lemma",
+         "abbrev",
+         "instance",
+         "opaque",
+         "irreducible_def"
+        ]
+       }
+      },
+      {
+       "program": "attribute",
+       "params": {
+        "names": [
+         "instance"
+        ]
+       }
+      }
+     ]
+    }
+   }
+  },
+  "C267": {
+   "situation": "a coercion: ↑/⇑/↥, a coe/cast name, or a type ascription (x : T)",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "regex",
+       "params": {
+        "regex": "^(?![^\\n]*(?<![\\w'.])(?:(?:WithTop|WithBot|Option|WithZero|WithOne)\\.some|algebraMap|Subtype\\.val|[\\w'.]*cast\\w*Hom)(?![\\w']))[^\\n]*?(?<![\\w'.])(?:DFunLike\\.coe|FunLike\\.coe|Nat\\.cast|Int\\.cast|Rat\\.cast|NNRat\\.cast|SetLike\\.coe|Coe\\.coe|CoeTC\\.coe|CoeFun\\.coe|CoeSort\\.coe|CoeTail\\.coe|CoeHead\\.coe|CoeOut\\.coe)(?![\\w'.])"
+       },
+       "approx": "Uses a fixed list of coercion constants and also flags them where named as functions or unfolded in simp sets. Not flagged on a line that also names another coercion function (`WithTop.some`, `WithBot.some`, `Option.some`, `algebraMap`, `Subtype.val`, `Nat.castRingHom`, ...): such a line states how two coercions relate and has to name them (e.g. `Nat.cast n = WithTop.some n`, where `↑n` would mean `WithTop.some`). The flag is on the line (its first non-blank character)."
+      },
+      {
+       "program": "regex",
+       "params": {
+        "regex": "[↑⇑↥]|(?i:coe|cast)|\\([^()\\n]*\\s:\\s[^()\\n]*\\)"
+       }
+      }
+     ]
+    }
+   }
+  },
   "C269": {
    "situation": "an explicit application (@, _ arguments, or named arguments)",
    "search": {
@@ -3476,6 +4892,118 @@
        "program": "regex",
        "params": {
         "regex": "[∀∃λΠΣ]|[({\\[⦃⦃]\\s*[^\\s()\\[\\]{}:]+(?:\\s+[^\\s()\\[\\]{}:]+)*\\s*:"
+       }
+      }
+     ]
+    }
+   }
+  },
+  "C273": {
+   "situation": "a statement or notation: a declaration, or quantifiers, membership, set-builder, big operators",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "union",
+       "params": {
+        "parts": [
+         {
+          "program": "regex",
+          "params": {
+           "regex": "∃\\s*\\(?([\\w'₀-₉]+)\\s*(?::[^,\\n]*?)?\\)?\\s*,\\s*\\1\\s*∈[^\\n↔]*?∧"
+          }
+         },
+         {
+          "program": "regex",
+          "params": {
+           "regex": "∀\\s*\\(?([\\w'₀-₉]+)\\s*(?::[^,\\n]*?)?\\)?\\s*,\\s*\\1\\s*∈[^\\n↔]*?→"
+          }
+         },
+         {
+          "program": "regex",
+          "params": {
+           "regex": "[∑∏]\\s+[^,∈\\n]*?\\s+in\\s"
+          }
+         },
+         {
+          "program": "regex",
+          "params": {
+           "regex": "[∀∃]\\s*\\(?([\\w'₀-₉]+)\\)?\\s*\\(\\s*_\\s*:\\s*\\1\\s*∈"
+          }
+         }
+        ]
+       },
+       "approx": "Only detects the listed encodings on a single line: `∃ x, x ∈ s ∧ ...` and `∀ x, x ∈ s → ...` (not when an `↔` comes first, as in `∀ x, x ∈ F ↔ ...`, which says when `x ∈ F` holds), `∑ x in s`, and the written-out binder `∀ (x) (_ : x ∈ s)` / `∃ (x) (_ : x ∈ s)`."
+      },
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "theorem",
+         "lemma",
+         "def",
+         "abbrev",
+         "instance",
+         "example",
+         "structure",
+         "class",
+         "inductive",
+         "opaque",
+         "axiom",
+         "irreducible_def"
+        ]
+       }
+      },
+      {
+       "program": "regex",
+       "params": {
+        "regex": "[∀∃∈∉⊆⊂∑∏∅]|(?<![\\w.'])(?:Exists|setOf|Nonempty|Finset\\.sum|Finset\\.prod)(?![\\w'])|\\{[^}\\n|]*\\|"
+       }
+      }
+     ]
+    }
+   }
+  },
+  "C274": {
+   "situation": "a declaration that may be a helper (any declaration), a private one, or an underscore-prefixed name",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "decl",
+       "params": {
+        "filter": {
+         "name_regex": "^(?!_private\\.)(?:.*\\.)?_[^.]*$"
+        }
+       }
+      },
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "theorem",
+         "lemma",
+         "def",
+         "abbrev",
+         "instance",
+         "example",
+         "structure",
+         "class",
+         "inductive",
+         "opaque",
+         "axiom",
+         "irreducible_def",
+         "alias",
+         "private"
+        ]
+       }
+      },
+      {
+       "program": "regex",
+       "params": {
+        "regex": "(?<![\\w.'])(?:[\\w']+\\.)*_[\\w']+"
        }
       }
      ]
@@ -3652,6 +5180,130 @@
     "program": "regex",
     "params": {
      "regex": "(?<![\\w'.])\\d"
+    }
+   }
+  },
+  "C284": {
+   "situation": "metaprogramming: syntax/macro/elab/notation, meta monads, Syntax, hygiene options, open Lean",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "regex",
+       "params": {
+        "regex": "(?<![\\w'])set_option\\s+hygiene\\s+false(?![\\w'])"
+       }
+      },
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "syntax",
+         "macro",
+         "macro_rules",
+         "elab",
+         "elab_rules",
+         "declare_syntax_cat",
+         "notation",
+         "notation3",
+         "infix",
+         "infixl",
+         "infixr",
+         "prefix",
+         "postfix",
+         "binder_predicate",
+         "MetaM",
+         "TacticM",
+         "TermElabM",
+         "CommandElabM",
+         "CoreM",
+         "Syntax",
+         "TSyntax",
+         "mkIdent",
+         "hygiene",
+         "evalTactic",
+         "Name.mkSimple",
+         "Lean.Elab",
+         "Lean.Meta",
+         "Lean.Parser"
+        ]
+       }
+      },
+      {
+       "program": "regex",
+       "params": {
+        "regex": "(?<![\\w.'])open\\s+(?:[\\w.']+\\s+)*Lean(?![\\w'])"
+       }
+      }
+     ]
+    }
+   }
+  },
+  "C285": {
+   "situation": "code or comments (dead code, commented-out code, duplicates, aliases)",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "union",
+       "params": {
+        "parts": [
+         {
+          "program": "comment",
+          "params": {
+           "regex": "--[ \\t]*(?:@\\[[^\\]\\n]*\\][ \\t]*)?(?:theorem|lemma|def|instance|abbrev)\\s+[^\\s:]+(?:[^\\n]*\\n[ \\t]*--){0,6}?[^\\n]*?(?::=|\\bwhere\\b)(?!(?:(?!/-)[\\s\\S])*?-/)"
+          }
+         },
+         {
+          "program": "comment",
+          "params": {
+           "regex": "/-(?![-!])\\s*(?:@\\[[^\\]\\n]*\\]\\s*)?(?:theorem|lemma|def|instance|abbrev)\\s"
+          }
+         },
+         {
+          "program": "comment",
+          "params": {
+           "regex": "--[ \\t]*(?:rw|rwa|erw|simp_rw|nth_rw|simp only|simp)\\s*\\[(?!(?:(?!/-)[\\s\\S])*?-/)"
+          }
+         }
+        ]
+       },
+       "approx": "Commented-out code is approximated by declaration/rewrite patterns in comments; duplicate-type declarations are not detected. A commented-out declaration may run over up to 7 `--` lines before its `:=`/`where`. No `--` line inside a block or doc comment `/- ... -/` is flagged (e.g. `-- def x := ...` showing `#print` output in a docstring example)."
+      },
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "theorem",
+         "lemma",
+         "def",
+         "abbrev",
+         "instance",
+         "example",
+         "structure",
+         "class",
+         "inductive",
+         "opaque",
+         "axiom",
+         "irreducible_def",
+         "alias",
+         "macro",
+         "syntax",
+         "elab",
+         "macro_rules",
+         "elab_rules"
+        ]
+       }
+      },
+      {
+       "program": "comment",
+       "params": {
+        "regex": "--|/-"
+       }
+      }
+     ]
     }
    }
   },
@@ -3855,6 +5507,28 @@
     }
    }
   },
+  "C294": {
+   "situation": "an import line",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "regex",
+       "params": {
+        "regex": "^[ \\t]*import\\s+Mathlib[ \\t]*$"
+       }
+      },
+      {
+       "program": "regex",
+       "params": {
+        "regex": "^[ \\t]*(?:public[ \\t]+)?(?:meta[ \\t]+)?import\\b"
+       }
+      }
+     ]
+    }
+   }
+  },
   "C296": {
    "situation": "always (every file has notation and identifiers)",
    "search": {
@@ -4017,6 +5691,49 @@
     }
    }
   },
+  "C303": {
+   "situation": "an attribute (@[...] or attribute [...]) or a declaration that might need one",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "regex",
+       "params": {
+        "regex": "@\\[[^\\]\\n]*\\][ \\t]*\\n[ \\t]*\\n"
+       },
+       "approx": "Only flags `@[...]` attributes followed by a blank (or comment-only) line; same-file `attribute [...]` commands are not detected."
+      },
+      {
+       "program": "regex",
+       "params": {
+        "regex": "@\\[|(?<![\\w.'])attribute\\s*\\["
+       }
+      },
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "theorem",
+         "lemma",
+         "def",
+         "abbrev",
+         "instance",
+         "structure",
+         "class",
+         "inductive",
+         "opaque",
+         "axiom",
+         "alias",
+         "irreducible_def",
+         "example"
+        ]
+       }
+      }
+     ]
+    }
+   }
+  },
   "C304": {
    "situation": "a qualified constant (possibly backing notation), cond/bif, or Function.const",
    "search": {
@@ -4049,6 +5766,39 @@
     }
    }
   },
+  "C305": {
+   "situation": "a notation, infix/prefix/postfix, syntax or macro declaration",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "regex",
+       "params": {
+        "regex": "^(?:@\\[[^\\]\\n]*\\][ \\t]*)?(?:notation3?|infix[lr]?|prefix|postfix)(?![\\w'])"
+       }
+      },
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "notation",
+         "notation3",
+         "infix",
+         "infixl",
+         "infixr",
+         "prefix",
+         "postfix",
+         "syntax",
+         "macro",
+         "macro_rules"
+        ]
+       }
+      }
+     ]
+    }
+   }
+  },
   "C307": {
    "situation": "always (every line has a length)",
    "search": {
@@ -4060,6 +5810,54 @@
        "params": {
         "regex": "^.{101,}"
        }
+      },
+      {
+       "program": "file",
+       "params": {}
+      }
+     ]
+    }
+   }
+  },
+  "C308": {
+   "situation": "any Lean code (legacy Lean 3 / mathport syntax can appear anywhere)",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "union",
+       "params": {
+        "parts": [
+         {
+          "program": "regex",
+          "params": {
+           "regex": "(?:^|:=)\\s*begin\\s*$"
+          }
+         },
+         {
+          "program": "token",
+          "params": {
+           "tokens": [
+            "λ"
+           ]
+          }
+         },
+         {
+          "program": "regex",
+          "params": {
+           "regex": "[∑∏][^,\\n]{0,60}?\\sin\\s"
+          }
+         },
+         {
+          "program": "regex",
+          "params": {
+           "regex": "\\b(?:cases|induction)\\b[^\\n]*\\swith[ \\t]+[A-Za-z_⟨]"
+          }
+         }
+        ]
+       },
+       "approx": "Covers `begin`, `λ`, `∑/∏ x in` and Lean 3 `cases/induction ... with names`; other Lean 3 forms on the unspecified list are not checked."
       },
       {
        "program": "file",
@@ -4086,6 +5884,37 @@
        "program": "regex",
        "params": {
         "regex": "\\{[^{}]*?:=|(?<![\\w.'])(?:with|where)(?![\\w'])|⟨|\\.mk(?![\\w'])|\\.\\."
+       }
+      }
+     ]
+    }
+   }
+  },
+  "C310": {
+   "situation": "a simp lemma (@[simp], @[simps], attr := simp), or a simpNF nolint",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "attribute",
+       "params": {
+        "names": [
+         "simp",
+         "simps"
+        ]
+       }
+      },
+      {
+       "program": "regex",
+       "params": {
+        "regex": "(?:@\\[|(?<![\\w.'])attribute[ \\t]*\\[)[^\\]]*?(?<![\\w.'])simps?(?![\\w'])"
+       }
+      },
+      {
+       "program": "regex",
+       "params": {
+        "regex": "(?<![\\w.'])simpNF(?![\\w'])"
        }
       }
      ]
@@ -4155,6 +5984,28 @@
    "search": {
     "program": "file",
     "params": {}
+   }
+  },
+  "C322": {
+   "situation": "a new declaration (it may duplicate an existing name or concept)",
+   "search": {
+    "program": "token",
+    "params": {
+     "tokens": [
+      "theorem",
+      "lemma",
+      "def",
+      "abbrev",
+      "instance",
+      "structure",
+      "class",
+      "inductive",
+      "opaque",
+      "axiom",
+      "irreducible_def",
+      "alias"
+     ]
+    }
    }
   },
   "C325": {
@@ -4227,6 +6078,50 @@
           "Iff"
          ]
         }
+       }
+      }
+     ]
+    }
+   }
+  },
+  "C329": {
+   "situation": "a definition, structure or class that may be Prop-valued, or an Is-named declaration",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "decl",
+       "params": {
+        "filter": {
+         "kind": [
+          "structure",
+          "class"
+         ],
+         "name_regex": "(?:^|\\.)Is[A-Z][^.]*$",
+         "prop_valued": false
+        }
+       },
+       "approx": "Since a revision (C329 good_2): Prop-valuedness is read from the compiled type (exported field prop_valued: the type's conclusion is Prop); before, from the source (no `: Prop` before `where`), which missed classes Lean makes Prop because all fields are proofs."
+      },
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "def",
+         "abbrev",
+         "structure",
+         "class",
+         "inductive",
+         "Prop",
+         "irreducible_def"
+        ]
+       }
+      },
+      {
+       "program": "regex",
+       "params": {
+        "regex": "(?<![\\w'])Is[A-Z]"
        }
       }
      ]
@@ -4367,6 +6262,45 @@
          "inductive",
          "alias",
          "irreducible_def"
+        ]
+       }
+      }
+     ]
+    }
+   }
+  },
+  "C341": {
+   "situation": "a named declaration (its name could abbreviate a standard operation)",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "decl",
+       "params": {
+        "filter": {
+         "name_regex": "(?:^|[._])(?:preimg|img|supr|infi)(?=[._A-Z]|$)"
+        }
+       },
+       "approx": "Uses the fixed list `preimg`, `img`, `supr`, `infi`."
+      },
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "theorem",
+         "lemma",
+         "def",
+         "abbrev",
+         "instance",
+         "structure",
+         "class",
+         "inductive",
+         "opaque",
+         "axiom",
+         "alias",
+         "irreducible_def",
+         "example"
         ]
        }
       }
@@ -4545,6 +6479,48 @@
     }
    }
   },
+  "C352": {
+   "situation": "equivalences or isomorphisms (≃, ≅, Equiv, Iso in names or statements)",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "union",
+       "params": {
+        "parts": [
+         {
+          "program": "decl",
+          "params": {
+           "filter": {
+            "header_regex": "^(?![\\s\\S]*(?:≅|\\bIso\\b|≃\\S|OrderIso|RelIso))[\\s\\S]*≃(?=\\s)",
+            "name_regex": "(?:^|\\.)(?:[^.]*_)?iso(?:[_A-Z][^.]*)?$|(?:^|\\.)[^.]*Iso(?![a-z])[^.]*$"
+           }
+          }
+         },
+         {
+          "program": "decl",
+          "params": {
+           "filter": {
+            "header_regex": "^(?![\\s\\S]*≃)[\\s\\S]*≅",
+            "name_regex": "(?:^|\\.)(?:[^.]*_)?equiv(?:[_A-Z][^.]*)?$|(?:^|\\.)[^.]*Equiv(?![a-z])[^.]*$"
+           }
+          }
+         }
+        ]
+       },
+       "approx": "`About ≃/≅` is read from the declaration's source text (only one of the two symbols present; order isomorphisms `≃o` excluded). Since a revision (C352 good_2): `≃` must be the bare Equiv arrow (followed by a space; `≃r`, `≃o`, `≃*`, `≃ₗ[R]` … are other bundled isomorphisms and exclude the declaration), and the name is read in its last component only (not the namespace, e.g. `RelIso.symm`)."
+      },
+      {
+       "program": "regex",
+       "params": {
+        "regex": "[≃≅]|[Ee]quiv|[Ii]so"
+       }
+      }
+     ]
+    }
+   }
+  },
   "C353": {
    "situation": "a named declaration",
    "search": {
@@ -4575,6 +6551,68 @@
          "axiom",
          "alias",
          "irreducible_def"
+        ]
+       }
+      }
+     ]
+    }
+   }
+  },
+  "C354": {
+   "situation": "a structure or class with fields",
+   "search": {
+    "program": "token",
+    "params": {
+     "tokens": [
+      "structure",
+      "class"
+     ]
+    }
+   }
+  },
+  "C362": {
+   "situation": "defining a tactic, elaborator, syntax or command (syntax/macro/elab/... or a tactic attribute)",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "regex",
+       "params": {
+        "regex": "^\\s*(?:@\\[[^\\]\\n]*\\]\\s*)?(?:(?:local|scoped|private)\\s+)*syntax\\b(?![^\\n]*\\(name\\s*:=)(?!\\s+[\\w.'«»]+\\s*:=)"
+       }
+      },
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "syntax",
+         "macro",
+         "macro_rules",
+         "elab",
+         "elab_rules",
+         "declare_syntax_cat",
+         "register_option",
+         "register_simp_attr",
+         "register_label_attr",
+         "initialize",
+         "notation",
+         "notation3"
+        ]
+       }
+      },
+      {
+       "program": "attribute",
+       "params": {
+        "names": [
+         "tactic",
+         "command_elab",
+         "term_elab",
+         "builtin_tactic",
+         "builtin_command_elab",
+         "builtin_term_elab",
+         "macro",
+         "tactic_alt"
         ]
        }
       }
@@ -4728,6 +6766,37 @@
     }
    }
   },
+  "C372": {
+   "situation": "induction principles or recursors (induction/rec/casesOn/elim names, motive, elab_as_elim)",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "decl",
+       "params": {
+        "filter": {
+         "kind": [
+          "theorem"
+         ],
+         "name_regex": "(?:^|\\.)[^.]*(?:[iI]nduction[A-Z]|[a-z]Induction|(?:^|(?<=[._]))rec[A-Z])[^.]*$",
+         "concl_in": [
+          ""
+         ]
+        }
+       },
+       "note": "Revised (C372 good_2): only theorem-style induction principles: the conclusion is a bound predicate (the motive) applied to arguments (exported concl \"\"), not e.g. an equation about a data-valued recursor (`decreasingInduction_self`)."
+      },
+      {
+       "program": "regex",
+       "params": {
+        "regex": "[Ii]nduction|[Rr]ecursion|(?:^|[\\W_])rec(?![a-z])|Rec(?![a-z])|[Cc]ases_?[Oo]n|elab_as_elim|_eliminator|(?<![\\w'])motive(?![\\w'])|[Ee]lim(?![a-z])"
+       }
+      }
+     ]
+    }
+   }
+  },
   "C374": {
    "situation": "a named declaration (its name), or a British spelling",
    "search": {
@@ -4828,12 +6897,160 @@
     }
    }
   },
+  "C381": {
+   "situation": "a declaration that may need a docstring (any declaration, syntax/notation/tactic), or a docstring",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "decl",
+       "params": {
+        "filter": {
+         "kind": [
+          "def",
+          "structure",
+          "class"
+         ],
+         "public": true,
+         "docstring": false,
+         "header_regex": "^\\s*(?:@\\[(?:[^\\[\\]]|\\[[^\\[\\]]*\\])*\\]\\s*)*(?:(?:protected|noncomputable|partial|unsafe|nonrec|public|meta)\\s+)*(?:def|structure|class)\\b"
+        }
+       },
+       "approx": "Flags all (not only new) public defs/structures/classes without docstring; syntax and tactic declarations are not covered. Since a revision (C381 good_2): only declarations written with the keyword def/structure/class (an `alias`, which gets its docstring from Lean, or a notation's syntax definition is not one)."
+      },
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "theorem",
+         "lemma",
+         "def",
+         "abbrev",
+         "instance",
+         "example",
+         "structure",
+         "class",
+         "inductive",
+         "opaque",
+         "axiom",
+         "irreducible_def",
+         "alias",
+         "syntax",
+         "macro",
+         "macro_rules",
+         "elab",
+         "elab_rules",
+         "notation",
+         "notation3",
+         "infix",
+         "infixl",
+         "infixr",
+         "prefix",
+         "postfix",
+         "declare_syntax_cat",
+         "initialize",
+         "register_option",
+         "register_simp_attr",
+         "simproc"
+        ]
+       }
+      },
+      {
+       "program": "comment",
+       "params": {
+        "regex": "/--"
+       }
+      }
+     ]
+    }
+   }
+  },
+  "C385": {
+   "situation": "always (every file needs a module docstring)",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "comment",
+       "params": {
+        "regex": "\\A(?:[^/]|/(?!-!))*/-!(?!\\s*#)"
+       },
+       "approx": "Treats the first `/-!` comment of the file as the module docstring."
+      },
+      {
+       "program": "file",
+       "params": {}
+      }
+     ]
+    }
+   }
+  },
+  "C387": {
+   "situation": "a comment or docstring (prose)",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "comment",
+       "params": {
+        "regex": "/-[-!]\\s*[a-z]"
+       }
+      },
+      {
+       "program": "comment",
+       "params": {
+        "regex": "--|/-"
+       }
+      }
+     ]
+    }
+   }
+  },
   "C388": {
    "situation": "a doc comment (/-- or /-!)",
    "search": {
     "program": "comment",
     "params": {
      "regex": "/--|/-!"
+    }
+   }
+  },
+  "C394": {
+   "situation": "a docstring or module docstring",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "union",
+       "params": {
+        "parts": [
+         {
+          "program": "comment",
+          "params": {
+           "regex": "/-[-!](?:[^`-]|-(?!/))*(?:`(?:[^`-]|-(?!/))*`(?:[^`-]|-(?!/))*)*`(?:[^`-]|-(?!/))*-/"
+          }
+         },
+         {
+          "program": "comment",
+          "params": {
+           "regex": "/-[-!](?:[^$`-]|-(?!/)|`(?:[^`-]|-(?!/))*`)*(?:\\$(?:[^$`-]|-(?!/)|`(?:[^`-]|-(?!/))*`)*\\$(?:[^$`-]|-(?!/)|`(?:[^`-]|-(?!/))*`)*)*\\$(?:[^$`-]|-(?!/)|`(?:[^`-]|-(?!/))*`)*-/"
+          }
+         }
+        ]
+       },
+       "approx": "Imbalance is detected by an odd number of backticks, or of `$` outside code spans, in a docstring."
+      },
+      {
+       "program": "comment",
+       "params": {
+        "regex": "/-[-!]"
+       }
+      }
+     ]
     }
    }
   },
@@ -4853,6 +7070,429 @@
        "program": "comment",
        "params": {
         "regex": "/--|/-!"
+       }
+      }
+     ]
+    }
+   }
+  },
+  "C398": {
+   "situation": "a declaration with parameters, fields or a return value (def, structure, class, ...)",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "decl",
+       "params": {
+        "filter": {
+         "kind": [
+          "def",
+          "abbrev",
+          "opaque"
+         ],
+         "public": true,
+         "docstring": false,
+         "concl_in": [
+          "Bool",
+          "Option"
+         ],
+         "header_regex": "^\\s*(?:@\\[(?:[^\\[\\]]|\\[[^\\[\\]]*\\])*\\]\\s*)*(?:(?:protected|noncomputable|partial|unsafe|nonrec|public|meta)\\s+)*(?:def|abbrev|opaque)\\b"
+        }
+       },
+       "note": "Revised (C398 good_2): only declarations written with def/abbrev/opaque; an `alias` gets a docstring from Lean (\"Alias of …\") and is not flagged."
+      },
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "theorem",
+         "lemma",
+         "def",
+         "abbrev",
+         "instance",
+         "structure",
+         "class",
+         "inductive",
+         "opaque",
+         "axiom",
+         "alias",
+         "irreducible_def",
+         "example",
+         "where"
+        ]
+       }
+      }
+     ]
+    }
+   }
+  },
+  "C399": {
+   "situation": "a comment or docstring (where identifiers may be backticked)",
+   "search": {
+    "program": "comment",
+    "params": {
+     "regex": "--|/-"
+    }
+   }
+  },
+  "C400": {
+   "situation": "a new definition or operation, or a simp lemma",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "def",
+         "abbrev",
+         "irreducible_def",
+         "opaque",
+         "structure",
+         "inductive",
+         "class"
+        ]
+       }
+      },
+      {
+       "program": "attribute",
+       "params": {
+        "names": [
+         "simp",
+         "simps"
+        ]
+       }
+      },
+      {
+       "program": "regex",
+       "params": {
+        "regex": "(?:@\\[|(?<![\\w.'])attribute[ \\t]*\\[)[^\\]]*(?<![\\w.'])simps?(?![\\w'])"
+       }
+      }
+     ]
+    }
+   }
+  },
+  "C401": {
+   "situation": "a user-facing tactic, command, attribute or notation being defined",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "syntax",
+         "macro",
+         "macro_rules",
+         "elab",
+         "elab_rules",
+         "declare_syntax_cat",
+         "notation",
+         "notation3",
+         "infix",
+         "infixl",
+         "infixr",
+         "prefix",
+         "postfix",
+         "binder_predicate",
+         "register_option",
+         "register_simp_attr",
+         "register_label_attr",
+         "registerBuiltinAttribute",
+         "registerSimpAttr",
+         "register_attribute",
+         "initialize",
+         "simproc",
+         "simproc_decl",
+         "dsimproc"
+        ]
+       }
+      },
+      {
+       "program": "attribute",
+       "params": {
+        "names": [
+         "tactic",
+         "command_elab",
+         "term_elab",
+         "builtin_tactic",
+         "builtin_command_elab",
+         "builtin_term_elab",
+         "macro",
+         "tactic_alt",
+         "attr_parser",
+         "norm_num",
+         "positivity"
+        ]
+       }
+      }
+     ]
+    }
+   }
+  },
+  "C402": {
+   "situation": "a deprecation: the deprecated attribute, or a comment that mentions deprecating",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "regex",
+       "params": {
+        "regex": "(?:@\\[|attribute\\s*\\[)(?:[^\\]\\n]*,\\s*)?deprecated\\s*(?:\\(\\s*since\\s*:=\\s*\"[^\"\\n]*\"\\s*\\)\\s*)?(?:\\]|,)(?![^\\n]*\\balias\\b)(?![^\\n]*\\n\\s*(?:(?:private|protected|public|noncomputable|nonrec)\\s+)*alias\\b)"
+       },
+       "approx": "Regex on code (comments and strings blanked); deprecated aliases are exempt (their target is the replacement), with `alias` on the same line or the next code line, after modifiers like `protected`."
+      },
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "deprecated"
+        ]
+       }
+      },
+      {
+       "program": "comment",
+       "params": {
+        "regex": "(?i)deprecat|obsolete"
+       }
+      }
+     ]
+    }
+   }
+  },
+  "C404": {
+   "situation": "a TODO-like note, or a temporary workaround marker (FIXME, porting note, sorry, adaptation_note)",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "union",
+       "params": {
+        "parts": [
+         {
+          "program": "comment",
+          "params": {
+           "regex": "\\bTODO\\b[\\s:.()]*-/"
+          }
+         },
+         {
+          "program": "comment",
+          "params": {
+           "regex": "--[ \\t]*TODO\\b[ \\t:.]*\\n(?![ \\t]*--)"
+          }
+         }
+        ]
+       },
+       "approx": "TODO counts as empty when the comment closes right after it or a line comment ends there with no continuation comment line."
+      },
+      {
+       "program": "comment",
+       "params": {
+        "regex": "(?i)\\b(?:todo|fixme|xxx|hack|workaround|temporar\\w*|porting note|future|doesn't work|does not work|for now|not yet)\\b"
+       }
+      },
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "sorry",
+         "admit",
+         "#adaptation_note",
+         "adaptation_note"
+        ]
+       }
+      }
+     ]
+    }
+   }
+  },
+  "C405": {
+   "situation": "an instance or a coercion declaration (instance, Coe classes, @[coe])",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "union",
+       "params": {
+        "parts": [
+         {
+          "program": "decl",
+          "params": {
+           "filter": {
+            "kind": [
+             "instance"
+            ],
+            "docstring": false,
+            "adjacent_comment": false
+           }
+          }
+         },
+         {
+          "program": "decl",
+          "params": {
+           "filter": {
+            "header_regex": "@\\[[^\\]]*\\bcoe\\b",
+            "docstring": false,
+            "adjacent_comment": false
+           }
+          }
+         }
+        ]
+       },
+       "approx": "Docstring and adjacent comment (since a revision, C405 good_2: a comment on the line right above the declaration or on its first line) are both checked."
+      },
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "instance",
+         "deriving"
+        ]
+       }
+      },
+      {
+       "program": "attribute",
+       "params": {
+        "names": [
+         "instance",
+         "coe"
+        ]
+       }
+      },
+      {
+       "program": "regex",
+       "params": {
+        "regex": "(?<![\\w'])Coe\\w*(?![\\w'])"
+       }
+      }
+     ]
+    }
+   }
+  },
+  "C406": {
+   "situation": "a docstring or module docstring",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "comment",
+       "params": {
+        "regex": "^(?:[ \\t]{0,1}/--(?:[ \\t]*\\n[ \\t]*(?=\\S)[^\\n]{1,91}?[ \\t]*\\n?[ \\t]*-/|[ \\t]+(?=\\S)[^\\n]{1,91}?[ \\t]*\\n[ \\t]*-/)|[ \\t]{2,3}/--(?:[ \\t]*\\n[ \\t]*(?=\\S)[^\\n]{1,89}?[ \\t]*\\n?[ \\t]*-/|[ \\t]+(?=\\S)[^\\n]{1,89}?[ \\t]*\\n[ \\t]*-/)|[ \\t]{4,5}/--(?:[ \\t]*\\n[ \\t]*(?=\\S)[^\\n]{1,87}?[ \\t]*\\n?[ \\t]*-/|[ \\t]+(?=\\S)[^\\n]{1,87}?[ \\t]*\\n[ \\t]*-/)|[ \\t]{6,7}/--(?:[ \\t]*\\n[ \\t]*(?=\\S)[^\\n]{1,85}?[ \\t]*\\n?[ \\t]*-/|[ \\t]+(?=\\S)[^\\n]{1,85}?[ \\t]*\\n[ \\t]*-/)|[ \\t]{8,9}/--(?:[ \\t]*\\n[ \\t]*(?=\\S)[^\\n]{1,83}?[ \\t]*\\n?[ \\t]*-/|[ \\t]+(?=\\S)[^\\n]{1,83}?[ \\t]*\\n[ \\t]*-/)|[ \\t]{10,11}/--(?:[ \\t]*\\n[ \\t]*(?=\\S)[^\\n]{1,81}?[ \\t]*\\n?[ \\t]*-/|[ \\t]+(?=\\S)[^\\n]{1,81}?[ \\t]*\\n[ \\t]*-/)|[ \\t]{12,13}/--(?:[ \\t]*\\n[ \\t]*(?=\\S)[^\\n]{1,79}?[ \\t]*\\n?[ \\t]*-/|[ \\t]+(?=\\S)[^\\n]{1,79}?[ \\t]*\\n[ \\t]*-/)|[ \\t]{14,15}/--(?:[ \\t]*\\n[ \\t]*(?=\\S)[^\\n]{1,77}?[ \\t]*\\n?[ \\t]*-/|[ \\t]+(?=\\S)[^\\n]{1,77}?[ \\t]*\\n[ \\t]*-/)|[ \\t]{16,17}/--(?:[ \\t]*\\n[ \\t]*(?=\\S)[^\\n]{1,75}?[ \\t]*\\n?[ \\t]*-/|[ \\t]+(?=\\S)[^\\n]{1,75}?[ \\t]*\\n[ \\t]*-/)|[ \\t]{18,19}/--(?:[ \\t]*\\n[ \\t]*(?=\\S)[^\\n]{1,73}?[ \\t]*\\n?[ \\t]*-/|[ \\t]+(?=\\S)[^\\n]{1,73}?[ \\t]*\\n[ \\t]*-/)|[ \\t]{20,21}/--(?:[ \\t]*\\n[ \\t]*(?=\\S)[^\\n]{1,71}?[ \\t]*\\n?[ \\t]*-/|[ \\t]+(?=\\S)[^\\n]{1,71}?[ \\t]*\\n[ \\t]*-/)|[ \\t]{22,23}/--(?:[ \\t]*\\n[ \\t]*(?=\\S)[^\\n]{1,69}?[ \\t]*\\n?[ \\t]*-/|[ \\t]+(?=\\S)[^\\n]{1,69}?[ \\t]*\\n[ \\t]*-/)|[ \\t]{24,25}/--(?:[ \\t]*\\n[ \\t]*(?=\\S)[^\\n]{1,67}?[ \\t]*\\n?[ \\t]*-/|[ \\t]+(?=\\S)[^\\n]{1,67}?[ \\t]*\\n[ \\t]*-/)|[ \\t]{26,27}/--(?:[ \\t]*\\n[ \\t]*(?=\\S)[^\\n]{1,65}?[ \\t]*\\n?[ \\t]*-/|[ \\t]+(?=\\S)[^\\n]{1,65}?[ \\t]*\\n[ \\t]*-/)|[ \\t]{28,29}/--(?:[ \\t]*\\n[ \\t]*(?=\\S)[^\\n]{1,63}?[ \\t]*\\n?[ \\t]*-/|[ \\t]+(?=\\S)[^\\n]{1,63}?[ \\t]*\\n[ \\t]*-/)|[ \\t]{30,31}/--(?:[ \\t]*\\n[ \\t]*(?=\\S)[^\\n]{1,61}?[ \\t]*\\n?[ \\t]*-/|[ \\t]+(?=\\S)[^\\n]{1,61}?[ \\t]*\\n[ \\t]*-/)|[ \\t]{32,33}/--(?:[ \\t]*\\n[ \\t]*(?=\\S)[^\\n]{1,59}?[ \\t]*\\n?[ \\t]*-/|[ \\t]+(?=\\S)[^\\n]{1,59}?[ \\t]*\\n[ \\t]*-/)|[ \\t]{34,35}/--(?:[ \\t]*\\n[ \\t]*(?=\\S)[^\\n]{1,57}?[ \\t]*\\n?[ \\t]*-/|[ \\t]+(?=\\S)[^\\n]{1,57}?[ \\t]*\\n[ \\t]*-/)|[ \\t]{36,37}/--(?:[ \\t]*\\n[ \\t]*(?=\\S)[^\\n]{1,55}?[ \\t]*\\n?[ \\t]*-/|[ \\t]+(?=\\S)[^\\n]{1,55}?[ \\t]*\\n[ \\t]*-/)|[ \\t]{38,39}/--(?:[ \\t]*\\n[ \\t]*(?=\\S)[^\\n]{1,53}?[ \\t]*\\n?[ \\t]*-/|[ \\t]+(?=\\S)[^\\n]{1,53}?[ \\t]*\\n[ \\t]*-/)|[ \\t]{40,41}/--(?:[ \\t]*\\n[ \\t]*(?=\\S)[^\\n]{1,51}?[ \\t]*\\n?[ \\t]*-/|[ \\t]+(?=\\S)[^\\n]{1,51}?[ \\t]*\\n[ \\t]*-/))"
+       },
+       "approx": "The docstring's column is the blank space before `/--` (code is blanked in comment text), in steps of 2 columns up to column 41 (deeper docstrings are not flagged); its text must fit with `/-- `, ` -/` and one more character (such as the `]` closing a `to_additive` docstring) within 100 characters, counting the step's last column."
+      },
+      {
+       "program": "comment",
+       "params": {
+        "regex": "/-[-!]"
+       }
+      }
+     ]
+    }
+   }
+  },
+  "C409": {
+   "situation": "a tactic, command, macro, syntax or notation declaration (or an elaborator)",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "syntax",
+         "macro",
+         "macro_rules",
+         "elab",
+         "elab_rules",
+         "notation",
+         "notation3",
+         "infix",
+         "infixl",
+         "infixr",
+         "prefix",
+         "postfix",
+         "declare_syntax_cat",
+         "TacticM",
+         "CommandElabM",
+         "TermElabM",
+         "MacroM",
+         "Tactic",
+         "simproc",
+         "simproc_decl"
+        ]
+       }
+      },
+      {
+       "program": "attribute",
+       "params": {
+        "names": [
+         "tactic",
+         "command_elab",
+         "term_elab",
+         "macro",
+         "builtin_tactic",
+         "builtin_command_elab",
+         "builtin_term_elab",
+         "builtin_macro",
+         "elab_as_elim"
+        ]
+       }
+      }
+     ]
+    }
+   }
+  },
+  "C410": {
+   "situation": "notation being introduced (notation, infix/prefix/postfix, scoped notation, syntax/macro)",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "notation",
+         "notation3",
+         "infix",
+         "infixl",
+         "infixr",
+         "prefix",
+         "postfix",
+         "binder_predicate",
+         "syntax",
+         "macro",
+         "macro_rules",
+         "unexpander",
+         "app_unexpander",
+         "delab",
+         "declare_syntax_cat"
+        ]
+       }
+      },
+      {
+       "program": "regex",
+       "params": {
+        "regex": "(?<![\\w.'])scoped\\s*\\["
+       }
+      },
+      {
+       "program": "attribute",
+       "params": {
+        "names": [
+         "app_unexpander",
+         "delab"
+        ]
        }
       }
      ]
@@ -4898,6 +7538,67 @@
     }
    }
   },
+  "C416": {
+   "situation": "porting: a comment about porting / Lean 3 / mathlib3, or #align commands",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "comment",
+       "params": {
+        "regex": "(?!Porting note:)(?<!#)(?<!#[ \\t])(?i:porting[ \\t]+note)"
+       },
+       "approx": "Flags occurrences not written exactly `Porting note:`; an exact `Porting note:` not at the start of its comment is not flagged. A Markdown heading such as `## Porting notes` in a module docstring is not a porting-note comment and is skipped."
+      },
+      {
+       "program": "comment",
+       "params": {
+        "regex": "(?i)port(?:ing|ed|s)?(?![a-z])|mathlib ?3|lean ?3|mathport"
+       }
+      },
+      {
+       "program": "regex",
+       "params": {
+        "regex": "#(?:no)?align"
+       }
+      }
+     ]
+    }
+   }
+  },
+  "C419": {
+   "situation": "a lint suppression or intentional exception: nolint, any set_option",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "attribute",
+       "params": {
+        "names": [
+         "nolint"
+        ]
+       }
+      },
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "nolint"
+        ]
+       }
+      },
+      {
+       "program": "regex",
+       "params": {
+        "regex": "(?<![\\w.'])set_option\\b"
+       }
+      }
+     ]
+    }
+   }
+  },
   "C420": {
    "situation": "a library note or a reference to one (library_note, #see_note, Note [...])",
    "search": {
@@ -4922,6 +7623,141 @@
        "params": {
         "regex": "[Nn]ote \\["
        }
+      }
+     ]
+    }
+   }
+  },
+  "C422": {
+   "situation": "an instance or generated declaration, or a reference to an inst... name (code or comment)",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "instance",
+         "deriving"
+        ]
+       }
+      },
+      {
+       "program": "attribute",
+       "params": {
+        "names": [
+         "instance",
+         "simps",
+         "to_additive",
+         "to_dual",
+         "deriving"
+        ]
+       }
+      },
+      {
+       "program": "regex",
+       "params": {
+        "regex": "(?<![\\w'])inst[A-Z]"
+       }
+      },
+      {
+       "program": "comment",
+       "params": {
+        "regex": "(?<![\\w'])inst[A-Z]|(?i:instance)"
+       }
+      }
+     ]
+    }
+   }
+  },
+  "C424": {
+   "situation": "metaprogramming code that throws or logs errors (throw*, logError, fail, failure, Meta/Tactic monads, elab/macro)",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "line",
+       "params": {
+        "regex": "\\bthrow(?:Error)?\\s+(?:m!|f!|s!)?\\\"[ \\t]*(?:[Ff]ailed|[Ff]ail|[Ee]rror)?[ \\t.!]*\\\""
+       }
+      },
+      {
+       "program": "regex",
+       "params": {
+        "regex": "(?<![\\w'])(?:throw[\\w']*|logError[\\w']*|logWarning[\\w']*|failure|fail)(?![\\w'])"
+       }
+      },
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "MetaM",
+         "TacticM",
+         "TermElabM",
+         "CommandElabM",
+         "CoreM",
+         "MacroM",
+         "elab",
+         "elab_rules",
+         "macro",
+         "macro_rules"
+        ]
+       }
+      }
+     ]
+    }
+   }
+  },
+  "C426": {
+   "situation": "a Stacks Project (or Kerodon) reference, as attribute or mentioned in text",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "line",
+       "params": {
+        "regex": "@\\[[^\\]\\n]*\\bstacks\\s+\\\"(?![0-9A-Z]{4}\\\")"
+       },
+       "approx": "Only checks the tag's format (four characters 0-9A-Z); existence in the Stacks Project needs outside data."
+      },
+      {
+       "program": "attribute",
+       "params": {
+        "names": [
+         "stacks",
+         "kerodon"
+        ]
+       }
+      },
+      {
+       "program": "line",
+       "params": {
+        "regex": "(?i)stacks|kerodon"
+       }
+      }
+     ]
+    }
+   }
+  },
+  "C427": {
+   "situation": "always (every file has a copyright/authors header)",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "comment",
+       "params": {
+        "regex": "\\A(?!/-\\nCopyright \\(c\\) \\d{4} [^\\n]+\\. All rights reserved\\.\\nReleased under Apache 2\\.0 license as described in the file LICENSE\\.\\nAuthors: [^\\n]+(?:\\n(?!-/)[^\\n]+)*\\n-/)(?:.|\\n)"
+       },
+       "approx": "Flags all files (not only new ones) whose text does not start with the standard header."
+      },
+      {
+       "program": "file",
+       "params": {}
       }
      ]
     }
@@ -5059,6 +7895,30 @@
     }
    }
   },
+  "C447": {
+   "situation": "an import",
+   "search": {
+    "program": "token",
+    "params": {
+     "tokens": [
+      "import"
+     ]
+    }
+   }
+  },
+  "C448": {
+   "situation": "a namespace or section (opened or closed)",
+   "search": {
+    "program": "token",
+    "params": {
+     "tokens": [
+      "namespace",
+      "section",
+      "end"
+     ]
+    }
+   }
+  },
   "C452": {
    "situation": "an open command",
    "search": {
@@ -5080,6 +7940,51 @@
         ]
        }
       }
+     ]
+    }
+   }
+  },
+  "C456": {
+   "situation": "a variable declaration or a section/namespace scope (include/omit)",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "variable",
+         "section",
+         "include",
+         "omit",
+         "namespace"
+        ]
+       }
+      }
+     ]
+    }
+   }
+  },
+  "C458": {
+   "situation": "a declaration or variable binders (a statement with assumptions)",
+   "search": {
+    "program": "token",
+    "params": {
+     "tokens": [
+      "theorem",
+      "lemma",
+      "def",
+      "abbrev",
+      "instance",
+      "example",
+      "structure",
+      "class",
+      "inductive",
+      "opaque",
+      "axiom",
+      "irreducible_def",
+      "variable"
      ]
     }
    }
@@ -5205,6 +8110,32 @@
     }
    }
   },
+  "C472": {
+   "situation": "a section, or a variable block",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "regex",
+       "params": {
+        "regex": "^[ \\t]*(?:(?:noncomputable|public|meta)[ \\t]+)*section\\b[^\\n]*\\n(?:(?!(?:[ \\t]*(?:(?:noncomputable|public|meta)[ \\t]+)*section\\b|[ \\t]*(?:end|namespace)\\b|[ \\t]*(?:@\\[[^\\n]*?\\][ \\t]*)?(?:(?:private|protected|noncomputable|nonrec|partial|unsafe|scoped|local|public|meta)[ \\t]+)*(?:theorem|lemma|def|abbrev|instance|example|structure|class|inductive|opaque|axiom|alias|irreducible_def|syntax|macro|macro_rules|elab|elab_rules|notation|notation3|infix|infixl|infixr|prefix|postfix|declare_syntax_cat|initialize|builtin_initialize|register_option|register_simp_attr|simproc|simproc_decl|dsimproc|dsimproc_decl|deriving|mutual|run_cmd|run_elab|run_meta)\\b))[^\\n]*\\n)*[ \\t]*(?:@\\[[^\\n]*?\\][ \\t]*)?(?:(?:private|protected|noncomputable|nonrec|partial|unsafe|scoped|local|public|meta)[ \\t]+)*(?:theorem|lemma|def|abbrev|instance|example|structure|class|inductive|opaque|axiom|alias|irreducible_def)\\b[^\\n]*\\n(?:(?!(?:[ \\t]*(?:(?:noncomputable|public|meta)[ \\t]+)*section\\b|[ \\t]*(?:end|namespace)\\b|[ \\t]*(?:@\\[[^\\n]*?\\][ \\t]*)?(?:(?:private|protected|noncomputable|nonrec|partial|unsafe|scoped|local|public|meta)[ \\t]+)*(?:theorem|lemma|def|abbrev|instance|example|structure|class|inductive|opaque|axiom|alias|irreducible_def|syntax|macro|macro_rules|elab|elab_rules|notation|notation3|infix|infixl|infixr|prefix|postfix|declare_syntax_cat|initialize|builtin_initialize|register_option|register_simp_attr|simproc|simproc_decl|dsimproc|dsimproc_decl|deriving|mutual|run_cmd|run_elab|run_meta)\\b))[^\\n]*\\n)*[ \\t]*end\\b"
+       },
+       "approx": "Only recognises sections whose single declaration starts a line with a standard keyword and that contain no nested section or namespace; a section that also holds a command that makes declarations (`syntax`, `macro`, `elab`, `notation`, `initialize`, `simproc`, `deriving`, `run_cmd`, ...) is not flagged."
+      },
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "section",
+         "variable"
+        ]
+       }
+      }
+     ]
+    }
+   }
+  },
   "C476": {
    "situation": "an import or export",
    "search": {
@@ -5223,6 +8154,31 @@
         "tokens": [
          "import",
          "export"
+        ]
+       }
+      }
+     ]
+    }
+   }
+  },
+  "C479": {
+   "situation": "a section (named or unnamed)",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "regex",
+       "params": {
+        "regex": "^[ \\t]*(?:(?:(?:noncomputable|public)[ \\t]+)+section[ \\t]*$(?=[\\s\\S]*^[ \\t]*end[ \\t]*$)|section[ \\t]*$)"
+       },
+       "approx": "Skips every `meta section` (compile-time code, no assumptions) and a `public`/`noncomputable` section that no bare `end` after it can close (the file-wide idiom, left open); such a section is still flagged when the file has a bare `end` later, even if that `end` closes another section."
+      },
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "section"
         ]
        }
       }
@@ -5319,6 +8275,39 @@
     }
    }
   },
+  "C494": {
+   "situation": "a new theorem, alias or definition, or simp use (restated theorems, duplicated simp logic)",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "theorem",
+         "lemma",
+         "alias",
+         "def",
+         "abbrev",
+         "instance",
+         "simp",
+         "simp_rw",
+         "simpa",
+         "dsimp"
+        ]
+       }
+      },
+      {
+       "program": "regex",
+       "params": {
+        "regex": "(?:@\\[|(?<![\\w.'])attribute\\s*\\[)[^\\]]*?(?<![\\w.'])simps?(?![\\w'?])"
+       }
+      }
+     ]
+    }
+   }
+  },
   "C495": {
    "situation": "a meta declaration or meta scope",
    "search": {
@@ -5337,6 +8326,73 @@
         "tokens": [
          "meta"
         ]
+       }
+      }
+     ]
+    }
+   }
+  },
+  "C499": {
+   "situation": "a declaration with hypotheses or typeclass assumptions (any declaration or variable)",
+   "search": {
+    "program": "token",
+    "params": {
+     "tokens": [
+      "theorem",
+      "lemma",
+      "def",
+      "abbrev",
+      "instance",
+      "example",
+      "structure",
+      "class",
+      "inductive",
+      "opaque",
+      "axiom",
+      "irreducible_def",
+      "alias",
+      "variable"
+     ]
+    }
+   }
+  },
+  "C507": {
+   "situation": "a theorem or lemma statement (an equivalence could be stated as = or one direction)",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "decl",
+       "params": {
+        "filter": {
+         "kind": [
+          "theorem"
+         ],
+         "concl_in": [
+          "Eq"
+         ],
+         "header_regex": "(?:=\\s*\\([^()\\n]*(?:∧|∨|↔|¬|∃)[^()\\n]*\\)|=\\s*(?:True|False))\\s*:=",
+         "concl_eq_type_in": [
+          "Sort"
+         ]
+        }
+       },
+       "approx": "Only catches equalities whose right side is a parenthesised proposition built with ∧, ∨, ↔, ¬ or ∃, or is True/False. Since a revision (C507 good_2): the equality's type must be a sort (exported concl_eq_type \"Sort\"), so an equality of functions such as `(· ⊔ ·) = (· ∨ ·)` is not flagged."
+      },
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "theorem",
+         "lemma"
+        ]
+       }
+      },
+      {
+       "program": "regex",
+       "params": {
+        "regex": "↔|(?<![\\w.'])Iff(?![\\w'])"
        }
       }
      ]
@@ -5364,6 +8420,80 @@
          "Sort",
          "ULift",
          "PLift"
+        ]
+       }
+      }
+     ]
+    }
+   }
+  },
+  "C511": {
+   "situation": "a declaration or variable binders (hypotheses, Decidable/classical assumptions)",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "theorem",
+         "lemma",
+         "def",
+         "abbrev",
+         "instance",
+         "example",
+         "structure",
+         "class",
+         "inductive",
+         "opaque",
+         "axiom",
+         "irreducible_def",
+         "variable"
+        ]
+       }
+      },
+      {
+       "program": "regex",
+       "params": {
+        "regex": "Decidable|Classical|classical"
+       }
+      }
+     ]
+    }
+   }
+  },
+  "C514": {
+   "situation": "a definition (def, structure, class, instance, ...)",
+   "search": {
+    "program": "token",
+    "params": {
+     "tokens": [
+      "def",
+      "abbrev",
+      "structure",
+      "class",
+      "inductive",
+      "opaque",
+      "irreducible_def",
+      "instance"
+     ]
+    }
+   }
+  },
+  "C515": {
+   "situation": "a variable declaration (include/omit)",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "variable",
+         "include",
+         "omit"
         ]
        }
       }
@@ -5512,6 +8642,23 @@
     }
    }
   },
+  "C527": {
+   "situation": "a new definition or structure",
+   "search": {
+    "program": "token",
+    "params": {
+     "tokens": [
+      "def",
+      "abbrev",
+      "structure",
+      "class",
+      "inductive",
+      "opaque",
+      "irreducible_def"
+     ]
+    }
+   }
+  },
   "C537": {
    "situation": "Fin or a finite family (Fin, ![...] vectors)",
    "search": {
@@ -5571,6 +8718,40 @@
        "program": "regex",
        "params": {
         "regex": "Categor|⟶|⥤|≅|Functor|Iso(?![a-z])|Cat(?![a-z])"
+       }
+      }
+     ]
+    }
+   }
+  },
+  "C542": {
+   "situation": "a simp lemma (simp or simps attribute)",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "attribute",
+       "params": {
+        "names": [
+         "simp",
+         "simps"
+        ]
+       }
+      },
+      {
+       "program": "regex",
+       "params": {
+        "regex": "(?:@\\[|(?<![\\w.'])attribute[ \\t]*\\[)[^\\]]*(?<![\\w.'])simps?(?![\\w'])"
+       }
+      },
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "register_simp_attr",
+         "simproc"
+        ]
        }
       }
      ]
@@ -5742,6 +8923,13 @@
     }
    }
   },
+  "C553": {
+   "situation": "always (every file has a dependency footprint and parsed meaning)",
+   "search": {
+    "program": "file",
+    "params": {}
+   }
+  },
   "C555": {
    "situation": "fixed-size data (Vector, Array, Fin, List with length)",
    "search": {
@@ -5759,6 +8947,31 @@
        "program": "regex",
        "params": {
         "regex": "Vector|(?<![\\w'])(?:Array|Fin|Tuple)(?![\\w'])|length|size"
+       }
+      }
+     ]
+    }
+   }
+  },
+  "C558": {
+   "situation": "typeclass assumptions: an instance binder like [Ring R], an instance or class with extends",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "regex",
+       "params": {
+        "regex": "\\[\\s*(?:[\\w'.]+\\s*:\\s*)?(?:∀[^\\]]*,\\s*)?\\(?[A-ZͰ-Ͽ][\\w'.]*\\s+[^\\]]*\\]"
+       }
+      },
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "instance",
+         "extends"
+        ]
        }
       }
      ]
@@ -5818,6 +9031,34 @@
          "classical",
          "Classical",
          "if"
+        ]
+       }
+      }
+     ]
+    }
+   }
+  },
+  "C567": {
+   "situation": "an instance being added (instance, deriving, instance attribute)",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "instance",
+         "deriving",
+         "inferInstanceAs"
+        ]
+       }
+      },
+      {
+       "program": "attribute",
+       "params": {
+        "names": [
+         "instance"
         ]
        }
       }
@@ -5913,6 +9154,57 @@
         ]
        }
       }
+     ]
+    }
+   }
+  },
+  "C583": {
+   "situation": "a decidability, classical, Nontrivial, Fact or other instance assumption, or a local instance",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "DecidableEq",
+         "DecidablePred",
+         "DecidableRel",
+         "Decidable",
+         "Nontrivial",
+         "Fact",
+         "NeZero",
+         "Classical",
+         "classical",
+         "haveI",
+         "letI",
+         "Fintype",
+         "Finite",
+         "Nonempty",
+         "Inhabited",
+         "Invertible",
+         "Fintype.ofFinite"
+        ]
+       }
+      },
+      {
+       "program": "regex",
+       "params": {
+        "regex": "(?<![@\\w.'])\\[\\s*(?:[\\w'.]+\\s*:\\s*)?[A-Z][\\w.']*"
+       }
+      }
+     ]
+    }
+   }
+  },
+  "C588": {
+   "situation": "a class declaration",
+   "search": {
+    "program": "token",
+    "params": {
+     "tokens": [
+      "class"
      ]
     }
    }
@@ -6235,6 +9527,287 @@
     }
    }
   },
+  "C615": {
+   "situation": "a new definition, theorem, notation or wrapper",
+   "search": {
+    "program": "token",
+    "params": {
+     "tokens": [
+      "theorem",
+      "lemma",
+      "def",
+      "abbrev",
+      "instance",
+      "example",
+      "structure",
+      "class",
+      "inductive",
+      "opaque",
+      "axiom",
+      "irreducible_def",
+      "alias",
+      "syntax",
+      "macro",
+      "macro_rules",
+      "elab",
+      "elab_rules",
+      "notation",
+      "notation3",
+      "infix",
+      "infixl",
+      "infixr",
+      "prefix",
+      "postfix",
+      "declare_syntax_cat"
+     ]
+    }
+   }
+  },
+  "C618": {
+   "situation": "a theorem/lemma statement (public API), or choice/quotient internals",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "decl",
+       "params": {
+        "filter": {
+         "kind": [
+          "theorem"
+         ],
+         "public": true,
+         "type_consts_any": [
+          "Classical.choose",
+          "Quotient.out"
+         ],
+         "name_regex": "^(?!(?:Classical|Quotient)\\.)"
+        }
+       },
+       "approx": "Prefix matching also catches constants such as `Quotient.out'` or `Classical.choose_spec` appearing in the statement.",
+       "note": "Revised (C618 good_2): lemmas in the namespaces Classical/Quotient are the characterization API of choose/out itself (e.g. Classical.some_spec₂) and are not flagged."
+      },
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "theorem",
+         "lemma",
+         "Classical.choose",
+         "Classical.choice",
+         "Classical.some",
+         "Classical.epsilon",
+         "Quotient.out",
+         "Quot.out",
+         "Exists.choose",
+         "Quotient.out'"
+        ]
+       }
+      },
+      {
+       "program": "regex",
+       "params": {
+        "regex": "\\.(?:choose|out)(?![\\w'])"
+       }
+      }
+     ]
+    }
+   }
+  },
+  "C622": {
+   "situation": "a declaration or variable binders (a statement with assumptions)",
+   "search": {
+    "program": "token",
+    "params": {
+     "tokens": [
+      "theorem",
+      "lemma",
+      "def",
+      "abbrev",
+      "instance",
+      "example",
+      "structure",
+      "class",
+      "inductive",
+      "opaque",
+      "axiom",
+      "irreducible_def",
+      "variable"
+     ]
+    }
+   }
+  },
+  "C623": {
+   "situation": "a new definition",
+   "search": {
+    "program": "token",
+    "params": {
+     "tokens": [
+      "def",
+      "abbrev",
+      "structure",
+      "class",
+      "inductive",
+      "opaque",
+      "irreducible_def"
+     ]
+    }
+   }
+  },
+  "C627": {
+   "situation": "a declaration or variable with assumptions (statement, binders, instances)",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "theorem",
+         "lemma",
+         "def",
+         "abbrev",
+         "instance",
+         "structure",
+         "class",
+         "inductive",
+         "opaque",
+         "axiom",
+         "alias",
+         "irreducible_def",
+         "example",
+         "variable"
+        ]
+       }
+      }
+     ]
+    }
+   }
+  },
+  "C643": {
+   "situation": "a simp/simps attribute, or a declaration (definitions and lemmas that may need simp lemmas)",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "regex",
+       "params": {
+        "regex": "(?:@\\[|(?<![\\w.'])attribute\\s*\\[)[^\\]]*?(?<![\\w.'])simps?(?![\\w'?])"
+       }
+      },
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "theorem",
+         "lemma",
+         "def",
+         "abbrev",
+         "instance",
+         "example",
+         "structure",
+         "class",
+         "inductive",
+         "opaque",
+         "axiom",
+         "irreducible_def"
+        ]
+       }
+      }
+     ]
+    }
+   }
+  },
+  "C656": {
+   "situation": "a declaration or an import (where it lives, what it depends on)",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "regex",
+       "params": {
+        "regex": "^[ \\t]*(?:public[ \\t]+)?(?:meta[ \\t]+)?import\\b"
+       }
+      },
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "theorem",
+         "lemma",
+         "def",
+         "abbrev",
+         "instance",
+         "example",
+         "structure",
+         "class",
+         "inductive",
+         "opaque",
+         "axiom",
+         "irreducible_def",
+         "alias",
+         "syntax",
+         "macro",
+         "macro_rules",
+         "elab",
+         "elab_rules",
+         "notation",
+         "notation3",
+         "infix",
+         "infixl",
+         "infixr",
+         "prefix",
+         "postfix",
+         "declare_syntax_cat"
+        ]
+       }
+      }
+     ]
+    }
+   }
+  },
+  "C659": {
+   "situation": "an axiom, or a gap/placeholder (sorry, admit, unsafe, implemented_by, native_decide, opaque)",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "decl",
+       "params": {
+        "filter": {
+         "kind": [
+          "axiom"
+         ]
+        }
+       }
+      },
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "axiom",
+         "sorry",
+         "admit",
+         "sorryAx",
+         "implemented_by",
+         "extern",
+         "unsafe",
+         "opaque",
+         "native_decide",
+         "Lean.ofReduceBool",
+         "Lean.trustCompiler",
+         "decide!"
+        ]
+       }
+      }
+     ]
+    }
+   }
+  },
   "C660": {
    "situation": "a public def, theorem or lemma",
    "search": {
@@ -6247,6 +9820,97 @@
       ],
       "public": true
      }
+    }
+   }
+  },
+  "C661": {
+   "situation": "a def, theorem or other declaration (data vs proposition)",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "decl",
+       "params": {
+        "filter": {
+         "kind": [
+          "def",
+          "abbrev"
+         ],
+         "concl_in": [
+          "Eq",
+          "Iff",
+          "And",
+          "Or",
+          "Not",
+          "Ne",
+          "LE.le",
+          "LT.lt",
+          "Exists",
+          "ExistsUnique",
+          "Membership.mem",
+          "HasSubset.Subset",
+          "Function.Injective",
+          "Function.Surjective",
+          "Filter.Eventually",
+          "Continuous",
+          "True",
+          "False",
+          "HEq"
+         ]
+        }
+       },
+       "approx": "Only detects defs whose type is a proposition with one of the listed head constants; theorems with non-Prop type are rejected by Lean 4 and so need no check."
+      },
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "def",
+         "abbrev",
+         "theorem",
+         "lemma",
+         "instance",
+         "opaque",
+         "irreducible_def",
+         "example"
+        ]
+       }
+      }
+     ]
+    }
+   }
+  },
+  "C664": {
+   "situation": "a definition that may be (non)computable, noncomputable, or classical reasoning",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "noncomputable",
+         "def",
+         "abbrev",
+         "instance",
+         "structure",
+         "irreducible_def",
+         "opaque",
+         "Classical",
+         "classical",
+         "choose"
+        ]
+       }
+      },
+      {
+       "program": "regex",
+       "params": {
+        "regex": "\\.choose\\b|Classical\\."
+       }
+      }
+     ]
     }
    }
   },
@@ -6338,6 +10002,232 @@
     }
    }
   },
+  "C669": {
+   "situation": "a new declaration (theorem, def, instance, structure, ...)",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "theorem",
+         "lemma",
+         "def",
+         "abbrev",
+         "instance",
+         "structure",
+         "class",
+         "inductive",
+         "opaque",
+         "axiom",
+         "alias",
+         "irreducible_def",
+         "example"
+        ]
+       }
+      }
+     ]
+    }
+   }
+  },
+  "C671": {
+   "situation": "a new declaration (it may already exist)",
+   "search": {
+    "program": "token",
+    "params": {
+     "tokens": [
+      "theorem",
+      "lemma",
+      "def",
+      "abbrev",
+      "instance",
+      "structure",
+      "class",
+      "inductive",
+      "opaque",
+      "axiom",
+      "irreducible_def",
+      "alias"
+     ]
+    }
+   }
+  },
+  "C675": {
+   "situation": "any Lean code (names, namespaces and notation are used everywhere)",
+   "search": {
+    "program": "file",
+    "params": {}
+   }
+  },
+  "C681": {
+   "situation": "an instance declared or built locally, or an instance referred to by name (inst...)",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "instance",
+         "inferInstance",
+         "inferInstanceAs",
+         "letI",
+         "haveI",
+         "Instance",
+         "deriving"
+        ]
+       }
+      },
+      {
+       "program": "attribute",
+       "params": {
+        "names": [
+         "instance"
+        ]
+       }
+      },
+      {
+       "program": "regex",
+       "params": {
+        "regex": "(?<![\\w'])inst[A-Z]|(?<![\\w.'])(?:local|scoped)\\s+instance"
+       }
+      }
+     ]
+    }
+   }
+  },
+  "C693": {
+   "situation": "an import, or a declaration that might duplicate a result available by import",
+   "search": {
+    "program": "token",
+    "params": {
+     "tokens": [
+      "import",
+      "theorem",
+      "lemma",
+      "def",
+      "abbrev",
+      "instance",
+      "structure",
+      "class",
+      "inductive",
+      "opaque",
+      "axiom",
+      "irreducible_def",
+      "alias"
+     ]
+    }
+   }
+  },
+  "C694": {
+   "situation": "a declaration with hypotheses or typeclass assumptions (any declaration or variable)",
+   "search": {
+    "program": "token",
+    "params": {
+     "tokens": [
+      "theorem",
+      "lemma",
+      "def",
+      "abbrev",
+      "instance",
+      "example",
+      "structure",
+      "class",
+      "inductive",
+      "opaque",
+      "axiom",
+      "irreducible_def",
+      "alias",
+      "variable"
+     ]
+    }
+   }
+  },
+  "C704": {
+   "situation": "a statement (theorem, lemma, def, ...) or sSup/range/∀∃ shapes",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "union",
+       "params": {
+        "parts": [
+         {
+          "program": "regex",
+          "params": {
+           "regex": "\\bsSup\\s*\\(\\s*(?:Set\\.)?range\\b"
+          }
+         },
+         {
+          "program": "regex",
+          "params": {
+           "regex": "∀\\s*\\(?\\s*([\\w']+)(?:\\s*:[^,\\n]*)?,\\s*∃\\s*\\(?\\s*([\\w']+)(?:\\s*:[^,\\n]*)?,\\s*[\\w'.]+\\s+\\2\\s*=\\s*\\1(?![\\w'])(?!\\s*[∧∨→↔])"
+          }
+         }
+        ]
+       },
+       "approx": "Matches the patterns textually anywhere in the code (including proofs), and only single-line `∀ y, ∃ x, f x = y` with a simple function name; each binder may carry a type (`∃ x : α,`) but no bound (`∃ a ∈ s,` or `∀ y ∈ s,` is a stronger or a set-restricted statement, not surjectivity), and `f x = y` must not be followed by `∧`, `∨`, `→` or `↔` (then the body is a stronger statement)."
+      },
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "theorem",
+         "lemma",
+         "def",
+         "abbrev",
+         "instance",
+         "structure",
+         "class",
+         "inductive",
+         "opaque",
+         "axiom",
+         "alias",
+         "irreducible_def",
+         "example"
+        ]
+       }
+      },
+      {
+       "program": "regex",
+       "params": {
+        "regex": "(?<![\\w'])sSup(?![\\w'])|∀[^,\\n]*,\\s*∃"
+       }
+      }
+     ]
+    }
+   }
+  },
+  "C710": {
+   "situation": "an instance being added or used locally (instance, attribute [instance], deriving, letI/haveI, #synth)",
+   "search": {
+    "program": "token",
+    "params": {
+     "tokens": [
+      "instance",
+      "deriving",
+      "inferInstance",
+      "inferInstanceAs",
+      "letI",
+      "haveI",
+      "#synth"
+     ]
+    }
+   }
+  },
+  "C723": {
+   "situation": "an import line",
+   "search": {
+    "program": "regex",
+    "params": {
+     "regex": "^[ \\t]*(?:public[ \\t]+)?(?:meta[ \\t]+)?import\\b"
+    }
+   }
+  },
   "C726": {
    "situation": "an import",
    "search": {
@@ -6367,6 +10257,76 @@
        "params": {
         "tokens": [
          "import"
+        ]
+       }
+      }
+     ]
+    }
+   }
+  },
+  "C730": {
+   "situation": "a port: #align / #noalign / #align_import, or a porting/Lean 3 note",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "regex",
+       "params": {
+        "regex": "#(?:no)?align(?:_import)?(?![\\w'])"
+       }
+      },
+      {
+       "program": "comment",
+       "params": {
+        "regex": "(?i:port(?:ing|ed)?|mathlib ?3|lean ?3|mathport)"
+       }
+      }
+     ]
+    }
+   }
+  },
+  "C731": {
+   "situation": "a new declaration (it may already exist)",
+   "search": {
+    "program": "token",
+    "params": {
+     "tokens": [
+      "theorem",
+      "lemma",
+      "def",
+      "abbrev",
+      "instance",
+      "structure",
+      "class",
+      "inductive",
+      "opaque",
+      "axiom",
+      "irreducible_def",
+      "alias"
+     ]
+    }
+   }
+  },
+  "C732": {
+   "situation": "an import line, or an import-minimization command",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "regex",
+       "params": {
+        "regex": "^[ \\t]*(?:public[ \\t]+)?(?:meta[ \\t]+)?import\\b"
+       }
+      },
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "#min_imports",
+         "#minimize_imports",
+         "#find_home"
         ]
        }
       }
@@ -6409,11 +10369,117 @@
     }
    }
   },
+  "C751": {
+   "situation": "a declaration or variable with hypotheses or typeclass arguments",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "theorem",
+         "lemma",
+         "def",
+         "abbrev",
+         "instance",
+         "structure",
+         "class",
+         "inductive",
+         "opaque",
+         "axiom",
+         "alias",
+         "irreducible_def",
+         "example",
+         "variable"
+        ]
+       }
+      }
+     ]
+    }
+   }
+  },
+  "C752": {
+   "situation": "a simp lemma, alias or deprecated alias",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "regex",
+       "params": {
+        "regex": "(?:@\\[|(?<![\\w.'])attribute\\s*\\[)[^\\]]*?(?<![\\w.'])simps?(?![\\w'?])"
+       }
+      },
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "alias",
+         "deprecated"
+        ]
+       }
+      }
+     ]
+    }
+   }
+  },
   "C753": {
    "situation": "always",
    "search": {
     "program": "file",
     "params": {}
+   }
+  },
+  "C760": {
+   "situation": "top-level declarations (separation) in a file",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "regex",
+       "params": {
+        "regex": "^(?![ \\t]*$|@\\[|namespace\\b|section\\b|end\\b|open\\b|variable\\b|universe\\b|noncomputable[ \\t]+section\\b|(?:public|private)[ \\t]+section\\b|attribute\\b|set_option\\b|include\\b|omit\\b|import\\b|public[ \\t]+import\\b|module\\b|mutual\\b|export\\b|#|(?:scoped[ \\t]+|local[ \\t]+)?(?:notation3?|infixl?|infixr|prefix|postfix|macro|syntax|elab)\\b|[^\\n]*\\bin[ \\t]*$|(?:@\\[[^\\n]*\\][ \\t]*)?(?:(?:private|protected|noncomputable|nonrec|partial|unsafe|public|meta)[ \\t]+)*(?:private|protected|noncomputable|nonrec|partial|unsafe|public|meta)[ \\t]*$)[^\\n]*\\n(?=(?:(?:private|protected|noncomputable|nonrec|partial|unsafe|public)[ \\t]+)*(?:theorem|lemma|def|instance|abbrev|structure|class|inductive|example|alias|opaque|axiom)\\b)"
+       },
+       "approx": "Only catches declarations starting at column 0 with a keyword (not an attribute line), and the previous line must be a non-command code line; a previous line holding only modifiers (`noncomputable`, `private`, ...) belongs to the same declaration and is skipped."
+      },
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "theorem",
+         "lemma",
+         "def",
+         "abbrev",
+         "instance",
+         "example",
+         "structure",
+         "class",
+         "inductive",
+         "opaque",
+         "axiom",
+         "irreducible_def",
+         "alias",
+         "syntax",
+         "macro",
+         "macro_rules",
+         "elab",
+         "elab_rules",
+         "notation",
+         "notation3",
+         "infix",
+         "infixl",
+         "infixr",
+         "prefix",
+         "postfix",
+         "declare_syntax_cat"
+        ]
+       }
+      }
+     ]
+    }
    }
   },
   "C768": {
@@ -6454,6 +10520,61 @@
     "program": "regex",
     "params": {
      "regex": "[∀Π]|(?<![\\w.'])forall(?![\\w'])"
+    }
+   }
+  },
+  "C783": {
+   "situation": "instance synthesis or meta code that may trigger it (synthInstance, mkAppM, meta monads, simprocs, extensions)",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "synthInstance",
+         "synthInstanceQ",
+         "synthInstance?",
+         "trySynthInstance",
+         "trySynthInstanceQ",
+         "synthInstanceQ'",
+         "assumeInstancesCommute",
+         "mkAppM",
+         "mkAppM'",
+         "mkAppOptM",
+         "mkAppOptM'",
+         "MetaM",
+         "TacticM",
+         "TermElabM",
+         "SimpM",
+         "CoreM",
+         "simproc",
+         "dsimproc",
+         "elab",
+         "elab_rules",
+         "Lean.Meta"
+        ]
+       }
+      },
+      {
+       "program": "attribute",
+       "params": {
+        "names": [
+         "norm_num",
+         "positivity",
+         "simproc",
+         "tactic"
+        ]
+       }
+      },
+      {
+       "program": "regex",
+       "params": {
+        "regex": "(?<![\\w.'])inferInstance(?:As)?(?![\\w'])"
+       }
+      }
+     ]
     }
    }
   },

@@ -36,9 +36,9 @@ class TestTriggers(unittest.TestCase):
         self.assertEqual(set(TRIGGERS), set(EXAMPLES))
 
     def test_bins(self):
-        """Triggers so far: bin 1 (fully mechanical), A and C."""
+        """Triggers are for the counted conventions: bins 1 (fully mechanical), A, B and C."""
         bins = {f"C{c['id']}": c["bin"] for c in json.loads(pc.SORTED.read_text())}
-        self.assertLessEqual({bins[c] for c in TRIGGERS}, {1, 2, 4})
+        self.assertLessEqual({bins[c] for c in TRIGGERS}, {1, 2, 3, 4})
 
     def test_fire_and_quiet(self):
         for cid, ex in EXAMPLES.items():

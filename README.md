@@ -110,12 +110,12 @@ A convention's search is its **trigger** if it has one, or else its plain A sear
 A trigger (`triggers.json`) is one search per convention for the situation the convention governs,
 written broad: when in doubt, the broader search. C116 "Avoid `erw`" governs rewriting, so its
 trigger is any rewrite (`rw`, `erw`, `rwa`, …), not only `erw`. Triggers use the same kinds of
-search as the study's programs. So far 203 conventions have one: the 36 bin 1 conventions with a
-program and the 167 counted conventions of bins A and C (`tests/test_triggers.py`: each fires on
-one made-up file and stays quiet on another). In bins A and C a trigger contains the convention's
-plain A search (below) when it has one, so it matches at least where that search does. A trigger
-with a declaration part needs the declaration export; if the export fails, the trigger does not
-run.
+search as the study's programs. Every counted convention has one: 323 (36 in bin 1, 96 in A,
+120 in B, 71 in C; `tests/test_triggers.py`: each fires on one made-up file and stays quiet on
+another). In bins A and C a trigger contains the convention's plain A search (below) when it has
+one, and in bin B its B program when that is a plain search (B flags only real violations), so it
+matches at least where that search does. A trigger with a declaration part needs the declaration
+export; if the export fails, the trigger does not run.
 
 A plain A search is a convention's A program from the study when that program is a word,
 pattern, declaration or attribute search (or a union of these): it flags every match, not only
