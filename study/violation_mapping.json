@@ -2198,9 +2198,9 @@
   "full": {
    "program": "regex",
    "params": {
-    "regex": "^[ \\t]*(?::=|:(?![:=])|by(?![\\w'])|(?:==?|\\+|\\*|\\^|≫|≪≫|∘|≤|≥|<(?![;|$*>])|>(?![>=])|≠|∧|∨|↔|→|⟶|∈|∉|⊆|⊂|∪|∩|•|∣|≃|≅)(?=\\s))"
+    "regex": "^[ \\t]*(?::=|:(?![:=])|by(?![\\w'])|(?:==?|\\+\\+|\\+|-|/|%|\\*|\\^|⊔|⊓|\\\\|∆|×ˢ|⊇|⊃|≡|≈|≫|≪≫|∘|≤|≥|<(?![;|$*>])|>(?![>=])|≠|∧|∨|↔|→|⟶|∈|∉|⊆|⊂|∪|∩|•|∣|≃|≅)(?=\\s))"
    },
-   "approx": "Uses a fixed list of infix operators."
+   "approx": "Uses a fixed list of infix operators (since 2026-12-03 also -, /, ++, %, ⊔, ⊓, \\, ∆, ×ˢ, ⊇, ⊃, ≡, ≈); an operator counts only when followed by a space, so `-a` (negation) is not one. `<;>`, `<|`, `|>`, `<$>` and the Bool operators `&&`, `||` (which Mathlib's metaprograms start lines with) are not in the list."
   }
  },
  "265": {

@@ -6588,6 +6588,34 @@
      "text": "theorem foo (a b : ℕ) (h : a = b) :\n    a + 0 =\n      b := by\n  simpa using h\n\ndef f : ℕ → ℕ\n  | 0 => 0\n  | n + 1 => n\n",
      "flags": [],
      "why": "good: operators end the line; `|` alternatives are not operators"
+    },
+    {
+     "text": "theorem foo (a b : ℤ) : a - b = a + (-b) :=\n  sub_eq_add_neg a\n    b\n\nexample (a b : ℤ) : a - b = a - b := by\n  have : a\n    - b = a - b := rfl\n  exact this\n",
+     "flags": [
+      7
+     ],
+     "why": "a line starting with `-` (subtraction)"
+    },
+    {
+     "text": "example (a b : ℚ) : a / b = a / b := by\n  have : a\n    / b = a / b := rfl\n  exact this\n",
+     "flags": [
+      3
+     ],
+     "why": "a line starting with `/`"
+    },
+    {
+     "text": "example (l m : List ℕ) : l ++ m = l ++ m := by\n  have : l\n    ++ m = l ++ m := rfl\n  exact this\n",
+     "flags": [
+      3
+     ],
+     "why": "a line starting with `++`"
+    },
+    {
+     "text": "example (a : ℤ) : -a = -a := by\n  have : -a\n    = -a := rfl\n  exact (\n    -a).symm ▸ rfl\n",
+     "flags": [
+      3
+     ],
+     "why": "`-a` (negation, no space) starting a line is not an infix operator; the `=` line is"
     }
    ]
   },
