@@ -1,0 +1,2159 @@
+{
+ "about": [
+  "For each trigger in triggers.json: a made-up file (text) or one made-up declaration (decl: helpers.decl arguments) where it must fire, and one where it must stay quiet (null: the trigger fires on every file). Read by test_triggers.py."
+ ],
+ "examples": {
+  "C9": {
+   "fire": {
+    "text": "example : f 1 = 2 := by\n  rw [f_def]\n"
+   },
+   "quiet": {
+    "text": "theorem t : True := trivial\n"
+   }
+  },
+  "C14": {
+   "fire": {
+    "text": "example : True := by\n  have h : True := trivial\n  exact h\n"
+   },
+   "quiet": {
+    "text": "example : True := trivial\n"
+   }
+  },
+  "C26": {
+   "fire": {
+    "text": "example (h : ∃ n : Nat, n = n) : True := by\n  obtain ⟨n, hn⟩ := h\n  trivial\n"
+   },
+   "quiet": {
+    "text": "theorem t : True := trivial\n"
+   }
+  },
+  "C30": {
+   "fire": {
+    "text": "example (h : p ∧ q) : q := by\n  obtain ⟨-, hq⟩ := h\n  exact hq\n"
+   },
+   "quiet": {
+    "text": "theorem t : True := trivial\n"
+   }
+  },
+  "C36": {
+   "fire": {
+    "text": "example : True := by trivial\n"
+   },
+   "quiet": {
+    "text": "example : True := trivial\n"
+   }
+  },
+  "C38": {
+   "fire": {
+    "text": "example (h : p ↔ q) (hp : p) : q := h.mp hp\n"
+   },
+   "quiet": {
+    "text": "theorem t : True := trivial\n"
+   }
+  },
+  "C39": {
+   "fire": {
+    "text": "example : True := by trivial\n"
+   },
+   "quiet": {
+    "text": "theorem t : True := trivial\n"
+   }
+  },
+  "C40": {
+   "fire": {
+    "text": "example : True := by exact trivial\n"
+   },
+   "quiet": {
+    "text": "example : True := trivial\n"
+   }
+  },
+  "C42": {
+   "fire": {
+    "decl": {
+     "name": "A.t",
+     "kind": "theorem",
+     "binders": [
+      {
+       "bi": "inst",
+       "class": "Decidable",
+       "head": "Decidable",
+       "prop": false
+      }
+     ]
+    }
+   },
+   "quiet": {
+    "decl": {
+     "name": "A.t",
+     "kind": "theorem"
+    }
+   }
+  },
+  "C60": {
+   "fire": {
+    "text": "theorem t : p → p := by\n  intro h\n  exact h\n"
+   },
+   "quiet": {
+    "text": "theorem t : True := trivial\n"
+   }
+  },
+  "C64": {
+   "fire": {
+    "decl": {
+     "name": "A.f",
+     "kind": "def",
+     "value_watched": [
+      "Classical.choose"
+     ]
+    }
+   },
+   "quiet": {
+    "decl": {
+     "name": "A.t",
+     "kind": "theorem",
+     "value_watched": []
+    }
+   }
+  },
+  "C66": {
+   "fire": {
+    "text": "def f : Nat → Nat\n  | 0 => 0\n  | n + 1 => f n\n"
+   },
+   "quiet": {
+    "text": "theorem t : True := trivial\n"
+   }
+  },
+  "C68": {
+   "fire": {
+    "text": "theorem t : True := by\n  trivial\n"
+   },
+   "quiet": {
+    "text": "theorem t : True := trivial\n"
+   }
+  },
+  "C78": {
+   "fire": {
+    "decl": {
+     "name": "t",
+     "kind": "theorem",
+     "binders": [
+      {
+       "bi": "explicit",
+       "class": null,
+       "head": "And",
+       "prop": true
+      }
+     ]
+    }
+   },
+   "quiet": {
+    "decl": {
+     "name": "t",
+     "kind": "theorem"
+    }
+   }
+  },
+  "C80": {
+   "fire": {
+    "decl": {
+     "name": "A.t",
+     "kind": "theorem",
+     "binders": [
+      {
+       "bi": "inst",
+       "class": "Fintype",
+       "head": "Fintype",
+       "prop": false
+      }
+     ]
+    }
+   },
+   "quiet": {
+    "decl": {
+     "name": "A.t",
+     "kind": "theorem",
+     "binders": [
+      {
+       "bi": "explicit",
+       "class": null,
+       "head": "Nat",
+       "prop": false
+      }
+     ]
+    }
+   }
+  },
+  "C81": {
+   "fire": {
+    "text": "example (f : (h : 1 < 2) → Nat) : Nat := f (by omega)\n"
+   },
+   "quiet": {
+    "text": "theorem t : True := trivial\n"
+   }
+  },
+  "C82": {
+   "fire": {
+    "text": "example (h : p) : p := by\n  exact h\n"
+   },
+   "quiet": {
+    "text": "theorem t : True := trivial\n"
+   }
+  },
+  "C83": {
+   "fire": {
+    "text": "example (h : a = b) : b = a := by rw [h]\n"
+   },
+   "quiet": {
+    "text": "theorem t : True := trivial\n"
+   }
+  },
+  "C84": {
+   "fire": {
+    "decl": {
+     "name": "A.c",
+     "kind": "def"
+    },
+    "text": "theorem t (n : ℕ) (h : 0 < n) : n ≠ 0 := sorry\n"
+   },
+   "quiet": {
+    "decl": {
+     "name": "A.t",
+     "kind": "theorem"
+    }
+   }
+  },
+  "C85": {
+   "fire": {
+    "text": "example : True := by\n  have h : True := trivial\n  exact h\n"
+   },
+   "quiet": {
+    "text": "theorem t : True := trivial\n"
+   }
+  },
+  "C88": {
+   "fire": {
+    "text": "example : p ∧ q → p := by\n  rintro ⟨hp, -⟩\n  exact hp\n"
+   },
+   "quiet": {
+    "text": "theorem t : True := trivial\n"
+   }
+  },
+  "C91": {
+   "fire": {
+    "text": "example (a b : Fintype α) : a = b := Subsingleton.elim _ _\n"
+   },
+   "quiet": {
+    "text": "theorem t : True := trivial\n"
+   }
+  },
+  "C93": {
+   "fire": {
+    "text": "example : True := by simp only []\n"
+   },
+   "quiet": {
+    "text": "theorem t : True := trivial\n"
+   }
+  },
+  "C94": {
+   "fire": {
+    "text": "example : True := by simp\n"
+   },
+   "quiet": {
+    "text": "theorem t : True := trivial\n"
+   }
+  },
+  "C98": {
+   "fire": {
+    "text": "example : f x = 1 := by\n  change 1 = 1\n  rfl\n"
+   },
+   "quiet": {
+    "text": "theorem t : True := trivial\n"
+   }
+  },
+  "C99": {
+   "fire": {
+    "text": "def f : Nat := 0\n",
+    "decl": {
+     "name": "f",
+     "kind": "def",
+     "end_col": 16
+    }
+   },
+   "quiet": {
+    "decl": {
+     "name": "t",
+     "kind": "theorem"
+    }
+   }
+  },
+  "C101": {
+   "fire": {
+    "text": "@[simp] theorem t : True := trivial\n"
+   },
+   "quiet": {
+    "text": "theorem t : True := trivial\n"
+   }
+  },
+  "C105": {
+   "fire": {
+    "text": "example : True := by simp\n"
+   },
+   "quiet": {
+    "text": "example : True := trivial\n"
+   }
+  },
+  "C106": {
+   "fire": {
+    "text": "@[to_additive (attr := simp)] theorem t : True := trivial\n"
+   },
+   "quiet": {
+    "text": "theorem t : True := trivial\n"
+   }
+  },
+  "C107": {
+   "fire": {
+    "text": "@[nolint simpNF] theorem t : True := trivial\n"
+   },
+   "quiet": {
+    "text": "theorem t : True := trivial\n"
+   }
+  },
+  "C110": {
+   "fire": {
+    "text": "example : True := by simp\n"
+   },
+   "quiet": {
+    "text": "theorem t : True := trivial\n"
+   }
+  },
+  "C115": {
+   "fire": {
+    "text": "@[simp] theorem t : True := trivial\n"
+   },
+   "quiet": {
+    "text": "theorem t : True := trivial\n"
+   }
+  },
+  "C116": {
+   "fire": {
+    "text": "example (h : a = b) : b = a := by rw [h]\n"
+   },
+   "quiet": {
+    "text": "example : True := trivial\n"
+   }
+  },
+  "C117": {
+   "fire": {
+    "text": "example : True := by dsimp only\n"
+   },
+   "quiet": {
+    "text": "example : True := by simp\n"
+   }
+  },
+  "C124": {
+   "fire": {
+    "text": "example (h : a = b) : b = a := by simp [h]\n"
+   },
+   "quiet": {
+    "text": "theorem t : True := trivial\n"
+   }
+  },
+  "C125": {
+   "fire": {
+    "decl": {
+     "name": "f",
+     "kind": "def",
+     "simp": true
+    }
+   },
+   "quiet": {
+    "decl": {
+     "name": "f",
+     "kind": "def"
+    }
+   }
+  },
+  "C126": {
+   "fire": {
+    "text": "example : True := by simp only [] at h\n"
+   },
+   "quiet": {
+    "text": "example : True := trivial\n"
+   }
+  },
+  "C128": {
+   "fire": {
+    "text": "@[to_additive] theorem t : True := trivial\n",
+    "decl": {
+     "name": "t",
+     "kind": "theorem"
+    }
+   },
+   "quiet": {
+    "text": "theorem t : True := trivial\n",
+    "decl": {
+     "name": "t",
+     "kind": "theorem",
+     "simp": true
+    }
+   }
+  },
+  "C130": {
+   "fire": {
+    "text": "theorem t : 1 + 1 = 2 := by simp\n"
+   },
+   "quiet": {
+    "text": "def f : Nat := 1\n"
+   }
+  },
+  "C133": {
+   "fire": {
+    "text": "example (h : a = b) : b = a := by rw [h]\n"
+   },
+   "quiet": {
+    "text": "theorem t : True := trivial\n"
+   }
+  },
+  "C137": {
+   "fire": {
+    "text": "example : 1 + 1 = 2 := by simp\n"
+   },
+   "quiet": {
+    "text": "example : 1 + 1 = 2 := rfl\n"
+   }
+  },
+  "C139": {
+   "fire": {
+    "text": "example (h : a = b) : b = a := by rw [h]\n"
+   },
+   "quiet": {
+    "text": "theorem t : True := trivial\n"
+   }
+  },
+  "C147": {
+   "fire": {
+    "text": "example : True := by simp\n"
+   },
+   "quiet": {
+    "text": "theorem t : True := trivial\n"
+   }
+  },
+  "C157": {
+   "fire": {
+    "text": "@[simps] def f : Nat → Nat := id\n"
+   },
+   "quiet": {
+    "text": "theorem t : True := trivial\n"
+   }
+  },
+  "C162": {
+   "fire": {
+    "decl": {
+     "name": "A.c",
+     "kind": "def"
+    },
+    "text": "@[simp] theorem t (x : {n : Nat // 0 < n}) : x.val = x := rfl\n"
+   },
+   "quiet": {
+    "decl": {
+     "name": "A.t",
+     "kind": "theorem"
+    }
+   }
+  },
+  "C166": {
+   "fire": {
+    "text": "example (h : x = 1) : x = 1 := by subst h; rfl\n"
+   },
+   "quiet": {
+    "text": "theorem t : True := trivial\n"
+   }
+  },
+  "C167": {
+   "fire": {
+    "text": "@[simp] theorem t (h : p) : q := sorry\n",
+    "decl": {
+     "name": "t",
+     "kind": "theorem"
+    }
+   },
+   "quiet": {
+    "text": "theorem t : True := trivial\n",
+    "decl": {
+     "name": "t",
+     "kind": "theorem"
+    }
+   }
+  },
+  "C168": {
+   "fire": {
+    "text": "example (a b : Nat) (h : a = b) : a = b := by\n  calc a = b := h\n"
+   },
+   "quiet": {
+    "text": "theorem t : True := trivial\n"
+   }
+  },
+  "C171": {
+   "fire": {
+    "text": "example : True := by dsimp only\n"
+   },
+   "quiet": {
+    "text": "theorem t : True := trivial\n"
+   }
+  },
+  "C173": {
+   "fire": {
+    "text": "example : True := by refine trivial\n"
+   },
+   "quiet": {
+    "text": "example : True := trivial\n"
+   }
+  },
+  "C174": {
+   "fire": {
+    "text": "example : True := by\n  trivial\n"
+   },
+   "quiet": {
+    "text": "theorem t : True := trivial\n"
+   }
+  },
+  "C177": {
+   "fire": {
+    "text": "example : a = a := by rw [h]\n"
+   },
+   "quiet": {
+    "text": "example : True := by trivial\n"
+   }
+  },
+  "C181": {
+   "fire": {
+    "text": "example (h : p) : p := by simp [h]\n"
+   },
+   "quiet": {
+    "text": "theorem t : True := trivial\n"
+   }
+  },
+  "C183": {
+   "fire": {
+    "text": "example : True := by\n  have h : True := trivial\n  exact h\n"
+   },
+   "quiet": {
+    "text": "example : True := trivial\n"
+   }
+  },
+  "C186": {
+   "fire": {
+    "text": "example : True := by trivial\n"
+   },
+   "quiet": {
+    "text": "theorem t : True := trivial\n"
+   }
+  },
+  "C187": {
+   "fire": {
+    "text": "example (h : a = b) : b = a := by rw [h]\n"
+   },
+   "quiet": {
+    "text": "theorem t : True := trivial\n"
+   }
+  },
+  "C188": {
+   "fire": {
+    "text": "example (h : ∃ n : Nat, n = n) : True := by\n  obtain ⟨n, hn⟩ := h\n  trivial\n"
+   },
+   "quiet": {
+    "text": "theorem t : True := trivial\n"
+   }
+  },
+  "C190": {
+   "fire": {
+    "text": "example : p → p := by\n  intro h\n  exact h\n"
+   },
+   "quiet": {
+    "text": "example : True := trivial\n"
+   }
+  },
+  "C192": {
+   "fire": {
+    "text": "example : True := by trivial\n"
+   },
+   "quiet": {
+    "text": "theorem t : True := trivial\n"
+   }
+  },
+  "C193": {
+   "fire": {
+    "text": "example : True := by convert_to True\n"
+   },
+   "quiet": {
+    "text": "example : True := by exact trivial\n"
+   }
+  },
+  "C194": {
+   "fire": {
+    "text": "example : f 1 = 1 := by\n  rw [f_def]\n"
+   },
+   "quiet": {
+    "text": "theorem t : True := trivial\n"
+   }
+  },
+  "C195": {
+   "fire": {
+    "text": "example : True := by\n  classical\n  trivial\n"
+   },
+   "quiet": {
+    "text": "theorem t : True := trivial\n"
+   }
+  },
+  "C196": {
+   "fire": {
+    "text": "example (n : Nat) : True := by\n  induction n with\n  | zero => trivial\n  | succ n ih => trivial\n"
+   },
+   "quiet": {
+    "text": "theorem t : True := trivial\n"
+   }
+  },
+  "C197": {
+   "fire": {
+    "text": "example : ∃ n : Nat, n = 0 := by\n  use 0\n"
+   },
+   "quiet": {
+    "text": "theorem t : True := trivial\n"
+   }
+  },
+  "C198": {
+   "fire": {
+    "text": "example (h : ∃ x, p x) : True := by\n  obtain ⟨x, hx⟩ := h\n  trivial\n"
+   },
+   "quiet": {
+    "text": "theorem t : True := trivial\n"
+   }
+  },
+  "C199": {
+   "fire": {
+    "text": "example : True := by trivial\n"
+   },
+   "quiet": {
+    "text": "example : True := trivial\n"
+   }
+  },
+  "C201": {
+   "fire": {
+    "text": "example (n : ℕ) : n ≤ n + 1 := by lia\n"
+   },
+   "quiet": {
+    "text": "theorem t : True := trivial\n"
+   }
+  },
+  "C202": {
+   "fire": {
+    "decl": {
+     "name": "A.c",
+     "kind": "def"
+    },
+    "text": "example (f : Filter α) (h : ∀ᶠ x in f, p x) : ∀ᶠ x in f, p x := h\n"
+   },
+   "quiet": {
+    "decl": {
+     "name": "A.t",
+     "kind": "theorem"
+    }
+   }
+  },
+  "C204": {
+   "fire": {
+    "text": "example : True := by apply trivial\n"
+   },
+   "quiet": {
+    "text": "example : True := by exact trivial\n"
+   }
+  },
+  "C205": {
+   "fire": {
+    "text": "example : (2 : ℕ) + 2 = 4 := by norm_num\n"
+   },
+   "quiet": {
+    "text": "theorem t : True := trivial\n"
+   }
+  },
+  "C206": {
+   "fire": {
+    "text": "example : True := by\n  show True\n  trivial\n"
+   },
+   "quiet": {
+    "text": "example : True := by trivial\n"
+   }
+  },
+  "C208": {
+   "fire": {
+    "text": "example : True := by tauto\n"
+   },
+   "quiet": {
+    "text": "theorem t : True := True.intro\n"
+   }
+  },
+  "C209": {
+   "fire": {
+    "text": "example : True := by tauto\n"
+   },
+   "quiet": {
+    "text": "theorem t : True := trivial\n"
+   }
+  },
+  "C210": {
+   "fire": {
+    "text": "example : p := by\n  by_contra h\n  exact h sorry\n"
+   },
+   "quiet": {
+    "text": "theorem t : True := trivial\n"
+   }
+  },
+  "C217": {
+   "fire": {
+    "text": "example (x : ℝ) (h : 0 < x) : x ≠ 0 := h.ne'\n"
+   },
+   "quiet": {
+    "text": "theorem t : True := trivial\n"
+   }
+  },
+  "C218": {
+   "fire": {
+    "text": "instance : Inhabited Nat := ⟨0⟩\n"
+   },
+   "quiet": {
+    "text": "theorem t : True := trivial\n"
+   }
+  },
+  "C219": {
+   "fire": {
+    "text": "example : 1 = 1 := by simp\n"
+   },
+   "quiet": {
+    "text": "example : 1 = 1 := rfl\n"
+   }
+  },
+  "C220": {
+   "fire": {
+    "text": "example (h : a = b) : f a = f b := by\n  congr! 1\n"
+   },
+   "quiet": {
+    "text": "theorem t : True := trivial\n"
+   }
+  },
+  "C221": {
+   "fire": {
+    "text": "example : True := by\n  by_cases h : x = 0 <;> trivial\n"
+   },
+   "quiet": {
+    "text": "theorem t : True := trivial\n"
+   }
+  },
+  "C222": {
+   "fire": {
+    "text": "example : 2 + 2 = 4 := by decide\n"
+   },
+   "quiet": {
+    "text": "example : 2 + 2 = 4 := rfl\n"
+   }
+  },
+  "C223": {
+   "fire": {
+    "text": "example : a = a := by conv_lhs => rfl\n"
+   },
+   "quiet": {
+    "text": "theorem t : True := trivial\n"
+   }
+  },
+  "C226": {
+   "fire": {
+    "text": "example [inst : Inhabited α] : α := @default α inst\n"
+   },
+   "quiet": {
+    "text": "theorem t : True := trivial\n"
+   }
+  },
+  "C227": {
+   "fire": {
+    "text": "example (h : a = b) : b = a := by rw [h]\n"
+   },
+   "quiet": {
+    "text": "theorem t : True := trivial\n"
+   }
+  },
+  "C230": {
+   "fire": {
+    "text": "example (h : x = 1) : x = 1 := h\n"
+   },
+   "quiet": {
+    "text": "theorem t : True := trivial\n"
+   }
+  },
+  "C231": {
+   "fire": {
+    "text": "example (h : ∀ x : Nat, ∃ y, x < y) : True := by\n  choose g hg using h\n  trivial\n"
+   },
+   "quiet": {
+    "text": "theorem t : True := trivial\n"
+   }
+  },
+  "C232": {
+   "fire": {
+    "text": "example : True := by\n  rcases le_total a b with h | h <;> trivial\n"
+   },
+   "quiet": {
+    "text": "theorem t : True := trivial\n"
+   }
+  },
+  "C236": {
+   "fire": {
+    "text": "example [Nontrivial R] : True := trivial\n",
+    "decl": {
+     "name": "t",
+     "kind": "theorem",
+     "value_watched": []
+    }
+   },
+   "quiet": {
+    "text": "theorem t : True := trivial\n",
+    "decl": {
+     "name": "t",
+     "kind": "theorem",
+     "value_watched": []
+    }
+   }
+  },
+  "C240": {
+   "fire": {
+    "decl": {
+     "name": "A.c",
+     "kind": "def"
+    },
+    "text": "def e : Nat ≃ Nat where\n  toFun := id\n  invFun := id\n"
+   },
+   "quiet": {
+    "decl": {
+     "name": "A.c",
+     "kind": "def"
+    }
+   }
+  },
+  "C241": {
+   "fire": {
+    "text": "example (h : a = b) : f a = f b := by apply_fun f at h; exact h\n"
+   },
+   "quiet": {
+    "text": "theorem t : True := trivial\n"
+   }
+  },
+  "C242": {
+   "fire": {
+    "text": "example (h : p ∧ q) : p := h.1\n"
+   },
+   "quiet": {
+    "text": "theorem t : True := trivial\n"
+   }
+  },
+  "C254": {
+   "fire": {
+    "decl": {
+     "name": "A.c",
+     "kind": "def"
+    },
+    "text": "theorem t : ∀ n : Nat, n = n := fun _ => rfl\n"
+   },
+   "quiet": {
+    "decl": {
+     "name": "A.t",
+     "kind": "theorem"
+    }
+   }
+  },
+  "C257": {
+   "fire": {
+    "text": "set_option linter.style.longLine false in\ntheorem t : True := trivial\n"
+   },
+   "quiet": {
+    "text": "theorem t : True := trivial\n"
+   }
+  },
+  "C258": {
+   "fire": {
+    "text": "set_option linter.style.longLine false in\nexample : True := trivial\n"
+   },
+   "quiet": {
+    "text": "theorem t : True := trivial\n"
+   }
+  },
+  "C259": {
+   "fire": {
+    "text": "def f : Nat → Nat := fun x ↦ x\n"
+   },
+   "quiet": {
+    "text": "def f (x : Nat) : Nat := x\n"
+   }
+  },
+  "C261": {
+   "fire": {
+    "text": "namespace Foo\ntheorem t : True := Foo.bar\nend Foo\n"
+   },
+   "quiet": {
+    "text": "theorem t : True := trivial\n"
+   }
+  },
+  "C263": {
+   "fire": {
+    "text": "example : True := by\n  letI := 1\n  trivial\n"
+   },
+   "quiet": {
+    "text": "example : True := trivial\n"
+   }
+  },
+  "C264": {
+   "fire": {
+    "text": "import Foo\n"
+   },
+   "quiet": null
+  },
+  "C265": {
+   "fire": {
+    "text": "noncomputable def f : Nat := 0\n"
+   },
+   "quiet": {
+    "text": "theorem t : True := trivial\n"
+   }
+  },
+  "C269": {
+   "fire": {
+    "text": "example : True := id _\n"
+   },
+   "quiet": {
+    "text": "theorem t : True := trivial\n"
+   }
+  },
+  "C271": {
+   "fire": {
+    "decl": {
+     "name": "A.c",
+     "kind": "def"
+    },
+    "text": "instance : Inhabited Nat := ⟨0⟩\n"
+   },
+   "quiet": {
+    "decl": {
+     "name": "A.t",
+     "kind": "theorem"
+    }
+   }
+  },
+  "C272": {
+   "fire": {
+    "text": "theorem t (n : Nat) : n = n := rfl\n"
+   },
+   "quiet": {
+    "text": "import Mathlib\n"
+   }
+  },
+  "C276": {
+   "fire": {
+    "text": "variable (α : Type*)\n"
+   },
+   "quiet": {
+    "text": "theorem t : True := trivial\n"
+   }
+  },
+  "C277": {
+   "fire": {
+    "text": "theorem t : True := by trivial\n"
+   },
+   "quiet": {
+    "text": "theorem t : True := trivial\n"
+   }
+  },
+  "C279": {
+   "fire": {
+    "text": "namespace Foo\ntheorem t : True := trivial\nend Foo\n"
+   },
+   "quiet": {
+    "text": "theorem t : True := trivial\n"
+   }
+  },
+  "C280": {
+   "fire": {
+    "text": "theorem t' : True := t\n"
+   },
+   "quiet": {
+    "text": "import Mathlib\n"
+   }
+  },
+  "C281": {
+   "fire": {
+    "text": "theorem a : True := trivial\n\ntheorem b : True := trivial\n"
+   },
+   "quiet": {
+    "text": "theorem a : True := trivial\n"
+   }
+  },
+  "C282": {
+   "fire": {
+    "text": "def f : Nat := 1\n"
+   },
+   "quiet": {
+    "text": "theorem t : True := trivial\n"
+   }
+  },
+  "C283": {
+   "fire": {
+    "text": "example : (1 : ℝ) = 1 := rfl\n"
+   },
+   "quiet": {
+    "text": "theorem t : True := trivial\n"
+   }
+  },
+  "C286": {
+   "fire": {
+    "text": "example : p → p := by\n  intro\n  rename_i h\n  exact h\n"
+   },
+   "quiet": {
+    "text": "theorem t : True := trivial\n"
+   }
+  },
+  "C287": {
+   "fire": {
+    "text": "theorem t : True := trivial\n"
+   },
+   "quiet": null
+  },
+  "C288": {
+   "fire": {
+    "text": "theorem t : ∀ x : Nat, x = x := fun _ => rfl\n"
+   },
+   "quiet": {
+    "text": "theorem t : True := trivial\n"
+   }
+  },
+  "C289": {
+   "fire": {
+    "text": "variable {R}\n"
+   },
+   "quiet": {
+    "text": "import Mathlib\n"
+   }
+  },
+  "C290": {
+   "fire": {
+    "decl": {
+     "name": "A.c",
+     "kind": "theorem"
+    },
+    "text": "def f : Nat := by exact 1\n"
+   },
+   "quiet": {
+    "decl": {
+     "name": "A.t",
+     "kind": "theorem"
+    }
+   }
+  },
+  "C291": {
+   "fire": {
+    "text": "theorem t : True := by\n  admit\n"
+   },
+   "quiet": {
+    "text": "theorem t : True := trivial\n"
+   }
+  },
+  "C292": {
+   "fire": {
+    "text": "def g := f <| 1\n"
+   },
+   "quiet": {
+    "text": "def g := f 1\n"
+   }
+  },
+  "C293": {
+   "fire": {
+    "text": "theorem t [Ring R] : True := trivial\n"
+   },
+   "quiet": {
+    "text": "theorem t : True := trivial\n"
+   }
+  },
+  "C296": {
+   "fire": {
+    "text": "theorem t : True := trivial\n"
+   },
+   "quiet": null
+  },
+  "C297": {
+   "fire": {
+    "text": "theorem t (a : Nat) : a ≤ a := le_rfl\n"
+   },
+   "quiet": {
+    "text": "theorem t : True := trivial\n"
+   }
+  },
+  "C298": {
+   "fire": {
+    "text": "example (p : A × B) := f p |>.1\n"
+   },
+   "quiet": {
+    "text": "example (p : A × B) := p\n"
+   }
+  },
+  "C299": {
+   "fire": {
+    "decl": {
+     "name": "A.f",
+     "kind": "def"
+    }
+   },
+   "quiet": {
+    "decl": {
+     "name": "A.t",
+     "kind": "theorem"
+    }
+   }
+  },
+  "C300": {
+   "fire": {
+    "text": "theorem t : 1 = 1 := by rfl\n"
+   },
+   "quiet": {
+    "text": "theorem t : 1 = 1 := by simp\n"
+   }
+  },
+  "C301": {
+   "fire": {
+    "text": "example : True := by simp\n"
+   },
+   "quiet": {
+    "text": "theorem t : True := trivial\n"
+   }
+  },
+  "C302": {
+   "fire": {
+    "text": "example (h : p) : p := by\n  exact h\n"
+   },
+   "quiet": {
+    "text": "theorem t : True := trivial\n"
+   }
+  },
+  "C304": {
+   "fire": {
+    "text": "example : Nat.add 1 1 = 2 := rfl\n"
+   },
+   "quiet": {
+    "text": "theorem t : True := trivial\n"
+   }
+  },
+  "C307": {
+   "fire": {
+    "text": "theorem t : True := trivial\n"
+   },
+   "quiet": null
+  },
+  "C309": {
+   "fire": {
+    "text": "def p : Nat × Nat := { fst := 1, snd := 2 }\n"
+   },
+   "quiet": {
+    "text": "theorem t : True := trivial\n"
+   }
+  },
+  "C313": {
+   "fire": {
+    "text": "def p : Nat × Nat := (1, 2)\ndef q : Nat × Nat := { p with fst := 3 }\n"
+   },
+   "quiet": {
+    "text": "theorem t : True := trivial\n"
+   }
+  },
+  "C318": {
+   "fire": {
+    "text": "alias foo := Nat.add_comm\n"
+   },
+   "quiet": {
+    "text": "import Mathlib\n"
+   }
+  },
+  "C321": {
+   "fire": {
+    "text": "theorem t : True := trivial\n"
+   },
+   "quiet": null
+  },
+  "C325": {
+   "fire": {
+    "text": "theorem t : True := trivial\n",
+    "decl": {
+     "name": "t'",
+     "kind": "theorem"
+    }
+   },
+   "quiet": {
+    "text": "import Mathlib\n",
+    "decl": {
+     "name": "t",
+     "kind": "theorem"
+    }
+   }
+  },
+  "C328": {
+   "fire": {
+    "decl": {
+     "name": "A.foo_iff_bar",
+     "kind": "theorem",
+     "concl": "Eq"
+    }
+   },
+   "quiet": {
+    "decl": {
+     "name": "A.foo_eq_bar",
+     "kind": "theorem",
+     "concl": "Eq"
+    }
+   }
+  },
+  "C330": {
+   "fire": {
+    "decl": {
+     "name": "A.foo_bar",
+     "kind": "theorem"
+    }
+   },
+   "quiet": {
+    "decl": {
+     "name": "A.f",
+     "kind": "def"
+    }
+   }
+  },
+  "C332": {
+   "fire": {
+    "decl": {
+     "name": "A.c",
+     "kind": "def"
+    },
+    "text": "instance : Inhabited Nat := ⟨0⟩\n"
+   },
+   "quiet": {
+    "decl": {
+     "name": "A.t",
+     "kind": "theorem"
+    }
+   }
+  },
+  "C333": {
+   "fire": {
+    "decl": {
+     "name": "A.f",
+     "kind": "abbrev"
+    }
+   },
+   "quiet": {
+    "decl": {
+     "name": "A.t",
+     "kind": "theorem"
+    }
+   }
+  },
+  "C338": {
+   "fire": {
+    "text": "theorem add_n (n : Nat) : n + 0 = n := rfl\n",
+    "decl": {
+     "name": "add_n",
+     "kind": "theorem",
+     "end_col": 44
+    }
+   },
+   "quiet": {
+    "decl": {
+     "name": "f",
+     "kind": "def"
+    }
+   }
+  },
+  "C342": {
+   "fire": {
+    "decl": {
+     "name": "A.f_apply",
+     "kind": "theorem"
+    }
+   },
+   "quiet": {
+    "decl": {
+     "name": "A.f",
+     "kind": "def"
+    }
+   }
+  },
+  "C345": {
+   "fire": {
+    "decl": {
+     "name": "A.t",
+     "kind": "theorem",
+     "concl": "Function.Injective"
+    }
+   },
+   "quiet": {
+    "decl": {
+     "name": "A.t",
+     "kind": "theorem",
+     "concl": "Eq"
+    }
+   }
+  },
+  "C346": {
+   "fire": {
+    "decl": {
+     "name": "A.infinite_primes",
+     "kind": "theorem",
+     "concl": "Exists"
+    }
+   },
+   "quiet": {
+    "decl": {
+     "name": "A.t",
+     "kind": "theorem",
+     "concl": "Eq"
+    }
+   }
+  },
+  "C347": {
+   "fire": {
+    "text": "theorem Foo.fooBar : True := trivial\n",
+    "decl": {
+     "name": "Foo.fooBar",
+     "kind": "theorem"
+    }
+   },
+   "quiet": {
+    "text": "theorem t : True := trivial\n",
+    "decl": {
+     "name": "t",
+     "kind": "theorem"
+    }
+   }
+  },
+  "C353": {
+   "fire": {
+    "decl": {
+     "name": "A.pow_2",
+     "kind": "theorem"
+    }
+   },
+   "quiet": {
+    "decl": {
+     "name": "A.f",
+     "kind": "def"
+    }
+   }
+  },
+  "C364": {
+   "fire": {
+    "decl": {
+     "name": "A.shrink_ext",
+     "kind": "theorem"
+    }
+   },
+   "quiet": {
+    "decl": {
+     "name": "A.t",
+     "kind": "theorem"
+    }
+   }
+  },
+  "C366": {
+   "fire": {
+    "decl": {
+     "name": "foo₀",
+     "kind": "theorem"
+    }
+   },
+   "quiet": {
+    "decl": {
+     "name": "foo",
+     "kind": "theorem"
+    }
+   }
+  },
+  "C368": {
+   "fire": {
+    "decl": {
+     "name": "A.map_congr",
+     "kind": "theorem"
+    }
+   },
+   "quiet": {
+    "decl": {
+     "name": "A.f",
+     "kind": "def"
+    }
+   }
+  },
+  "C369": {
+   "fire": {
+    "decl": {
+     "name": "A.f",
+     "kind": "def"
+    }
+   },
+   "quiet": {
+    "decl": {
+     "name": "A.f",
+     "kind": "def",
+     "private": true
+    }
+   }
+  },
+  "C370": {
+   "fire": {
+    "decl": {
+     "name": "A.c",
+     "kind": "def"
+    },
+    "text": "theorem _root_.t : True := trivial\n"
+   },
+   "quiet": {
+    "decl": {
+     "name": "A.t",
+     "kind": "theorem"
+    }
+   }
+  },
+  "C371": {
+   "fire": {
+    "decl": {
+     "name": "foo_eq",
+     "kind": "theorem"
+    }
+   },
+   "quiet": {
+    "decl": {
+     "name": "foo",
+     "kind": "theorem"
+    }
+   }
+  },
+  "C374": {
+   "fire": {
+    "decl": {
+     "name": "A.centre_eq",
+     "kind": "theorem"
+    }
+   },
+   "quiet": {
+    "decl": {
+     "name": "A.center_eq",
+     "kind": "theorem"
+    }
+   }
+  },
+  "C376": {
+   "fire": {
+    "decl": {
+     "name": "A.c",
+     "kind": "def"
+    },
+    "text": "theorem t (f : M →* N) (a b : M) : f (a * b) = f a * f b := sorry\n"
+   },
+   "quiet": {
+    "decl": {
+     "name": "A.t",
+     "kind": "theorem"
+    }
+   }
+  },
+  "C388": {
+   "fire": {
+    "text": "/-- A docstring. -/\ndef f := 1\n"
+   },
+   "quiet": {
+    "text": "-- a plain comment\ndef f := 1\n"
+   }
+  },
+  "C395": {
+   "fire": {
+    "text": "/-- See `foo`. -/\ntheorem t : True := trivial\n"
+   },
+   "quiet": {
+    "text": "theorem t : True := trivial\n"
+   }
+  },
+  "C411": {
+   "fire": {
+    "text": "@[inherit_doc] def f : Nat := 1\n"
+   },
+   "quiet": {
+    "text": "example : True := trivial\n"
+   }
+  },
+  "C420": {
+   "fire": {
+    "text": "-- See Note [lower instance priority]\ntheorem t : True := trivial\n"
+   },
+   "quiet": {
+    "text": "theorem t : True := trivial\n"
+   }
+  },
+  "C429": {
+   "fire": {
+    "text": "example : True := trivial\n"
+   },
+   "quiet": {
+    "text": "theorem t : True := trivial\n"
+   }
+  },
+  "C430": {
+   "fire": {
+    "text": "/-- on the interval [a, ∞) -/\ntheorem t : True := trivial\n"
+   },
+   "quiet": {
+    "text": "/-- A theorem. -/\ntheorem t : True := trivial\n"
+   }
+  },
+  "C432": {
+   "fire": {
+    "decl": {
+     "name": "A.t",
+     "kind": "theorem"
+    }
+   },
+   "quiet": {
+    "decl": {
+     "name": "A.i",
+     "kind": "def",
+     "instance": true
+    }
+   }
+  },
+  "C443": {
+   "fire": {
+    "decl": {
+     "name": "t",
+     "kind": "theorem"
+    }
+   },
+   "quiet": {
+    "decl": {
+     "name": "A.t",
+     "kind": "theorem"
+    }
+   }
+  },
+  "C445": {
+   "fire": {
+    "decl": {
+     "name": "t",
+     "kind": "theorem",
+     "binders": [
+      {
+       "bi": "inst",
+       "class": "Fintype",
+       "head": "Fintype",
+       "prop": false
+      }
+     ]
+    }
+   },
+   "quiet": {
+    "decl": {
+     "name": "t",
+     "kind": "theorem"
+    }
+   }
+  },
+  "C452": {
+   "fire": {
+    "text": "open Classical in\nexample : True := trivial\n"
+   },
+   "quiet": {
+    "text": "theorem t : True := trivial\n"
+   }
+  },
+  "C464": {
+   "fire": {
+    "decl": {
+     "name": "A.c",
+     "kind": "theorem"
+    },
+    "text": "open Lean in\ndef foo : MetaM Unit := pure ()\n"
+   },
+   "quiet": {
+    "decl": {
+     "name": "A.t",
+     "kind": "theorem"
+    }
+   }
+  },
+  "C465": {
+   "fire": {
+    "text": "module\n\npublic section\nend\n"
+   },
+   "quiet": {
+    "text": "theorem t : True := trivial\n"
+   }
+  },
+  "C471": {
+   "fire": {
+    "text": "theorem Foo.a : True := trivial\n"
+   },
+   "quiet": {
+    "text": "theorem t : True := trivial\n"
+   }
+  },
+  "C476": {
+   "fire": {
+    "text": "import Mathlib.Order.Basic\n"
+   },
+   "quiet": {
+    "text": "theorem t : True := trivial\n"
+   }
+  },
+  "C486": {
+   "fire": {
+    "text": "private theorem helper : True := trivial\n"
+   },
+   "quiet": {
+    "text": "import Mathlib\n"
+   }
+  },
+  "C490": {
+   "fire": {
+    "text": "def cache : IO Unit := do\n  let r ← IO.mkRef 0\n  pure ()\n"
+   },
+   "quiet": {
+    "text": "theorem t : True := trivial\n"
+   }
+  },
+  "C491": {
+   "fire": {
+    "text": "def f : Nat := 1\n"
+   },
+   "quiet": {
+    "text": "theorem t : True := trivial\n"
+   }
+  },
+  "C495": {
+   "fire": {
+    "text": "meta def f : Nat := 0\n"
+   },
+   "quiet": {
+    "text": "theorem t : True := trivial\n"
+   }
+  },
+  "C508": {
+   "fire": {
+    "text": "variable (α : Type*)\n"
+   },
+   "quiet": {
+    "text": "theorem t : True := trivial\n"
+   }
+  },
+  "C521": {
+   "fire": {
+    "decl": {
+     "name": "A.c",
+     "kind": "def"
+    },
+    "text": "theorem t (a b : Nat) : a = b ↔ b = a := eq_comm\n"
+   },
+   "quiet": {
+    "decl": {
+     "name": "A.t",
+     "kind": "theorem"
+    }
+   }
+  },
+  "C525": {
+   "fire": {
+    "decl": {
+     "name": "t",
+     "kind": "theorem",
+     "binders": [
+      {
+       "bi": "inst",
+       "class": "Fintype",
+       "head": "Fintype",
+       "prop": false
+      }
+     ]
+    }
+   },
+   "quiet": {
+    "decl": {
+     "name": "t",
+     "kind": "theorem"
+    }
+   }
+  },
+  "C526": {
+   "fire": {
+    "decl": {
+     "name": "A.t",
+     "kind": "theorem",
+     "concl": "And"
+    }
+   },
+   "quiet": {
+    "decl": {
+     "name": "A.t",
+     "kind": "theorem",
+     "concl": "Eq"
+    }
+   }
+  },
+  "C537": {
+   "fire": {
+    "text": "example (v : Fin 3 → Nat) : Nat := v 0\n"
+   },
+   "quiet": {
+    "text": "theorem t : True := trivial\n"
+   }
+  },
+  "C539": {
+   "fire": {
+    "decl": {
+     "name": "t",
+     "kind": "theorem",
+     "eq_category": true
+    }
+   },
+   "quiet": {
+    "decl": {
+     "name": "t",
+     "kind": "theorem",
+     "eq_category": false
+    }
+   }
+  },
+  "C543": {
+   "fire": {
+    "decl": {
+     "name": "A.t",
+     "kind": "theorem",
+     "binders": [
+      {
+       "bi": "explicit",
+       "class": null,
+       "head": "Set.Elem",
+       "prop": false
+      }
+     ]
+    }
+   },
+   "quiet": {
+    "decl": {
+     "name": "A.t",
+     "kind": "theorem",
+     "binders": [
+      {
+       "bi": "explicit",
+       "class": null,
+       "head": "Nat",
+       "prop": false
+      }
+     ]
+    }
+   }
+  },
+  "C544": {
+   "fire": {
+    "text": "theorem t (a : Nat) : a = a := rfl\n"
+   },
+   "quiet": {
+    "text": "def f : Nat := 1\n"
+   }
+  },
+  "C546": {
+   "fire": {
+    "decl": {
+     "name": "t",
+     "kind": "theorem",
+     "type_consts": [
+      "HSub.hSub"
+     ]
+    }
+   },
+   "quiet": {
+    "decl": {
+     "name": "t",
+     "kind": "theorem"
+    }
+   }
+  },
+  "C550": {
+   "fire": {
+    "decl": {
+     "name": "A.t",
+     "kind": "theorem",
+     "binders": [
+      {
+       "bi": "explicit",
+       "class": null,
+       "head": "And",
+       "prop": true
+      }
+     ]
+    }
+   },
+   "quiet": {
+    "decl": {
+     "name": "A.f",
+     "kind": "def"
+    }
+   }
+  },
+  "C555": {
+   "fire": {
+    "text": "example (v : Fin 3 → Nat) : Nat := v 0\n"
+   },
+   "quiet": {
+    "text": "theorem t : True := trivial\n"
+   }
+  },
+  "C559": {
+   "fire": {
+    "text": "example : True := by\n  haveI : Inhabited Nat := ⟨0⟩\n  trivial\n"
+   },
+   "quiet": {
+    "text": "theorem t : True := trivial\n"
+   }
+  },
+  "C566": {
+   "fire": {
+    "decl": {
+     "name": "A.t",
+     "kind": "theorem",
+     "binders": [
+      {
+       "bi": "inst",
+       "class": "DecidableEq",
+       "head": "DecidableEq",
+       "prop": false
+      }
+     ]
+    }
+   },
+   "quiet": {
+    "decl": {
+     "name": "A.t",
+     "kind": "theorem",
+     "binders": [
+      {
+       "bi": "explicit",
+       "class": null,
+       "head": "Nat",
+       "prop": false
+      }
+     ]
+    }
+   }
+  },
+  "C568": {
+   "fire": {
+    "decl": {
+     "name": "A.t",
+     "kind": "theorem",
+     "binders": [
+      {
+       "bi": "inst",
+       "class": "Fintype",
+       "head": "Fintype",
+       "prop": false
+      },
+      {
+       "bi": "explicit",
+       "class": null,
+       "head": "Nat",
+       "prop": false
+      }
+     ]
+    }
+   },
+   "quiet": {
+    "decl": {
+     "name": "A.t",
+     "kind": "theorem",
+     "binders": [
+      {
+       "bi": "explicit",
+       "class": null,
+       "head": "Nat",
+       "prop": false
+      }
+     ]
+    }
+   }
+  },
+  "C573": {
+   "fire": {
+    "decl": {
+     "name": "A.c",
+     "kind": "def"
+    },
+    "text": "theorem t [Finite α] : True := trivial\n"
+   },
+   "quiet": {
+    "decl": {
+     "name": "A.t",
+     "kind": "theorem"
+    }
+   }
+  },
+  "C578": {
+   "fire": {
+    "text": "noncomputable def f : Nat := 0\n"
+   },
+   "quiet": {
+    "text": "theorem t : True := trivial\n"
+   }
+  },
+  "C590": {
+   "fire": {
+    "text": "instance : Inhabited Nat := ⟨0⟩\n"
+   },
+   "quiet": {
+    "text": "theorem t : True := trivial\n"
+   }
+  },
+  "C591": {
+   "fire": {
+    "decl": {
+     "name": "A.c",
+     "kind": "def"
+    },
+    "text": "theorem t [Fact (1 < 2)] : True := trivial\n"
+   },
+   "quiet": {
+    "decl": {
+     "name": "A.t",
+     "kind": "theorem"
+    }
+   }
+  },
+  "C595": {
+   "fire": {
+    "decl": {
+     "name": "inst",
+     "kind": "def",
+     "instance": true,
+     "concl": "CoeFun"
+    }
+   },
+   "quiet": {
+    "decl": {
+     "name": "t",
+     "kind": "theorem"
+    }
+   }
+  },
+  "C598": {
+   "fire": {
+    "decl": {
+     "name": "A.t",
+     "kind": "theorem",
+     "binders": [
+      {
+       "bi": "inst",
+       "class": "Fintype",
+       "head": "Fintype",
+       "prop": false
+      }
+     ]
+    }
+   },
+   "quiet": {
+    "decl": {
+     "name": "A.t",
+     "kind": "theorem",
+     "binders": [
+      {
+       "bi": "explicit",
+       "class": null,
+       "head": "Nat",
+       "prop": false
+      }
+     ]
+    }
+   }
+  },
+  "C600": {
+   "fire": {
+    "text": "example [Inhabited α] : True := trivial\n",
+    "decl": {
+     "name": "t",
+     "kind": "theorem"
+    }
+   },
+   "quiet": {
+    "text": "theorem t : True := trivial\n",
+    "decl": {
+     "name": "t",
+     "kind": "theorem"
+    }
+   }
+  },
+  "C601": {
+   "fire": {
+    "text": "theorem t (f : R →+* S) : f 0 = 0 := map_zero f\n"
+   },
+   "quiet": {
+    "text": "theorem t : True := trivial\n"
+   }
+  },
+  "C605": {
+   "fire": {
+    "decl": {
+     "name": "A.i",
+     "kind": "def",
+     "instance": true
+    }
+   },
+   "quiet": {
+    "decl": {
+     "name": "A.f",
+     "kind": "def"
+    }
+   }
+  },
+  "C609": {
+   "fire": {
+    "text": "structure S extends A, B where\n"
+   },
+   "quiet": {
+    "text": "structure S extends A where\n"
+   }
+  },
+  "C613": {
+   "fire": {
+    "decl": {
+     "name": "t",
+     "kind": "theorem",
+     "binders": [
+      {
+       "bi": "explicit",
+       "class": null,
+       "head": "Measurable",
+       "prop": true
+      }
+     ]
+    }
+   },
+   "quiet": {
+    "decl": {
+     "name": "t",
+     "kind": "theorem"
+    }
+   }
+  },
+  "C614": {
+   "fire": {
+    "text": "@[trans] theorem t : True := trivial\n"
+   },
+   "quiet": {
+    "text": "theorem t : True := trivial\n"
+   }
+  },
+  "C660": {
+   "fire": {
+    "decl": {
+     "name": "A.t",
+     "kind": "theorem"
+    }
+   },
+   "quiet": {
+    "decl": {
+     "name": "A.t",
+     "kind": "theorem",
+     "private": true
+    }
+   }
+  },
+  "C665": {
+   "fire": {
+    "text": "@[implemented_by fImpl] def f : Nat := 1\n"
+   },
+   "quiet": {
+    "text": "theorem t : True := trivial\n"
+   }
+  },
+  "C667": {
+   "fire": {
+    "decl": {
+     "name": "A.c",
+     "kind": "theorem"
+    },
+    "text": "def f : IO Unit := pure ()\n"
+   },
+   "quiet": {
+    "decl": {
+     "name": "A.t",
+     "kind": "theorem"
+    }
+   }
+  },
+  "C726": {
+   "fire": {
+    "text": "import Mathlib.Data.Nat.Basic\n"
+   },
+   "quiet": {
+    "text": "theorem t : True := trivial\n"
+   }
+  },
+  "C729": {
+   "fire": {
+    "text": "import Mathlib.Algebra.Group.Defs\n"
+   },
+   "quiet": {
+    "text": "theorem t : True := trivial\n"
+   }
+  },
+  "C735": {
+   "fire": {
+    "text": "import Mathlib.Data.Nat\n"
+   },
+   "quiet": {
+    "text": "def f := 1\n"
+   }
+  },
+  "C743": {
+   "fire": {
+    "text": "import Mathlib.Order.Basic\n"
+   },
+   "quiet": {
+    "text": "theorem t : True := trivial\n"
+   }
+  },
+  "C753": {
+   "fire": {
+    "text": "def f := 1\n"
+   },
+   "quiet": null
+  },
+  "C768": {
+   "fire": {
+    "text": "scoped notation \"‖\" x \"‖ₑ\" => f x\n"
+   },
+   "quiet": {
+    "text": "theorem t : True := trivial\n"
+   }
+  },
+  "C770": {
+   "fire": {
+    "text": "def T := ∀ n : Nat, Fin n\n"
+   },
+   "quiet": {
+    "text": "def T := Nat\n"
+   }
+  },
+  "C786": {
+   "fire": {
+    "text": "def f : MetaM Unit := pure ()\n"
+   },
+   "quiet": {
+    "text": "theorem t : True := trivial\n"
+   }
+  }
+ }
+}

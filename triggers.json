@@ -6,6 +6,544 @@
   "parameters matches every file (always). Read by program_checks.py."
  ],
  "triggers": {
+  "C9": {
+   "situation": "unfolding or rewriting a definition in a proof (unfold, delta, simp, rw, dsimp, show, change)",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "unfold"
+        ]
+       }
+      },
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "unfold",
+         "unfold_let",
+         "delta",
+         "show",
+         "change",
+         "rw",
+         "rwa",
+         "erw",
+         "rewrite",
+         "nth_rw",
+         "nth_rewrite",
+         "simp",
+         "simp?",
+         "simp!",
+         "simpa",
+         "simpa?",
+         "simp_all",
+         "simp_all?",
+         "simp_rw",
+         "simp_arith",
+         "dsimp",
+         "dsimp?",
+         "simp?!"
+        ]
+       }
+      }
+     ]
+    }
+   }
+  },
+  "C14": {
+   "situation": "a `have` (or similar local fact) or a helper declaration",
+   "search": {
+    "program": "token",
+    "params": {
+     "tokens": [
+      "have",
+      "haveI",
+      "have!",
+      "let",
+      "letI",
+      "replace",
+      "suffices",
+      "obtain",
+      "theorem",
+      "lemma",
+      "def",
+      "abbrev"
+     ]
+    }
+   }
+  },
+  "C26": {
+   "situation": "extracting witnesses or naming terms in a proof (have, let, obtain, rcases, cases, choose)",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "union",
+       "params": {
+        "parts": [
+         {
+          "program": "token",
+          "params": {
+           "tokens": [
+            "choose"
+           ]
+          }
+         },
+         {
+          "program": "regex",
+          "params": {
+           "regex": "\\.choose(?![\\w'])"
+          }
+         },
+         {
+          "program": "token",
+          "params": {
+           "tokens": [
+            "have"
+           ]
+          }
+         }
+        ]
+       },
+       "approx": "Flags every `have` instead of only `have`s binding non-Prop terms, since the bound term's type is unavailable."
+      },
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "let",
+         "letI",
+         "haveI",
+         "obtain",
+         "rcases",
+         "cases",
+         "rintro",
+         "set",
+         "Classical.epsilon",
+         "Classical.indefiniteDescription"
+        ]
+       }
+      }
+     ]
+    }
+   }
+  },
+  "C30": {
+   "situation": "a hypothesis of ∃, ∧, ↔ or ∨ type, or its projection or destructuring",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "regex",
+       "params": {
+        "regex": "(?<![\\w.'])[^\\W\\d][\\w'.]*?\\.(?:1|2|left|right)(?![\\w'])|[\\)⟩›]\\.(?:1|2|left|right)(?![\\w'])"
+       }
+      },
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "obtain",
+         "rcases",
+         "rintro",
+         "cases",
+         "cases'",
+         "match",
+         "And",
+         "Exists",
+         "Iff",
+         "Or"
+        ]
+       }
+      },
+      {
+       "program": "regex",
+       "params": {
+        "regex": "[∃∧↔∨]"
+       }
+      }
+     ]
+    }
+   }
+  },
+  "C36": {
+   "situation": "a tactic proof (`by`)",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "union",
+       "params": {
+        "parts": [
+         {
+          "program": "regex",
+          "params": {
+           "regex": "(?<![\\w.'])(?<!:=\\s)(?<!:=)by(?![\\w'])"
+          }
+         },
+         {
+          "program": "regex",
+          "params": {
+           "regex": "^[ \\t]+(?:·[ \\t]+)?(?:have|haveI|suffices|show|obtain|let|letI|replace|refine|exact|_)(?![\\w'])[^\\n]*:=[ \\t]*by(?![\\w'])"
+          }
+         },
+         {
+          "program": "regex",
+          "params": {
+           "regex": "\\([ \\t]*[\\w']+[ \\t]*:=[ \\t]*by(?![\\w'])"
+          }
+         }
+        ]
+       },
+       "approx": "Syntactic: flags every `by` not directly after `:=`, plus `:= by` on indented tactic/calc lines and named arguments; includes some non-nested `by`s and misses `:= by` of a first calc step."
+      },
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "by"
+        ]
+       }
+      }
+     ]
+    }
+   }
+  },
+  "C38": {
+   "situation": "using an iff: rewriting/simplifying, .mp/.mpr, or a written ↔ / Iff",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "union",
+       "params": {
+        "parts": [
+         {
+          "program": "token",
+          "params": {
+           "tokens": [
+            "rw",
+            "rewrite",
+            "simp_rw",
+            "rwa",
+            "erw",
+            "nth_rw",
+            "nth_rewrite"
+           ]
+          }
+         },
+         {
+          "program": "regex",
+          "params": {
+           "regex": "(?<![\\w.'])(?:simp|simpa|simp_all|simp_arith)[?!]*(?:\\s+(?:\\([^()]*\\)|[+-][\\w.]+))*\\s+only(?![\\w'])"
+          }
+         }
+        ]
+       },
+       "approx": "Flags every `rw`/`simp only`/`simp_rw` call, since whether a rewritten lemma is Iff-typed needs name resolution.",
+       "note": "Revised: tokens `rwa`, `erw`, `nth_rw`, `nth_rewrite` added. They are `rw` under another name and were not flagged, so the program missed violations (an (A) program must flag every one)."
+      },
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "simp",
+         "simpa",
+         "simp_all",
+         "dsimp",
+         "simp_rw",
+         "simp_arith",
+         "field_simp",
+         "norm_num"
+        ]
+       }
+      },
+      {
+       "program": "regex",
+       "params": {
+        "regex": "↔|<->|(?<![\\w.'])Iff(?![\\w'])|\\.(?:mpr?|1|2)(?![\\w'])"
+       }
+      }
+     ]
+    }
+   }
+  },
+  "C39": {
+   "situation": "a tactic proof",
+   "search": {
+    "program": "token",
+    "params": {
+     "tokens": [
+      "by",
+      "decreasing_by"
+     ]
+    }
+   }
+  },
+  "C40": {
+   "situation": "an exact, apply or refine step",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "union",
+       "params": {
+        "parts": [
+         {
+          "program": "token",
+          "params": {
+           "tokens": [
+            "apply"
+           ]
+          }
+         },
+         {
+          "program": "regex",
+          "params": {
+           "regex": "(?<![\\w.'])refine'?(?![\\w'?])(?![^\\n]*\\?_)"
+          }
+         }
+        ]
+       },
+       "approx": "A `refine` is judged by whether `?_` appears on the same line, so multi-line `refine`s with `?_` on later lines are also flagged."
+      },
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "exact",
+         "exacts",
+         "apply",
+         "refine",
+         "refine'",
+         "exact?",
+         "apply?"
+        ]
+       }
+      }
+     ]
+    }
+   }
+  },
+  "C42": {
+   "situation": "classical or decidability in a file: Decidable* / Classical / classical",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "union",
+       "params": {
+        "parts": [
+         {
+          "program": "decl",
+          "params": {
+           "filter": {
+            "kind": [
+             "theorem"
+            ],
+            "binder": {
+             "bi": [
+              "inst"
+             ],
+             "head_in": [
+              "Decidable",
+              "DecidableEq",
+              "DecidablePred",
+              "DecidableRel",
+              "DecidableLE",
+              "DecidableLT"
+             ]
+            }
+           }
+          }
+         },
+         {
+          "program": "decl",
+          "params": {
+           "filter": {
+            "kind": [
+             "theorem"
+            ],
+            "binder": {
+             "bi": [
+              "inst"
+             ],
+             "class_in": [
+              "Decidable"
+             ]
+            }
+           }
+          }
+         },
+         {
+          "program": "decl",
+          "params": {
+           "filter": {
+            "kind": [
+             "theorem"
+            ],
+            "type_consts_any": [
+             "Classical."
+            ]
+           }
+          }
+         },
+         {
+          "program": "regex",
+          "params": {
+           "regex": "(?<![\\w.'])open[ \\t]+(?:scoped[ \\t]+)?(?:[\\w.]+[ \\t]+)*?Classical(?![\\w'.])"
+          }
+         }
+        ]
+       },
+       "approx": "Flags every `open Classical`, not only those scoped to a theorem statement, and statements mentioning any `Classical.` constant."
+      },
+      {
+       "program": "regex",
+       "params": {
+        "regex": "(?<![\\w.'])(?:classical|Classical|Decidable\\w*|propDecidable|dec_trivial)(?![\\w'])"
+       }
+      }
+     ]
+    }
+   }
+  },
+  "C60": {
+   "situation": "a proof that introduces variables or hypotheses (intro, rintro, fun)",
+   "search": {
+    "program": "regex",
+    "params": {
+     "regex": "λ|(?<![\\w.'])(?:fun|intro|intros|introv|rintro)(?![\\w'])"
+    }
+   }
+  },
+  "C64": {
+   "situation": "a def, abbrev, instance or opaque (an object being defined), or a `choose`",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "union",
+       "params": {
+        "parts": [
+         {
+          "program": "decl",
+          "params": {
+           "filter": {
+            "kind": [
+             "def",
+             "abbrev",
+             "instance"
+            ],
+            "header_regex": "(?:[=(⟨$]|<\\|)[ \\t\\n]*by(?![\\w'])"
+           }
+          }
+         },
+         {
+          "program": "decl",
+          "params": {
+           "filter": {
+            "kind": [
+             "def",
+             "abbrev",
+             "instance"
+            ],
+            "value_watched_any": [
+             "Classical."
+            ]
+           }
+          }
+         },
+         {
+          "program": "decl",
+          "params": {
+           "filter": {
+            "kind": [
+             "def",
+             "abbrev",
+             "instance"
+            ],
+            "header_regex": "\\.choose(?![\\w'])"
+           }
+          }
+         }
+        ]
+       },
+       "approx": "Does not check that the value is data, flags any `:= by` in the declaration text (e.g. proof fields), and any `Classical.` constant in the body.",
+       "note": "Revised (C64 bad_2): a `by` block opening an argument also counts (`⟨by …⟩`, `(by …)`, `<| by`, `$ by`), not only `:= by`."
+      },
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "def",
+         "abbrev",
+         "instance",
+         "irreducible_def",
+         "opaque"
+        ]
+       }
+      },
+      {
+       "program": "regex",
+       "params": {
+        "regex": "(?<![\\w'])(?:Classical\\.)?choose(?:_spec)?(?![\\w'])"
+       }
+      }
+     ]
+    }
+   }
+  },
+  "C66": {
+   "situation": "a definition (possibly recursive), or partial / termination_by / decreasing_by / let rec",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "union",
+       "params": {
+        "parts": [
+         {
+          "program": "regex",
+          "params": {
+           "regex": "(?<![\\w.'])partial\\s+(?:def|instance|abbrev)(?![\\w'])"
+          }
+         },
+         {
+          "program": "token",
+          "params": {
+           "tokens": [
+            "termination_by",
+            "decreasing_by"
+           ]
+          }
+         }
+        ]
+       },
+       "approx": "Detects well-founded recursion only via `termination_by`/`decreasing_by`, missing well-founded definitions with inferred termination and including `termination_by structural`."
+      },
+      {
+       "program": "regex",
+       "params": {
+        "regex": "(?<![\\w.'])(?:def|abbrev|instance|opaque|irreducible_def)(?![\\w'])|(?<![\\w.'])(?:partial|termination_by|decreasing_by|let\\s+rec)(?![\\w'])"
+       }
+      }
+     ]
+    }
+   }
+  },
   "C68": {
    "situation": "a tactic proof",
    "search": {
@@ -13,6 +551,515 @@
     "params": {
      "tokens": [
       "by"
+     ]
+    }
+   }
+  },
+  "C78": {
+   "situation": "a hypothesis or statement with a conjunction",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "decl",
+       "params": {
+        "filter": {
+         "kind": [
+          "theorem"
+         ],
+         "binder": {
+          "prop": true,
+          "head_in": [
+           "And"
+          ]
+         }
+        }
+       }
+      },
+      {
+       "program": "regex",
+       "params": {
+        "regex": "∧|(?<![\\w.'])And(?![\\w'])"
+       }
+      }
+     ]
+    }
+   }
+  },
+  "C80": {
+   "situation": "a Fintype or Finite assumption",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "union",
+       "params": {
+        "parts": [
+         {
+          "program": "decl",
+          "params": {
+           "filter": {
+            "kind": [
+             "theorem"
+            ],
+            "binder": {
+             "bi": [
+              "inst"
+             ],
+             "class_in": [
+              "Fintype"
+             ]
+            }
+           }
+          }
+         },
+         {
+          "program": "decl",
+          "params": {
+           "filter": {
+            "kind": [
+             "theorem"
+            ],
+            "binder": {
+             "bi": [
+              "inst"
+             ],
+             "head_in": [
+              "Fintype"
+             ]
+            }
+           }
+          }
+         }
+        ]
+       }
+      },
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "Fintype",
+         "Finite"
+        ]
+       }
+      }
+     ]
+    }
+   }
+  },
+  "C81": {
+   "situation": "a proof argument given by decide or by an inline tactic block",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "decide",
+         "native_decide",
+         "of_decide_eq_true",
+         "of_decide_eq_false"
+        ]
+       },
+       "approx": "Flags every `decide`, including goal-closing tactic uses and the Bool function, not only proof arguments; also `native_decide` and `of_decide_eq_true`/`of_decide_eq_false` (the term `by decide` elaborates to, e.g. `of_decide_eq_true rfl`)."
+      },
+      {
+       "program": "regex",
+       "params": {
+        "regex": "\\(\\s*by(?![\\w'])|:=\\s*by\\s+(?:decide|native_decide)(?![\\w'])"
+       }
+      }
+     ]
+    }
+   }
+  },
+  "C82": {
+   "situation": "a tactic proof (where hypotheses can be changed)",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "at",
+         "replace",
+         "specialize",
+         "simp_all",
+         "contrapose",
+         "contrapose!"
+        ]
+       }
+      },
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "by",
+         "decreasing_by"
+        ]
+       }
+      }
+     ]
+    }
+   }
+  },
+  "C83": {
+   "situation": "a rewrite (rw family, erw, ▸, or an Eq cast)",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "union",
+       "params": {
+        "parts": [
+         {
+          "program": "token",
+          "params": {
+           "tokens": [
+            "erw"
+           ]
+          }
+         },
+         {
+          "program": "regex",
+          "params": {
+           "regex": "▸"
+          }
+         }
+        ]
+       }
+      },
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "rw",
+         "rwa",
+         "erw",
+         "rewrite",
+         "nth_rw",
+         "nth_rewrite",
+         "rw_mod_cast",
+         "simp_rw",
+         "Eq.mpr",
+         "Eq.mp",
+         "Eq.subst",
+         "Eq.rec",
+         "Eq.ndrec"
+        ]
+       }
+      }
+     ]
+    }
+   }
+  },
+  "C84": {
+   "situation": "natural numbers, subtraction, nonzeroness or positivity written in a statement",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "union",
+       "params": {
+        "parts": [
+         {
+          "program": "token",
+          "params": {
+           "tokens": [
+            "bit0",
+            "bit1"
+           ]
+          }
+         },
+         {
+          "program": "decl",
+          "params": {
+           "filter": {
+            "type_consts_any": [
+             "instSubNat",
+             "Nat.sub"
+            ]
+           }
+          }
+         },
+         {
+          "program": "decl",
+          "params": {
+           "filter": {
+            "type_consts_any": [
+             "instLTNat",
+             "Nat.lt"
+            ],
+            "header_regex": "(?<![\\w.'])0[ \\t]*<(?!=)|(?<![=\\-])>[ \\t]*0(?![\\w.'])"
+           }
+          }
+         },
+         {
+          "program": "decl",
+          "params": {
+           "filter": {
+            "type_consts_any": [
+             "instLENat",
+             "Nat.le"
+            ],
+            "header_regex": "(?<![\\w.'])1[ \\t]*≤|≥[ \\t]*1(?![\\w.'])"
+           }
+          }
+         }
+        ]
+       },
+       "approx": "Flags whole declarations (and `0 <` anywhere in the text of declarations whose statement uses `<` on ℕ), and `bit0`/`bit1` anywhere in code. Since a revision (C84 bad_2): also `1 ≤ n` / `n ≥ 1` in declarations whose statement uses `≤` on ℕ (nonzeroness written another way)."
+      },
+      {
+       "program": "regex",
+       "params": {
+        "regex": "ℕ|(?<![\\w.'])(?:Nat|PNat|bit0|bit1|tsub\\w*)(?![\\w'])|(?<![\\w.'\\d])0\\s*<|>\\s*0(?![\\w.'\\d])|≠\\s*0|(?<![\\w.'\\d])1\\s*≤|≥\\s*1(?![\\w.'\\d])|\\s-\\s"
+       }
+      }
+     ]
+    }
+   }
+  },
+  "C85": {
+   "situation": "a local fact (have, haveI, replace, obtain, suffices)",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "regex",
+       "params": {
+        "regex": "(?<![\\w.'])have(?![\\w'])(?=(?:(?!:=)[^\\n])*?:(?!=)(?:(?!:=|(?<![\\w.'])(?:have|show|suffices|obtain|by|from|fun)(?![\\w'])|\\n[ \\t]*(?:·|\\n))[\\s\\S])*?[∀→])"
+       }
+      },
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "have",
+         "haveI",
+         "replace",
+         "obtain",
+         "suffices",
+         "let",
+         "letI"
+        ]
+       }
+      }
+     ]
+    }
+   }
+  },
+  "C88": {
+   "situation": "an introduction (intro, intros, rintro)",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "intro",
+         "intros"
+        ]
+       },
+       "approx": "Flags every `intro`, since tracking later destructuring of the introduced names is not available."
+      },
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "rintro",
+         "rintros"
+        ]
+       }
+      }
+     ]
+    }
+   }
+  },
+  "C91": {
+   "situation": "a possible instance term: named instances, inferInstance, ‹›, instance projections, @-application, letI/haveI, Subsingleton",
+   "search": {
+    "program": "regex",
+    "params": {
+     "regex": "(?<![\\w.'])(?:inst[\\w']*|_inst[\\w']*|inferInstance\\w*|infer_instance|letI|haveI|instance|Subsingleton)(?![\\w'])|‹|@[^\\W\\d]|\\[\\s*[\\w']+\\s*:|\\.to[A-Z][\\w']*(?![\\w'])"
+    }
+   }
+  },
+  "C93": {
+   "situation": "a simp call",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "regex",
+       "params": {
+        "regex": "(?<![\\w.'])(?<!\\[)(?<!:= )(?<!local )(?<!scoped )(?<!, )(?<!,)(?<!-)simp(?![\\w'?])(?!(?:[ \\t]+(?:\\([^()\\n]*\\)|[+-][\\w.]+))*[ \\t]+only(?![\\w']))"
+       }
+      },
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "simp",
+         "simp?",
+         "simp!",
+         "simpa",
+         "simpa?",
+         "simp_all",
+         "simp_all?",
+         "simp_rw",
+         "simp_arith",
+         "dsimp",
+         "dsimp?",
+         "simp?!"
+        ]
+       }
+      }
+     ]
+    }
+   }
+  },
+  "C94": {
+   "situation": "a simp call",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "regex",
+       "params": {
+        "regex": "(?<![\\w.'])simp(?:\\s+(?:\\([^()]*\\)|[+-][\\w.]+))*\\s+only(?![\\w'])"
+       },
+       "approx": "Flags every `simp only`, including non-terminal ones, since terminality needs goal information."
+      },
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "simp",
+         "simpa",
+         "simp_all",
+         "simp?",
+         "simpa?",
+         "simp_all?",
+         "simp_arith",
+         "dsimp"
+        ]
+       }
+      }
+     ]
+    }
+   }
+  },
+  "C98": {
+   "situation": "unfolding or rewriting with definitions (unfold, delta, change, show, rw/simp)",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "union",
+       "params": {
+        "parts": [
+         {
+          "program": "token",
+          "params": {
+           "tokens": [
+            "unfold",
+            "delta",
+            "rw",
+            "rewrite",
+            "simp",
+            "dsimp",
+            "rwa",
+            "erw",
+            "nth_rw",
+            "nth_rewrite",
+            "simp_rw",
+            "simpa",
+            "simp_all"
+           ]
+          }
+         },
+         {
+          "program": "regex",
+          "params": {
+           "regex": "(?<![\\w.'])(?:[\\w']+\\.)*(?:eq_def|eq_\\d+|eq_unfold)(?![\\w'])"
+          }
+         }
+        ]
+       },
+       "approx": "Flags every `rw`/`simp`/`dsimp` (including the `simp` attribute word), since which names are definitions needs name resolution. Also flags every generated equation lemma name (`foo.eq_def`, `foo.eq_1`, `foo.eq_unfold`) at the name itself: such a name unfolds the definition `foo`, and a flag at the name is not removed by info_checks.py's C98 refine step (which removes flags at the rw/simp word when Lean shows every rewrite term is a proof).",
+       "note": "Revised: tokens `rwa`, `erw`, `nth_rw`, `nth_rewrite`, `simp_rw`, `simpa`, `simp_all` added. They are `rw`/`simp` under another name and were not flagged (the token `simp` does not match inside `simp_rw`), so the program missed violations (an (A) program must flag every one)."
+      },
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "unfold_let",
+         "dunfold",
+         "change",
+         "show",
+         "conv",
+         "simp_arith",
+         "field_simp"
+        ]
+       }
+      }
+     ]
+    }
+   }
+  },
+  "C99": {
+   "situation": "a def, abbrev or instance (possibly structure-valued), or a simps attribute",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "decl",
+       "params": {
+        "filter": {
+         "kind": [
+          "def",
+          "abbrev"
+         ],
+         "header_regex": "\\A(?![\\s\\S]*?(?<![\\w.'])simps!?(?![\\w']))\\s*\\S"
+        }
+       }
+      },
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "def",
+         "abbrev",
+         "irreducible_def",
+         "instance"
+        ]
+       }
+      },
+      {
+       "program": "attribute",
+       "params": {
+        "names": [
+         "simps",
+         "simps!"
+        ]
+       }
+      }
      ]
     }
    }
@@ -41,6 +1088,31 @@
     }
    }
   },
+  "C106": {
+   "situation": "a simp lemma (@[simp], @[simps], attr := simp, ...)",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "attribute",
+       "params": {
+        "names": [
+         "simp",
+         "simps"
+        ]
+       }
+      },
+      {
+       "program": "regex",
+       "params": {
+        "regex": "(?:@\\[|attribute[ \\t]*\\[)[^\\]]*?simps?(?![\\w'])"
+       }
+      }
+     ]
+    }
+   }
+  },
   "C107": {
    "situation": "a @[simp] lemma, or nolint simpNF",
    "search": {
@@ -65,6 +1137,72 @@
     }
    }
   },
+  "C110": {
+   "situation": "a simplification call (simp family, aesop)",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "regex",
+       "params": {
+        "regex": "(?<![\\w.'])simp_all(?![\\w'])"
+       }
+      },
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "simp",
+         "simpa",
+         "simp_all",
+         "dsimp",
+         "simp_rw",
+         "simp_arith",
+         "field_simp",
+         "norm_num",
+         "aesop"
+        ]
+       }
+      }
+     ]
+    }
+   }
+  },
+  "C115": {
+   "situation": "a simp lemma, or a simpNF nolint",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "regex",
+       "params": {
+        "regex": "(?<![\\w.'])nolint(?![\\w'])[^\\]\\n]*(?<![\\w.'])simpNF(?![\\w'])"
+       }
+      },
+      {
+       "program": "attribute",
+       "params": {
+        "names": [
+         "simp",
+         "simps",
+         "simps!"
+        ]
+       }
+      },
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "simpNF"
+        ]
+       }
+      }
+     ]
+    }
+   }
+  },
   "C116": {
    "situation": "a rewrite",
    "search": {
@@ -77,6 +1215,123 @@
       "rewrite",
       "nth_rw",
       "nth_rewrite"
+     ]
+    }
+   }
+  },
+  "C117": {
+   "situation": "a dsimp call",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "union",
+       "params": {
+        "parts": [
+         {
+          "program": "regex",
+          "params": {
+           "regex": "(?<![\\w.'])dsimp(?![\\w'?])(?!(?:[ \\t]+(?:\\([^()\\n]*\\)|[+-][\\w.]+))*[ \\t]+only(?![\\w']))"
+          }
+         },
+         {
+          "program": "regex",
+          "params": {
+           "regex": "(?<![\\w.'])dsimp(?![\\w'?])[^\\n]*?(?<![\\w.'])at[ \\t]+\\*"
+          }
+         }
+        ]
+       }
+      },
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "dsimp",
+         "dsimp?",
+         "dsimp!"
+        ]
+       }
+      }
+     ]
+    }
+   }
+  },
+  "C124": {
+   "situation": "a simplification call (simp family)",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "union",
+       "params": {
+        "parts": [
+         {
+          "program": "regex",
+          "params": {
+           "regex": "(?<![\\w.'])(?:simp\\w*|dsimp)(?![\\w'?])[^\\n\\[]*(?:\\n[ \\t]*)?\\[(?:[^\\]]*,)?\\s*\\*\\s*[,\\]]"
+          }
+         },
+         {
+          "program": "regex",
+          "params": {
+           "regex": "(?<![\\w.'])simp_all(?![\\w'])"
+          }
+         },
+         {
+          "program": "regex",
+          "params": {
+           "regex": "(?<![\\w.'])(?:simp\\w*|dsimp)(?![\\w'?])[^\\n\\[;]*?(?:\\[[^\\]]*\\][^\\n\\[;]*?)?(?<![\\w.'])at\\s*\\*"
+          }
+         }
+        ]
+       }
+      },
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "simp",
+         "simpa",
+         "simp_all",
+         "dsimp",
+         "simp_rw",
+         "simp_arith",
+         "field_simp",
+         "norm_num"
+        ]
+       }
+      }
+     ]
+    }
+   }
+  },
+  "C125": {
+   "situation": "a simp attribute (any @[...simp...] or attribute [...simp...])",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "decl",
+       "params": {
+        "filter": {
+         "kind": [
+          "def",
+          "abbrev"
+         ],
+         "simp": true
+        }
+       }
+      },
+      {
+       "program": "regex",
+       "params": {
+        "regex": "(?:@\\[|(?<![\\w.'])attribute\\s*\\[)[^\\]]*simp"
+       }
+      }
      ]
     }
    }
@@ -101,6 +1356,471 @@
     }
    }
   },
+  "C128": {
+   "situation": "a declaration with to_additive (or to_dual)",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "decl",
+       "params": {
+        "filter": {
+         "simp": true,
+         "header_regex": "\\A(?![\\s\\S]*?attr[ \\t]*:=[^)\\]]*?(?<![\\w.'])simp(?![\\w'?]))[\\s\\S]*?(?<![\\w.'])to_additive(?![\\w'])"
+        }
+       },
+       "approx": "Misses `to_additive`/`simp` attributes added later via separate `attribute [...]` commands."
+      },
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "to_additive",
+         "to_dual"
+        ]
+       }
+      }
+     ]
+    }
+   }
+  },
+  "C130": {
+   "situation": "a theorem or lemma (any lemma could be definitionally true)",
+   "search": {
+    "program": "regex",
+    "params": {
+     "regex": "(?<![\\w.'])(?:theorem|lemma)(?![\\w'])"
+    }
+   }
+  },
+  "C133": {
+   "situation": "a simp, rw or dsimp call",
+   "search": {
+    "program": "token",
+    "params": {
+     "tokens": [
+      "simp",
+      "simp?",
+      "simp!",
+      "simpa",
+      "simpa?",
+      "simp_all",
+      "simp_all?",
+      "simp_rw",
+      "simp_arith",
+      "dsimp",
+      "dsimp?",
+      "simp?!",
+      "rw",
+      "rwa",
+      "erw",
+      "rewrite",
+      "nth_rw",
+      "nth_rewrite",
+      "field_simp",
+      "norm_num",
+      "unfold"
+     ]
+    }
+   }
+  },
+  "C137": {
+   "situation": "a simp (or similar automation) call that may close a goal",
+   "search": {
+    "program": "token",
+    "params": {
+     "tokens": [
+      "simp",
+      "simpa",
+      "simp_all",
+      "simp?",
+      "simpa?",
+      "simp_all?",
+      "simp_arith",
+      "dsimp",
+      "norm_num",
+      "simp_all!",
+      "aesop"
+     ]
+    }
+   }
+  },
+  "C139": {
+   "situation": "a rewrite or simp call",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "regex",
+       "params": {
+        "regex": "(?<![\\w.'])simp(?:\\s+(?:\\([^()]*\\)|[+-][\\w.]+))*\\s+only(?![\\w'])\\s*\\[[^\\],]*\\]"
+       },
+       "approx": "`simp`, `only` and the one-lemma list may be split over lines."
+      },
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "simp",
+         "simpa",
+         "simp_rw",
+         "dsimp",
+         "simp_all",
+         "rw",
+         "rwa",
+         "erw",
+         "rewrite",
+         "nth_rw",
+         "nth_rewrite"
+        ]
+       }
+      }
+     ]
+    }
+   }
+  },
+  "C147": {
+   "situation": "a simp, rw or dsimp call",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "union",
+       "params": {
+        "parts": [
+         {
+          "program": "regex",
+          "params": {
+           "regex": "^[ \\t]*(?:·[ \\t]+)?(?:simp|dsimp|rw)(?![\\w'?!])[^\\n]*\\n[ \\t]*(?:simp|dsimp|rw)(?![\\w'?!])"
+          }
+         },
+         {
+          "program": "regex",
+          "params": {
+           "regex": "(?<![\\w.'])(?:simp|dsimp|rw)(?![\\w'?!])[^\\n;]*;[ \\t]*(?:simp|dsimp|rw)(?![\\w'?!])"
+          }
+         }
+        ]
+       }
+      },
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "simp",
+         "simp?",
+         "simp!",
+         "simpa",
+         "simpa?",
+         "simp_all",
+         "simp_all?",
+         "simp_rw",
+         "simp_arith",
+         "dsimp",
+         "dsimp?",
+         "simp?!",
+         "rw",
+         "rwa",
+         "erw",
+         "rewrite",
+         "nth_rw",
+         "nth_rewrite",
+         "field_simp",
+         "norm_num",
+         "unfold"
+        ]
+       }
+      }
+     ]
+    }
+   }
+  },
+  "C157": {
+   "situation": "a simp lemma (@[simp], @[simps], attr := simp, ...)",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "attribute",
+       "params": {
+        "names": [
+         "simp",
+         "simps"
+        ]
+       }
+      },
+      {
+       "program": "regex",
+       "params": {
+        "regex": "(?:@\\[|attribute[ \\t]*\\[)[^\\]]*?simps?(?![\\w'])"
+       }
+      }
+     ]
+    }
+   }
+  },
+  "C162": {
+   "situation": "a simp / norm_cast / simps lemma (coercion and evaluation lemmas)",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "decl",
+       "params": {
+        "filter": {
+         "simp": true,
+         "header_regex": "\\.(?:toFun|invFun|val|1|2|fst|snd)\\b|(?<![\\w.'])(?:toFun|invFun)\\b"
+        }
+       },
+       "approx": "Does not restrict to coercion/evaluation lemmas, matches projections anywhere in the declaration text, but only recognizes the listed projection names."
+      },
+      {
+       "program": "attribute",
+       "params": {
+        "names": [
+         "simp",
+         "norm_cast",
+         "simps",
+         "coe"
+        ]
+       }
+      }
+     ]
+    }
+   }
+  },
+  "C166": {
+   "situation": "a rewrite or simp (possibly with an equation), a subst, or a transport ▸",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "rw",
+         "rewrite",
+         "rwa",
+         "erw",
+         "nth_rw",
+         "nth_rewrite",
+         "simp",
+         "simp_rw",
+         "simpa",
+         "simp_all"
+        ]
+       }
+      },
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "subst",
+         "subst_vars",
+         "dsimp",
+         "simp",
+         "simp?",
+         "simp!",
+         "simpa",
+         "simpa?",
+         "simp_all",
+         "simp_all?",
+         "simp_rw",
+         "simp_arith",
+         "dsimp",
+         "dsimp?",
+         "simp?!"
+        ]
+       }
+      },
+      {
+       "program": "regex",
+       "params": {
+        "regex": "▸"
+       }
+      }
+     ]
+    }
+   }
+  },
+  "C167": {
+   "situation": "a simp lemma or a simp call with arguments",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "union",
+       "params": {
+        "parts": [
+         {
+          "program": "decl",
+          "params": {
+           "filter": {
+            "kind": [
+             "theorem"
+            ],
+            "simp": true,
+            "binder": {
+             "prop": true,
+             "bi": [
+              "explicit",
+              "implicit",
+              "strict"
+             ]
+            }
+           }
+          }
+         },
+         {
+          "program": "regex",
+          "params": {
+           "regex": "(?<![\\w.'@\\[])(?:simp|simp_all|simpa|dsimp|simp_rw)(?![\\w'?])(?:[ \\t]+only)?[ \\t]*\\["
+          }
+         }
+        ]
+       },
+       "approx": "Does not exclude Eq/Iff conclusions, and flags every simp call with an argument list instead of only those whose arguments are implications."
+      },
+      {
+       "program": "attribute",
+       "params": {
+        "names": [
+         "simp",
+         "simps"
+        ]
+       }
+      },
+      {
+       "program": "regex",
+       "params": {
+        "regex": "(?:@\\[|attribute[ \\t]*\\[)[^\\]]*?simps?(?![\\w'])"
+       }
+      },
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "simp",
+         "simpa",
+         "simp_all",
+         "simp?",
+         "simpa?",
+         "simp_all?",
+         "simp_arith",
+         "dsimp",
+         "simp_rw"
+        ]
+       }
+      }
+     ]
+    }
+   }
+  },
+  "C168": {
+   "situation": "a calc block",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "union",
+       "params": {
+        "parts": [
+         {
+          "program": "regex",
+          "params": {
+           "regex": "^[ \\t]*(?:calc\\b|_[ \\t])[^\\n]*?(?<![\\w.'])simp(?![\\w'])"
+          }
+         },
+         {
+          "program": "regex",
+          "params": {
+           "regex": "^[ \\t]*(?:calc\\b|_[ \\t])[^\\n]*:=[ \\t]*by[ \\t]*\\n[^\\n]*?(?<![\\w.'])simp(?![\\w'])"
+          }
+         }
+        ]
+       },
+       "approx": "Only finds simp on the calc step's own line or the first line of its by-block; simp deeper in a multi-line step proof is missed."
+      },
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "calc"
+        ]
+       }
+      }
+     ]
+    }
+   }
+  },
+  "C171": {
+   "situation": "a simp or dsimp call",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "union",
+       "params": {
+        "parts": [
+         {
+          "program": "regex",
+          "params": {
+           "regex": "^([ \\t]*)simp(?![\\w'?!])(?![ \\t]+only\\b)[^\\n]*\\n\\1(?![\\s\\u00b7|]|case\\b|next\\b|where\\b|<;>)\\S"
+          }
+         },
+         {
+          "program": "regex",
+          "params": {
+           "regex": "^([ \\t]*)\\u00b7[ \\t]+simp(?![\\w'?!])(?![ \\t]+only\\b)[^\\n]*\\n\\1[ \\t]{2}(?![\\s\\u00b7|]|case\\b|next\\b|where\\b|<;>)\\S"
+          }
+         },
+         {
+          "program": "regex",
+          "params": {
+           "regex": "(?<![\\w.'@\\[])simp(?![\\w'?!])(?![ \\t]+only\\b)[^\\n]*?(?:;|<;>)"
+          }
+         },
+         {
+          "program": "regex",
+          "params": {
+           "regex": "(?<![\\w.'@\\[])simp(?![\\w'?!])(?![ \\t]+only\\b)[^\\n]*\\bat\\b"
+          }
+         }
+        ]
+       }
+      },
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "simp",
+         "simp?",
+         "simp!",
+         "simpa",
+         "simpa?",
+         "simp_all",
+         "simp_all?",
+         "simp_rw",
+         "simp_arith",
+         "dsimp",
+         "dsimp?",
+         "simp?!"
+        ]
+       }
+      }
+     ]
+    }
+   }
+  },
   "C173": {
    "situation": "an apply or refine",
    "search": {
@@ -114,6 +1834,30 @@
     }
    }
   },
+  "C174": {
+   "situation": "a tactic block",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "regex",
+       "params": {
+        "regex": "^[^\\n]*;"
+       }
+      },
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "by"
+        ]
+       }
+      }
+     ]
+    }
+   }
+  },
   "C177": {
    "situation": "a rw",
    "search": {
@@ -122,6 +1866,53 @@
      "tokens": [
       "rw",
       "rewrite"
+     ]
+    }
+   }
+  },
+  "C181": {
+   "situation": "a simplification that may close a goal (simp family)",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "union",
+       "params": {
+        "parts": [
+         {
+          "program": "token",
+          "params": {
+           "tokens": [
+            "simpa"
+           ]
+          }
+         },
+         {
+          "program": "regex",
+          "params": {
+           "regex": "^([ \\t]*)simp(?![\\w'?])[^\\n]*\\bat\\b[^\\n]*\\n\\1(?:exact[ \\t]+[\\w'.]+[ \\t]*$|assumption\\b)"
+          }
+         }
+        ]
+       },
+       "approx": "The trial-edit part is replaced by every simpa; the simp-at/exact pair only detects adjacent lines at the same indentation and does not check that exact uses the simplified hypothesis."
+      },
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "simp",
+         "simpa",
+         "simp_all",
+         "dsimp",
+         "simp_rw",
+         "simp_arith",
+         "field_simp",
+         "norm_num"
+        ]
+       }
+      }
      ]
     }
    }
@@ -140,6 +1931,113 @@
     }
    }
   },
+  "C186": {
+   "situation": "a tactic proof (choice of tactic)",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "regex",
+       "params": {
+        "regex": "(?<![\\w.'])(?:cases'|induction'|refine'|split|existsi|native_decide)(?![\\w'?!])|(?<![\\w.'])decide(?:\\s+[+-][\\w.]+)*\\s+(?:\\+native(?![\\w'])|\\((?:config[ \\t]*:=[ \\t]*\\{[^}]*)?native[ \\t]*:=[ \\t]*true(?![\\w']))"
+       }
+      },
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "by",
+         "decreasing_by"
+        ]
+       }
+      }
+     ]
+    }
+   }
+  },
+  "C187": {
+   "situation": "a rewrite",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "union",
+       "params": {
+        "parts": [
+         {
+          "program": "token",
+          "params": {
+           "tokens": [
+            "erw"
+           ]
+          }
+         },
+         {
+          "program": "regex",
+          "params": {
+           "regex": "(?<![\\w.'])(?:rw|rewrite|rwa|nth_rw|nth_rewrite|rw_mod_cast)[ \\t]*\\((?:config[ \\t]*:=[ \\t]*\\{[^}]*)?transparency[ \\t]*:=[ \\t]*(?:\\.|TransparencyMode\\.)?(?:default|all)(?![\\w'])"
+          }
+         }
+        ]
+       },
+       "approx": "Also flags a rewrite with a `transparency := .default` (or `.all`) config, e.g. `rw (transparency := .default) [...]`, which is `erw` written out."
+      },
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "rw",
+         "rwa",
+         "erw",
+         "rewrite",
+         "nth_rw",
+         "nth_rewrite",
+         "rw_mod_cast",
+         "simp_rw"
+        ]
+       }
+      }
+     ]
+    }
+   }
+  },
+  "C188": {
+   "situation": "destructuring a hypothesis (obtain, rcases, cases, rintro, match, ⟨⟩ patterns)",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "regex",
+       "params": {
+        "regex": "(?<![\\w.'])(?:rcases|cases)'?(?![\\w'?!])"
+       },
+       "approx": "Flags every rcases/cases, including those producing several goals, since goal counts are not visible."
+      },
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "obtain",
+         "rintro",
+         "match",
+         "cases'",
+         "induction'"
+        ]
+       }
+      },
+      {
+       "program": "regex",
+       "params": {
+        "regex": "(?<![\\w.'])(?:have|let|obtain|fun|intro)\\s*⟨|\\.elim(?![\\w'])"
+       }
+      }
+     ]
+    }
+   }
+  },
   "C190": {
    "situation": "an introduction",
    "search": {
@@ -149,6 +2047,277 @@
       "intro",
       "intros",
       "rintro"
+     ]
+    }
+   }
+  },
+  "C192": {
+   "situation": "a tactic proof (goal structure)",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "union",
+       "params": {
+        "parts": [
+         {
+          "program": "token",
+          "params": {
+           "tokens": [
+            "swap",
+            "all_goals",
+            "focus",
+            "rotate_left",
+            "rotate_right",
+            "pick_goal",
+            "on_goal",
+            "any_goals"
+           ]
+          }
+         },
+         {
+          "program": "regex",
+          "params": {
+           "regex": "<;>"
+          }
+         },
+         {
+          "program": "regex",
+          "params": {
+           "regex": "^[ \\t]*\\u00b7[ \\t]"
+          }
+         },
+         {
+          "program": "regex",
+          "params": {
+           "regex": "^[ \\t]*next\\b"
+          }
+         }
+        ]
+       }
+      },
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "by",
+         "decreasing_by"
+        ]
+       }
+      }
+     ]
+    }
+   }
+  },
+  "C193": {
+   "situation": "a convert",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "convert"
+        ]
+       }
+      },
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "convert_to"
+        ]
+       }
+      }
+     ]
+    }
+   }
+  },
+  "C194": {
+   "situation": "definitional unfolding in a proof (unfold, delta, dsimp, change, show, _def lemmas)",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "unfold"
+        ]
+       }
+      },
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "delta",
+         "unfold_let",
+         "dunfold",
+         "dsimp",
+         "change",
+         "show"
+        ]
+       }
+      },
+      {
+       "program": "regex",
+       "params": {
+        "regex": "(?:_def|\\.eq_def|\\.eq_\\d+|\\.eq_unfold)(?![\\w'])"
+       }
+      }
+     ]
+    }
+   }
+  },
+  "C195": {
+   "situation": "classical reasoning, an option, or an attribute change",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "union",
+       "params": {
+        "parts": [
+         {
+          "program": "regex",
+          "params": {
+           "regex": "^[ \\t]*open\\b[^\\n]*\\bClassical\\b(?![^\\n]*\\bin\\b)"
+          }
+         },
+         {
+          "program": "regex",
+          "params": {
+           "regex": "^[ \\t]*set_option\\b(?![^\\n]*\\bin\\b)"
+          }
+         },
+         {
+          "program": "regex",
+          "params": {
+           "regex": "\\battribute[ \\t]*\\[[^\\]\\n]*\\blocal\\b|\\blocal[ \\t]+attribute\\b"
+          }
+         }
+        ]
+       }
+      },
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "classical",
+         "Classical",
+         "set_option",
+         "attribute",
+         "local",
+         "scoped"
+        ]
+       }
+      }
+     ]
+    }
+   }
+  },
+  "C196": {
+   "situation": "an induction or case split",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "union",
+       "params": {
+        "parts": [
+         {
+          "program": "regex",
+          "params": {
+           "regex": "(?<![\\w.'])induction'"
+          }
+         },
+         {
+          "program": "regex",
+          "params": {
+           "regex": "(?<![\\w.'])induction(?![\\w'?!])(?![^\\n]*\\bwith\\b)"
+          }
+         }
+        ]
+       }
+      },
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "induction",
+         "induction'",
+         "cases",
+         "cases'"
+        ]
+       }
+      }
+     ]
+    }
+   }
+  },
+  "C197": {
+   "situation": "building a conjunction, existential or structure (constructor, use, refine, ⟨⟩, .mk, .intro)",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "regex",
+       "params": {
+        "regex": "(?<![\\w.'])(?:constructor|existsi|split)(?![\\w'?!])"
+       }
+      },
+      {
+       "program": "regex",
+       "params": {
+        "regex": "(?<![\\w.'])(?:constructor|fconstructor|econstructor|existsi|exists|use|refine'?|split|And\\.intro|Exists\\.intro|Iff\\.intro)(?![\\w?!])|⟨|\\.mk(?![\\w'])|\\.intro(?![\\w'])"
+       }
+      }
+     ]
+    }
+   }
+  },
+  "C198": {
+   "situation": "destructuring a hypothesis or ∃/∧/∨/Σ",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "regex",
+       "params": {
+        "regex": "(?<![\\w.'])cases'?(?![\\w'?!])|(?<![\\w.'])induction(?![\\w'?!])(?=[^\\n]*?(?<![\\w.'])with[ \\t]*\\n?\\s*\\|[ \\t]*(?:intro|inl|inr|mk)(?![\\w']))|(?<![\\w.'])induction'(?![\\w'?!])"
+       }
+      },
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "cases",
+         "cases'",
+         "rcases",
+         "obtain",
+         "rintro",
+         "induction",
+         "induction'",
+         "match",
+         "casesOn",
+         "elim"
+        ]
+       }
+      },
+      {
+       "program": "regex",
+       "params": {
+        "regex": "[∃∧∨Σ]"
+       }
+      }
      ]
     }
    }
@@ -164,6 +2333,98 @@
     }
    }
   },
+  "C201": {
+   "situation": "an arithmetic tactic, or arithmetic over ℕ/ℤ",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "omega",
+         "linarith",
+         "nlinarith",
+         "polyrith",
+         "norm_num",
+         "simp_arith",
+         "decide",
+         "linear_combination",
+         "ring",
+         "ring_nf"
+        ]
+       },
+       "approx": "Flags these tactics on every goal type, since goal types are not visible; other arithmetic tactics are taken to be the listed set."
+      },
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "lia",
+         "cutsat",
+         "grind",
+         "positivity",
+         "bound",
+         "simp_arith",
+         "norm_cast",
+         "push_cast",
+         "zify",
+         "qify",
+         "ℕ",
+         "ℤ",
+         "Nat",
+         "Int"
+        ]
+       }
+      }
+     ]
+    }
+   }
+  },
+  "C202": {
+   "situation": "Eventually / filter reasoning (∀ᶠ, =ᶠ, ∀ᵐ, Filter, filter_upwards, .mono)",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "union",
+       "params": {
+        "parts": [
+         {
+          "program": "decl",
+          "params": {
+           "filter": {
+            "concl_in": [
+             "Filter.Eventually",
+             "Filter.EventuallyEq",
+             "Filter.EventuallyLE"
+            ],
+            "header_regex": "\\A(?![\\s\\S]*(?:filter_upwards|\\.mono\\b))"
+           }
+          }
+         },
+         {
+          "program": "regex",
+          "params": {
+           "regex": "∀ᶠ|=ᶠ\\[|≤ᶠ\\[|\\bFilter\\.Eventually(?:Eq|LE)?\\b"
+          }
+         }
+        ]
+       },
+       "approx": "Declarations concluding in an Eventually form without filter_upwards/.mono, plus every written Eventually expression (inner goals cannot be identified, and those already using filter_upwards are not excluded)."
+      },
+      {
+       "program": "regex",
+       "params": {
+        "regex": "ᶠ|ᵐ|(?<![\\w'])Filter(?![\\w'])|(?<![\\w.'])(?:filter_upwards|Eventually\\w*|Frequently\\w*|eventually\\w*)(?![\\w'])|\\.mono(?![\\w'])"
+       }
+      }
+     ]
+    }
+   }
+  },
   "C204": {
    "situation": "an apply",
    "search": {
@@ -171,6 +2432,376 @@
     "params": {
      "tokens": [
       "apply"
+     ]
+    }
+   }
+  },
+  "C205": {
+   "situation": "a numeral or an arithmetic/decision tactic",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "union",
+       "params": {
+        "parts": [
+         {
+          "program": "token",
+          "params": {
+           "tokens": [
+            "decide"
+           ]
+          }
+         },
+         {
+          "program": "regex",
+          "params": {
+           "regex": "^(?![^\\n]*\\bnorm_num\\b)[^\\n]*?(?<![\\w.'])\\(?\\d+(?:[ \\t]*:[ \\t]*[ℕℤℚℝℂ]\\))?(?:[ \\t]*[-+*/^%•][ \\t]*\\(?\\d+(?:[ \\t]*:[ \\t]*[ℕℤℚℝℂ]\\))?\\)?)*[ \\t]*(?:=|≠|<|≤|>|≥)[ \\t]*\\(?\\d+(?![\\w.'])"
+          }
+         }
+        ]
+       }
+      },
+      {
+       "program": "regex",
+       "params": {
+        "regex": "(?<![\\w'.])\\d"
+       }
+      },
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "norm_num",
+         "decide",
+         "native_decide",
+         "omega",
+         "linarith",
+         "nlinarith",
+         "positivity",
+         "ring",
+         "ring_nf",
+         "simp_arith",
+         "norm_num1"
+        ]
+       }
+      }
+     ]
+    }
+   }
+  },
+  "C206": {
+   "situation": "a change (or show / unfold) of the goal",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "change"
+        ]
+       }
+      },
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "show",
+         "unfold",
+         "delta",
+         "change?"
+        ]
+       }
+      }
+     ]
+    }
+   }
+  },
+  "C208": {
+   "situation": "a call to automation (aesop, grind, exact?, tauto, decide, ...)",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "regex",
+       "params": {
+        "regex": "(?<![\\w.'])(?:aesop\\w*|grind|library_search)(?![\\w'])|(?<![\\w.'])(?:exact|apply)\\?"
+       },
+       "approx": "Also matches aesop/grind used as attribute names."
+      },
+      {
+       "program": "regex",
+       "params": {
+        "regex": "(?<![\\w.'])(?:tauto|itauto|hint|solve_by_elim|finish|tidy|cc|simp_all|duper|decide|trivial|omega|linarith|nlinarith|polyrith)(?![\\w'])|(?<![\\w.'])(?:rw|simp|aesop|hint|exact|apply|says)\\?"
+       }
+      }
+     ]
+    }
+   }
+  },
+  "C209": {
+   "situation": "an automation or search tactic",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "regex",
+       "params": {
+        "regex": "(?<![\\w.'])(?:aesop\\w*|grind|library_search|exact\\?|apply\\?|rw\\?|rw_search|hint|solve_by_elim|tauto)(?![\\w'])"
+       }
+      },
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "aesop",
+         "aesop_cat",
+         "grind",
+         "tauto",
+         "itauto",
+         "simp_all",
+         "omega",
+         "linarith",
+         "nlinarith",
+         "polyrith",
+         "positivity",
+         "continuity",
+         "measurability",
+         "fun_prop",
+         "bound",
+         "finiteness",
+         "solve_by_elim",
+         "apply_rules",
+         "exact?",
+         "apply?",
+         "rw?",
+         "hint",
+         "decide",
+         "norm_num",
+         "cc",
+         "simp",
+         "simpa",
+         "field_simp",
+         "ring",
+         "abel",
+         "gcongr",
+         "cfc_tac",
+         "fin_cases",
+         "interval_cases"
+        ]
+       }
+      }
+     ]
+    }
+   }
+  },
+  "C210": {
+   "situation": "a proof by contradiction, case split on a proposition, contraposition or push_neg",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "regex",
+       "params": {
+        "regex": "(?<![\\w.'])(?:by_contra|by_cases|contrapose)(?![\\w'!?])[^\\n]*?(?:\\n(?:[ \\t]*\\n)*[ \\t]*(?:\\u00b7[ \\t]+)?|;[ \\t]*|<;>[ \\t]*)push_neg\\b"
+       },
+       "approx": "Only push_neg on the same or the next tactic line is found (blank and comment lines in between are skipped), and its target is not checked."
+      },
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "by_contra",
+         "by_contra!",
+         "by_contra'",
+         "by_cases",
+         "by_cases!",
+         "contrapose",
+         "contrapose!",
+         "push_neg",
+         "absurd",
+         "Classical.byContradiction",
+         "Classical.byCases",
+         "Decidable.byContradiction",
+         "Classical.em",
+         "em"
+        ]
+       }
+      }
+     ]
+    }
+   }
+  },
+  "C217": {
+   "situation": "an inequality with 0 (0 ≤ _, 0 < _, _ ≥ 0, _ > 0), a nonneg/pos lemma, or gcongr/positivity",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "regex",
+       "params": {
+        "regex": "^(?![^\\n]*\\bpositivity\\b)[^\\n]*?(?:(?<![\\w.'\\d])0[ \\t]*[≤<](?![=|;])|(?<![-=<|>$*\\w'])[≥>](?![>=])[ \\t]*0(?![\\w.'\\d]))"
+       },
+       "approx": "Goals are approximated by written `0 ≤`/`0 <` expressions on lines without positivity; side goals that are never written out are missed. Also reads the reversed forms `_ ≥ 0` and `_ > 0`."
+      },
+      {
+       "program": "regex",
+       "params": {
+        "regex": "(?<![\\w.'\\d])0\\s*[≤<]|[≥>]\\s*0(?![\\w.'\\d])|nonneg|(?<![a-z])pos(?![a-z])|(?<![\\w.'])(?:positivity|gcongr|bound)(?![\\w'])"
+       }
+      }
+     ]
+    }
+   }
+  },
+  "C218": {
+   "situation": "an instance, or a local instance term",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "instance",
+         "inferInstance",
+         "inferInstanceAs",
+         "letI",
+         "haveI",
+         "Instance"
+        ]
+       }
+      },
+      {
+       "program": "attribute",
+       "params": {
+        "names": [
+         "instance"
+        ]
+       }
+      }
+     ]
+    }
+   }
+  },
+  "C219": {
+   "situation": "a tactic proof or a destructuring of an equality",
+   "search": {
+    "program": "token",
+    "params": {
+     "tokens": [
+      "by",
+      "obtain",
+      "rcases",
+      "rintro",
+      "subst",
+      "cases"
+     ]
+    }
+   }
+  },
+  "C220": {
+   "situation": "a congruence step (congr, congr!, gcongr, congrArg, convert)",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "congr"
+        ]
+       }
+      },
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "congrArg",
+         "congr_arg",
+         "congrFun",
+         "congr_fun",
+         "gcongr",
+         "convert",
+         "rcongr",
+         "congrm"
+        ]
+       }
+      },
+      {
+       "program": "regex",
+       "params": {
+        "regex": "(?<![\\w.'])congr!"
+       }
+      }
+     ]
+    }
+   }
+  },
+  "C221": {
+   "situation": "a case split (by_cases, rcases, obtain, cases, if, eq_or_ne, em)",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "union",
+       "params": {
+        "parts": [
+         {
+          "program": "regex",
+          "params": {
+           "regex": "(?<![\\w.'])by_cases[ \\t]+(?:[\\w']+[ \\t]*:)?[^\\n]*?(?<![:=<>≠!])=(?![=>])"
+          }
+         },
+         {
+          "program": "regex",
+          "params": {
+           "regex": "(?<![\\w.'])(?:rcases|obtain|cases'?)(?![\\w'])(?![^\\n]*\\brfl\\b)[^\\n]*\\b(?:eq_or_ne|ne_or_eq)\\w*"
+          }
+         },
+         {
+          "program": "regex",
+          "params": {
+           "regex": "(?<![\\w.'])(?:rcases|obtain|cases'?)(?![\\w'])(?![^\\n]*\\brfl\\b)[^\\n]*?(?<![\\w'])(?:Classical\\.|Decidable\\.)?(?:em|dec_em)[ \\t]*\\([^()\\n]*(?<![:=<>≠!])=(?![=>])"
+          }
+         }
+        ]
+       }
+      },
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "by_cases",
+         "eq_or_ne",
+         "ne_or_eq",
+         "em",
+         "dec_em",
+         "rcases",
+         "obtain",
+         "cases",
+         "cases'",
+         "split_ifs",
+         "if",
+         "by_contra",
+         "by_contra!",
+         "rintro",
+         "lt_or_ge",
+         "le_or_lt",
+         "lt_trichotomy"
+        ]
+       }
+      }
      ]
     }
    }
@@ -187,12 +2818,481 @@
     }
    }
   },
+  "C223": {
+   "situation": "a conv block or a rewrite",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "conv"
+        ]
+       }
+      },
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "conv_lhs",
+         "conv_rhs",
+         "rw",
+         "rwa",
+         "erw",
+         "rewrite",
+         "nth_rw",
+         "nth_rewrite",
+         "rw_mod_cast",
+         "simp_rw"
+        ]
+       }
+      }
+     ]
+    }
+   }
+  },
+  "C226": {
+   "situation": "an argument that may be an instance passed explicitly (@, named argument, ‹›, inferInstance, inst names, named instance binders)",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "union",
+       "params": {
+        "parts": [
+         {
+          "program": "regex",
+          "params": {
+           "regex": "(?<![\\w.'])@(?=[^\\W\\d])[\\w.']+"
+          }
+         },
+         {
+          "program": "regex",
+          "params": {
+           "regex": "\\([ \\t]*[\\w']+[ \\t]*:="
+          }
+         }
+        ]
+       },
+       "approx": "Flags every @-explicit application and every named argument, since which arguments are instances is not visible."
+      },
+      {
+       "program": "regex",
+       "params": {
+        "regex": "‹|(?<![\\w.'])(?:inferInstance\\w*|infer_instance|haveI|letI|inst[\\w']*)(?![\\w'])|\\[\\s*[\\w']+\\s*:"
+       }
+      }
+     ]
+    }
+   }
+  },
+  "C227": {
+   "situation": "a rewrite",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "rwa"
+        ]
+       }
+      },
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "rw",
+         "rwa",
+         "erw",
+         "rewrite",
+         "nth_rw",
+         "nth_rewrite",
+         "simpa",
+         "simp_rw"
+        ]
+       }
+      }
+     ]
+    }
+   }
+  },
+  "C230": {
+   "situation": "an equation (=) or subst/rfl elimination",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "regex",
+       "params": {
+        "regex": "(?:\\(|\\b(?:have|suffices|replace)[ \\t]+|\\bobtain[ \\t]+(?!rfl(?![\\w'])))[\\w' \\t]*:[ \\t]*(?:[\\w']+[ \\t]*(?<![:=<>≠!])=(?![=>])[^\\n)]*|[^\\n)=]*?(?<![:=<>≠!])=(?![=>])[ \\t]*[\\w']+[ \\t]*(?:\\)|:=))"
+       },
+       "approx": "Flags written binders and have/suffices/replace/obtain statements of the form x = t / t = x with a bare identifier side, whether or not later eliminated (`obtain rfl : ...` is not flagged); untyped hypotheses (intro, obtain without a type) are missed."
+      },
+      {
+       "program": "regex",
+       "params": {
+        "regex": "(?<![:=<>≠!])=(?![=>])"
+       }
+      },
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "subst",
+         "subst_vars"
+        ]
+       }
+      }
+     ]
+    }
+   }
+  },
+  "C231": {
+   "situation": "an existential to extract witnesses from (∃, Exists, choose, .choose)",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "regex",
+       "params": {
+        "regex": "(?<![\\w'.])(?:Exists\\.choose|Classical\\.choose|Classical\\.indefiniteDescription|Classical\\.epsilon)(?:_spec)?(?![\\w'])|(?<=[\\w')])\\.choose(?:_spec)?(?![\\w'])"
+       },
+       "approx": "Flags every choose use, not only those applied to a ∀∃ hypothesis; dot-notation also matches binomial Nat.choose."
+      },
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "choose",
+         "choose!",
+         "Exists",
+         "Classical"
+        ]
+       }
+      },
+      {
+       "program": "regex",
+       "params": {
+        "regex": "∃"
+       }
+      }
+     ]
+    }
+   }
+  },
+  "C232": {
+   "situation": "a case split or symmetry argument",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "regex",
+       "params": {
+        "regex": "(?<![\\w.'])wlog!?(?![\\w'])"
+       }
+      },
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "wlog",
+         "by_cases",
+         "le_total",
+         "lt_trichotomy",
+         "le_or_lt",
+         "lt_or_le",
+         "lt_or_ge",
+         "rcases",
+         "obtain",
+         "cases",
+         "cases'",
+         "symm",
+         "symmetry",
+         "split_ifs"
+        ]
+       }
+      }
+     ]
+    }
+   }
+  },
+  "C236": {
+   "situation": "Nontrivial (or nontriviality) mentioned",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "union",
+       "params": {
+        "parts": [
+         {
+          "program": "decl",
+          "params": {
+           "filter": {
+            "value_watched_any": [
+             "Nontrivial"
+            ]
+           }
+          }
+         },
+         {
+          "program": "decl",
+          "params": {
+           "filter": {
+            "not_kind": [
+             "instance",
+             "class",
+             "structure"
+            ],
+            "header_regex": ":=[\\s\\S]*(?i:nontrivial)(?!ity)"
+           }
+          }
+         }
+        ]
+       },
+       "approx": "Flags every declaration whose body uses any Nontrivial constant (declaration granularity), not only manual instance constructions. Since a revision (C236 bad_2): also every declaration whose text after its first `:=` mentions `nontrivial`/`Nontrivial` (any spelling, e.g. `haveI := nontrivial_of_ne …`, whose elaborated body has no `Nontrivial…` constant), except the `nontriviality` tactic itself."
+      },
+      {
+       "program": "regex",
+       "params": {
+        "regex": "(?i)nontrivial"
+       }
+      }
+     ]
+    }
+   }
+  },
+  "C240": {
+   "situation": "a structure-valued definition or a hand-written projection/rfl lemma",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "decl",
+       "params": {
+        "filter": {
+         "kind": [
+          "theorem"
+         ],
+         "header_regex": ":=\\s*(?:(?:Iff\\.|HEq\\.)?rfl(?![\\w'])|by\\s+(?:(?:exact\\s+)?(?:Iff\\.|HEq\\.)?rfl(?![\\w'])|d?simp(?![\\w'?!])[^\\n]*\\s*\\Z))"
+        }
+       },
+       "approx": "Flags every theorem proved by rfl, not only those stating a projection of a structure-valued definition. Since a revision (C240 bad_2): also theorems whose whole proof is one line `by simp …`/`by dsimp …` (a projection lemma proved by simp), and `by exact rfl`."
+      },
+      {
+       "program": "attribute",
+       "params": {
+        "names": [
+         "simps"
+        ]
+       }
+      },
+      {
+       "program": "regex",
+       "params": {
+        "regex": "(?<![\\w.'])(?:where|with|simps)(?![\\w'])|:=\\s*[{⟨]|\\.mk(?![\\w'])|:=\\s*(?:by\\s+)?(?:exact\\s+)?(?:Iff\\.|HEq\\.)?rfl(?![\\w'])|_apply|(?<![\\w.'])coe_"
+       }
+      }
+     ]
+    }
+   }
+  },
+  "C241": {
+   "situation": "transporting an equality through a function (congr, congrArg, apply_fun, ▸)",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "regex",
+       "params": {
+        "regex": "(?<![\\w'])congr(?:Arg|_arg)(?![\\w'])"
+       }
+      },
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "apply_fun",
+         "congr",
+         "congr!",
+         "congrm",
+         "congrArg",
+         "congr_arg",
+         "congrFun",
+         "congr_fun",
+         "congrArg₂",
+         "congr_arg₂",
+         "gcongr"
+        ]
+       }
+      },
+      {
+       "program": "regex",
+       "params": {
+        "regex": "▸"
+       }
+      }
+     ]
+    }
+   }
+  },
+  "C242": {
+   "situation": "a destructuring or a projection",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "regex",
+       "params": {
+        "regex": "(?<![\\w'.])(?:obtain|rcases|rintro|cases'?|casesm|cases_type|match)(?![\\w'])|(?<![\\w'.])(?:fun|intro|have|haveI|let|letI)\\s+⟨|(?<![\\w'.])fun(?:\\s*\\||(?![\\w'])(?:(?!=>|↦)[^\\n⟨])*⟨)"
+       },
+       "approx": "Flags every destructuring tactic/pattern site, including destructuring of non-conjunction, non-structure values. Also `fun | ⟨a, b⟩ => ...` and `fun x ⟨a, b⟩ => ...` (a pattern after a later binder)."
+      },
+      {
+       "program": "regex",
+       "params": {
+        "regex": "\\.(?:\\d+|fst|snd|left|right|out|elim)(?![\\w'])"
+       }
+      },
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "And.left",
+         "And.right",
+         "Prod.fst",
+         "Prod.snd"
+        ]
+       }
+      }
+     ]
+    }
+   }
+  },
+  "C254": {
+   "situation": "a statement with ∀ / Π / → / forall (an assumption that could be a binder)",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "decl",
+       "params": {
+        "filter": {
+         "header_regex": "(?<![:=]):(?![:=])\\s*(?:[∀Π]|forall(?![\\w']))|→|->"
+        }
+       },
+       "approx": "Flags every declaration whose source contains `: ∀`/`: Π` or any arrow anywhere, not only at the start of the type after the colon.",
+       "note": "Revised (C254 bad_2): the ASCII spelling `forall` too."
+      },
+      {
+       "program": "regex",
+       "params": {
+        "regex": "[∀Π→]|->|(?<![\\w.'])forall(?![\\w'])"
+       }
+      }
+     ]
+    }
+   }
+  },
+  "C257": {
+   "situation": "a set_option",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "regex",
+       "params": {
+        "regex": "(?<![\\w'])set_option\\s+(?:synthInstance\\.)?maxHeartbeats(?![\\w'])"
+       }
+      },
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "set_option"
+        ]
+       }
+      }
+     ]
+    }
+   }
+  },
+  "C258": {
+   "situation": "an option or a linter suppression",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "union",
+       "params": {
+        "parts": [
+         {
+          "program": "regex",
+          "params": {
+           "regex": "(?<![\\w'])set_option(?![\\w'])"
+          }
+         },
+         {
+          "program": "attribute",
+          "params": {
+           "names": [
+            "nolint"
+           ]
+          }
+         }
+        ]
+       }
+      },
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "nolint",
+         "set_option"
+        ]
+       }
+      },
+      {
+       "program": "regex",
+       "params": {
+        "regex": "(?<![\\w'])linter\\."
+       }
+      }
+     ]
+    }
+   }
+  },
   "C259": {
    "situation": "a lambda",
    "search": {
     "program": "regex",
     "params": {
      "regex": "(?<![\\w.'])(?:fun(?![\\w'])|λ)"
+    }
+   }
+  },
+  "C261": {
+   "situation": "a qualified name that may be redundant: inside a namespace or open, or in a declaration with a dotted name",
+   "search": {
+    "program": "regex",
+    "params": {
+     "regex": "(?<![\\w.'])(?:namespace|open|export)(?![\\w'])|(?<![\\w.'])(?:theorem|lemma|def|abbrev|instance|structure|class|inductive|opaque|axiom|irreducible_def|alias)(?![\\w'])\\s+(?:\\([^()]*\\)\\s*)?[\\w'.]*[\\w']\\.[^\\W\\d]"
     }
    }
   },
@@ -217,6 +3317,302 @@
     "params": {}
    }
   },
+  "C265": {
+   "situation": "noncomputable code or classical reasoning",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "union",
+       "params": {
+        "parts": [
+         {
+          "program": "regex",
+          "params": {
+           "regex": "(?<![\\w'])noncomputable\\s+section(?![\\w'])"
+          }
+         },
+         {
+          "program": "regex",
+          "params": {
+           "regex": "^[ \\t]*open\\s+(?!scoped\\b)[^\\n]*(?<![\\w.])Classical(?![\\w.'])(?![^\\n]*\\bin[ \\t]*$)"
+          }
+         }
+        ]
+       }
+      },
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "noncomputable",
+         "classical",
+         "Classical"
+        ]
+       }
+      }
+     ]
+    }
+   }
+  },
+  "C269": {
+   "situation": "an explicit application (@, _ arguments, or named arguments)",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "union",
+       "params": {
+        "parts": [
+         {
+          "program": "regex",
+          "params": {
+           "regex": "(?<![\\w'])@(?!\\[)(?=[\\w«])"
+          }
+         },
+         {
+          "program": "regex",
+          "params": {
+           "regex": "(?<![\\w'])_(?![\\w'])[^\\n]*(?<![\\w'])_(?![\\w'])"
+          }
+         }
+        ]
+       },
+       "approx": "The `_` part is line-level: flags lines with two standalone `_`, even if they belong to different applications or are not arguments."
+      },
+      {
+       "program": "regex",
+       "params": {
+        "regex": "(?<![\\w'])@(?=[\\w«(])"
+       }
+      },
+      {
+       "program": "regex",
+       "params": {
+        "regex": "(?<![\\w'])_(?![\\w'])"
+       }
+      },
+      {
+       "program": "regex",
+       "params": {
+        "regex": "\\([ \\t]*[^\\W\\d][\\w'₀-₉]*[ \\t]*:="
+       }
+      }
+     ]
+    }
+   }
+  },
+  "C271": {
+   "situation": "building a structure or instance value (instance, where, ⟨⟩, .mk, { := })",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "decl",
+       "params": {
+        "filter": {
+         "kind": [
+          "def",
+          "abbrev",
+          "instance",
+          "opaque"
+         ],
+         "header_regex": "⟨|\\.mk(?![\\w'])"
+        }
+       },
+       "approx": "Flags data declarations containing any `⟨` or `.mk` anywhere; misses structure literals inside theorem proofs."
+      },
+      {
+       "program": "regex",
+       "params": {
+        "regex": "(?<![\\w.'])(?:instance|where)(?![\\w'])|⟨|\\.mk(?![\\w'])|\\{[^{}]*?:="
+       }
+      }
+     ]
+    }
+   }
+  },
+  "C272": {
+   "situation": "a binder or local name (fun, have, let, intro, obtain, ∀, ∃, a binder in parentheses)",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "fun",
+         "have",
+         "haveI",
+         "let",
+         "letI",
+         "intro",
+         "intros",
+         "rintro",
+         "obtain",
+         "rcases",
+         "cases",
+         "cases'",
+         "induction",
+         "induction'",
+         "match",
+         "set",
+         "generalize",
+         "variable",
+         "with",
+         "replace",
+         "choose",
+         "rename_i",
+         "next",
+         "case"
+        ]
+       }
+      },
+      {
+       "program": "regex",
+       "params": {
+        "regex": "[∀∃λΠΣ]|[({\\[⦃⦃]\\s*[^\\s()\\[\\]{}:]+(?:\\s+[^\\s()\\[\\]{}:]+)*\\s*:"
+       }
+      }
+     ]
+    }
+   }
+  },
+  "C276": {
+   "situation": "a Type or Sort, or a universe",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "regex",
+       "params": {
+        "regex": "(?<![\\w.'])(?:Type|Sort)[ \\t]+(?!(?:where|with|in|then|else|extends|from|deriving|at)(?![\\w']))(?:_(?![\\w'])|[^\\W\\d][\\w'₀-₉]*|\\()"
+       }
+      },
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "Type",
+         "Sort",
+         "universe"
+        ]
+       }
+      }
+     ]
+    }
+   }
+  },
+  "C277": {
+   "situation": "a by block",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "union",
+       "params": {
+        "parts": [
+         {
+          "program": "regex",
+          "params": {
+           "regex": "(?<![\\w'])by(?![\\w'])[^\\n]*(?:;|<;>)"
+          }
+         },
+         {
+          "program": "regex",
+          "params": {
+           "regex": "(?<![\\w'])by(?=[ \\t]*\\n(?:[ \\t]*\\n)*([ \\t]+)\\S[^\\n]*\\n(?:[ \\t]*\\n)*(?![ \\t]*\\n)(?!\\1\\S))"
+          }
+         }
+        ]
+       },
+       "approx": "Multiline part flags any `by` block whose second line is not at the first tactic's indentation (includes multi-line single tactics and nested blocks). Blank lines (and comment lines, which are blanked) before and after the first tactic are skipped."
+      },
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "by"
+        ]
+       }
+      }
+     ]
+    }
+   }
+  },
+  "C279": {
+   "situation": "a namespace or dotted name (where names may shadow), _root_ or nonrec",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "union",
+       "params": {
+        "parts": [
+         {
+          "program": "regex",
+          "params": {
+           "regex": "(?<![\\w'.])_root_\\."
+          }
+         },
+         {
+          "program": "token",
+          "params": {
+           "tokens": [
+            "nonrec"
+           ]
+          }
+         }
+        ]
+       }
+      },
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "namespace",
+         "nonrec",
+         "protected",
+         "export"
+        ]
+       }
+      },
+      {
+       "program": "regex",
+       "params": {
+        "regex": "(?<![\\w.'])(?:theorem|lemma|def|abbrev|instance|opaque|alias|irreducible_def|structure|class|inductive)\\s+[^\\s(:{\\[⦃]*\\."
+       }
+      }
+     ]
+    }
+   }
+  },
+  "C280": {
+   "situation": "a declaration (it could be a pure renaming), an alias, or a deprecation",
+   "search": {
+    "program": "token",
+    "params": {
+     "tokens": [
+      "theorem",
+      "lemma",
+      "def",
+      "abbrev",
+      "instance",
+      "alias",
+      "opaque",
+      "irreducible_def",
+      "deprecated"
+     ]
+    }
+   }
+  },
   "C281": {
    "situation": "two or more top-level declarations",
    "search": {
@@ -226,12 +3622,311 @@
     }
    }
   },
+  "C282": {
+   "situation": "a definition (computable or not), or noncomputable",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "noncomputable"
+        ]
+       }
+      },
+      {
+       "program": "regex",
+       "params": {
+        "regex": "(?<![\\w.'])(?:def|abbrev|instance|opaque|irreducible_def)(?![\\w'])"
+       }
+      }
+     ]
+    }
+   }
+  },
+  "C283": {
+   "situation": "a numeral",
+   "search": {
+    "program": "regex",
+    "params": {
+     "regex": "(?<![\\w'.])\\d"
+    }
+   }
+  },
+  "C286": {
+   "situation": "a rename_i, or a tactic that introduces or splits hypotheses",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "rename_i"
+        ]
+       }
+      },
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "intro",
+         "intros",
+         "rintro",
+         "cases",
+         "cases'",
+         "rcases",
+         "obtain",
+         "induction",
+         "induction'",
+         "split",
+         "split_ifs",
+         "next",
+         "case",
+         "match"
+        ]
+       }
+      }
+     ]
+    }
+   }
+  },
+  "C287": {
+   "situation": "always (linters apply to all code)",
+   "search": {
+    "program": "file",
+    "params": {}
+   }
+  },
+  "C288": {
+   "situation": "a ∀/Π binder or an arrow",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "regex",
+       "params": {
+        "regex": "[({⦃][\\w'₀-₉ ]+:(?:[^(){}\\n]|\\([^()\\n]*\\))*[)}⦄]\\s*(?:→|->)"
+       }
+      },
+      {
+       "program": "regex",
+       "params": {
+        "regex": "[∀Π→]|->|(?<![\\w.'])forall(?![\\w'])"
+       }
+      }
+     ]
+    }
+   }
+  },
+  "C289": {
+   "situation": "a binder in a declaration signature or a variable command",
+   "search": {
+    "program": "token",
+    "params": {
+     "tokens": [
+      "variable",
+      "theorem",
+      "lemma",
+      "def",
+      "abbrev",
+      "instance",
+      "structure",
+      "class",
+      "inductive",
+      "opaque",
+      "axiom",
+      "example",
+      "irreducible_def"
+     ]
+    }
+   }
+  },
+  "C290": {
+   "situation": "a data definition (def, abbrev, instance) or a recursor use",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "decl",
+       "params": {
+        "filter": {
+         "kind": [
+          "def"
+         ],
+         "header_regex": ":=\\s*by(?![\\w'])|\\.(?:rec|recOn|brecOn)(?![\\w'])"
+        }
+       },
+       "approx": "Includes Prop/type-valued defs and any `:= by` anywhere in the definition, not only the body."
+      },
+      {
+       "program": "regex",
+       "params": {
+        "regex": "(?<![\\w.'])(?:def|abbrev|instance|opaque|irreducible_def)(?![\\w'])|\\.(?:rec|recOn|brecOn|casesOn)(?![\\w'])"
+       }
+      }
+     ]
+    }
+   }
+  },
+  "C291": {
+   "situation": "a placeholder or leftover (sorry, admit, #exit, #check, exact?, TODO ...)",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "sorry"
+        ]
+       }
+      },
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "sorry",
+         "admit",
+         "sorryAx",
+         "stop",
+         "exact?",
+         "apply?",
+         "rw?",
+         "simp?",
+         "hint",
+         "aesop?",
+         "#exit",
+         "#check",
+         "#eval",
+         "#print",
+         "#reduce",
+         "#synth",
+         "#find",
+         "#help",
+         "trace_state"
+        ]
+       }
+      },
+      {
+       "program": "comment",
+       "params": {
+        "regex": "TODO|FIXME|XXX"
+       }
+      }
+     ]
+    }
+   }
+  },
   "C292": {
    "situation": "an application operator ($, <|, |>)",
    "search": {
     "program": "regex",
     "params": {
      "regex": "\\$|<\\||\\|>"
+    }
+   }
+  },
+  "C293": {
+   "situation": "an instance binder ([...] in a signature)",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "regex",
+       "params": {
+        "regex": "(?<!@)\\[\\s*[^\\W\\d][\\w'₀-₉]*\\s*:(?![=:])"
+       }
+      },
+      {
+       "program": "regex",
+       "params": {
+        "regex": "(?<![@\\w'])\\[[ \\t\\n]*(?:[^\\W\\d][\\w'₀-₉]*[ \\t\\n]*:[ \\t\\n]*)?[^\\W\\d∀(]"
+       }
+      }
+     ]
+    }
+   }
+  },
+  "C296": {
+   "situation": "always (every file has notation and identifiers)",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "union",
+       "params": {
+        "parts": [
+         {
+          "program": "regex",
+          "params": {
+           "regex": "(?<![\\w.'])(?:fun|λ)(?![\\w'])(?!\\s*\\|)[^↦\\n]*?=>"
+          }
+         },
+         {
+          "program": "regex",
+          "params": {
+           "regex": "<=|(?<!>)>=|!="
+          }
+         },
+         {
+          "program": "regex",
+          "params": {
+           "regex": "(?<![\\w'.])[^\\W\\d][\\w']*?\\d+'*(?![\\w'])"
+          }
+         },
+         {
+          "program": "regex",
+          "params": {
+           "regex": "(?<![\\w'.])(?!(?:ℝ|ℕ|ℤ|ℚ|ℂ|𝕜|𝓝)(?![\\w'.]))(?=[\\w'.]*[^\\W\\x00-\\x7F])[^\\W\\d][\\w'.]*"
+          }
+         },
+         {
+          "program": "regex",
+          "params": {
+           "regex": "(?<![\\w'.])Real\\.sqrt(?![\\w'.])"
+          }
+         }
+        ]
+       },
+       "approx": "The whitelist is seven words only (see note), so every other identifier with a non-ASCII character and every identifier ending in a digit is flagged. `sqrt` written without `Real.` (after `open Real`) is not flagged.",
+       "note": "Revised: (1) Whitelist: the fourth regex no longer flags the whole words ℝ, ℕ, ℤ, ℚ, ℂ (Mathlib's notation for the number systems) and 𝕜, 𝓝 (given as established forms in the convention's own text). Before, no whitelist was applied and every ℝ was flagged. (2) New fifth regex: `Real.sqrt` written out is flagged as an ASCII alternative to `√`. The A sentence in conventions_sorted.json does not list it yet."
+      },
+      {
+       "program": "file",
+       "params": {}
+      }
+     ]
+    }
+   }
+  },
+  "C297": {
+   "situation": "an inequality",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "regex",
+       "params": {
+        "regex": "≥|(?<![-=<|>$*])>(?!>)|(?<![\\w'.])(?:GE\\.ge|GT\\.gt)(?![\\w'])"
+       }
+      },
+      {
+       "program": "regex",
+       "params": {
+        "regex": "[≤<≥>]|(?<![\\w.'])(?:LE|LT|GE|GT)\\."
+       }
+      }
+     ]
     }
    }
   },
@@ -263,6 +3958,244 @@
     "program": "regex",
     "params": {
      "regex": ":=\\s*(?:by\\s+)?rfl(?![\\w'])"
+    }
+   }
+  },
+  "C301": {
+   "situation": "a simp call",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "regex",
+       "params": {
+        "regex": "(?<![\\w'])simp(?:a|_all)?(?![\\w'?!])[^\\n\\[]*?(?<![\\w'])only(?![\\w'])"
+       },
+       "approx": "Flags every `simp only`, `simpa only` and `simp_all only`, terminal or not."
+      },
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "simp",
+         "simpa",
+         "simp_all",
+         "simp?",
+         "simpa?",
+         "simp_all?",
+         "simp_arith",
+         "dsimp"
+        ]
+       }
+      }
+     ]
+    }
+   }
+  },
+  "C302": {
+   "situation": "an exact (by exact, or exact in tactic mode)",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "regex",
+       "params": {
+        "regex": "(?<![\\w'])by\\s+exact(?![\\w'])"
+       }
+      },
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "exact"
+        ]
+       }
+      }
+     ]
+    }
+   }
+  },
+  "C304": {
+   "situation": "a qualified constant (possibly backing notation), cond/bif, or Function.const",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "regex",
+       "params": {
+        "regex": "(?<![\\w'.])(?:Function\\.const|cond|(?:Nat|Int)\\.(?:add|sub|mul|div|mod|pow|succ)|(?:H?Add|H?Sub|H?Mul|H?Div|H?Mod|H?Pow|H?SMul|H?Append|H?And|H?Or|Neg|Inv|Zero|One|OfNat|LE|LT|GE|GT|Dvd|HasSubset|HasSSubset|Membership|Union|Inter|SDiff|HasCompl|Max|Min|Sup|Inf|Top|Bot|Singleton|Insert|EmptyCollection)\\.[a-zA-Z]+)(?![\\w'.])"
+       }
+      },
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "cond",
+         "bif",
+         "const"
+        ]
+       }
+      },
+      {
+       "program": "regex",
+       "params": {
+        "regex": "(?<![\\w'.])[A-Z][\\w']*\\.[a-z][\\w']*"
+       }
+      }
+     ]
+    }
+   }
+  },
+  "C307": {
+   "situation": "always (every line has a length)",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "line",
+       "params": {
+        "regex": "^.{101,}"
+       }
+      },
+      {
+       "program": "file",
+       "params": {}
+      }
+     ]
+    }
+   }
+  },
+  "C309": {
+   "situation": "building a structure (structure literal { := }, with, where, ⟨⟩, .mk, ..)",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "regex",
+       "params": {
+        "regex": "(?<![\\w.'])([A-Za-z_][\\w']*)\\s*:=\\s*@?[\\w'.]*[\\w']\\.\\1(?![\\w'])|⟨\\s*@?[\\w'.]*[\\w']\\.to[A-Z][\\w']*(?![\\w'.])(?=\\s*[,⟩])"
+       },
+       "approx": "Only finds `field := v.field` written on one line, and an anonymous constructor whose first argument is a parent projection `⟨v.toParent, ...⟩` (restating the parent part); other positional constructor arguments that are projections are not checked."
+      },
+      {
+       "program": "regex",
+       "params": {
+        "regex": "\\{[^{}]*?:=|(?<![\\w.'])(?:with|where)(?![\\w'])|⟨|\\.mk(?![\\w'])|\\.\\."
+       }
+      }
+     ]
+    }
+   }
+  },
+  "C313": {
+   "situation": "constructing or updating a structure (⟨...⟩, .mk, where, { ... := ... }, with)",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "union",
+       "params": {
+        "parts": [
+         {
+          "program": "regex",
+          "params": {
+           "regex": "⟨"
+          }
+         },
+         {
+          "program": "regex",
+          "params": {
+           "regex": "(?<![\\w'])[\\w'.]*\\.mk\\b"
+          }
+         },
+         {
+          "program": "regex",
+          "params": {
+           "regex": "(?<![\\w.'])([A-Za-z_][\\w']*)\\s*:=\\s*@?[\\w'.]*[\\w']\\.\\1(?![\\w'])"
+          }
+         }
+        ]
+       }
+      },
+      {
+       "program": "regex",
+       "params": {
+        "regex": "(?<![\\w.'])(?:where|with)(?![\\w'])|\\{[^{}]*:="
+       }
+      }
+     ]
+    }
+   }
+  },
+  "C318": {
+   "situation": "an alias, deprecation, export, or a declaration (possibly restating an upstream one)",
+   "search": {
+    "program": "token",
+    "params": {
+     "tokens": [
+      "alias",
+      "deprecated",
+      "export",
+      "theorem",
+      "lemma",
+      "def",
+      "abbrev"
+     ]
+    }
+   }
+  },
+  "C321": {
+   "situation": "always (every file has a file name and declaration names)",
+   "search": {
+    "program": "file",
+    "params": {}
+   }
+  },
+  "C325": {
+   "situation": "a named declaration (a variant name might use a prime)",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "decl",
+       "params": {
+        "filter": {
+         "name_regex": "'"
+        },
+        "nested": true
+       },
+       "approx": "Flags every declaration whose name contains `'`, not only new ones.",
+       "note": "Revised (C325 bad_2): `nested: true`: also the declarations nested inside a written one, such as a `to_additive`/`to_dual` copy whose name is written in the attribute (its range is that name, inside the original's range), each at its own line."
+      },
+      {
+       "program": "regex",
+       "params": {
+        "regex": "(?<![\\w.'])(?:theorem|lemma|def|abbrev|instance|structure|class|inductive|opaque|axiom|example|alias|irreducible_def)(?![\\w'])"
+       }
+      },
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "to_additive",
+         "to_dual"
+        ]
+       }
+      },
+      {
+       "program": "regex",
+       "params": {
+        "regex": "[\\w.]'"
+       }
+      }
+     ]
     }
    }
   },
@@ -300,6 +4233,94 @@
     }
    }
   },
+  "C330": {
+   "situation": "a theorem or lemma (its name)",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "decl",
+       "params": {
+        "filter": {
+         "kind": [
+          "theorem"
+         ],
+         "name_regex": "(?:^|\\.)[^.]*_[^.]*$"
+        }
+       },
+       "approx": "Flags every theorem with at least two name segments, since checking whether a camel-cased join is an existing declaration name is unavailable."
+      },
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "theorem",
+         "lemma",
+         "alias"
+        ]
+       }
+      }
+     ]
+    }
+   }
+  },
+  "C332": {
+   "situation": "an instance, or a name starting with inst",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "union",
+       "params": {
+        "parts": [
+         {
+          "program": "decl",
+          "params": {
+           "filter": {
+            "kind": [
+             "instance"
+            ],
+            "header_regex": "\\binstance\\s+(?:\\(priority\\s*:=[^)]*\\)\\s+)?[^\\s:\\[({⟨⦃]"
+           }
+          }
+         },
+         {
+          "program": "decl",
+          "params": {
+           "filter": {
+            "kind": [
+             "instance"
+            ],
+            "header_regex": "^\\s*(?:@\\[[^\\]]*\\]\\s*)*(?:\\w+\\s+)*(?:def|theorem|lemma|abbrev)\\b"
+           }
+          }
+         },
+         {
+          "program": "decl",
+          "params": {
+           "filter": {
+            "not_kind": [
+             "instance"
+            ],
+            "name_regex": "(?:^|\\.)inst[^.]*$"
+           }
+          }
+         }
+        ]
+       }
+      },
+      {
+       "program": "regex",
+       "params": {
+        "regex": "(?<![\\w.'])(?:instance|inst[\\w']*)(?![\\w'])"
+       }
+      }
+     ]
+    }
+   }
+  },
   "C333": {
    "situation": "a def, abbrev or opaque",
    "search": {
@@ -312,6 +4333,108 @@
        "opaque"
       ]
      }
+    }
+   }
+  },
+  "C338": {
+   "situation": "a named theorem or declaration",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "decl",
+       "params": {
+        "filter": {
+         "kind": [
+          "theorem"
+         ],
+         "header_regex": "\\b(?:theorem|lemma)\\s+[\\w.']*?(?<![^\\s._])([^\\W_]+)(?![^\\W_])[\\w.']*\\s[\\s\\S]*?(?<![\\w.'])\\1(?![\\w'])"
+        }
+       }
+      },
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "theorem",
+         "lemma",
+         "def",
+         "abbrev",
+         "instance",
+         "structure",
+         "class",
+         "inductive",
+         "alias",
+         "irreducible_def"
+        ]
+       }
+      }
+     ]
+    }
+   }
+  },
+  "C342": {
+   "situation": "a theorem or lemma (possibly an evaluation lemma), or @[simps]",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "union",
+       "params": {
+        "parts": [
+         {
+          "program": "decl",
+          "params": {
+           "filter": {
+            "kind": [
+             "theorem"
+            ],
+            "name_regex": "_apply"
+           }
+          }
+         },
+         {
+          "program": "decl",
+          "params": {
+           "filter": {
+            "kind": [
+             "theorem"
+            ],
+            "concl_in": [
+             "Eq",
+             "HEq"
+            ],
+            "type_consts_any": [
+             "DFunLike.coe",
+             "FunLike.coe",
+             "CoeFun.coe"
+            ]
+           }
+          }
+         }
+        ]
+       },
+       "approx": "Coercion-application lemmas are approximated by equations mentioning `DFunLike.coe` anywhere, regardless of name."
+      },
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "theorem",
+         "lemma",
+         "simps"
+        ]
+       }
+      },
+      {
+       "program": "regex",
+       "params": {
+        "regex": "_apply(?![\\w'])"
+       }
+      }
+     ]
     }
    }
   },
@@ -350,6 +4473,195 @@
     }
    }
   },
+  "C346": {
+   "situation": "an existential statement (∃, Exists) or an exists name",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "decl",
+       "params": {
+        "filter": {
+         "kind": [
+          "theorem"
+         ],
+         "concl_in": [
+          "Exists",
+          "ExistsUnique"
+         ],
+         "name_regex": "^(?!(?:.*\\.)?exists)"
+        }
+       },
+       "note": "Revised (C346 bad_2): the last name component must start with `exists` (an `exists_...` name); before, `exists` anywhere in the name passed (`infinite_primes_exists`)."
+      },
+      {
+       "program": "regex",
+       "params": {
+        "regex": "∃|(?<![\\w.'])(?:Exists|ExistsUnique)(?![\\w'])|[Ee]xists"
+       }
+      }
+     ]
+    }
+   }
+  },
+  "C347": {
+   "situation": "a declaration inside a namespace or with a dotted name (or a structure, whose fields live in its namespace)",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "decl",
+       "params": {
+        "filter": {
+         "name_regex": "(?i)(?:^|\\.)([^.]+)\\.(?:[^.]*\\.)*[^.]*?\\1"
+        },
+        "nested": true
+       },
+       "approx": "Uses the name prefix as the namespace and matches case-insensitively, so any later component containing an earlier component is flagged.",
+       "note": "Revised (C347 bad_2): `nested: true`: also the declarations nested inside a written one, such as structure fields (`IsCompl.isCompl_codisjoint`), each at its own line (study/cov.py Written.nested)."
+      },
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "namespace",
+         "structure",
+         "class",
+         "inductive",
+         "to_additive",
+         "to_dual"
+        ]
+       }
+      },
+      {
+       "program": "regex",
+       "params": {
+        "regex": "(?<![\\w.'])(?:theorem|lemma|def|abbrev|instance|opaque|axiom|alias|irreducible_def)\\s+[^\\s(:{\\[⦃]*\\."
+       }
+      }
+     ]
+    }
+   }
+  },
+  "C353": {
+   "situation": "a named declaration",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "decl",
+       "params": {
+        "filter": {
+         "name_regex": "[^A-Za-z_.]"
+        }
+       }
+      },
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "theorem",
+         "lemma",
+         "def",
+         "abbrev",
+         "instance",
+         "structure",
+         "class",
+         "inductive",
+         "opaque",
+         "axiom",
+         "alias",
+         "irreducible_def"
+        ]
+       }
+      }
+     ]
+    }
+   }
+  },
+  "C364": {
+   "situation": "an extensionality lemma, @[ext], or an ext name",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "decl",
+       "params": {
+        "filter": {
+         "name_regex": "(?:^|\\.)ext$|_ext$"
+        }
+       }
+      },
+      {
+       "program": "attribute",
+       "params": {
+        "names": [
+         "ext"
+        ]
+       }
+      },
+      {
+       "program": "regex",
+       "params": {
+        "regex": "(?:(?<![\\w'])|_|\\.)ext(?![\\w'])|(?<![\\w'])ext_|_ext_"
+       }
+      }
+     ]
+    }
+   }
+  },
+  "C366": {
+   "situation": "a ₀ in an identifier",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "decl",
+       "params": {
+        "filter": {
+         "name_regex": "₀"
+        }
+       }
+      },
+      {
+       "program": "regex",
+       "params": {
+        "regex": "₀"
+       }
+      }
+     ]
+    }
+   }
+  },
+  "C368": {
+   "situation": "a name or use of congr",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "decl",
+       "params": {
+        "filter": {
+         "name_regex": "(?i)congr"
+        }
+       }
+      },
+      {
+       "program": "regex",
+       "params": {
+        "regex": "(?i)congr"
+       }
+      }
+     ]
+    }
+   }
+  },
   "C369": {
    "situation": "a public declaration",
    "search": {
@@ -361,12 +4673,315 @@
     }
    }
   },
+  "C370": {
+   "situation": "a _root_ qualifier",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "decl",
+       "params": {
+        "filter": {
+         "header_regex": "\\b(?:theorem|lemma|def|abbrev|instance|structure|class|inductive|opaque|axiom|irreducible_def|alias)\\s+(?:\\([^()]*\\)\\s*)?(?:⟨\\s*(?:[^⟩]*?,\\s*)?)?_root_\\.|\\bto_(?:additive|dual)\\b[^\\]\\n]*?\\s_root_\\."
+        }
+       },
+       "note": "Revised (C370 bad_2): also `alias _root_.…` (and `alias ⟨_root_.…, …⟩`), `irreducible_def`, `instance (priority := …) _root_.…`, and a `_root_.` name given to to_additive/to_dual."
+      },
+      {
+       "program": "regex",
+       "params": {
+        "regex": "_root_"
+       }
+      }
+     ]
+    }
+   }
+  },
+  "C371": {
+   "situation": "an equality, or an eq segment in a name",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "decl",
+       "params": {
+        "filter": {
+         "name_regex": "(?:^|[._])eq(?:[._'₀-₉]|$)"
+        }
+       }
+      },
+      {
+       "program": "regex",
+       "params": {
+        "regex": "(?<![:<>≠!=])=(?![=>])"
+       }
+      },
+      {
+       "program": "regex",
+       "params": {
+        "regex": "(?<![A-Za-z])eq(?![a-z])"
+       }
+      }
+     ]
+    }
+   }
+  },
+  "C374": {
+   "situation": "a named declaration (its name), or a British spelling",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "decl",
+       "params": {
+        "filter": {
+         "name_regex": "[^\\x00-\\x7F]|(?i:centre|neighbour|colour|fibre|behaviour|(?:normali|factori|generali|characteri|minimi|maximi|lineari|regulari|locali)s(?:e|ed|es|ing|ation|able))"
+        }
+       }
+      },
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "theorem",
+         "lemma",
+         "def",
+         "abbrev",
+         "instance",
+         "structure",
+         "class",
+         "inductive",
+         "opaque",
+         "axiom",
+         "alias",
+         "irreducible_def"
+        ]
+       }
+      },
+      {
+       "program": "regex",
+       "params": {
+        "regex": "(?i:centre|neighbour|colour|fibre|behaviour|(?:normali|factori|generali|characteri|minimi|maximi|lineari|regulari|locali)s(?:e|ed|es|ing|ation|able))"
+       }
+      }
+     ]
+    }
+   }
+  },
+  "C376": {
+   "situation": "a lemma about homomorphisms (hom types, hom notation, map_ names, coercion to function)",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "decl",
+       "params": {
+        "filter": {
+         "kind": [
+          "theorem"
+         ],
+         "concl_in": [
+          "Eq"
+         ],
+         "name_regex": "^(?!.*map)",
+         "type_consts_any": [
+          "DFunLike.coe",
+          "FunLike",
+          "MonoidHom",
+          "AddMonoidHom",
+          "MulHom",
+          "AddHom",
+          "OneHom",
+          "ZeroHom",
+          "RingHom",
+          "NonUnitalRingHom",
+          "LinearMap",
+          "AlgHom",
+          "StarAlgHom",
+          "MonoidHomClass",
+          "AddMonoidHomClass",
+          "RingHomClass",
+          "MulHomClass",
+          "AddHomClass",
+          "IsMonoidHom",
+          "IsAddMonoidHom",
+          "IsGroupHom",
+          "IsAddGroupHom",
+          "IsRingHom",
+          "IsSemiringHom"
+         ]
+        }
+       },
+       "approx": "Shape is approximated by any equation mentioning a hom type, hom class or bundled coercion; unbundled homs without such constants are missed."
+      },
+      {
+       "program": "regex",
+       "params": {
+        "regex": "→[^\\s()]|≃[^\\s()]|Hom|hom|Map|map_|FunLike|⇑"
+       }
+      }
+     ]
+    }
+   }
+  },
   "C388": {
    "situation": "a doc comment (/-- or /-!)",
    "search": {
     "program": "comment",
     "params": {
      "regex": "/--|/-!"
+    }
+   }
+  },
+  "C395": {
+   "situation": "a docstring, or a backticked name in a comment",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "comment",
+       "params": {
+        "regex": "`[^`\\s]+`"
+       }
+      },
+      {
+       "program": "comment",
+       "params": {
+        "regex": "/--|/-!"
+       }
+      }
+     ]
+    }
+   }
+  },
+  "C411": {
+   "situation": "a declaration that needs a docstring, or a doc suppression",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "attribute",
+       "params": {
+        "names": [
+         "nolint",
+         "inherit_doc"
+        ]
+       }
+      },
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "nolint",
+         "inherit_doc",
+         "docBlame",
+         "def",
+         "abbrev",
+         "structure",
+         "class",
+         "inductive",
+         "instance",
+         "theorem",
+         "lemma",
+         "opaque",
+         "irreducible_def"
+        ]
+       }
+      }
+     ]
+    }
+   }
+  },
+  "C420": {
+   "situation": "a library note or a reference to one (library_note, #see_note, Note [...])",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "regex",
+       "params": {
+        "regex": "^\\s*library_note2?\\b"
+       },
+       "approx": "Flags every library_note, not only new ones."
+      },
+      {
+       "program": "regex",
+       "params": {
+        "regex": "(?<![\\w.'])(?:library_note2?|#see_note)(?![\\w'])"
+       }
+      },
+      {
+       "program": "comment",
+       "params": {
+        "regex": "[Nn]ote \\["
+       }
+      }
+     ]
+    }
+   }
+  },
+  "C429": {
+   "situation": "an example declaration",
+   "search": {
+    "program": "token",
+    "params": {
+     "tokens": [
+      "example"
+     ]
+    }
+   }
+  },
+  "C430": {
+   "situation": "an interval (brackets with a comma, ∞ or the word interval in a comment, or interval names)",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "comment",
+       "params": {
+        "regex": "[\\[(][ \\t]*[^,\\[\\]()\\n]{1,40},[ \\t]*[^,\\[\\]()\\n]{1,40}[\\])]"
+       }
+      },
+      {
+       "program": "comment",
+       "params": {
+        "regex": "[\\[(][^\\n]*,|∞|(?i:interval)"
+       }
+      },
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "Icc",
+         "Ico",
+         "Ioc",
+         "Ioo",
+         "Ici",
+         "Iic",
+         "Ioi",
+         "Iio",
+         "uIcc",
+         "uIoc",
+         "Set.Icc",
+         "Set.Ico",
+         "Set.Ioc",
+         "Set.Ioo",
+         "Set.Ici",
+         "Set.Iic",
+         "Set.Ioi",
+         "Set.Iio"
+        ]
+       }
+      }
+     ]
     }
    }
   },
@@ -385,6 +5000,831 @@
     }
    }
   },
+  "C443": {
+   "situation": "a declaration (every declaration has a namespace), or _root_ / end",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "decl",
+       "params": {
+        "filter": {
+         "name_regex": "^_root_\\.|^[^.]+$"
+        }
+       },
+       "approx": "Flags every declaration in the root namespace, not only new ones."
+      },
+      {
+       "program": "regex",
+       "params": {
+        "regex": "(?<![\\w.'])(?:theorem|lemma|def|abbrev|instance|structure|class|inductive|opaque|axiom|irreducible_def|alias)(?![\\w'])|_root_"
+       }
+      }
+     ]
+    }
+   }
+  },
+  "C445": {
+   "situation": "a declaration with binders (parameters that might be shared), or variable",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "decl",
+       "params": {
+        "filter": {
+         "binder": {
+          "min": 1
+         }
+        }
+       }
+      },
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "variable"
+        ]
+       }
+      },
+      {
+       "program": "regex",
+       "params": {
+        "regex": "(?<![\\w.'])(?:theorem|lemma|def|abbrev|instance|structure|class|inductive|opaque|axiom|example|alias|irreducible_def)(?![\\w'])[^\\n:]*[({\\[⦃]"
+       }
+      }
+     ]
+    }
+   }
+  },
+  "C452": {
+   "situation": "an open command",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "regex",
+       "params": {
+        "regex": "^[ \\t]*open\\b(?![^\\n]*\\sin\\b)"
+       },
+       "approx": "An open ... in whose in sits on a later line is also flagged."
+      },
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "open"
+        ]
+       }
+      }
+     ]
+    }
+   }
+  },
+  "C464": {
+   "situation": "tactic or metaprogramming code (syntax, macro, elab, MetaM, Lean.Elab, open Lean, ...)",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "union",
+       "params": {
+        "parts": [
+         {
+          "program": "regex",
+          "params": {
+           "regex": "^[ \\t]*(?:(?:open|set_option)\\b[^\\n]*?[ \\t]in[ \\t\\n]+)*(?:@\\[[^\\]\\n]*\\][ \\t]*)?(?:(?:private|protected|scoped|local|public|meta)[ \\t]+)*(?:syntax|macro|macro_rules|elab|elab_rules|declare_syntax_cat|simproc|dsimproc|initialize|builtin_initialize|register_option|register_linter_set)\\b",
+           "path_regex": "^(?!Mathlib/Tactic/)"
+          }
+         },
+         {
+          "program": "decl",
+          "params": {
+           "filter": {
+            "type_consts_any": [
+             "Lean.Elab.",
+             "Lean.Meta.",
+             "Lean.Syntax",
+             "Lean.TSyntax",
+             "Lean.Linter.",
+             "Lean.MacroM",
+             "Lean.Macro"
+            ],
+            "module_regex": "^(?!Mathlib\\.Tactic\\.)"
+           }
+          }
+         }
+        ]
+       },
+       "approx": "Recognises tactic/metaprogramming code by command keywords and Lean.Elab/Meta/Syntax/Linter constants in statements, so it can include harmless mentions and miss unusual forms.",
+       "note": "Revised (C464 bad_2): the command may follow `open … in` / `set_option … in`."
+      },
+      {
+       "program": "regex",
+       "params": {
+        "regex": "(?<![\\w'])(?:syntax|macro|macro_rules|elab|elab_rules|declare_syntax_cat|simproc|dsimproc|initialize|builtin_initialize|register_option|register_linter_set|MetaM|TacticM|TermElabM|CoreM|CommandElabM|MacroM|Lean|Elab|Meta|Qq|Linter)(?![\\w'])"
+       }
+      }
+     ]
+    }
+   }
+  },
+  "C465": {
+   "situation": "visibility or exposure control (public, private, @[expose], module)",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "union",
+       "params": {
+        "parts": [
+         {
+          "program": "regex",
+          "params": {
+           "regex": "^[ \\t]*(?:\\w+[ \\t]+)*public[ \\t]+(?:\\w+[ \\t]+)*section\\b"
+          }
+         },
+         {
+          "program": "attribute",
+          "params": {
+           "names": [
+            "expose"
+           ]
+          }
+         }
+        ]
+       }
+      },
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "public",
+         "private",
+         "expose",
+         "module"
+        ]
+       }
+      }
+     ]
+    }
+   }
+  },
+  "C471": {
+   "situation": "a declaration with a dotted name, a namespace, or a qualified name X.foo",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "regex",
+       "params": {
+        "regex": "(?<![\\w.'])(?:theorem|lemma|def|abbrev|instance|structure|class|inductive|opaque|axiom|irreducible_def|alias)[ \\t]+[\\w'«»₀-₉]+\\."
+       }
+      },
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "namespace"
+        ]
+       }
+      },
+      {
+       "program": "regex",
+       "params": {
+        "regex": "(?<![\\w.'])[A-Z][\\w'₀-₉]*\\.[^\\W\\d]"
+       }
+      }
+     ]
+    }
+   }
+  },
+  "C476": {
+   "situation": "an import or export",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "regex",
+       "params": {
+        "regex": "^[ \\t]*public\\b[^\\n]*\\bimport\\b|^[ \\t]*export\\b"
+       }
+      },
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "import",
+         "export"
+        ]
+       }
+      }
+     ]
+    }
+   }
+  },
+  "C486": {
+   "situation": "a declaration (possibly a one-off helper)",
+   "search": {
+    "program": "regex",
+    "params": {
+     "regex": "(?<![\\w.'])(?:theorem|lemma|def|abbrev|instance|opaque|alias|irreducible_def)(?![\\w'])"
+    }
+   }
+  },
+  "C490": {
+   "situation": "global or persistent metaprogramming state (initialize, IO.Ref, environment extensions)",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "union",
+       "params": {
+        "parts": [
+         {
+          "program": "regex",
+          "params": {
+           "regex": "^[ \\t]*(?:\\w+[ \\t]+)*(?:builtin_)?initialize\\b"
+          }
+         },
+         {
+          "program": "attribute",
+          "params": {
+           "names": [
+            "init",
+            "builtin_init"
+           ]
+          }
+         }
+        ]
+       },
+       "approx": "Flags every initialize/builtin_initialize command, including those registering environment extensions, and every `@[init ...]`/`@[builtin_init ...]` attribute (the form `initialize` unfolds to)."
+      },
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "IO.Ref",
+         "IO.mkRef",
+         "ST.Ref",
+         "ST.mkRef",
+         "IO.Ref.mk",
+         "EnvExtension",
+         "PersistentEnvExtension",
+         "SimplePersistentEnvExtension",
+         "SimpleScopedEnvExtension",
+         "ScopedEnvExtension"
+        ]
+       }
+      },
+      {
+       "program": "regex",
+       "params": {
+        "regex": "(?<![\\w'])(?:register|mk)\\w*Extension(?![\\w'])"
+       }
+      }
+     ]
+    }
+   }
+  },
+  "C491": {
+   "situation": "a definition (computable or not), or noncomputable",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "noncomputable"
+        ]
+       }
+      },
+      {
+       "program": "regex",
+       "params": {
+        "regex": "(?<![\\w.'])(?:def|abbrev|instance|opaque|irreducible_def)(?![\\w'])"
+       }
+      }
+     ]
+    }
+   }
+  },
+  "C495": {
+   "situation": "a meta declaration or meta scope",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "regex",
+       "params": {
+        "regex": "\\bmeta[ \\t]+section\\b"
+       }
+      },
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "meta"
+        ]
+       }
+      }
+     ]
+    }
+   }
+  },
+  "C508": {
+   "situation": "a universe, Type or Sort",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "regex",
+       "params": {
+        "regex": "^[ \\t]*universe\\b|\\b(?:Type|Sort)[ \\t]+(?!(?:where|with|in|then|else|by|from|at|do)\\b)[\\w(]|\\.\\{"
+       }
+      },
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "universe",
+         "Type",
+         "Sort",
+         "ULift",
+         "PLift"
+        ]
+       }
+      }
+     ]
+    }
+   }
+  },
+  "C521": {
+   "situation": "an iff statement (↔, Iff, iff name)",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "decl",
+       "params": {
+        "filter": {
+         "kind": [
+          "theorem"
+         ],
+         "concl_in": [
+          "Iff"
+         ],
+         "binder": {
+          "bi": [
+           "explicit"
+          ],
+          "prop": false
+         }
+        }
+       },
+       "approx": "Flags every iff theorem with an explicit non-hypothesis binder without checking that the variable appears on both sides."
+      },
+      {
+       "program": "regex",
+       "params": {
+        "regex": "↔|<->|(?<![\\w.'])Iff(?![\\w'])|iff"
+       }
+      }
+     ]
+    }
+   }
+  },
+  "C525": {
+   "situation": "finiteness or cardinality (Fintype, Finite, card, toFinset, univ, Finset)",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "union",
+       "params": {
+        "parts": [
+         {
+          "program": "decl",
+          "params": {
+           "filter": {
+            "binder": {
+             "class_in": [
+              "Fintype"
+             ]
+            }
+           }
+          }
+         },
+         {
+          "program": "regex",
+          "params": {
+           "regex": "\\bFintype\\.card\\b|\\b(?:Finset\\.)?univ\\.card\\b|\\bFinset\\.card[ \\t]+(?:Finset\\.)?univ\\b|#[ \\t]*(?:Finset\\.)?univ\\b|\\(\\s*(?:Finset\\.)?univ\\s*:[^()\\n]*\\)\\.card\\b|\\bSet\\.toFinset\\b|\\.toFinset\\b"
+          }
+         }
+        ]
+       }
+      },
+      {
+       "program": "regex",
+       "params": {
+        "regex": "Fintype|Finite|card|toFinset|Finset|(?<![\\w'])univ(?![\\w'])"
+       }
+      }
+     ]
+    }
+   }
+  },
+  "C526": {
+   "situation": "a conjunction or existential (possibly a theorem's conclusion)",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "union",
+       "params": {
+        "parts": [
+         {
+          "program": "decl",
+          "params": {
+           "filter": {
+            "kind": [
+             "theorem"
+            ],
+            "concl_in": [
+             "And",
+             "ExistsUnique"
+            ]
+           }
+          }
+         },
+         {
+          "program": "decl",
+          "params": {
+           "filter": {
+            "kind": [
+             "theorem"
+            ],
+            "concl_in": [
+             "Exists"
+            ],
+            "statement_regex": "∧[\\s\\S]*∀[\\s\\S]*="
+           }
+          }
+         }
+        ]
+       },
+       "note": "Revised (C526 bad_2): also unique existence written out, `∃ y, P y ∧ ∀ z, P z → z = y` (an ∃ conclusion whose statement has ∧, then ∀, then =)."
+      },
+      {
+       "program": "regex",
+       "params": {
+        "regex": "[∧∃]"
+       }
+      },
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "And",
+         "Exists",
+         "ExistsUnique",
+         "And.intro",
+         "constructor"
+        ]
+       }
+      }
+     ]
+    }
+   }
+  },
+  "C537": {
+   "situation": "Fin or a finite family (Fin, ![...] vectors)",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "regex",
+       "params": {
+        "regex": "\\bFin[ \\t]+[\\w(]"
+       },
+       "approx": "Textual match of Fin applied to an argument anywhere in the code, including proofs and non-index uses."
+      },
+      {
+       "program": "regex",
+       "params": {
+        "regex": "(?<![\\w'])Fin(?![\\w'])|!\\["
+       }
+      }
+     ]
+    }
+   }
+  },
+  "C539": {
+   "situation": "category theory (categories, morphisms, functors, isos, concrete categories)",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "union",
+       "params": {
+        "parts": [
+         {
+          "program": "decl",
+          "params": {
+           "filter": {
+            "type_consts_any": [
+             "CategoryTheory."
+            ],
+            "header_regex": "(?<![:<>≠!=])=(?![=>])"
+           }
+          }
+         },
+         {
+          "program": "decl",
+          "params": {
+           "filter": {
+            "eq_category": true
+           }
+          }
+         }
+        ]
+       }
+      },
+      {
+       "program": "regex",
+       "params": {
+        "regex": "Categor|⟶|⥤|≅|Functor|Iso(?![a-z])|Cat(?![a-z])"
+       }
+      }
+     ]
+    }
+   }
+  },
+  "C543": {
+   "situation": "a subtype or membership in a statement (x : s, ↥, //, ∈, Set, Subtype, ...)",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "union",
+       "params": {
+        "parts": [
+         {
+          "program": "decl",
+          "params": {
+           "filter": {
+            "binder": {
+             "head_in": [
+              "Set.Elem",
+              "Subtype"
+             ],
+             "prop": false
+            }
+           }
+          }
+         },
+         {
+          "program": "decl",
+          "params": {
+           "filter": {
+            "binder_heads_all_any": [
+             "Set.Elem",
+             "Subtype"
+            ]
+           }
+          }
+         }
+        ]
+       },
+       "approx": "Since a revision (C543 bad_2): also binders inside the statement (`∀ i : s, …` in a hypothesis), from the exported field binder_heads_all; a binder over any subtype is flagged."
+      },
+      {
+       "program": "regex",
+       "params": {
+        "regex": "∈|↥|//"
+       }
+      },
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "Subtype",
+         "Set.Elem",
+         "Set",
+         "Finset",
+         "SetLike"
+        ]
+       }
+      },
+      {
+       "program": "regex",
+       "params": {
+        "regex": "[(⦃{∀∃][ \\t]*[\\w'₀-₉ \\t]+:[ \\t]*[^\\W\\d][\\w'₀-₉.]*[ \\t]*[)⦄},]"
+       }
+      }
+     ]
+    }
+   }
+  },
+  "C544": {
+   "situation": "a theorem or lemma (any lemma could be a tautology)",
+   "search": {
+    "program": "regex",
+    "params": {
+     "regex": "(?<![\\w.'])(?:theorem|lemma)(?![\\w'])"
+    }
+   }
+  },
+  "C546": {
+   "situation": "a subtraction or natural numbers",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "decl",
+       "params": {
+        "filter": {
+         "kind": [
+          "theorem"
+         ],
+         "type_consts_any": [
+          "HSub.hSub"
+         ]
+        }
+       }
+      },
+      {
+       "program": "regex",
+       "params": {
+        "regex": "-|ℕ|(?<![\\w.'])Nat(?![\\w'])|tsub|HSub|(?<![A-Za-z])sub(?![a-z])"
+       }
+      }
+     ]
+    }
+   }
+  },
+  "C550": {
+   "situation": "a declaration with hypotheses (any theorem, lemma or def)",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "union",
+       "params": {
+        "parts": [
+         {
+          "program": "decl",
+          "params": {
+           "filter": {
+            "kind": [
+             "theorem"
+            ],
+            "binder": {
+             "prop": true,
+             "head_in": [
+              "And",
+              "Exists",
+              "ExistsUnique"
+             ]
+            }
+           }
+          }
+         },
+         {
+          "program": "decl",
+          "params": {
+           "filter": {
+            "kind": [
+             "theorem"
+            ],
+            "header_regex": "[(⦃{][ \\t]*[\\w'][\\w' \\t]*:[ \\t]*(?:∀|[^()\\n]*(?:\\([^()\\n]*\\)[^()\\n]*)*→)"
+           }
+          }
+         }
+        ]
+       },
+       "approx": "Implication and universal hypotheses are found textually in written binders (also catching function-typed binders), so ones introduced via variable or spanning lines are missed."
+      },
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "theorem",
+         "lemma",
+         "def",
+         "abbrev",
+         "instance",
+         "variable"
+        ]
+       }
+      }
+     ]
+    }
+   }
+  },
+  "C555": {
+   "situation": "fixed-size data (Vector, Array, Fin, List with length)",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "regex",
+       "params": {
+        "regex": "\\bVector\\b|\\{[^{}\\n:]*:\\s*(?:List|Array)\\b[^{}\\n]*//[^{}\\n]*\\b(?:length|size)\\s*="
+       },
+       "approx": "Textual match of Vector anywhere in the code, including proofs, and of the subtype `{l : List α // l.length = n}` (or `Array` with `size`) that `List.Vector` abbreviates."
+      },
+      {
+       "program": "regex",
+       "params": {
+        "regex": "Vector|(?<![\\w'])(?:Array|Fin|Tuple)(?![\\w'])|length|size"
+       }
+      }
+     ]
+    }
+   }
+  },
+  "C559": {
+   "situation": "a local definition, fact or instance (have, let, haveI, letI)",
+   "search": {
+    "program": "token",
+    "params": {
+     "tokens": [
+      "have",
+      "let",
+      "haveI",
+      "letI",
+      "have'",
+      "set",
+      "obtain"
+     ]
+    }
+   }
+  },
+  "C566": {
+   "situation": "decidability (Decidable* binders or instances, classical, if-then-else)",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "decl",
+       "params": {
+        "filter": {
+         "binder": {
+          "bi": [
+           "inst"
+          ],
+          "class_in": [
+           "DecidableEq",
+           "DecidablePred",
+           "Decidable"
+          ]
+         }
+        }
+       }
+      },
+      {
+       "program": "regex",
+       "params": {
+        "regex": "(?<![\\w'])Decidable\\w*"
+       }
+      },
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "classical",
+         "Classical",
+         "if"
+        ]
+       }
+      }
+     ]
+    }
+   }
+  },
   "C568": {
    "situation": "a declaration with an instance argument",
    "search": {
@@ -400,6 +5840,220 @@
     }
    }
   },
+  "C573": {
+   "situation": "a finiteness assumption or finite data (Fintype, Finite, Finset)",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "decl",
+       "params": {
+        "filter": {
+         "binder": {
+          "bi": [
+           "inst"
+          ],
+          "class_in": [
+           "Fintype"
+          ]
+         }
+        }
+       }
+      },
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "Fintype",
+         "Finite",
+         "Finset"
+        ]
+       }
+      }
+     ]
+    }
+   }
+  },
+  "C578": {
+   "situation": "classical reasoning or noncomputable code",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "union",
+       "params": {
+        "parts": [
+         {
+          "program": "token",
+          "params": {
+           "tokens": [
+            "classical",
+            "noncomputable"
+           ]
+          }
+         },
+         {
+          "program": "regex",
+          "params": {
+           "regex": "^[ \\t]*open\\b[^\\n]*\\bClassical\\b"
+          }
+         }
+        ]
+       }
+      },
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "Classical",
+         "Decidable.em",
+         "choose"
+        ]
+       }
+      }
+     ]
+    }
+   }
+  },
+  "C590": {
+   "situation": "an instance",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "regex",
+       "params": {
+        "regex": "^[ \\t]*(?:@\\[[^\\]\\n]*\\][ \\t]*)?(?:(?:private|protected|scoped|local|noncomputable|nonrec)[ \\t]+)*instance[ \\t]+(?:\\(priority[ \\t]*:=[^)\\n]*\\)[ \\t]*)?[\\w'.«»]|@\\[(?:[^\\]\\n]*,)?[ \\t]*(?:(?:local|scoped)[ \\t]+)?instance\\b"
+       },
+       "approx": "Flags `instance` commands with a name, and every declaration made an instance with `@[instance]` (it always has a name); `attribute [instance] foo` is not flagged."
+      },
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "instance"
+        ]
+       }
+      }
+     ]
+    }
+   }
+  },
+  "C591": {
+   "situation": "Fact (instances, binders, haveI : Fact)",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "union",
+       "params": {
+        "parts": [
+         {
+          "program": "decl",
+          "params": {
+           "filter": {
+            "kind": [
+             "instance"
+            ],
+            "concl_in": [
+             "Fact"
+            ]
+           }
+          }
+         },
+         {
+          "program": "decl",
+          "params": {
+           "filter": {
+            "binder": {
+             "class_in": [
+              "Fact"
+             ]
+            }
+           }
+          }
+         }
+        ]
+       },
+       "approx": "Also flags local and scoped Fact instances declared with the instance command."
+      },
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "Fact"
+        ]
+       }
+      }
+     ]
+    }
+   }
+  },
+  "C595": {
+   "situation": "a coercion (to functions) or a FunLike/CoeFun structure",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "union",
+       "params": {
+        "parts": [
+         {
+          "program": "decl",
+          "params": {
+           "filter": {
+            "kind": [
+             "instance"
+            ],
+            "concl_in": [
+             "CoeFun",
+             "DFunLike",
+             "FunLike"
+            ]
+           }
+          }
+         },
+         {
+          "program": "decl",
+          "params": {
+           "filter": {
+            "kind": [
+             "instance"
+            ],
+            "concl_in": [
+             "Coe",
+             "CoeTail",
+             "CoeHead",
+             "CoeOut",
+             "CoeHTCT",
+             "CoeHTC",
+             "CoeOTC",
+             "CoeTC",
+             "CoeT",
+             "CoeDep"
+            ],
+            "statement_regex": "→(?=\\s)|->|∀|Π"
+           }
+          }
+         }
+        ]
+       }
+      },
+      {
+       "program": "regex",
+       "params": {
+        "regex": "Coe|FunLike|⇑|(?<![A-Za-z])coe"
+       }
+      }
+     ]
+    }
+   }
+  },
   "C598": {
    "situation": "a declaration with an instance argument",
    "search": {
@@ -412,6 +6066,92 @@
        ]
       }
      }
+    }
+   }
+  },
+  "C600": {
+   "situation": "Inhabited, Nonempty or a default element",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "union",
+       "params": {
+        "parts": [
+         {
+          "program": "regex",
+          "params": {
+           "regex": "\\[\\s*(?:[\\w'✝]+\\s*:\\s*)?Inhabited\\b"
+          }
+         },
+         {
+          "program": "decl",
+          "params": {
+           "filter": {
+            "binder": {
+             "bi": [
+              "inst"
+             ],
+             "class_in": [
+              "Inhabited"
+             ]
+            }
+           }
+          }
+         },
+         {
+          "program": "decl",
+          "params": {
+           "filter": {
+            "kind": [
+             "instance"
+            ],
+            "concl_in": [
+             "Inhabited"
+            ]
+           }
+          }
+         }
+        ]
+       }
+      },
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "Inhabited",
+         "Nonempty",
+         "default",
+         "Classical.arbitrary",
+         "Classical.choice"
+        ]
+       }
+      }
+     ]
+    }
+   }
+  },
+  "C601": {
+   "situation": "bundled morphisms or morphism classes (hom notation, Hom/Map/Equiv/Iso/Embedding, FunLike)",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "regex",
+       "params": {
+        "regex": "\\b[\\w.]*(?:Hom|Map|Equiv|Iso|Embedding)Class\\b"
+       },
+       "approx": "Textual match of every morphism class name ending in `HomClass`, `MapClass` (e.g. `LinearMapClass`), `EquivClass`, `IsoClass` or `EmbeddingClass`, anywhere in the code."
+      },
+      {
+       "program": "regex",
+       "params": {
+        "regex": "→[^\\s()]|≃[^\\s()]|Hom|Map|Equiv|Iso|Embedding|FunLike|⇑"
+       }
+      }
+     ]
     }
    }
   },
@@ -434,6 +6174,38 @@
     "program": "regex",
     "params": {
      "regex": "(?<![\\w.'])extends(?![\\w'])[^\\n]*,"
+    }
+   }
+  },
+  "C613": {
+   "situation": "a measurability notion (Measurable, AEMeasurable, ...)",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "decl",
+       "params": {
+        "filter": {
+         "kind": [
+          "theorem"
+         ],
+         "binder": {
+          "prop": true,
+          "head_in": [
+           "Measurable"
+          ]
+         }
+        }
+       }
+      },
+      {
+       "program": "regex",
+       "params": {
+        "regex": "Measurab|measurab"
+       }
+      }
+     ]
     }
    }
   },
@@ -478,6 +6250,130 @@
     }
    }
   },
+  "C665": {
+   "situation": "an implementation attribute or unsafe code (implemented_by, csimp, extern, unsafe)",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "attribute",
+       "params": {
+        "names": [
+         "implemented_by"
+        ]
+       }
+      },
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "implemented_by",
+         "csimp",
+         "extern",
+         "unsafe"
+        ]
+       }
+      }
+     ]
+    }
+   }
+  },
+  "C667": {
+   "situation": "monadic or metaprogramming code (IO, MetaM, StateT, do, pure, Lean.Meta, ...)",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "decl",
+       "params": {
+        "filter": {
+         "kind": [
+          "def",
+          "abbrev",
+          "opaque"
+         ],
+         "type_consts_any": [
+          "IO",
+          "EIO",
+          "BaseIO",
+          "StateT",
+          "ReaderT",
+          "ExceptT",
+          "StateM",
+          "ReaderM",
+          "StateRefT",
+          "EStateM",
+          "OptionT",
+          "Lean.CoreM",
+          "Lean.Core.CoreM",
+          "Lean.MetaM",
+          "Lean.Meta.",
+          "Lean.Elab.",
+          "Lean.PrettyPrinter.",
+          "Lean.Server.",
+          "Lean.Widget.",
+          "Mathlib.Tactic.",
+          "Lean.MacroM",
+          "Lean.Macro.",
+          "Lean.Unhygienic",
+          "Lean.Core.",
+          "Lean.ImportM",
+          "ST",
+          "EST"
+         ]
+        }
+       },
+       "approx": "Flags defs whose statement mentions one of the listed monads (or any constant under the listed meta namespaces) anywhere, not only as return type; effectful monads outside the list are missed.",
+       "note": "Revised (C667 bad_2): also MacroM (Lean.MacroM, Lean.Macro.*), Unhygienic, Lean.Core.*, ImportM, ST/EST."
+      },
+      {
+       "program": "regex",
+       "params": {
+        "regex": "(?<![\\w'])(?:IO|EIO|BaseIO|MetaM|TacticM|TermElabM|CoreM|CommandElabM|MacroM|StateT|ReaderT|ExceptT|StateM|ReaderM|StateRefT|EStateM|OptionT|ST|EST|Lean|Meta|Elab|Macro|do|pure|return)(?![\\w'])"
+       }
+      }
+     ]
+    }
+   }
+  },
+  "C726": {
+   "situation": "an import",
+   "search": {
+    "program": "token",
+    "params": {
+     "tokens": [
+      "import"
+     ]
+    }
+   }
+  },
+  "C729": {
+   "situation": "an import",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "regex",
+       "params": {
+        "regex": "^[ \\t]*(?:(?:public|meta)[ \\t]+)*import[ \\t]+(?:all[ \\t]+)?(?:Aesop(?:\\.(?:Builder|Frontend|Options|Tree))?|Batteries(?:\\.(?:CodeAction|Control(?:\\.ForInStep)|Data(?:\\.(?:Array|BinaryHeap|BinomialHeap|BitVec|Char|DList|Fin|HashMap|List|MLList|Nat(?:\\.Bitwise)?|Random|Range|Rat|String|UnionFind|Vector))|Linter|Recycling(?:\\.(?:MonadSatisfying|RBTree))|Tactic(?:\\.Lint)))?|ImportGraph(?:\\.Tools)?|Init(?:\\.(?:Control(?:\\.Lawful(?:\\.(?:MonadAttach|MonadLift))?)?|Data(?:\\.(?:Array(?:\\.(?:Lex|QSort|Sort))?|BitVec|ByteArray|Char|Dyadic|Fin|Float(?:\\.Model(?:\\.(?:Format|Unpacked(?:\\.(?:Operations|Pack))?))?)?|FloatArray|Format|Int(?:\\.(?:Bitwise|DivMod))?|Iterators(?:\\.(?:Combinators(?:\\.Monadic)?|Consumers(?:\\.Monadic)?|Internal|Lemmas(?:\\.(?:Combinators(?:\\.Monadic)?|Consumers(?:\\.Monadic)?|Producers(?:\\.Monadic)?))?|Producers(?:\\.Monadic)?))|List(?:\\.(?:Int|Nat|Scan|Sort|SplitOn))?|Nat(?:\\.(?:Bitwise|Div|Internal|Power2|Sqrt))?|Option|Ord|Order|Range|Rat|Slice(?:\\.(?:Array|List))|String(?:\\.(?:Iter|Lemmas(?:\\.Pattern(?:\\.(?:Find|Split|String|TakeDrop))?)?|Pattern))?|Subtype|Sum|ToString|UInt|Vector))?|Grind(?:\\.(?:Module|Ordered|Ring))?|GrindInstances(?:\\.Ring)?|Internal(?:\\.Order)|Omega|Sym|System))?|Lean(?:\\.(?:Compiler(?:\\.LCNF)?|Data(?:\\.(?:Iterators(?:\\.Producers)?|Json(?:\\.FromToJson)?|Lsp|NameMap))?|Elab(?:\\.(?:BuiltinDo|ConfigEval|Deriving|Do|InfoTree|PreDefinition(?:\\.(?:PartialFixpoint|Structural|WF))?|Tactic(?:\\.(?:Conv|Do(?:\\.(?:Internal(?:\\.VCGen)?|ProofMode))?|Grind))?))?|LibrarySuggestions|Linter(?:\\.EnvLinter)?|Meta(?:\\.(?:Constructions|DiscrTree|Match(?:\\.MatcherApp)|Sym(?:\\.(?:Arith|DSimp|Simp))?|Tactic(?:\\.(?:AC|BVDecide(?:\\.(?:Prover|Reflect))?|Grind(?:\\.Arith)|Simp(?:\\.(?:Arith(?:\\.(?:Int|Nat))|BuiltinSimprocs))))?))?|PostprocessTraces|PrettyPrinter(?:\\.Delaborator)|Server(?:\\.(?:CodeActions|Rpc|Test))?|Util|Widget))?|LeanSearchClient|Mathlib(?:\\.Tactic)?|Plausible|ProofWidgets|Qq|Std(?:\\.(?:Async|Data(?:\\.(?:DHashMap|DTreeMap(?:\\.Raw)?|ExtDHashMap|ExtDTreeMap|ExtHashMap|ExtHashSet|ExtTreeMap|ExtTreeSet|HashMap|HashSet|Iterators(?:\\.(?:Combinators(?:\\.Monadic)?|Consumers(?:\\.Monadic)?|Lemmas(?:\\.(?:Combinators(?:\\.Monadic)?|Consumers(?:\\.Monadic)?|Equivalence|Producers(?:\\.Monadic)?))?|Producers(?:\\.Monadic)?))|String|TreeMap(?:\\.Raw)?|TreeSet(?:\\.Raw)?))?|Do(?:\\.Internal(?:\\.Ensures)?)?|Http(?:\\.(?:Data|Internal))|Internal(?:\\.(?:Do|Parsec|UV))|Net|Sat(?:\\.(?:AIG(?:\\.RefVecOperator)?|CNF))?|Time(?:\\.(?:Date|Internal|Time))))?)[ \\t]*$"
+       },
+       "approx": "Uses a fixed list of import-only umbrella modules: every `Foo.lean` with a sibling folder `Foo/` and nothing but imports, in Lean core (Init, Std, Lean, toolchain v4.33.0-rc1), Batteries, Aesop, Qq, ProofWidgets, Plausible, ImportGraph, LeanSearchClient and Mathlib (`Mathlib`, `Mathlib.Tactic`), as in Mathlib `79d0395a18` and its dependencies (225 modules); umbrella modules added later are missed."
+      },
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "import"
+        ]
+       }
+      }
+     ]
+    }
+   }
+  },
   "C735": {
    "situation": "an import",
    "search": {
@@ -489,11 +6385,67 @@
     }
    }
   },
+  "C743": {
+   "situation": "an import",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "regex",
+       "params": {
+        "regex": "^[ \\t]*(?:(?:public|meta)[ \\t]+)*import[ \\t]+(?:all[ \\t]+)?Init\\b"
+       }
+      },
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "import"
+        ]
+       }
+      }
+     ]
+    }
+   }
+  },
   "C753": {
    "situation": "always",
    "search": {
     "program": "file",
     "params": {}
+   }
+  },
+  "C768": {
+   "situation": "a notation declaration",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "regex",
+       "params": {
+        "regex": "^[ \\t]*(?:@\\[[^\\]\\n]*\\][ \\t]*)?(?:(?:private|protected)[ \\t]+)?(?:notation3?|infixl?|infixr|prefix|postfix)\\b"
+       }
+      },
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "notation",
+         "notation3",
+         "infix",
+         "infixl",
+         "infixr",
+         "prefix",
+         "postfix",
+         "syntax",
+         "macro"
+        ]
+       }
+      }
+     ]
+    }
    }
   },
   "C770": {
@@ -502,6 +6454,47 @@
     "program": "regex",
     "params": {
      "regex": "[∀Π]|(?<![\\w.'])forall(?![\\w'])"
+    }
+   }
+  },
+  "C786": {
+   "situation": "metaprogramming that builds expressions",
+   "search": {
+    "program": "union",
+    "params": {
+     "parts": [
+      {
+       "program": "regex",
+       "params": {
+        "regex": "\\bmkApp(?:Opt)?M\\b"
+       },
+       "approx": "Also matches primed variants such as `mkAppM'`."
+      },
+      {
+       "program": "token",
+       "params": {
+        "tokens": [
+         "mkAppM",
+         "mkAppM'",
+         "mkAppOptM",
+         "mkAppOptM'",
+         "mkApp",
+         "mkAppN",
+         "mkConst",
+         "mkApp2",
+         "mkApp3",
+         "mkApp4",
+         "Expr",
+         "MetaM",
+         "TacticM",
+         "TermElabM",
+         "CoreM",
+         "Lean.Meta",
+         "Qq"
+        ]
+       }
+      }
+     ]
     }
    }
   }
