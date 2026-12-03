@@ -5397,6 +5397,35 @@
      "text": "theorem foo (x : ℕ) : x * 0 = 0 := by\n  by_cases h : x ≤ 3\n  · simp\n  · simp\n",
      "flags": [],
      "why": "by_cases on an inequality is not an equality split"
+    },
+    {
+     "text": "theorem foo (x : ℕ) : x * 0 = 0 := by\n  obtain h | h :=\n    eq_or_ne x 0\n  · simp [h]\n  · simp\n",
+     "flags": [
+      2
+     ],
+     "why": "eq_or_ne split over two lines without an rfl pattern"
+    },
+    {
+     "text": "theorem foo (x : ℕ) : x * 0 = 0 := by\n  rcases\n    Classical.em (x = 0) with h | h\n  · simp [h]\n  · simp\n",
+     "flags": [
+      2
+     ],
+     "why": "em on an equality, the term on the next line, no rfl pattern"
+    },
+    {
+     "text": "theorem foo (x : ℕ) : x * 0 = 0 := by\n  obtain rfl | hx :=\n    eq_or_ne x 0\n  · rfl\n  · simp\n",
+     "flags": [],
+     "why": "two lines with an rfl pattern: fine"
+    },
+    {
+     "text": "theorem foo (x : ℕ) (h : x = 0 ∧ True) : x * 0 = 0 := by\n  obtain ⟨h1, h2⟩ := h\n  rcases eq_or_ne x 0 with rfl | h\n  · rfl\n  · simp\n",
+     "flags": [],
+     "why": "an obtain of another kind, then an rcases with rfl on the next line: the obtain does not reach it"
+    },
+    {
+     "text": "theorem foo (x : ℕ) : x * 0 = 0 := by\n  rcases\n    eq_or_ne x 0 with rfl | h\n  · rfl\n  · simp\n",
+     "flags": [],
+     "why": "the rfl pattern is on the continuation line: fine"
     }
    ]
   },

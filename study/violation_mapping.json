@@ -1827,10 +1827,24 @@
       "params": {
        "regex": "(?<![\\w.'])(?:rcases|obtain|cases'?)(?![\\w'])(?![^\\n]*\\brfl\\b)[^\\n]*?(?<![\\w'])(?:Classical\\.|Decidable\\.)?(?:em|dec_em)[ \\t]*\\([^()\\n]*(?<![:=<>≠!])=(?![=>])"
       }
+     },
+     {
+      "program": "regex",
+      "params": {
+       "regex": "^([ \\t]*)(?:·[ \\t]+)?(rcases|obtain|cases'?)(?![\\w'])(?!(?:[^\\n]*\\n\\1[ \\t]+)*[^\\n]*\\brfl\\b)(?:[^\\n]*\\n\\1[ \\t]+)+[^\\n]*?\\b(?:eq_or_ne|ne_or_eq)\\w*",
+       "report_group": 2
+      }
+     },
+     {
+      "program": "regex",
+      "params": {
+       "regex": "^([ \\t]*)(?:·[ \\t]+)?(rcases|obtain|cases'?)(?![\\w'])(?!(?:[^\\n]*\\n\\1[ \\t]+)*[^\\n]*\\brfl\\b)(?:[^\\n]*\\n\\1[ \\t]+)+[^\\n]*?(?<![\\w'])(?:Classical\\.|Decidable\\.)?(?:em|dec_em)[ \\t]*\\([^()\\n]*(?<![:=<>≠!])=(?![=>])",
+       "report_group": 2
+      }
      }
     ]
    },
-   "approx": "Every by_cases on a written equality is included; only single-line rcases/obtain/cases are inspected for an rfl pattern. `rcases em (x = y)` (also `Classical.em`, `Decidable.em`, `dec_em`) without an rfl pattern is flagged as an equality split too."
+   "approx": "Every by_cases on a written equality is included. rcases/obtain/cases are inspected on their line, and, when they start a line, also over the lines that continue them (indented deeper), for an rfl pattern. `rcases em (x = y)` (also `Classical.em`, `Decidable.em`, `dec_em`) without an rfl pattern is flagged as an equality split too."
   }
  },
  "222": {
