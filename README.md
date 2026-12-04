@@ -90,8 +90,10 @@ and is checked again on the next run. Its repo is `../lean-project` unless `LEAN
 
 Reports go to `reports/<file>_<date>[_n]/`; the report is `conventions.md` in that folder (the
 correctness check is its first section; its Summary also says, per bin, how many conventions came
-up in the file: see "Came up" below), with the same results in `results.json` for programs to read (layout: `RESULTS_LAYOUT` in
-`conventions_report.py`). A report quotes the reviewed file, so it is as private as that file.
+up in the file: see "Came up" below, and how many lines the programs flagged and what the AI
+made of them), with the same results in `results.json` for programs to read (layout: `RESULTS_LAYOUT` in
+`conventions_report.py`), which also holds the file's size (lines, code lines, declarations), a
+fingerprint of it, and the Lean and Mathlib versions it was reviewed at. A report quotes the reviewed file, so it is as private as that file.
 
 `results/` holds the results only, in the reviewed repo's folders: for each reviewed file its
 `conventions.md` and `results.json`, named after the file (`MyProject/Basics/Foo.lean` ->

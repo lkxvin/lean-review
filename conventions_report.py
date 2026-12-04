@@ -115,12 +115,25 @@ def ai_findings(report):
 
 
 BIN_NAME = {1: "1", 2: "A", 3: "B", 4: "C"}
-RESULTS_LAYOUT = """results.json, version 3 (version 2 had no came_up; version 1 no correctness)
+RESULTS_LAYOUT = """results.json, version 4 (version 3 had no file and flags; version 2 no came_up;
+version 1 no correctness)
   reviewed     the "key: value" lines of reviewed.txt (repo, file, commit: the reviewed repo's,
                lean review commit: the version of Lean Review that ran, model, ...)
   seconds      seconds per step, from reviewed.txt
+  file         the reviewed file (file_info.json, written by review_file.py; null in older
+               reports): lines, code_lines (lines that are not blank and not only comment;
+               docstrings count as comment), declarations (null if Lean's declaration export
+               did not run: else total and by_kind, the file's own declarations, not the ones
+               Lean generates; an instance is counted as "instance"), sha256 (a fingerprint of
+               the file's exact contents), lean_version (the reviewed repo's lean-toolchain),
+               mathlib_commit (the Mathlib commit in its lake-manifest.json); null when not found
   summary      per bin "1", "A", "B", "C": conventions, violated, not_checked, no_judgement,
-               came_up {yes, no, unknown} (the md's Summary table; no_judgement is null for bin 1)
+               came_up {yes, no, unknown} (the md's Summary table; no_judgement is null for bin 1),
+               flags: the conventions' line counts below added up over the bin (counted ones
+               only): flagged, b_confirmed, ai_shown, ai_confirmed, ai_rejected,
+               ai_found_outside_flags (bin 1: flagged only, the rest null; the ai_ ones are null
+               when there is no usable AI answer). In bins A-C flagged = b_confirmed + ai_shown
+               and ai_shown = ai_confirmed + ai_rejected
   ai           verdict and summary (both null with no usable AI answer), part1 and part2 (how
                many conventions the AI was asked to judge at flagged lines / to review), never_shown
   correctness  the correctness check (TauCeti's correctness rubric, its own AI call; null if the
@@ -145,7 +158,16 @@ RESULTS_LAYOUT = """results.json, version 3 (version 2 had no came_up; version 1
                  ai_part: 1 or 2 if the AI was asked, else null,
                  note: the reason given for not checked / not applicable / after the renaming,
                  came_up: "yes", "no" or "unknown" (null when not counted; see came_up()),
-                 came_up_lines: the lines its search matched (trigger, else plain A search; else [])
+                 came_up_lines: the lines its search matched (trigger, else plain A search; else []),
+                 flagged_lines: every line a program flagged (bin 1: its program; A-C: the A and
+                        B programs together; [] when not counted),
+                 ai_shown_lines: the flagged lines the AI was asked to judge (part 1: A's flags,
+                        minus B's in bin C), [] otherwise,
+                 ai_rejected_lines: ai_shown_lines the AI did not name as violations (null with
+                        no usable AI answer); the AI says nothing about a false flag, so these
+                        are read from its silence,
+                 ai_found_outside_flags: lines the AI named that no program flagged (part 2;
+                        null if the AI was not asked or gave no usable answer)
   programs_disagree  bin C lines B flagged and A did not: [{id, lines}]
   ai_outside_lines   part 1 lines the AI named outside its list (not counted): [{id, lines}]
   ai_unparsed        AI findings not in the required format (not counted): the findings as given
@@ -234,11 +256,34 @@ def came_up(result, pattern, flagged):
 
 
 def entry(cid, b, title, result, how="", lines=(), program_lines=(), ai_lines=None, ai_part=None,
-          note=""):
+          note="", flagged=(), shown=(), rejected=None, outside=None):
     return {"id": cid, "bin": BIN_NAME[b], "title": title, "result": result, "how": how,
             "lines": sorted(lines), "program_lines": sorted(program_lines),
             "ai_lines": None if ai_lines is None else sorted(ai_lines), "ai_part": ai_part,
-            "note": note}
+            "note": note, "flagged_lines": sorted(flagged), "ai_shown_lines": sorted(shown),
+            "ai_rejected_lines": None if rejected is None else sorted(rejected),
+            "ai_found_outside_flags": None if outside is None else sorted(outside)}
+
+
+FLAG_KEYS = ("flagged", "b_confirmed", "ai_shown", "ai_confirmed", "ai_rejected",
+             "ai_found_outside_flags")
+
+
+def flag_counts(entries, b, ai_answered):
+    """A bin's flags line counts (results.json summary "flags"), from its counted entries."""
+    es = [e for e in entries if e["bin"] == b and e["result"] in (
+        "violated", "satisfied", "AI did not make a judgement")]
+    out = {"flagged": sum(len(e["flagged_lines"]) for e in es)}
+    if b == "1":
+        return {**out, **{k: None for k in FLAG_KEYS[1:]}}
+    out["b_confirmed"] = sum(len(e["program_lines"]) for e in es)
+    out["ai_shown"] = sum(len(e["ai_shown_lines"]) for e in es)
+    if not ai_answered:
+        return {**out, "ai_confirmed": None, "ai_rejected": None, "ai_found_outside_flags": None}
+    out["ai_rejected"] = sum(len(e["ai_rejected_lines"] or ()) for e in es)
+    out["ai_confirmed"] = out["ai_shown"] - out["ai_rejected"]
+    out["ai_found_outside_flags"] = sum(len(e["ai_found_outside_flags"] or ()) for e in es)
+    return {k: out[k] for k in FLAG_KEYS}
 
 
 def cell(s):
@@ -313,7 +358,8 @@ def main(report):
                 continue
             violated[1] += res == "**violated**"
             rows[1].append(f"| {cid} | {t} | {method} | {res} | {where} |")
-            entries.append(entry(cid, b, c["title"], res.strip("*"), how=method, lines=flagged))
+            entries.append(entry(cid, b, c["title"], res.strip("*"), how=method, lines=flagged,
+                                 flagged=flagged))
             continue
         conf = {f["line"] for f in s["B"]["flagged"]} if "B" in s and s["B"]["status"] == "flags" else set()
         A = s.get("A")
@@ -324,6 +370,10 @@ def main(report):
             if missed:
                 clash.append((cid, c["title"], missed))
         got = ai.get(cid, {"lines": set()})
+        # every line the A and B programs flagged, and the ones the AI was asked to judge
+        flagged = conf | ({f["line"] for f in A["flagged"]}
+                          if A and A["status"] == "flags" else set())
+        cand = set()
         if cid in asked1:
             cand = set(asked1[cid]["candidates"])
             yes = got["lines"] & cand
@@ -367,8 +417,13 @@ def main(report):
         b_txt = fmt(conf) if b in (3, 4) else "—"
         rows[b].append(f"| {cid} | {t} | {path} | {b_txt} | {fmt(yes) if (cid in asked1 or cid in asked2) else '—'} | {res} |")
         part = 1 if cid in asked1 else 2 if cid in asked2 else None
+        answered = part is not None and v is not None
         entries.append(entry(cid, b, c["title"], res.strip("*"), how=path, lines=final,
-                             program_lines=conf, ai_lines=yes if part else None, ai_part=part))
+                             program_lines=conf, ai_lines=yes if part else None, ai_part=part,
+                             flagged=flagged, shown=cand,
+                             rejected=(cand - yes if part == 1 else set()) if answered
+                             else set() if part is None else None,
+                             outside=yes - flagged if answered else None))
 
     n = {b: len(rows[b]) for b in rows}
     cu = {b: {"yes": 0, "no": 0, "unknown": 0} for b in BIN_NAME.values()}
@@ -418,6 +473,15 @@ def main(report):
            "other program does not say). Not-checked conventions are in none of the three.", "",
            f"AI: {len(asked1)} conventions to judge at flagged lines, {len(asked2)} to review; "
            f"{len(tasks.get('no_ai', {}))} never shown to the AI.", ""]
+    fc = {x: flag_counts(entries, x, v is not None) for x in BIN_NAME.values()}
+    dash = lambda x: "—" if x is None else x
+    out += ["Program flags and the AI, in lines (counted conventions only):", "",
+            "| Bin | Flagged by a program | B confirmed | Shown to the AI | AI confirmed "
+            "| AI rejected | AI found where no program flagged |", "|---|---|---|---|---|---|---|"]
+    for x, name in (("1", "(1) fully mechanical"), ("A", "(A)"), ("B", "(B)"), ("C", "(C)")):
+        out.append(f"| {name} | " + " | ".join(str(dash(fc[x][k])) for k in FLAG_KEYS) + " |")
+    out += ["", "Flagged = B confirmed + shown to the AI. The AI names only the lines it finds "
+            "violated, so \"AI rejected\" is the shown lines it did not name.", ""]
     if not_applicable:
         out += [f"Not applicable ({len(not_applicable)}, not counted above): they need the previous "
                 "version of the code or a PR, and a single-file review has neither.", ""]
@@ -483,12 +547,15 @@ def main(report):
 
     fields, secs = reviewed_fields(meta)
     results = {
-        "version": 3, "layout": RESULTS_LAYOUT.splitlines(), "reviewed": fields, "seconds": secs,
+        "version": 4, "layout": RESULTS_LAYOUT.splitlines(), "reviewed": fields, "seconds": secs,
+        "file": (json.loads((report / "file_info.json").read_text())
+                 if (report / "file_info.json").exists() else None),
         "summary": {BIN_NAME[b]: {"conventions": n[b] + (len(not_checked) if b == 1 else 0),
                                   "violated": violated[b],
                                   "not_checked": len(not_checked) if b == 1 else 0,
                                   "no_judgement": None if b == 1 else no_judgement[b],
-                                  "came_up": cu[BIN_NAME[b]]}
+                                  "came_up": cu[BIN_NAME[b]],
+                                  "flags": fc[BIN_NAME[b]]}
                     for b in (1, 2, 3, 4)},
         "ai": {"verdict": v.get("verdict") if v is not None else None,
                "summary": v.get("summary", "") if v is not None else None,

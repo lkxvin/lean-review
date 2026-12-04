@@ -23,7 +23,8 @@ Replaces TauCeti's runner/cli.py for this use: no GitHub, no PR, no roadmap, no 
   4. the AI: the whole file with every line numbered (ai_review.number_lines), given to ai_review.py: one Claude call with the
      conventions rubric (it sends the prompt TauCeti's engine sent; no TauCeti code is run);
   5. report folder reports/<folders of the file>/<file>_<date>[_n]/: every step's output (not ext_types.tsv), the AI's
-     answers (logs/correctness.json, logs/conventions.json), reviewed.txt (seconds per step), conventions.md and results.json
+     answers (logs/correctness.json, logs/conventions.json), reviewed.txt (seconds per step; the
+     file's size, fingerprint and Lean/Mathlib versions, also in file_info.json), conventions.md and results.json
      (conventions_report.py); the last two are also copied to results/<folders of the file>/<file>.md
      and .json (results only, no pipeline files) when both AI calls succeeded.
 
@@ -35,6 +36,7 @@ import argparse
 import atexit
 import concurrent.futures as cf
 import datetime
+import hashlib
 import json
 import pathlib
 import shutil
@@ -70,6 +72,74 @@ def copy_to_results(report, rel):
     shutil.copyfile(pathlib.Path(report) / "conventions.md", target / f"{rel.stem}.md")
     shutil.copyfile(pathlib.Path(report) / "results.json", target / f"{rel.stem}.json")
     return target / f"{rel.stem}.md"
+
+
+def comment_spans(text):
+    """(start, end) offsets of every comment in text (`--` to the end of the line, `/- ... -/`
+    nested, docstrings included), skipping string literals: the scan the study's programs use
+    (study/checks.py _comment_spans)."""
+    sys.path.insert(0, str(HERE / "study"))
+    from checks import _comment_spans
+    return _comment_spans(text)
+
+
+def code_lines(text):
+    """Lines that are not blank and not only comment (docstrings count as comment)."""
+    keep = list(text)
+    for a, b in comment_spans(text):
+        for i in range(a, b):
+            if keep[i] != "\n":
+                keep[i] = " "
+    return sum(1 for ln in "".join(keep).splitlines() if ln.strip())
+
+
+def declarations(decls, module):
+    """The file's own declarations from the export (decls.jsonl), by kind: not the ones Lean
+    generates (internal names, a structure's constructor and recursor); an instance counts as
+    "instance". None if the export is missing."""
+    if decls is None or not decls.exists():
+        return None
+    kinds = {}
+    for ln in decls.read_text().splitlines():
+        if not ln.strip():
+            continue
+        d = json.loads(ln)
+        if d.get("module") != module or d.get("internal") or d.get("kind") in ("ctor", "rec"):
+            continue
+        k = "instance" if d.get("instance") else d.get("kind", "?")
+        kinds[k] = kinds.get(k, 0) + 1
+    return {"total": sum(kinds.values()),
+            "by_kind": dict(sorted(kinds.items(), key=lambda kv: (-kv[1], kv[0])))}
+
+
+def file_info(repo, text, decls, module):
+    """The reviewed file's size and the versions it was reviewed at (file_info.json, and lines
+    of reviewed.txt): see conventions_report.RESULTS_LAYOUT, "file"."""
+    toolchain = repo / "lean-toolchain"
+    lean = toolchain.read_text().strip() if toolchain.is_file() else None
+    mathlib = None
+    manifest = repo / "lake-manifest.json"
+    if manifest.is_file():
+        try:
+            pkgs = json.loads(manifest.read_text()).get("packages", [])
+            mathlib = next((x.get("rev") for x in pkgs if x.get("name") == "mathlib"), None)
+        except ValueError:
+            pass
+    return {"lines": len(text.splitlines()), "code_lines": code_lines(text),
+            "declarations": declarations(decls, module),
+            "sha256": hashlib.sha256(text.encode()).hexdigest(),
+            "lean_version": lean, "mathlib_commit": mathlib}
+
+
+def file_info_lines(info):
+    """file_info as "key: value" lines for reviewed.txt."""
+    d = info["declarations"]
+    decl = ("not run (no declaration export)" if d is None else
+            f"{d['total']}" + (" (" + ", ".join(f"{k} {n}" for k, n in d["by_kind"].items()) + ")"
+                               if d["by_kind"] else ""))
+    return (f"file sha256: {info['sha256']}\nlean version: {info['lean_version'] or 'unknown'}\n"
+            f"mathlib commit: {info['mathlib_commit'] or 'unknown'}\n"
+            f"lines: {info['lines']}\ncode lines: {info['code_lines']}\ndeclarations: {decl}\n")
 
 
 def program_inputs(out, export_ok):
@@ -270,10 +340,15 @@ def main():
 
     step_done("task list")
 
+    # the file's size and the versions it was reviewed at (results.json "file")
+    info = file_info(repo, f.read_text(), decls if export_ok else None, module)
+    (out / "file_info.json").write_text(json.dumps(info, indent=1))
+
     def write_meta(folder, rc):
         total = time.time() - t_start
         (folder / "reviewed.txt").write_text(
-            f"repo: {repo}\nfile: {rel}\ncommit: {head}\nlean review commit: {lr_head}\n"
+            f"repo: {repo}\nfile: {rel}\ncommit: {head}\n" + file_info_lines(info) +
+            f"lean review commit: {lr_head}\n"
             f"model: {a.model or 'default (claude-opus-5-5)'}\nAI step exit code: {rc}\n"
             f"correctness AI step exit code: {rc_correct}\n"
             f"seconds per step (total {total:.0f}{together}):\n"
