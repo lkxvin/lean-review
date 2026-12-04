@@ -104,7 +104,7 @@
       [
        "unusedArguments",
        "foo",
-       "argument 2 h : n = 1 is unused"
+       "1 unused argument: argument 2: (h : n = 1)"
       ]
      ],
      "flags": [
@@ -11999,7 +11999,7 @@
       [
        "unusedArguments",
        "foo",
-       "argument 2 h : n = 1 is unused"
+       "1 unused argument: argument 2: (h : n = 1)"
       ]
      ],
      "flags": [
@@ -12013,7 +12013,7 @@
       [
        "unusedArguments",
        "foo",
-       "argument 2 inst✝ : DecidableEq α is unused"
+       "1 unused argument: argument 2: [DecidableEq α]"
       ]
      ],
      "flags": [
@@ -12514,7 +12514,7 @@
       [
        "unusedArguments",
        "foo",
-       "argument 2 h : n = 1 is unused"
+       "1 unused argument: argument 2: (h : n = 1)"
       ]
      ],
      "flags": [
@@ -12528,7 +12528,7 @@
       [
        "unusedArguments",
        "foo",
-       "argument 2 inst✝ : DecidableEq α is unused"
+       "1 unused argument: argument 2: [DecidableEq α]"
       ]
      ],
      "flags": [
@@ -12675,7 +12675,7 @@
       [
        "unusedArguments",
        "t",
-       "argument 3 inst✝ : Nontrivial R"
+       "1 unused argument: argument 3: [Nontrivial R]"
       ]
      ],
      "flags": [
@@ -13544,13 +13544,13 @@
       [
        "unusedArguments",
        "t",
-       "argument 3 inst✝ : Nontrivial R"
+       "1 unused argument: argument 3: [Nontrivial R]"
       ]
      ],
      "flags": [
       1
      ],
-     "why": "#lint unusedArguments: [Nontrivial R] appears nowhere"
+     "why": "#lint unusedArguments: [Nontrivial R] appears nowhere (Batteries writes it with its brackets)"
     },
     {
      "text": "theorem t {R : Type*} [Ring R] (a : R) : a + 0 = a := add_zero a\n",
@@ -13587,7 +13587,7 @@
       [
        "unusedArguments",
        "t",
-       "argument 3 n : ℕ"
+       "1 unused argument: argument 3: (n : ℕ)"
       ]
      ],
      "flags": [],
@@ -13599,13 +13599,39 @@
       [
        "unusedArguments",
        "t",
-       "argument 3 h : Nontrivial R"
+       "1 unused argument: argument 3: [h : Nontrivial R]"
       ]
      ],
      "flags": [
       1
      ],
      "why": "a named typeclass binder [h : Nontrivial R], unused"
+    },
+    {
+     "text": "theorem t {R : Type*} [Ring R] [Nontrivial R] (a : R) (h : a = a) : a + 0 = a := add_zero a\n",
+     "lint": [
+      [
+       "unusedArguments",
+       "t",
+       "2 unused arguments: argument 3: [Nontrivial R] argument 5: (h : a = a)"
+      ]
+     ],
+     "flags": [
+      1
+     ],
+     "why": "two unused arguments in one report, one of them a typeclass binder"
+    },
+    {
+     "text": "theorem t {R : Type*} [Ring R] {x : R} (a : R) (h : a = a) : a + 0 = a := add_zero a\n",
+     "lint": [
+      [
+       "unusedArguments",
+       "t",
+       "2 unused arguments: argument 3: {x : R} argument 5: (h : a = a)"
+      ]
+     ],
+     "flags": [],
+     "why": "near miss: an unused implicit and an unused hypothesis, no typeclass binder"
     }
    ]
   },
@@ -14833,7 +14859,7 @@
       [
        "unusedArguments",
        "foo",
-       "argument 2 h : n = 1 is unused"
+       "1 unused argument: argument 2: (h : n = 1)"
       ]
      ],
      "flags": [
@@ -15578,7 +15604,7 @@
       [
        "unusedArguments",
        "t",
-       "argument 3 inst✝ : Nontrivial R"
+       "1 unused argument: argument 3: [Nontrivial R]"
       ]
      ],
      "flags": [
@@ -15996,7 +16022,7 @@
       [
        "unusedArguments",
        "t",
-       "argument 3 inst✝ : Nontrivial R"
+       "1 unused argument: argument 3: [Nontrivial R]"
       ]
      ],
      "flags": [

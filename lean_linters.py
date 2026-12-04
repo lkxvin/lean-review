@@ -142,19 +142,12 @@ def in_inst_binder(text, spans, off):
     return False
 
 
-def inst_argument(text, spans, line_start, msg):
-    """Is the argument a #lint unusedArguments report names (`argument 3 inst✝ : Ring R`) a
-    typeclass binder? An anonymous one is named `inst✝…`; a named one is written `[name : …]` in
-    the binder region of the declaration starting on the reported line."""
-    m = re.search(r"argument \d+ (\S+) :", msg)
-    if not m:
-        return False
-    name = m.group(1)
-    if re.fullmatch(r"inst✝\S*", name):
-        return True
-    nxt = text.find("\n", line_start) + 1 or len(text)
-    written = re.compile(r"\[[ \t]*" + re.escape(name) + r"[ \t]*:")
-    return any(line_start <= a < nxt and written.search(text[a:e]) for a, e in spans)
+def inst_argument(msg):
+    """Does a #lint unusedArguments report name a typeclass binder? Batteries writes each unused
+    argument with its brackets, `argument 5: [DecidableEq J]` or `argument 3: [h : Ring R]` for a
+    typeclass binder, `argument 2: (h : n = 1)` or `{x : α}` for the others (Batteries
+    Tactic/Lint/Misc.lean, unusedArguments)."""
+    return re.search(r"argument \d+: \[", msg) is not None
 
 
 def compile_warnings(repo, rel, timeout):
@@ -358,7 +351,7 @@ def main():
                 k = "simpNF-lhs"
             if linter == "unusedArguments":
                 k = "binder"
-                if line and inst_argument(text, spans, line_starts[line - 1], msg):
+                if inst_argument(msg):
                     events.append(("binder-inst", line, 0, f"#lint {linter}: {decl}: {msg}"[:200]))
             events.append((k, line, 0, f"#lint {linter}: {decl}: {msg}"[:200]))
     except SkipStep:
