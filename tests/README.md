@@ -31,6 +31,7 @@ Each unit test builds a small made-up input and checks one program's flags or on
 | `test_trial_manifest.py` | `trial_edits.py`: the manifest given to `TrialRunner.lean` (byte offsets) |
 | `test_came_up.py` | "came up": the rule (`conventions_report.came_up`), which A programs are plain searches (`program_checks.is_pattern`), and that a search's matches are saved before a Lean refinement removes flags |
 | `test_correctness.py` | the correctness check: its prompt (`ai_review.build_prompt`) and how the report reads its answer (`conventions_report.correctness`) |
+| `test_review_status.py` | `review_status.py`: which files `run_all.sh` still has to review, read from (made-up) report folders |
 | `test_step_finished.py` | a Lean step's "no warnings" counts as "pass" only if the step finished (`lean_linters`, `info_checks`, `review_file`) |
 
 ## Unit test of the conventions' programs (tests/programs/)

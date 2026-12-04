@@ -78,8 +78,12 @@ The scripts underneath, from this folder:
     python3 tests/run.py                            # unit tests, no Lean
     python3 tests/programs/excerpts/run_tests.py     # per-convention Mathlib test cases, needs Lean
 
-`run_all.sh` can be stopped and rerun with the same command: finished files (`runs/done.tsv`) are
-skipped, failed ones retried; it stops after 3 failures in a row. A file that does not compile is
+`run_all.sh` can be stopped and rerun with the same command: a file whose folder in `reports/`
+holds a finished review is skipped, so failed files are retried, and deleting (or moving away) a
+file's report folders makes it run again. A file reviewed only by an older version of Lean Review
+is skipped too and counted at the start; `./run_all.sh --redo-old MyProject` reviews those again
+(each review is an AI call). `runs/done.tsv` lists finished reviews as a record; it is not read.
+It stops after 3 failures in a row. A file that does not compile is
 not reviewed (no AI call): it is listed in `runs/not_compiled.tsv`, is not counted as a failure,
 and is checked again on the next run. Its repo is `../lean-project` unless `LEAN_PROJECT=...` is set
 (`review.sh` sets it); `MODEL=...` picks the model.

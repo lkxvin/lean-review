@@ -49,6 +49,7 @@ sys.path.insert(0, str(HERE))
 from ai_review import number_lines                                # noqa: E402
 from conventions_report import main as write_conventions_report   # noqa: E402
 from export_decls import module_name                              # noqa: E402
+from review_status import lean_review_version                     # noqa: E402
 from trial_edits import not_run as trials_not_run                    # noqa: E402
 
 REPORTS = HERE / "reports"
@@ -129,12 +130,9 @@ def main():
     head = subprocess.run(["git", "-C", str(repo), "rev-parse", "HEAD"],
                           capture_output=True, text=True).stdout.strip()
     # the version of Lean Review doing the review (its own git, separate from the reviewed repo's);
-    # "+ uncommitted changes" when its tracked files differ from that commit
-    lr_head = subprocess.run(["git", "-C", str(HERE), "rev-parse", "HEAD"],
-                             capture_output=True, text=True).stdout.strip() or "unknown (not a git clone)"
-    if subprocess.run(["git", "-C", str(HERE), "status", "--porcelain", "--untracked-files=no"],
-                      capture_output=True, text=True).stdout.strip():
-        lr_head += " + uncommitted changes"
+    # "+ uncommitted changes" when its tracked files differ from that commit. run_all.sh compares
+    # it with the version that runs (review_status.py).
+    lr_head = lean_review_version()
 
     # 1b. only files that compile enter Lean Review. The build also
     #     compiles the file's imports, which the Lean steps below need. Time limit: a build
