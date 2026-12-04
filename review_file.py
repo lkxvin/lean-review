@@ -25,7 +25,7 @@ Replaces TauCeti's runner/cli.py for this use: no GitHub, no PR, no roadmap, no 
   5. report folder reports/<folders of the file>/<file>_<date>[_n]/: every step's output (not ext_types.tsv), the AI's
      answers (logs/correctness.json, logs/conventions.json), reviewed.txt (seconds per step; the
      file's size, fingerprint and Lean/Mathlib versions, also in file_info.json), conventions.md and results.json
-     (conventions_report.py); the last two are also copied to results/<folders of the file>/<file>.md
+     (conventions_report.py); the last two are also copied to results/<folders of the file>/<file>/<file>.md
      and .json (results only, no pipeline files) when both AI calls succeeded.
 
 Usage (from lean-review/; standard Python only):
@@ -55,9 +55,9 @@ from review_status import lean_review_version                     # noqa: E402
 from trial_edits import not_run as trials_not_run                    # noqa: E402
 
 REPORTS = HERE / "reports"
-# Results only: the reviewed repo's folders, and for each reviewed file its conventions.md and
-# results.json, named after the file (MyProject/Basics/Foo.lean -> results/MyProject/Basics/Foo.md
-# and Foo.json). Copies of the report's two files; the newest
+# Results only: the reviewed repo's folders, and for each reviewed file a folder named after it
+# holding its conventions.md and results.json, named after the file (MyProject/Basics/Foo.lean ->
+# results/MyProject/Basics/Foo/Foo.md and Foo.json). Copies of the report's two files; the newest
 # successful review of a file replaces the older one.
 RESULTS = HERE / "results"
 SKIP = shutil.ignore_patterns(".git", ".lake", "build", ".cache")
@@ -65,9 +65,9 @@ NOT_COMPILED = 3    # exit code: the file does not compile, so it was not review
 
 
 def copy_to_results(report, rel):
-    """Copy a report's conventions.md and results.json to results/<rel's folders>/<stem>.md/.json."""
+    """Copy a report's conventions.md and results.json to results/<rel's folders>/<stem>/<stem>.md/.json."""
     rel = pathlib.PurePosixPath(rel)
-    target = RESULTS / rel.parent
+    target = RESULTS / rel.parent / rel.stem
     target.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(pathlib.Path(report) / "conventions.md", target / f"{rel.stem}.md")
     shutil.copyfile(pathlib.Path(report) / "results.json", target / f"{rel.stem}.json")

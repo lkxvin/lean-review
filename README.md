@@ -95,9 +95,9 @@ made of them), with the same results in `results.json` for programs to read (lay
 `conventions_report.py`), which also holds the file's size (lines, code lines, declarations), a
 fingerprint of it, and the Lean and Mathlib versions it was reviewed at. A report quotes the reviewed file, so it is as private as that file.
 
-`results/` holds the results only, in the reviewed repo's folders: for each reviewed file its
-`conventions.md` and `results.json`, named after the file (`MyProject/Basics/Foo.lean` ->
-`results/MyProject/Basics/Foo.md` and `Foo.json`). They are copies of the report's two files, made when
+`results/` holds the results only, in the reviewed repo's folders: for each reviewed file a folder
+named after it with its `conventions.md` and `results.json`, named after the file
+(`MyProject/Basics/Foo.lean` -> `results/MyProject/Basics/Foo/Foo.md` and `Foo.json`). They are copies of the report's two files, made when
 both AI calls succeeded; a newer review of the same file replaces them. Like `reports/`, it is
 private and not in git.
 

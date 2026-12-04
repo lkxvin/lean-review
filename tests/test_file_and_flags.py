@@ -74,6 +74,22 @@ class TestFileInfo(unittest.TestCase):
             self.assertIsNone(info["mathlib_commit"])
             self.assertIn("lean version: unknown\nmathlib commit: unknown\n", rf.file_info_lines(info))
 
+    def test_copy_to_results(self):
+        # each reviewed file gets its own folder in results/, named after it
+        with tempfile.TemporaryDirectory() as tmp:
+            report, results = pathlib.Path(tmp) / "report", pathlib.Path(tmp) / "results"
+            report.mkdir()
+            (report / "conventions.md").write_text("md")
+            (report / "results.json").write_text("{}")
+            old, rf.RESULTS = rf.RESULTS, results
+            try:
+                md = rf.copy_to_results(report, "P/Basics/Foo.lean")
+            finally:
+                rf.RESULTS = old
+            self.assertEqual(md, results / "P" / "Basics" / "Foo" / "Foo.md")
+            self.assertEqual(sorted(x.name for x in md.parent.iterdir()), ["Foo.json", "Foo.md"])
+            self.assertEqual((md.parent / "Foo.json").read_text(), "{}")
+
 
 def side(status, lines=()):
     return {"status": status, "method": "regex", "flagged": [{"line": n} for n in lines]}
