@@ -11,7 +11,7 @@
 #
 # Safe to stop (Ctrl-C) and run again with the same command. Which files are already reviewed is
 # read from the report folders (review_status.py): a file whose folder in reports/ holds a
-# finished review (both AI calls answered) is skipped; a file with none is reviewed, so a failed
+# finished review (the AI call answered) is skipped; a file with none is reviewed, so a failed
 # file is tried again, and deleting or moving away a file's report folders makes it run again.
 # Each review's report folder is reports/<folders>/<file>_<date>[_n]/ (the file's folders in the
 # repo). A file whose finished reviews were all made by an older version of Lean Review is skipped

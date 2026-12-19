@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Write conventions.md for one Lean Review report folder, organised by the study's bins, and
 results.json with the same results for programs to read. When the report has a correctness
-check (logs/correctness.json), both also show it, in a section of its own at the top; it is not
-counted in any convention number.
+check (logs/correctness.json: reports made from 2026-12-03 until 2026-12-18, when the check
+stopped being run), both also show it, in a section of its own at the top; it is not counted in
+any convention number.
 
 "Came up" (results.json `came_up`, and three Summary columns): whether the file contains what a
 convention is about, from the programs only (no AI): yes if it is violated, any of its programs
@@ -17,8 +18,8 @@ Inputs in the report folder:
                        already inside program_checks.json
   ai_tasks.json        exactly what the AI was asked (ai_tasks.py)
   reviewed.txt         repo, file, commit, seconds per step (review_file.py)
-  logs/correctness.json  the correctness call's answer (ai_review.py --rubric correctness);
-                       reports from before it have none
+  logs/correctness.json  the correctness call's answer; only reports made from 2026-12-03 until
+                       2026-12-18 have it (the check is no longer run)
   logs/conventions.json  the AI's answer (ai_review.py; older reports made with TauCeti's
                        engine have it at logs/0/1/conventions.json); each
                        finding's evidence starts "C<id>; part <n>; lines <l1>, <l2>, ..."
@@ -137,7 +138,7 @@ version 1 no correctness)
   ai           verdict and summary (both null with no usable AI answer), part1 and part2 (how
                many conventions the AI was asked to judge at flagged lines / to review), never_shown
   correctness  the correctness check (TauCeti's correctness rubric, its own AI call; null if the
-               report has none): verdict ("approve", "request_changes" or "block"; null with no
+               report has none, as in every report made since 2026-12-18): verdict ("approve", "request_changes" or "block"; null with no
                usable answer), summary, findings (as the AI gave them: file, line, issue, fix,
                evidence; line 0 means the file as a whole), call (as ai_call, from
                logs/correctness.json). Not counted in summary or conventions.

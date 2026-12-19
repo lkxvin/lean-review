@@ -3,9 +3,10 @@
 
 A file counts as reviewed when its folder in reports/ holds a finished review of it:
 reports/<folders of the file>/<file name>_<date>[_n]/ with
-  - reviewed.txt naming the file ("file: ...") and saying both AI calls gave a usable answer
-    ("AI step exit code: 0", and "correctness AI step exit code: 0" when that line is there; it
-    is missing in reports from before the correctness check), which is when review_file.py exits 0;
+  - reviewed.txt naming the file ("file: ...") and saying every AI call gave a usable answer
+    ("AI step exit code: 0", and "correctness AI step exit code: 0" when that line is there: only
+    reports made from 2026-12-03 until 2026-12-18, when a correctness check also ran, have it),
+    which is when review_file.py exits 0;
   - conventions.md and results.json.
 So deleting (or moving away) a file's report folders makes run_all.sh review it again.
 

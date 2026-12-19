@@ -8,10 +8,6 @@ Replaces TauCeti's runner/cli.py for this use: no GitHub, no PR, no roadmap, no 
      folder;
   2. build a throwaway workspace: code/ = copy of the repo, mathlib/ = the repo's own
      .lake/packages/mathlib source (so the AI can search Mathlib; not made with --no-ai);
-  2c. the correctness check, first: one Claude call (ai_review.py --rubric correctness) with
-     TauCeti's correctness rubric, edited for one file: does each statement and definition mean
-     what it should. Its answer goes to logs/correctness.json; it does not change and is not
-     shown to anything below (not run with --no-ai);
   3. programs:
      a. (the build is step 1);
      b. four Lean steps, at the same time (--sequential: one after another):
@@ -23,10 +19,12 @@ Replaces TauCeti's runner/cli.py for this use: no GitHub, no PR, no roadmap, no 
   4. the AI: the whole file with every line numbered (ai_review.number_lines), given to ai_review.py: one Claude call with the
      conventions rubric (it sends the prompt TauCeti's engine sent; no TauCeti code is run);
   5. report folder reports/<folders of the file>/<file>_<date>[_n]/: every step's output (not ext_types.tsv), the AI's
-     answers (logs/correctness.json, logs/conventions.json), reviewed.txt (seconds per step; the
+     answer (logs/conventions.json), reviewed.txt (seconds per step; the
      file's size, fingerprint and Lean/Mathlib versions, also in file_info.json), conventions.md and results.json
      (conventions_report.py); the last two are also copied to results/<folders of the file>/<file>/<file>.md
-     and .json (results only, no pipeline files) when both AI calls succeeded.
+     and .json (results only, no pipeline files) when the AI call succeeded.
+  (Until 2026-12-18 a correctness check, TauCeti's correctness rubric as its own Claude call, ran
+  before step 3; it is no longer run.)
 
 Usage (from lean-review/; standard Python only):
   python3 review_file.py <repo> <file> [--no-ai] [--model M] [--sequential]
@@ -247,7 +245,7 @@ def main():
     step_done("workspace copy")
 
     # 2b. the per-run rubrics folder: this folder's rubrics/ (TauCeti's shared protocol
-    #     _common.md, edited for one file, the conventions rubric and the correctness rubric); the
+    #     _common.md, edited for one file, and the conventions rubric); the
     #     AI's task list is added to it below. And the whole file, every line numbered, so the AI
     #     never has to count lines itself.
     rubrics_dir = work / "rubrics"
@@ -256,19 +254,9 @@ def main():
     out = work / "out"
     out.mkdir()
 
-    def ai_cmd(rubric):
-        return [sys.executable, str(HERE / "ai_review.py"), str(work), rel, "--rubric", rubric,
-                "--repo-name", f"local/{repo.name}", *mathlib_args, "--out", str(out / "logs"),
-                *(["--model", a.model] if a.model else [])]
-
-    # 2c. the correctness check, first (one Claude call). Its answer is only reported: the
-    #     programs and the conventions call below neither wait on it nor see it.
-    rc_correct = "not run (--no-ai)"
-    if not a.no_ai:
-        print("running ai_review.py --rubric correctness (one claude call; takes a few minutes)…",
-              file=sys.stderr)
-        rc_correct = subprocess.run(ai_cmd("correctness")).returncode
-        step_done("AI correctness check (ai_review.py)")
+    ai_cmd = [sys.executable, str(HERE / "ai_review.py"), str(work), rel,
+              "--repo-name", f"local/{repo.name}", *mathlib_args, "--out", str(out / "logs"),
+              *(["--model", a.model] if a.model else [])]
 
     # 3. deterministic program checks, before the conventions call (the file's module was built
     #    in 1b).
@@ -350,7 +338,6 @@ def main():
             f"repo: {repo}\nfile: {rel}\ncommit: {head}\n" + file_info_lines(info) +
             f"lean review commit: {lr_head}\n"
             f"model: {a.model or 'default (claude-opus-5-5)'}\nAI step exit code: {rc}\n"
-            f"correctness AI step exit code: {rc_correct}\n"
             f"seconds per step (total {total:.0f}{together}):\n"
             + "".join(f"  {name}: {s:.1f}\n" for name, s in timings))
 
@@ -360,9 +347,8 @@ def main():
         finished.append(True)
         sys.exit(0)
     # 4. the AI: the conventions call (ai_review.py), its answer into out/logs/
-    print("running ai_review.py --rubric conventions (one claude call; takes a few minutes)…",
-          file=sys.stderr)
-    rc = subprocess.run(ai_cmd("conventions")).returncode
+    print("running ai_review.py (one claude call; takes a few minutes)…", file=sys.stderr)
+    rc = subprocess.run(ai_cmd).returncode
     step_done("AI review (ai_review.py)")
 
     # 5. report folder: the file's folders inside the repo, then <file stem>_<date>[_n]
@@ -380,12 +366,8 @@ def main():
     write_conventions_report(dest)
     step_done("report")
     write_meta(dest, rc)
-    # only a review with usable answers from both AI calls replaces the file's results, and only
-    # it exits 0 (run_all.sh then counts the file as done)
-    if rc == 0 and rc_correct != 0:
-        print("note: the correctness call gave no usable answer (see logs/correctness.json)",
-              file=sys.stderr)
-        rc = rc_correct
+    # only a review with a usable AI answer replaces the file's results, and only it exits 0
+    # (run_all.sh then counts the file as done)
     if rc == 0:
         copy_to_results(dest, rel)
     if not a.keep_work:

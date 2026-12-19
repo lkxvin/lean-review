@@ -1,44 +1,13 @@
-"""The correctness check: its prompt (ai_review.build_prompt) and how the report reads its answer
-(conventions_report.correctness and correctness_md). No AI call."""
+"""The correctness check, no longer run (2026-12-18): how the report still reads its answer in
+older reports (conventions_report.correctness and correctness_md). No AI call."""
 import json
 import pathlib
 import shutil
 import tempfile
 import unittest
 
-import helpers
-import ai_review
+import helpers  # noqa: F401  (puts lean-review on the import path)
 import conventions_report as cr
-
-
-class TestCorrectnessPrompt(unittest.TestCase):
-    def prompts(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            work = pathlib.Path(tmp)
-            shutil.copytree(helpers.LOCAL / "rubrics", work / "rubrics")
-            (work / "rubrics" / "references").mkdir(exist_ok=True)
-            (work / "rubrics" / "references" / "conventions-tasks.md").write_text("TASK LIST\n")
-            (work / "numbered.txt").write_text(ai_review.number_lines("theorem t : True := trivial\n"))
-            ctx = ai_review.context(work, "T.lean", "local/x", "")
-            return (ai_review.build_prompt(work / "rubrics", ctx, "MARK"),
-                    ai_review.build_prompt(work / "rubrics", ctx, "MARK", "correctness"))
-
-    def test_each_rubric_gets_its_own_text(self):
-        conv, corr = self.prompts()
-        self.assertIn("# Mathlib conventions", conv)
-        self.assertIn("TASK LIST", conv)                       # the task list: conventions only
-        self.assertIn("# Correctness and faithfulness", corr)
-        self.assertNotIn("# Mathlib conventions", corr)
-        self.assertNotIn("TASK LIST", corr)
-        for p in (conv, corr):                                 # same protocol, file and marker
-            self.assertIn("# Review agents: shared protocol", p)
-            self.assertIn("1 | theorem t : True := trivial", p)
-            self.assertIn("MARK", p)
-
-    def test_no_pull_request_wording_left(self):
-        text = (helpers.LOCAL / "rubrics" / "correctness.md").read_text()
-        for word in ("PR", "`main`", "scope agent", "every new statement"):
-            self.assertNotIn(word, text)
 
 
 class TestCorrectnessReport(unittest.TestCase):
