@@ -5073,14 +5073,15 @@
    "params": {
     "filter": {
      "kind": [
-      "def"
+      "def",
+      "abbrev"
      ],
      "public": true,
-     "header_regex": "^\\s*(?:@\\[(?:[^\\[\\]]|\\[[^\\[\\]]*\\])*\\]\\s*)*(?:(?:noncomputable|protected|partial|unsafe|nonrec|public|meta)\\s+)*def\\s",
+     "header_regex": "^\\s*(?:@\\[(?:[^\\[\\]]|\\[[^\\[\\]]*\\])*\\]\\s*)*(?:(?:noncomputable|protected|partial|unsafe|nonrec|public|meta)\\s+)*(?:def|abbrev)\\s",
      "untyped_signature": true
     }
    },
-   "approx": "Since a revision (C660 bad_2): binders may hold nested brackets (`untyped_signature` scans with bracket depth: the first top-level `:=` comes before any top-level `:`); theorems/lemmas always have a type in Lean 4. Before: only binders without nested brackets followed directly by `:=`."
+   "approx": "Since a revision (C660 bad_2): binders may hold nested brackets (`untyped_signature` scans with bracket depth: the first top-level `:=` comes before any top-level `:`); theorems/lemmas always have a type in Lean 4. Before: only binders without nested brackets followed directly by `:=`. Revised: `abbrev` too (a definition Lean unfolds automatically)."
   }
  },
  "661": {

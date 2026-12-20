@@ -15168,6 +15168,27 @@
      "why": "no result type; nested brackets in a binder"
     },
     {
+     "text": "abbrev foo (n : ℕ) := n + 1\n",
+     "decls": [
+      {
+       "name": "foo",
+       "kind": "abbrev",
+       "line": 1,
+       "end_line": 1,
+       "binders": [],
+       "concl": "Nat",
+       "type_consts": [],
+       "type_key": "",
+       "value_watched": [],
+       "end_col": 27
+      }
+     ],
+     "flags": [
+      1
+     ],
+     "why": "no result type (abbrev)"
+    },
+    {
      "text": "def foo (n : ℕ) : ℕ := n + 1\nprivate def bar (n : ℕ) := n + 1\n",
      "decls": [
       {
