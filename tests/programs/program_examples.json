@@ -15912,6 +15912,18 @@
      "text": "import Mathlib.Tactic.Ring\nimport Mathlib.Tactic\n",
      "flags": [],
      "why": "good: different modules"
+    },
+    {
+     "text": "public meta import Mathlib.Util.AtomM\npublic import Mathlib.Util.AtomM\n",
+     "flags": [],
+     "why": "good: a meta and a non-meta import of one module"
+    },
+    {
+     "text": "meta import Mathlib.Util.AtomM\nimport Mathlib.Data.Nat.Basic\nmeta import Mathlib.Util.AtomM\n",
+     "flags": [
+      1
+     ],
+     "why": "bad: the same meta import twice"
     }
    ]
   },
