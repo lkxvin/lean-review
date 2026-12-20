@@ -9452,6 +9452,20 @@
      ],
      "flags": [],
      "why": "theorem names are snake_case"
+    },
+    {
+     "text": "namespace Equiv\n\ndef Simps.symm_apply (n : ℕ) : ℕ := n\n\nend Equiv\n",
+     "decls": [
+      {
+       "name": "Equiv.Simps.symm_apply",
+       "kind": "def",
+       "line": 3,
+       "end_line": 3,
+       "end_col": 40
+      }
+     ],
+     "flags": [],
+     "why": "near miss: a `@[simps]` projection-name helper `….Simps.…`"
     }
    ]
   },

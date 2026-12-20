@@ -3289,11 +3289,11 @@
       "abbrev",
       "opaque"
      ],
-     "name_regex": "(?:^|\\.)[^.]*_[^.]*$",
+     "name_regex": "^(?!(?:.*\\.)?Simps\\.[^.]*$).*?(?:^|\\.)[^.]*_[^.]*$",
      "header_regex": "^(?!\\s*(?:@\\[[^\\]]*\\]\\s*)*(?:(?:private|protected|scoped|local|public|meta|noncomputable)\\s+)*(?:notation3?|infix[lr]?|prefix|postfix|macro(?:_rules)?|syntax|elab(?:_rules)?|declare_syntax_cat|binder_predicate)(?![\\w\\x27]))"
     }
    },
-   "note": "Revised: declarations made by a notation/syntax/macro/elab command (syntax node kinds, the _aux_ macro rules and unexpanders) are skipped: nobody writes those names as a def. Also abbrev and opaque (C333 bad_2): definitions too."
+   "note": "Revised: declarations made by a notation/syntax/macro/elab command (syntax node kinds, the _aux_ macro rules and unexpanders) are skipped: nobody writes those names as a def. Also abbrev and opaque (C333 bad_2): definitions too. Revised again: helper definitions named `….Simps.…` (the projection names `@[simps]` reads, e.g. `Equiv.Simps.symm_apply`) are skipped: the tool fixes their names."
   }
  },
  "338": {
