@@ -1,0 +1,37 @@
+{
+  "convention": "C235",
+  "checking_for": "Prefer `cases` over `induction` when no induction hypothesis is needed",
+  "case": "bad_2",
+  "level": 2,
+  "label": "bad",
+  "key_line": 61,
+  "changed": true,
+  "edit": {
+    "test_line": 61,
+    "mathlib_line": 61,
+    "what": "'cases n with' -> 'induction n with'",
+    "from": "cases n with",
+    "to": "induction n with"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    55,
+    65
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        61,
+        61
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/Iterate.lean",
+    "lines": [
+      55,
+      65
+    ]
+  }
+}

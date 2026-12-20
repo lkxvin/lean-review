@@ -24,7 +24,6 @@
   "C140 B",
   "C142 B",
   "C223 B",
-  "C235 full",
   "C246 B",
   "C262 full",
   "C275 A",
@@ -16372,6 +16371,44 @@
      "text": "def mkPair (u v : Level) (α β a b : Expr) : Expr :=\n  mkAppN (mkConst ``Prod.mk [u, v]) #[α, β, a, b]\n",
      "flags": [],
      "why": "direct construction"
+    }
+   ]
+  },
+  "C235": {
+   "full": [
+    {
+     "text": "theorem t (n : ℕ) : n * 0 = 0 := by\n  induction n with\n  | zero => rfl\n  | succ k ih => simp\n",
+     "trials_compile": [
+      2
+     ],
+     "flags": [
+      2
+     ],
+     "why": "a `cases` copy (dropping `ih`) compiles: the induction hypothesis is not needed"
+    },
+    {
+     "text": "theorem t (n : ℕ) : n * 0 = 0 := by\n  induction' n with k ih <;> simp\n",
+     "trials_compile": [
+      2
+     ],
+     "flags": [
+      2
+     ],
+     "why": "`induction'` -> `cases'` compiles"
+    },
+    {
+     "text": "theorem t (l : List ℕ) : (l.map id).length = l.length := by\n  induction l with\n  | nil => rfl\n  | cons x xs ih => simp only [List.map_cons, List.length_cons, ih]\n",
+     "trials_compile": [],
+     "flags": [],
+     "why": "no `cases` copy compiles: the proof uses `ih`"
+    },
+    {
+     "text": "theorem t (s : Finset ℕ) : True := by\n  induction s using Finset.induction_on with\n  | empty => trivial\n  | insert => trivial\n",
+     "trials_compile": [
+      2
+     ],
+     "flags": [],
+     "why": "near miss: `induction … using` a custom principle is not tried"
     }
    ]
   }

@@ -448,7 +448,7 @@ def main():
                 continue
             apply_refine(side, places, refine[cid].get("why", "not violations"))
         # New (not in the study): trial edits for unsupported slots (e.g. C248; bin 1's `full`
-        # slot for C173, C204, C300, C568, C101)
+        # slot for C173, C204, C300, C568, C101, C235)
         # The file did not compile for the trials (or `lake build` failed): the trial-edit slots
         # have no result and say why, so the report names them
         if trial and not trial.get("baseline_ok") and cid in trial.get("conventions", {}):

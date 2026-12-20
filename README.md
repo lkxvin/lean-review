@@ -136,7 +136,7 @@ or "unknown". The matches are saved in `program_checks.json` (`trigger_lines`, a
 | `review.sh` | all | the one command: finds the Lean project from a pasted path, sets up Lean and Mathlib the first time, runs `review_file.py` (a file) or `run_all.sh` (a folder) |
 | `review_file.py` | all | the driver: `lake build`, workspace, the steps below, the conventions call, the report folder |
 | `export_decls.py` | programs | exports the file's declarations with the study's `ExportDecls.lean` (and `ext_types.tsv`); also holds `module_name` |
-| `trial_edits.py` | programs | edits a copy and recompiles, for 35 conventions; engine `lean/TrialRunner.lean` |
+| `trial_edits.py` | programs | edits a copy and recompiles, for 38 conventions; engine `lean/TrialRunner.lean` |
 | `lean_linters.py` | programs | compiles with extra linters on and runs `#lint`; maps warnings to conventions |
 | `info_checks.py` | programs | facts from Lean's info tree and syntax (`lean/InfoFacts.lean`) plus three text checks; "refine" (C26, C166, C98, C38, C201), "exact" (C36) and "confirm" (C261) |
 | `program_checks.py` | programs | runs the study's programs for every bin and merges in the four results above |

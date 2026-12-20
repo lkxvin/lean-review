@@ -10,7 +10,7 @@ test.lean and lean/InfoFacts.lean are unchanged; info_checks.py's rules are appl
 Programs that read declaration data (the study's `decl` programs) get it as a review does:
 test.lean is compiled as the module `test` and export_decls.py (the study's exporter) lists its
 declarations; saved in the case folder (decls.json) while test.lean and the exporter are unchanged.
-The four bin 1 trial-edit conventions (C173, C204, C300, C568) are run as a review runs them:
+The bin 1 trial-edit conventions (C173, C204, C235, C300, C568) are run as a review runs them:
 trial_edits.py on test.lean, its flags for the convention; saved in the case folder
 (trial_edits.json) while test.lean and the trial-edit code are unchanged.
 

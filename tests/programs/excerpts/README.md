@@ -45,7 +45,7 @@ tests/programs/excerpts/
 - The review's program step (`program_checks.py`) reads `test.lean` under the case's real Mathlib
   path (`case.json` `source.file`), beside an empty sibling folder when Mathlib has one, so the
   programs that judge a file's path or name (C737, C749, C725) see what a review would. Everything before it still compiles `test.lean` as the module `test`.
-- Trial-edit programs (C173, C204, C300, C568): `trial_edits.py` runs on `test.lean` as a review
+- Trial-edit programs (C173, C204, C235, C300, C568): `trial_edits.py` runs on `test.lean` as a review
   runs it on a reviewed file (each candidate place edited on its own, kept if Lean still compiles);
   saved as `trial_edits.json` in the case folder. A flag is on the line of the edited place.
 
@@ -138,9 +138,10 @@ Lean info tree; a destructuring pattern that mixes data and proofs is fine), C77
 Lean info tree; a `Sort u` that may be a proposition or a type is not flagged), C598
 (`info_checks.py`, Lean info tree; classes that are propositions, like `Nonempty α`, are not
 flagged) and C609 (`info_checks.py`, Lean declaration data: each parent's field names) and C101 (`trial_edits.py`:
-remove the lemma's `@[simp]` and check whether `simp` still proves it). Not covered: C722 (no
-transitive imports; Mathlib itself relies on them, so plain Mathlib excerpts cannot be good cases),
-C235 (induction whose hypothesis is never used; needs the proof term) and C747 (import notation
+remove the lemma's `@[simp]` and check whether `simp` still proves it) and C235 (`trial_edits.py`:
+`induction` -> `cases`, check whether the proof still compiles). Not covered: C722 (no
+transitive imports; Mathlib itself relies on them, so plain Mathlib excerpts cannot be good cases)
+and C747 (import notation
 providers before use; a violation never compiles).
 
 Declaration-data programs, what level 1 does not test (the study's own `approx` notes): C369 only

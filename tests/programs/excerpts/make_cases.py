@@ -134,6 +134,8 @@ CASES = [
          line=41, frm=":= rfl", to=":= by rfl", expected=[[41, 41]]),
     dict(conv="C568", file="Mathlib/Logic/Unique.lean", lines=[178, 179], lean=True,
          line=178, frm="[Unique α]", to="[Unique α] [Nonempty α]", expected=[[178, 178]]),
+    dict(conv="C235", file="Mathlib/Data/Nat/Basic.lean", lines=[146, 154], lean=True,
+         line=148, frm="cases b with", to="induction b with", expected=[[148, 148]]),
     # level 2 (trickier): a good excerpt with a near miss where one exists, and the violation in a
     # less plain form
     dict(conv="C68", level=2, file="Mathlib/Order/WellFounded.lean", lines=[255, 262],
@@ -155,6 +157,9 @@ CASES = [
          line=86, frm="fun i ↦ ?_⟩", to="fun i\n    => ?_⟩", expected=[[5, 6]]),
     dict(conv="C281", level=2, file="Mathlib/Order/Minimal.lean", lines=[353, 361],
          line=359, frm="", to="\n", expected=[[7, 9]]),
+    # near miss: the outer `induction n` (line 57) uses `ihn`; the planted one is the inner step
+    dict(conv="C235", level=2, file="Mathlib/Order/Iterate.lean", lines=[55, 65], lean=True,
+         line=61, frm="cases n with", to="induction n with", expected=[[61, 61]]),
 ]
 
 

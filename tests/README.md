@@ -39,7 +39,7 @@ Each unit test builds a small made-up input and checks one program's flags or on
 
 `test_programs.py` runs every program the review runs (bin 1 `full`, A, B; bin C has A and B;
 all 347 conventions `program_checks.py` runs) on made-up examples in `program_examples.json`:
-365 programs, 1,131 examples. Each example is a small Lean file plus any made-up Lean output the
+366 programs, 1,204 examples. Each example is a small Lean file plus any made-up Lean output the
 program needs (declarations, info-tree facts, linter warnings, `#lint` output, which trial edits
 still compile), and the exact lines the program must flag. It is run as a review runs a file:
 the review's own code, with only the Lean calls replaced by the example's made-up output.
@@ -48,7 +48,7 @@ the review's own code, with only the Lean calls replaced by the example's made-u
 |---|---|
 | `test_examples` | each example flags exactly its lines (and, where given, exact columns) |
 | `test_each_program_has_a_bad_and_a_good_example` | each program has an example where it flags and one where it does not |
-| `test_every_program_has_examples` | every program has examples; the 53 slots with no program (`ai_only`, judged by the AI alone) are marked "unsupported" by the review |
+| `test_every_program_has_examples` | every program has examples; the 52 slots with no program (`ai_only`, judged by the AI alone) are marked "unsupported" by the review |
 | `TestSteps` | steps inside a program that flagged lines cannot show: `info_checks.sort_facts` (C26, C166/C98/C38, C201, C283), `program_checks.apply_refine`, `info_checks.redundant_qualifiers` (C261), `info_checks.nested_by` (C36), `lean_linters.lhs_simplifies` (C107), and that the study's checks for C60 and C289 flag nothing outside the regex they replaced |
 
 The Mathlib test cases (good and bad excerpts; known misses fail on purpose, so not run by

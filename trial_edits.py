@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Trial-edit checks for 37 conventions (TITLES and SIDES below), on ONE Lean file.
+"""Trial-edit checks for 38 conventions (TITLES and SIDES below), on ONE Lean file.
 
 The convention study marked these program slots "[trial-edit]" (violation_mapping.json): no
 search program can decide them, but editing a copy of the code and recompiling can. For one file
-that is cheap. Five are fully mechanical (bin 1; C101, see simp_without_it),
+that is cheap. Six are fully mechanical (bin 1; C101, see simp_without_it; C235, see
+induction_to_cases),
 the others fill an A or B slot of bins 2-4;
 `candidates` and `ab_candidates` hold one edit rule per convention. The first five, as examples:
 
@@ -108,6 +109,8 @@ TITLES = {
     # new: one check for both, see simp_without_it
     "C101": "Do not add redundant simp lemmas",
     "C157": "Avoid redundant evaluation simp lemmas",
+    # new: the study marked it [elaboration]; see induction_to_cases
+    "C235": "Prefer `cases` over `induction` when no induction hypothesis is needed",
 }
 # Which program slot a trial fills, from violation_mapping.json (only slots it marks
 # "[trial-edit]"); bin-1 conventions fill `full`. C248 is new (study: [elaboration]).
@@ -117,7 +120,7 @@ SIDES = {"C300": "full", "C173": "full", "C204": "full", "C568": "full", "C248":
          "C219": "AB", "C261": "AB", "C279": "B", "C282": "B", "C302": "B", "C447": "B",
          "C452": "B", "C495": "B", "C525": "B", "C544": "A", "C553": "B", "C613": "B",
          "C656": "B", "C664": "B", "C223": "B", "C269": "B", "C567": "B", "C710": "B",
-         "C101": "full", "C157": "AB"}
+         "C101": "full", "C157": "AB", "C235": "full"}
 CAP = 80   # most trials per edit kind (a file can have hundreds of qualified names)
 
 # `open A B` / `open scoped A B` lines (not `open ... in`, which applies to one command only).
@@ -274,8 +277,92 @@ def candidates(text, too_many=None):
             new_line = f"{head} {' '.join(keep)}" if keep else ""
             trials.append((["C248"], line_of(text, m.start()), f"{head} … drop {nm}",
                            text[:m.start()] + new_line + text[m.end():]))
+    trials += induction_to_cases(text, code, too_many)
     trials += ab_candidates(text, code, too_many)
     return trials
+
+
+# `induction x …` / `induction' x …` as a tactic step; group 1 the keyword, group 2 the rest of the call.
+RX_INDUCTION = re.compile(r"(?<![\w'.])(induction'?)(?![\w'])")
+# One alternative of `induction … with`, at the start of its line: `| succ k ih =>` (also `| @succ …`).
+RX_ALT = re.compile(r"^([ \t]*)\|[ \t]*(@?[\w.']+)((?:[ \t]+[\w'.]+)*)[ \t]*=>", re.M)
+VARIANTS = 16   # most copies tried for one `induction` place
+
+
+def induction_to_cases(text, code, too_many=None):
+    """C235 (bin 1, new: the study marked it [elaboration]): "Prefer `cases` over `induction` when
+    no induction hypothesis is needed". For each `induction` step, a copy with `cases` instead, and
+    `generalizing …` removed (`cases` has no such option); `induction'` becomes `cases'`. Flag the
+    place if a copy still compiles: then the proof never needed the induction hypotheses.
+    `cases … with` rejects names it has no hypothesis for (`| succ k ih`: "Too many variable
+    names"), and in `induction … with` the hypotheses' names come after the constructor's own
+    arguments, so the copies drop the last 0, 1, 2, … names of each alternative (`| succ k ih` ->
+    `| succ k`); every combination, at most VARIANTS copies (above that, the same number dropped in
+    every alternative). Fewer names than arguments is allowed (the rest are unnamed). `cases'`
+    accepts extra names, so `induction'` needs no dropping.
+    Skipped: `induction … using r` (a custom induction principle such as `Finset.induction_on` has
+    no `cases` counterpart). Limit: names given later by `case succ k ih =>` or `rename_i` are not
+    dropped, so such a proof's copies fail (a miss)."""
+    out, n_places = [], 0
+    for kw, a, e, _ in tactic_steps(code, r"induction'?"):
+        call = code[a:e]
+        if re.search(r"(?<![\w'.])using(?![\w'])", call):
+            continue
+        n_places += 1
+        if n_places > CAP:
+            if too_many is not None:
+                too_many["C235"] = n_places
+            continue
+        new_kw = "cases'" if kw == "induction'" else "cases"
+        # `generalizing a b` up to `with` or the end of the call
+        g = re.search(r"[ \t]+generalizing(?![\w'])[^\n]*?(?=[ \t]+with(?![\w'])|$)", call)
+        new_call = new_kw + call[len(kw):g.start()] + call[g.end():] if g else new_kw + call[len(kw):]
+        alts = []          # (start, end) of each alternative's names, and the names
+        if kw == "induction" and re.search(r"(?<![\w'.])with[ \t]*$", call):
+            ind = len(code[line_bounds(code, a)[0]:a]) - len(code[line_bounds(code, a)[0]:a].lstrip())
+            i, alt_ind = e, None
+            for m in RX_ALT.finditer(code, e):
+                # the alternatives are the next lines, all at one indentation (at least the step's)
+                gap = code[i:m.start()]
+                if gap.strip() or (alt_ind is not None and len(m.group(1)) != alt_ind) or len(m.group(1)) < ind:
+                    break
+                alt_ind = len(m.group(1))
+                alts.append((m.start(3), m.end(3), m.group(3).split()))
+                # the alternative's body: its indented lines below
+                j = m.end()
+                while True:
+                    nl = code.find("\n", j)
+                    if nl < 0:
+                        j = len(code)
+                        break
+                    nxt = code[nl + 1:code.find("\n", nl + 1) if code.find("\n", nl + 1) >= 0 else len(code)]
+                    if nxt.strip() and len(nxt) - len(nxt.lstrip()) <= alt_ind:
+                        j = nl + 1
+                        break
+                    j = nl + 1
+                i = j
+                if j >= len(code):
+                    break
+        # which names to drop: every combination of 0..len(names) per alternative, fewest first
+        combos = [()]
+        for _, _, names in alts:
+            combos = [c + (k,) for c in combos for k in range(len(names) + 1)]
+        if len(combos) > VARIANTS:
+            top = max((len(n) for _, _, n in alts), default=0)
+            combos = [tuple(min(k, len(n)) for _, _, n in alts) for k in range(top + 1)]
+        combos.sort(key=sum)
+        for combo in combos:
+            new = text[:a] + new_call + text[e:]
+            shift = len(new_call) - (e - a)
+            # rewrite the alternatives from the last one up, so earlier offsets stay right
+            for (s, t, names), k in reversed(list(zip(alts, combo))):
+                if k:
+                    kept = names[:len(names) - k]
+                    new = new[:s + shift] + "".join(" " + n for n in kept) + new[t + shift:]
+            dropped = [", ".join(n[len(n) - k:]) for (_, _, n), k in zip(alts, combo) if k]
+            desc = f"{kw}  →  {new_kw}" + (f" (drop {'; '.join(dropped)})" if dropped else "")
+            out.append((["C235"], line_of(text, a), desc, new))
+    return out
 
 
 # ---------------------------------------------------------------- [trial-edit] A/B programs
