@@ -372,6 +372,13 @@ def blank_lines_between_decls(files, sources, idx, root, p, run):
                 h -= 1
             if h < 1 or not is_decl(h):
                 continue
+            # a stack of one-line declarations (Mathlib writes runs of one-line `@[simp]` lemmas and
+            # `@[deprecated] alias` lines with no blank line between): zero blank lines are allowed when
+            # the previous declaration and this one each end on their keyword line
+            if k == 0 and h == last and (ln == len(raw) or is_blank(ln + 1) or code[ln][:1].strip() and
+                                         not CONTINUATION.match(code[ln]) or
+                                         code_blank(ln + 1) and raw[ln][:1].strip()):
+                continue
             if k != 1:
                 locs.add((f, b, 0))
     return locs

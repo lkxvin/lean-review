@@ -7291,11 +7291,11 @@
   "C281": {
    "full": [
     {
-     "text": "theorem foo : True := trivial\ntheorem bar : True := trivial\n",
+     "text": "theorem foo : True := trivial\ntheorem bar : True := by\n  trivial\n",
      "flags": [
       2
      ],
-     "why": "bad: no blank line"
+     "why": "bad: no blank line (the second is multi-line)"
     },
     {
      "text": "theorem foo : True := by\n  trivial\ntheorem bar : True := trivial\n",
@@ -7320,6 +7320,18 @@
      "text": "theorem foo : True := trivial\n\n\n/-! ### Part two -/\n\ntheorem bar : True := trivial\n",
      "flags": [],
      "why": "near miss: a section comment between: not consecutive"
+    },
+    {
+     "text": "@[simp] theorem foo : True := trivial\n@[simp] theorem bar : True := trivial\n@[deprecated (since := \"2025-01-01\")] alias baz := bar\n",
+     "flags": [],
+     "why": "good: a stack of one-line declarations (each ends on its keyword line)"
+    },
+    {
+     "text": "theorem foo : True := trivial\n@[simp]\ntheorem bar : True := by\n  trivial\n",
+     "flags": [
+      2
+     ],
+     "why": "bad: one-line then multi-line with no blank line: not a stack"
     }
    ]
   },
