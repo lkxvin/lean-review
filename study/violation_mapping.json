@@ -4236,11 +4236,11 @@
  },
  "479": {
   "B": {
-   "program": "regex",
+   "program": "check",
    "params": {
-    "regex": "^[ \\t]*(?:(?:(?:noncomputable|public)[ \\t]+)+section[ \\t]*$(?=[\\s\\S]*^[ \\t]*end[ \\t]*$)|section[ \\t]*$)"
+    "name": "unnamed_sections"
    },
-   "approx": "Skips every `meta section` (compile-time code, no assumptions) and a `public`/`noncomputable` section that no bare `end` after it can close (the file-wide idiom, left open); such a section is still flagged when the file has a bare `end` later, even if that `end` closes another section."
+   "approx": "Flags every plain unnamed `section`. A `noncomputable`/`public` section is flagged only when the `end` that closes it has more code after it; left open, or closed by the file's last command, it is the file-wide idiom. `meta section` and `private section` are not flagged."
   }
  },
  "486": {

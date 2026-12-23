@@ -12360,6 +12360,32 @@
      "text": "noncomputable section\n\nsection CommRing\n\nvariable {R : Type*} [CommRing R]\n\ntheorem foo (a : R) : a = a := rfl\n\nend CommRing\n",
      "flags": [],
      "why": "good: named section; the file-wide noncomputable section"
+    },
+    {
+     "text": "noncomputable section\n\nsection CommRing\n\nvariable {R : Type*} [CommRing R]\n\ntheorem foo (a : R) : a = a := rfl\n\nend CommRing\n\nend\n",
+     "flags": [],
+     "why": "near miss: a file-wide noncomputable section closed by the file's last command"
+    },
+    {
+     "text": "noncomputable section\n\ndef f : ℕ := 0\n\nend\n\ntheorem foo : 1 = 1 := rfl\n",
+     "flags": [
+      1
+     ],
+     "why": "bad: an unnamed noncomputable section closed with more code after it"
+    },
+    {
+     "text": "noncomputable section\n\nsection\n\nvariable (n : ℕ)\n\ntheorem foo : n = n := rfl\n\nend\n\ntheorem bar : 1 = 1 := rfl\n",
+     "flags": [
+      3
+     ],
+     "why": "only the inner unnamed section: the file-wide noncomputable section is left open (the bare `end` closes the inner one)"
+    },
+    {
+     "text": "noncomputable section\n\nnamespace A.B\n\ndef f : ℕ := 0\n\nend B\n\nend A\n\nsection\n\nvariable (n : ℕ)\n\ntheorem foo : n = n := rfl\n\nend\n",
+     "flags": [
+      11
+     ],
+     "why": "`namespace A.B` opens two scopes (`end B`, `end A`); the last `end` closes the inner unnamed section, so the noncomputable section is left open (file-wide): only line 11"
     }
    ]
   },
