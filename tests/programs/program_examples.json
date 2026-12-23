@@ -1251,14 +1251,14 @@
      "linter_warnings": [
       [
        2,
-       2,
+       7,
        "unused variable `h`\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`"
       ]
      ],
      "flags": [
       2
      ],
-     "why": "unused-variables linter on the proof's `have h`"
+     "why": "unused-variables linter on the proof's `have h` (Lean reports the name's position)"
     },
     {
      "text": "theorem t (p q : Prop) (hp : p) (hq : q) : p := hp\n",
@@ -1278,6 +1278,30 @@
      "text": "theorem t (p : Prop) (hp : p) : p := hp\n",
      "flags": [],
      "why": "no unused names"
+    },
+    {
+     "text": "theorem t (p : Prop) (h : ∃ n : ℕ, n = n) : p → p := by\n  obtain ⟨n, hn⟩ := h\n  exact id\n",
+     "linter_warnings": [
+      [
+       2,
+       13,
+       "unused variable `hn`\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`"
+      ]
+     ],
+     "flags": [],
+     "why": "near miss: an unused name in a pattern is not an unused hypothesis or an unnecessary `have`"
+    },
+    {
+     "text": "theorem t : ∃ (n : ℕ) (h : n = n), True := by\n  exact ⟨0, rfl, trivial⟩\n",
+     "linter_warnings": [
+      [
+       1,
+       23,
+       "Variable name `h` is not explicitly referenced."
+      ]
+     ],
+     "flags": [],
+     "why": "near miss: an unreferenced binder name inside `∃ (h : p)` in the statement"
     },
     {
      "text": "theorem t (n : ℕ) (h : n ≠ 0) : 0 < n := by\n  exact Nat.pos_of_ne_zero' h\n",

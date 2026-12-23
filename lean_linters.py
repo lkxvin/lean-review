@@ -20,7 +20,8 @@ Each warning is mapped to the conventions whose program sentence names it
 (conventions_sorted.json, A_program / B_program). Unused variables are split into:
   - a declaration's own binders (before the statement's colon): "hypothesis in neither the
     statement nor the proof" conventions;
-  - names inside a proof (`have`, `fun`, pattern variables): "unused local have/let" conventions.
+  - names inside a proof (`have`, `fun`, pattern variables): "unused local have/let" conventions;
+    those a `have`/`suffices` introduces are also kept apart ("local-have", C63).
 
 Usage (inside WSL): python lean_linters.py <repo> <file> [--out out.json]
 """
@@ -37,6 +38,9 @@ sys.path.insert(0, str(HERE))
 from export_decls import module_name                     # noqa: E402
 from trial_edits import RX_DECL, header_end, mask_code   # noqa: E402  (same header parsing)
 
+# the text just before a name that a `have`/`suffices` introduces (Lean reports the name's position)
+RX_HAVE_NAME = re.compile(r"(?<![\w'.])(?:have|suffices)[ \t]+$")
+
 # convention -> (side, which warnings count), from each convention's program sentence
 MAP = {
     # "every theorem hypothesis / typeclass binder that appears in neither the statement nor the proof"
@@ -48,8 +52,11 @@ MAP = {
     # "every unused variable, hypothesis, local have/let" (binders and proof-local names)
     "C214": ("B", ["binder", "local"]), "C252": ("B", ["binder", "local"]),
     "C627": ("B", ["binder", "local"]),
-    # "every location reported by the unusedHavesSuffices and unused-variables linters"
-    "C63": ("B", ["binder", "local", "unusedHavesSuffices"]),
+    # "every location reported by the unusedHavesSuffices and unused-variables linters"; of the
+    # proof-local names only those a `have`/`suffices` introduces ("local-have"): an unused name
+    # in a pattern (`⟨x, hx⟩`) or an `∃ (h : p)` binder is not an unused hypothesis or an
+    # unnecessary intermediate fact
+    "C63": ("B", ["binder", "local-have", "unusedHavesSuffices"]),
     # multiGoal linter (A and B use the same program)
     "C39": ("AB", ["multiGoal"]),
     # unused `variable` declarations
@@ -338,6 +345,8 @@ def main():
                 k = "binder" if any(s <= off < e for s, e in spans) else "local"
                 if k == "binder" and in_inst_binder(text, spans, off):
                     events.append(("binder-inst", line, col, msg.splitlines()[0][:200]))
+                if k == "local" and RX_HAVE_NAME.search(text[line_starts[line - 1]:off]):
+                    events.append(("local-have", line, col, msg.splitlines()[0][:200]))
             events.append((k, line, col, msg.splitlines()[0][:200]))
         lint, lint_out = batteries_lint(repo, module, a.timeout)
         problem = problem or lint_problem(lint_out, lint)
