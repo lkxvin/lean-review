@@ -14982,6 +14982,38 @@
      ],
      "flags": [],
      "why": "the definition has a lemma about it"
+    },
+    {
+     "text": "def A.card : ℕ := 1\ntheorem A.card_spec : A.card = 1 := rfl\n\nscoped prefix:arg \"#\" => A.card\n",
+     "decls": [
+      {
+       "name": "A.card",
+       "kind": "def",
+       "line": 1,
+       "end_line": 1
+      },
+      {
+       "name": "A.card_spec",
+       "kind": "theorem",
+       "line": 2,
+       "end_line": 2,
+       "type_consts": [
+        "A.card"
+       ]
+      },
+      {
+       "name": "A.«term#_»",
+       "kind": "def",
+       "line": 4,
+       "end_line": 4,
+       "concl": "Lean.ParserDescr",
+       "type_consts": [
+        "Lean.ParserDescr"
+       ]
+      }
+     ],
+     "flags": [],
+     "why": "near miss: the parser definition Lean makes for the notation (type Lean.ParserDescr) is not a definition that needs an API"
     }
    ]
   },
