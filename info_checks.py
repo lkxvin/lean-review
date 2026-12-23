@@ -176,7 +176,11 @@ def sort_facts(facts, text):
             if not inst and not f["is_let"]:
                 have_props.setdefault((ln, f["col"]), []).append(f["prop"])
             if not inst and not f["is_let"] and not f["prop"]:
-                lines["C18"].add(ln)
+                # C18 "`have` for facts": `have ⟨q, hq⟩ := h` takes apart a proof of an existence
+                # statement, which is a fact, even though a name it introduces (q) is data
+                written = src[ln - 1][f["col"]:] if 1 <= ln <= len(src) else ""
+                if not re.match(r"have\s*⟨", written):
+                    lines["C18"].add(ln)
                 lines["C26"].add(ln)
             if not inst and f["is_let"] and f["prop"]:
                 lines["C18"].add(ln)

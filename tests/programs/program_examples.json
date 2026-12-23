@@ -212,6 +212,33 @@
      ],
      "flags": [],
      "why": "near miss: `haveI` binding data is a local instance, which the convention asks for"
+    },
+    {
+     "text": "theorem t (h : ∃ n : ℕ, 0 < n) : True := by\n  have ⟨n, hn⟩ := h\n  trivial\n",
+     "info_facts": [
+      {
+       "kind": "local",
+       "line": 2,
+       "col": 2,
+       "tactic": "Lean.Parser.Tactic.tacticHave_",
+       "name": "n",
+       "prop": false,
+       "class": false,
+       "is_let": false
+      },
+      {
+       "kind": "local",
+       "line": 2,
+       "col": 2,
+       "tactic": "Lean.Parser.Tactic.tacticHave_",
+       "name": "hn",
+       "prop": true,
+       "class": false,
+       "is_let": false
+      }
+     ],
+     "flags": [],
+     "why": "near miss: `have ⟨n, hn⟩ := h` takes apart a proof of an existence statement (a fact); n being a number does not make it data"
     }
    ]
   },
