@@ -3946,9 +3946,9 @@
   "B": {
    "program": "comment",
    "params": {
-    "regex": "(?!Porting note:)(?<!#)(?<!#[ \\t])(?i:porting[ \\t]+note)"
+    "regex": "(?!Porting note(?:[ \\t]*\\(#\\d+\\))?:)(?<!#)(?<!#[ \\t])(?i:porting[ \\t]+note)"
    },
-   "approx": "Flags occurrences not written exactly `Porting note:`; an exact `Porting note:` not at the start of its comment is not flagged. A Markdown heading such as `## Porting notes` in a module docstring is not a porting-note comment and is skipped."
+   "approx": "Flags occurrences not written exactly `Porting note:` or, with an issue number, `Porting note (#1234):`; an exact `Porting note:` not at the start of its comment is not flagged. A Markdown heading such as `## Porting notes` in a module docstring is not a porting-note comment and is skipped."
   }
  },
  "419": {

@@ -11437,6 +11437,18 @@
      "text": "/-!\n# Foo\n\n## Porting notes\n\nNothing of note.\n-/\n\ntheorem foo : True := by\n  -- Porting note: `simp` no longer closes this goal\n  trivial\n",
      "flags": [],
      "why": "good: exact `Porting note:`; a Markdown heading is not a porting-note comment"
+    },
+    {
+     "text": "theorem foo : True := by\n  -- Porting note (#11215): `simp` no longer closes this goal\n  trivial\n",
+     "flags": [],
+     "why": "good: `Porting note (#11215):`, the standard form with an issue number"
+    },
+    {
+     "text": "theorem foo : True := by\n  -- Porting note (#11215) `simp` no longer closes this goal\n  trivial\n",
+     "flags": [
+      2
+     ],
+     "why": "bad: issue number but no colon"
     }
    ]
   },
