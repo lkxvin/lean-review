@@ -139,9 +139,9 @@ Lean info tree; a `Sort u` that may be a proposition or a type is not flagged), 
 (`info_checks.py`, Lean info tree; classes that are propositions, like `Nonempty α`, are not
 flagged) and C609 (`info_checks.py`, Lean declaration data: each parent's field names) and C101 (`trial_edits.py`:
 remove the lemma's `@[simp]` and check whether `simp` still proves it) and C235 (`trial_edits.py`:
-`induction` -> `cases`, check whether the proof still compiles). Not covered: C722 (no
-transitive imports; Mathlib itself relies on them, so plain Mathlib excerpts cannot be good cases)
-and C747 (import notation
+`induction` -> `cases`, check whether the proof still compiles). C722 has a program
+(`info_checks.py`: a module used but not imported directly) and no cases here: Mathlib itself relies on
+transitive imports, so plain Mathlib excerpts cannot be good cases. Not covered: C747 (import notation
 providers before use; a violation never compiles).
 
 Declaration-data programs, what level 1 does not test (the study's own `approx` notes): C369 only

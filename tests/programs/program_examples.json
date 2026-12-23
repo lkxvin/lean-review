@@ -52,7 +52,6 @@
   "C635 A",
   "C650 B",
   "C693 B",
-  "C722 full",
   "C723 B",
   "C730 B",
   "C732 B",
@@ -16530,6 +16529,75 @@
      ],
      "flags": [],
      "why": "near miss: `induction … using` a custom principle is not tried"
+    }
+   ]
+  },
+  "C722": {
+   "full": [
+    {
+     "text": "import Mathlib.Algebra.Group.Int.Defs\nimport Mathlib.Algebra.Group.Even\n\ntheorem c (n : ℤ) : n = n := by\n  rfl\n\ntheorem d (n : Int) : n - n = 0 := by\n  exact sub_self n\n",
+     "info_facts": [
+      {
+       "kind": "indirect",
+       "line": 4,
+       "col": 0,
+       "name": "termℤ",
+       "module": "Mathlib.Data.Int.Notation",
+       "what": "syntax"
+      },
+      {
+       "kind": "indirect",
+       "line": 8,
+       "col": 0,
+       "name": "sub_self",
+       "module": "Mathlib.Algebra.Group.Defs",
+       "what": "name"
+      }
+     ],
+     "flags": [
+      4,
+      8
+     ],
+     "why": "the notation `ℤ` and the lemma `sub_self` come from modules the file does not import itself"
+    },
+    {
+     "text": "import Mathlib.Algebra.Order.Ring.Int\nimport Mathlib.Tactic.Ring\n\ntheorem a (x y : Int) (h : x ≤ y) : x + 1 ≤ y + 1 := by\n  gcongr\n",
+     "info_facts": [
+      {
+       "kind": "indirect",
+       "line": 4,
+       "col": 0,
+       "name": "Int.instAddLeftMono",
+       "module": "Mathlib.Algebra.Order.Monoid.Unbundled.Basic",
+       "what": "instance"
+      },
+      {
+       "kind": "indirect",
+       "line": 4,
+       "col": 0,
+       "name": "PartialOrder.toPreorder",
+       "module": "Mathlib.Order.Defs.PartialOrder",
+       "what": "instance"
+      },
+      {
+       "kind": "indirect",
+       "line": 5,
+       "col": 0,
+       "name": "Mathlib.Tactic.GCongr.gcongr",
+       "module": "Mathlib.Tactic.GCongr.Core",
+       "what": "syntax"
+      }
+     ],
+     "flags": [
+      4,
+      5
+     ],
+     "why": "instances (placed at the declaration that uses them; two on one line are one flag) and the tactic `gcongr`"
+    },
+    {
+     "text": "import Mathlib.Algebra.Group.Even\n\ntheorem b (n : Int) (h : Even n) : Even n := by\n  exact h\n",
+     "flags": [],
+     "why": "good: `Even` comes from a module the file imports itself (Lean prints no `indirect` fact)"
     }
    ]
   }

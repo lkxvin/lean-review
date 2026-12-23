@@ -29,6 +29,8 @@ Prints one JSON object per line:
                             `fun ⟨x⟩ =>`): was its type found? a class? a proposition? (C598)
   {"kind":"numgoal", ...}   the last tactic step on a concrete numeral goal (`4 ^ 4 < 4 * f 4`):
                             is it `norm_num`, or inside one?                         (C205)
+  {"kind":"indirect", ...}  a name, notation, tactic, command, attribute or instance the file uses
+                            whose module the file does not import itself              (C722)
 -/
 import Lean
 open Lean Elab Meta
@@ -566,6 +568,89 @@ partial def walk (fm : FileMap) (seen : IO.Ref (Std.HashSet String))
     for c in children do
       walk fm seen ci? c
 
+/-! ### Modules used but not imported directly (C722) -/
+
+/-- One use: line, name of the declaration (or syntax) used, and what it is. -/
+abbrev Use := Nat × Name × String
+
+/-- The line of `stx` when it is written in the source (not made by a macro). -/
+def writtenLine (fm : FileMap) (stx : Syntax) : Option Nat :=
+  match stx.getHeadInfo with
+  | .original _ p _ _ => some (fm.toPosition p).line
+  | _ => none
+
+/-- Every kind of syntax written in a command (notation, tactics, commands, attributes), with its
+line; an attribute written as a plain word (`@[gcongr]`) by the declaration that defines it. Where
+the text has several readings (`choice`), the one Lean took is read from the info tree instead. -/
+partial def syntaxUses (env : Environment) (fm : FileMap) (acc : Std.HashSet Use) (stx : Syntax) :
+    Std.HashSet Use :=
+  match stx with
+  | .node _ kind args =>
+    if kind == choiceKind then acc else
+      let acc := match writtenLine fm stx with
+        | some l =>
+          let acc := acc.insert (l, kind, "syntax")
+          if kind == ``Lean.Parser.Attr.simple then
+            match getAttributeImpl env stx[0].getId with
+            | .ok impl => acc.insert (l, impl.ref, "attribute")
+            | .error _ => acc
+          else acc
+        | none => acc
+      args.foldl (syntaxUses env fm) acc
+  | _ => acc
+
+/-- The constants written by name, and the syntax Lean elaborated, in an info tree. -/
+partial def treeUses (fm : FileMap) (acc : Std.HashSet Use) : InfoTree → Std.HashSet Use
+  | .context _ t => treeUses fm acc t
+  | .hole _ => acc
+  | .node i children =>
+    let ofStx (acc : Std.HashSet Use) (stx : Syntax) := match writtenLine fm stx with
+      | some l => if stx.isIdent then acc else acc.insert (l, stx.getKind, "syntax")
+      | none => acc
+    let acc := match i with
+      | .ofTermInfo ti =>
+        match ti.stx.isIdent, writtenLine fm ti.stx, ti.expr.getAppFn with
+        | true, some l, .const n _ => acc.insert (l, n, "name")
+        | _, _, _ => ofStx acc ti.stx
+      | .ofTacticInfo ti => ofStx acc ti.stx
+      | _ => acc
+    children.foldl (treeUses fm) acc
+
+/-- The line where `n`, or the declaration it is an auxiliary part of, is declared in this file
+(its name); 0 if Lean recorded none. -/
+partial def declLine (path : String) (fm : FileMap) (env : Environment) (n : Name) : IO Nat := do
+  let (ranges, _) ← (Meta.MetaM.run' (findDeclarationRanges? n)).toIO
+    { fileName := path, fileMap := fm } { env := env }
+  match ranges with
+  | some r => return r.selectionRange.pos.line
+  | none => if n.isAtomic || n.isAnonymous then return 0 else declLine path fm env n.getPrefix
+
+/-- Print one "indirect" fact per use whose module is not among the file's own imports. Left out:
+this file's own declarations; `Init`, which Lean imports by itself; Lean's built-in syntax (module
+`Lean.…`), which needs no import. An instance is placed at the declaration that uses it; line 0 (the
+whole file) only if every declaration using it was made by Lean, with no place in the source. -/
+def indirectUses (path : String) (fm : FileMap) (env : Environment) (uses : Std.HashSet Use) :
+    IO Unit := do
+  let direct : Std.HashSet Name := env.header.imports.foldl (fun s i => s.insert i.module) {}
+  let mods := env.header.moduleNames
+  let mut uses := uses
+  for (n, ci) in env.constants.map₂.toList do
+    let value := ((ci.value? (allowOpaque := true)).map (·.getUsedConstants)).getD #[]
+    let insts := (ci.type.getUsedConstants ++ value).filter fun c =>
+      (env.getModuleIdxFor? c).isSome && Meta.isInstanceCore env c
+    unless insts.isEmpty do
+      let l ← declLine path fm env n
+      for c in insts do uses := uses.insert (l, c, "instance")
+  let placed : Std.HashSet Name := uses.fold (fun s (l, n, _) => if l == 0 then s else s.insert n) {}
+  for (l, n, what) in uses.toList do
+    if l == 0 && placed.contains n then continue
+    let some idx := env.getModuleIdxFor? n | continue
+    let m := mods[idx.toNat]!
+    if direct.contains m || m.getRoot == `Init then continue
+    if what == "syntax" && m.getRoot == `Lean then continue
+    emit [("kind", "indirect"), ("line", l), ("col", 0), ("name", toString n),
+          ("module", toString m), ("what", what)]
+
 unsafe def main (args : List String) : IO Unit := do
   let path := args[0]!
   let input ← IO.FS.readFile path
@@ -585,6 +670,12 @@ unsafe def main (args : List String) : IO Unit := do
     numGoals fm (writtenGoals {} t) none none #[] t
     if let some stx := commandStx? t then
       byBlocks fm false stx
+  let mut uses : Std.HashSet Use := {}
+  for t in s.commandState.infoState.trees do
+    uses := treeUses fm uses t
+    if let some stx := commandStx? t then
+      uses := syntaxUses s.commandState.env fm uses stx
+  indirectUses path fm s.commandState.env uses
   -- structures declared in this file: their fields, and whether each is a proof
   let env := s.commandState.env
   for (n, _) in env.constants.map₂.toList do

@@ -28,6 +28,11 @@ from lean/InfoFacts.lean, which re-checks the file with Lean's info tree on:
   C205 A  the last tactic step on a concrete numeral goal (`4 ^ 4 < 4 * centralBinom 4`, a
           relation with numerals and no variable), when it is not a written `norm_num`; added to
           the study's program (program_checks.py LINT_ADDS), which sees only goals written out
+  C722 full  a line using a name, notation, tactic, command, attribute or instance whose module
+          the file does not import itself. Read literally ("directly imported"): a module that
+          arrives through another import counts as missing, also when that import is a
+          `public import`. An instance, which is not written, is placed at the declaration using it.
+          Mathlib relies on such imports in nearly every file, so expect many flags.
 Text checks (Python, no Lean):
   C238 B  `specialize h …` where `h` is used exactly once afterwards in the same declaration
   C309 B, C313 B  a structure literal setting a field `f := v.f` (the same-named field of
@@ -65,7 +70,8 @@ SLOTS = {"C18": "B", "C26": "B", "C559": "A", "C272": "A", "C283": "A", "C133": 
          "C770": "full",
          "C598": "full",
          "C609": "full",
-         "C205": "A"}
+         "C205": "A",
+         "C722": "full"}
 TEXT_CHECKS = ("C238", "C309", "C313")     # Python text checks: they do not need Lean
 
 
@@ -224,6 +230,10 @@ def sort_facts(facts, text):
             before = src[ln - 1][:f["col"]] if ln <= len(src) and "col" in f else ""
             if not before.rstrip().endswith("^"):
                 lines["C283"].add(ln)
+        elif k == "indirect":
+            # C722: "every used declaration, notation, attribute, tactic, or instance whose
+            # providing module is not directly imported by the file"
+            lines["C722"].add(ln)
         elif k == "noop":
             lines["C133"].add(ln)
         elif k == "numgoal":
