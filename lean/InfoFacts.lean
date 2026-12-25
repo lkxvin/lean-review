@@ -3,7 +3,8 @@ Re-elaborate ONE Lean file with the info tree on, and print facts that only exis
 checks the code (Lean Review, `[elaboration]` conventions; new, not from the convention study).
 
 Run from the project root (the file's imports must be built):
-  lake env lean --run InfoFacts.lean <file.lean>
+  lake env lean --run InfoFacts.lean <file.lean> [<spans.jsonl>]
+(the second file holds the backticked spans of the comments, for C399; info_checks.py writes it)
 Prints one JSON object per line:
   {"kind":"local", ...}     a name introduced by a tactic `have`/`let`/`haveI`/`letI`: is its type a
                             proposition? a class?                               (C18, C26, C559)
@@ -31,6 +32,16 @@ Prints one JSON object per line:
                             is it `norm_num`, or inside one?                         (C205)
   {"kind":"indirect", ...}  a name, notation, tactic, command, attribute or instance the file uses
                             whose module the file does not import itself              (C722)
+  {"kind":"decl", ...}      a declaration of this file: what it is, whether a lemma mentions it, and,
+                            for a `@[simp]` lemma, how its two sides compare; see declFacts
+                            (C106, C108, C131, C142, C134, C129, C140, C400, C527, C514, C583, C588, C91)
+  {"kind":"simp_attribute", ...} the same for a lemma tagged by `attribute [simp] foo`
+  {"kind":"ref", ...}       a place that names a declaration of this file            (C14, C486)
+  {"kind":"used_once", ...} a local name used at exactly one place                         (C14)
+  {"kind":"class_eq", ...}  an equality between terms of a class, written in a proof       (C91)
+  {"kind":"redeclared", ...} a binder repeating a `variable` in scope                     (C246)
+  {"kind":"loop_synth", ...} `synthInstance` in a loop, on nothing the loop changes       (C783)
+  {"kind":"unreadable", ...} a backticked span that Lean cannot read                      (C399)
 -/
 import Lean
 open Lean Elab Meta
@@ -651,6 +662,615 @@ def indirectUses (path : String) (fm : FileMap) (env : Environment) (uses : Std.
     emit [("kind", "indirect"), ("line", l), ("col", 0), ("name", toString n),
           ("module", toString m), ("what", what)]
 
+/-! ### Facts about the declarations of this file, read after the whole file is checked
+(C91, C106, C108, C131, C134, C140, C142, C400, C514, C527, C583, C588, C129, C14, C486) -/
+
+/-- The two sides a simp or norm_cast lemma rewrites between, for each part of its conclusion:
+`a = b` and `a ↔ b` give (a, b), `¬ p` gives (p, False), `a ≠ b` gives (a = b, False), a conjunction
+gives the sides of both parts, any other proposition `p` gives (p, True). As Lean's `simp` reads it. -/
+partial def ruleSides (p : Expr) : Array (Expr × Expr) :=
+  let p := p.consumeMData
+  if p.isAppOfArity ``Eq 3 then #[(p.getArg! 1, p.getArg! 2)]
+  else if p.isAppOfArity ``Iff 2 then #[(p.getArg! 0, p.getArg! 1)]
+  else if p.isAppOfArity ``And 2 then ruleSides (p.getArg! 0) ++ ruleSides (p.getArg! 1)
+  else if p.isAppOfArity ``Not 1 then #[(p.getArg! 0, .const ``False [])]
+  else if p.isAppOfArity ``Ne 3 then
+    #[(mkApp3 (.const ``Eq p.getAppFn.constLevels!) (p.getArg! 0) (p.getArg! 1) (p.getArg! 2),
+       .const ``False [])]
+  else #[(p, .const ``True [])]
+
+/-- For each argument of `f`: (is it written, i.e. explicit?, is it an instance argument?). -/
+def argKinds (f : Expr) (n : Nat) : MetaM (Array (Bool × Bool)) := do
+  let info ← getFunInfoNArgs f n
+  return (Array.range n).map fun i => match info.paramInfo[i]? with
+    | some p => (p.binderInfo == .default, p.isInstImplicit)
+    | none => (true, false)
+
+/-- How often `x` occurs in `e`, instance arguments left out; with `written`, only in explicit
+arguments (what the reader sees). -/
+partial def countIn (written : Bool) (x : FVarId) (e : Expr) : MetaM Nat := do
+  match e.consumeMData with
+  | .fvar y => return if x == y then 1 else 0
+  | .lam n d b bi =>
+    let inType ← if written then pure 0 else countIn written x d
+    withLocalDecl n bi d fun y => return inType + (← countIn written x (b.instantiate1 y))
+  | .forallE n d b bi =>
+    let inType ← countIn written x d
+    withLocalDecl n bi d fun y => return inType + (← countIn written x (b.instantiate1 y))
+  | .letE n t v b _ =>
+    withLetDecl n t v fun y => return (← countIn written x v) + (← countIn written x (b.instantiate1 y))
+  | .proj _ _ b => countIn written x b
+  | e@(.app ..) =>
+    let args := e.getAppArgs
+    let kinds ← argKinds e.getAppFn args.size
+    let mut n ← countIn written x e.getAppFn
+    for a in args, (explicit, inst) in kinds do
+      if !inst && (explicit || !written) then n := n + (← countIn written x a)
+    return n
+  | _ => return 0
+
+/-- The variables among `xs` that matching the pattern `e` gives a value: a variable occurring
+outside instance arguments, except as the head of an application (`f (g x)`) whose arguments are
+not distinct bound variables, which `simp` may be unable to solve. -/
+partial def matchedVars (xs : Array Expr) (bound : Array Expr) (acc : FVarIdSet) (e : Expr) :
+    MetaM FVarIdSet := do
+  match e.consumeMData with
+  | .fvar y => return if xs.contains (.fvar y) then acc.insert y else acc
+  | .lam n d b bi | .forallE n d b bi =>
+    let acc ← matchedVars xs bound acc d
+    withLocalDecl n bi d fun y => matchedVars xs (bound.push y) acc (b.instantiate1 y)
+  | .letE n t v b _ =>
+    withLetDecl n t v fun y => do
+      matchedVars xs (bound.push y) (← matchedVars xs bound acc v) (b.instantiate1 y)
+  | .proj _ _ b => matchedVars xs bound acc b
+  | e@(.app ..) =>
+    let f := e.getAppFn
+    let args := e.getAppArgs
+    let mut acc := acc
+    if xs.contains f then
+      if args.all bound.contains && args.toList.eraseDups.length == args.size then
+        acc := acc.insert f.fvarId!
+    else
+      acc ← matchedVars xs bound acc f
+    for a in args, (_, inst) in (← argKinds f args.size) do
+      unless inst do acc ← matchedVars xs bound acc a
+    return acc
+  | _ => return acc
+
+/-- `vs` and every variable occurring in their types (a value for `v : Fin n` fixes `n`). -/
+def withTypeVars (vs : FVarIdSet) : MetaM FVarIdSet := do
+  let mut done := vs
+  let mut todo := vs.toArray
+  while h : todo.size > 0 do
+    let v := todo[todo.size - 1]
+    todo := todo.pop
+    for w in (collectFVars {} (← instantiateMVars (← v.getType))).fvarIds do
+      unless done.contains w do
+        done := done.insert w
+        todo := todo.push w
+  return done
+
+/-- Lean's own test for commutativity-style lemmas (`isPerm`, private in Lean's SimpTheorems.lean):
+the sides are the same up to which variable stands where. The variables are metavariables here. -/
+partial def permuted : Expr → Expr → MetaM Bool
+  | .mdata _ s, t => permuted s t
+  | s, .mdata _ t => permuted s t
+  | .app f₁ a₁, .app f₂ a₂ => permuted f₁ f₂ <&&> permuted a₁ a₂
+  | s@(.mvar ..), t@(.mvar ..) => isDefEq s t
+  | .forallE n d₁ b₁ _, .forallE _ d₂ b₂ _ | .lam n d₁ b₁ _, .lam _ d₂ b₂ _ =>
+    permuted d₁ d₂ <&&> withLocalDeclD n d₁ fun x => permuted (b₁.instantiate1 x) (b₂.instantiate1 x)
+  | s, t => return s == t
+
+/-- `op (op a b) c` and `op a (op b c)`, for variables a, b, c, in either order. -/
+def reassociated (l r : Expr) : Bool :=
+  let split (e : Expr) : Option (Expr × Expr × Expr) := match e.consumeMData with
+    | .app (.app f a) b => some (f, a, b)
+    | _ => none
+  let leftToRight (l r : Expr) : Bool := match split l, split r with
+    | some (f, ab, c), some (g, a, bc) => match split ab, split bc with
+      | some (f', a', b), some (g', b', c') =>
+        f == g && f == f' && f == g' && a == a' && b == b' && c == c' && a.isFVar && b.isFVar && c.isFVar
+      | _, _ => false
+    | _, _ => false
+  leftToRight l r || leftToRight r l
+
+/-- Does `e` have a part, not under a binder of `e` itself, that is an instance of `pattern`?
+`pattern`'s variables are metavariables; the match is up to reducible unfolding, as in `simp`. -/
+partial def hasInstance (pattern e : Expr) : MetaM Bool := do
+  let e := e.consumeMData
+  let here ← if e.isFVar || e.isMVar || e.isSort then pure false else do
+      let saved ← saveState
+      let ok ← (try withReducible (isDefEq pattern e) catch _ => pure false)
+      saved.restore
+      pure ok
+  if here then return true
+  match e with
+  | .lam n d b bi | .forallE n d b bi =>
+    withLocalDecl n bi d fun y => hasInstance pattern (b.instantiate1 y)
+  | .letE n t v b _ =>
+    if ← hasInstance pattern v then return true
+    withLetDecl n t v fun y => hasInstance pattern (b.instantiate1 y)
+  | .proj _ _ b => hasInstance pattern b
+  | .app .. =>
+    for a in e.getAppArgs do
+      if ← hasInstance pattern a then return true
+    return false
+  | _ => return false
+
+/-- Does `e` mention a coercion: a function registered with `@[coe]`, or, to be safe, one whose name
+ends like one (`…coe`, `…cast`, `…val`)? -/
+def mentionsCoe (e : Expr) : MetaM Bool := do
+  for c in e.getUsedConstants do
+    if (← getCoeFnInfo? c).isSome then return true
+    if let .str _ s := c then
+      if ["coe", "Coe", "cast", "Cast", "val"].any (s.endsWith ·) then return true
+  return false
+
+/-- What a simp lemma looks like, for C106 (A and B), C108, C131, C142:
+  free       a parameter other than a proof or an instance that matching the left-hand side does
+             not give a value, or a left-hand side whose head is a variable
+  absent     an explicit data parameter that is nowhere in the left-hand side, nor in the types of
+             the variables there
+  grows      a data variable occurring more often on the right than on the left, both as written
+             and counting implicit arguments; or the right-hand side contains the left-hand side
+  perm       the two sides are permutations of each other (commutativity, associativity)
+  coe_again  the left-hand side has a coercion, and the right-hand side an instance of its pattern -/
+def simpFacts (type : Expr) (inv : Bool := false) : MetaM (List (String × Json)) := do
+  let ruleSides (e : Expr) := if inv then (ruleSides e).map Prod.swap else ruleSides e
+  let (free, absent, grows, perm) ← forallTelescope type fun xs body => do
+    let mut (free, absent, grows, perm) := (false, false, false, false)
+    for (l, r) in ruleSides body do
+      let given ← withTypeVars (← matchedVars xs #[] {} l)
+      let near ← withTypeVars ((collectFVars {} l).fvarIds.foldl (·.insert ·) {})
+      if xs.contains l.getAppFn then free := true
+      if !l.isFVar && (r.find? (· == l)).isSome then grows := true
+      if l != r && reassociated l r then perm := true
+      for x in xs do
+        let d ← x.fvarId!.getDecl
+        if (← isProp d.type) || d.binderInfo.isInstImplicit then continue
+        let cls := (← isClass? d.type).isSome
+        unless given.contains d.fvarId do free := true
+        if d.binderInfo.isExplicit && !cls && !near.contains d.fvarId then absent := true
+        if cls || (d.type.isSort && !d.type.isProp) then continue
+        if (← countIn true d.fvarId r) > (← countIn true d.fvarId l)
+            && (← countIn false d.fvarId r) > (← countIn false d.fvarId l) then grows := true
+    return (free, absent, grows, perm)
+  let isPerm ← withNewMCtxDepth do
+    let (_, _, body) ← forallMetaTelescope type
+    (ruleSides body).anyM fun (l, r) => if l == r then pure false else permuted l r
+  let coeAgain ← forallTelescope type fun _ body => do
+    let (_, _, pat) ← forallMetaTelescope type
+    let ps := ruleSides pat
+    let rs := ruleSides body
+    if ps.size != rs.size then return false
+    for (pl, _) in ps, (_, r) in rs do
+      if (← NormCast.countCoes pl) > 0 && !pl.isMVar && (← hasInstance pl r) then return true
+    return false
+  return [("free", free || absent), ("absent", absent), ("grows", grows), ("perm", perm || isPerm),
+          ("coe_again", coeAgain)]
+
+/-- Does `e` contain an equality (`=`, `≠` or `HEq`) between terms whose type is a class? -/
+def classEquality (e : Expr) : MetaM Bool := do
+  let found ← IO.mkRef false
+  discard <| Meta.transform e (pre := fun t => do
+    if t.isAppOfArity ``Eq 3 || t.isAppOfArity ``Ne 3 || t.isAppOfArity ``HEq 4 then
+      if (← isClass? (t.getArg! 0)).isSome then found.set true
+    return .continue)
+  found.get
+
+/-- Does a syntax tree contain an attribute `@[simp]` that is `local`/`scoped` (those are not in
+Lean's simp set at the end of the file), or `@[norm_cast]`? Returns (local or scoped simp, norm_cast). -/
+partial def attributesIn (stx : Syntax) (acc : Bool × Bool := (false, false)) : Bool × Bool :=
+  let acc := if stx.getKind == ``Lean.Parser.Term.attrInstance then
+      let kind := stx[1].getKind.toString
+      let restricted := stx[0].getNumArgs > 0 && stx[0][0].getNumArgs > 0
+      (acc.1 || (restricted && kind == "Lean.Parser.Attr.simp"),
+       acc.2 || (kind.splitOn "norm_cast").length > 1)
+    else if (stx.getKind.toString.splitOn "norm_cast").length > 1 then (acc.1, true)
+    else acc
+  stx.getArgs.foldl (fun a c => attributesIn c a) acc
+
+/-- Names Lean makes for a structure or inductive type that are not lemmas anyone wrote. -/
+def generatedLemma (n : Name) : Bool :=
+  n.isInternalDetail || match n with
+    | .str _ s => ["injEq", "inj", "sizeOf_spec", "noConfusion", "ctorIdx", "eq_def", "eq_unfold",
+                   "induct", "induct_unfolding", "fun_cases", "fun_cases_unfolding", "mutual_induct",
+                   "congr_simp"].contains s
+    | _ => true
+
+/-- The modifiers (docstring, `@[...]`, `private`, ...) of the declarations in a command. -/
+partial def modifiersIn (stx : Syntax) : Array Syntax :=
+  if stx.getKind == ``Lean.Parser.Command.declModifiers then #[stx] else stx.getArgs.flatMap modifiersIn
+
+/-- Does a syntax tree contain the attribute `simp`, plain or `local`/`scoped`? -/
+partial def hasSimpAttr (stx : Syntax) : Bool :=
+  stx.getKind == `Lean.Parser.Attr.simp || stx.getArgs.any hasSimpAttr
+
+/-- The lemmas named in every `attribute [simp] a b` command: (line, lemma, `local` or `scoped`?). -/
+partial def simpAttributeLemmas (fm : FileMap) (t : InfoTree) : Array (Nat × Name × Bool) := Id.run do
+  let some stx := commandStx? t | return #[]
+  let mut out := #[]
+  -- the `attribute` command may stand before or after `… in`
+  let rec cmds (s : Syntax) : Array Syntax :=
+    if s.getKind == ``Lean.Parser.Command.attribute then #[s]
+    else if s.getKind == ``Lean.Parser.Command.in then cmds s[0] ++ cmds s[2] else #[]
+  for c in cmds stx do
+    unless hasSimpAttr c[2] do continue
+    let ids := c[4].getArgs.filterMap (·.getPos?)
+    for (_, ti) in namedConstants t do
+      if let (some p, some n) := (ti.stx.getPos?, ti.expr.getAppFn.constName?) then
+        if ids.contains p then
+          let e := ((fm.toPosition p).line, n, (attributesIn c[2]).1)
+          unless out.contains e do out := out.push e
+  return out
+where
+  /-- Every identifier Lean read as a term in the tree, whatever its context. -/
+  namedConstants : InfoTree → Array (Unit × TermInfo)
+    | .context _ t => namedConstants t
+    | .hole _ => #[]
+    | .node i cs =>
+      let here := match i with | .ofTermInfo ti => #[((), ti)] | _ => #[]
+      cs.foldl (fun a c => a ++ namedConstants c) here
+
+/-- One "decl" fact per declaration written in the file. -/
+def declFacts (path : String) (fm : FileMap) (env : Environment) (cmds : Array Syntax)
+    (tagged : Array (Nat × Name × Bool)) : IO Unit := do
+  let ctx : Core.Context := { fileName := path, fileMap := fm, maxHeartbeats := 0 }
+  let run {α} (x : MetaM α) : IO α := do return (← (Meta.MetaM.run' x).toIO ctx { env := env }).1
+  -- commands: first and last line, their attributes
+  let cmdAttrs := cmds.filterMap fun c => match c.getPos?, c.getTailPos? with
+    | some p, some q => some (p, q, (modifiersIn c).foldl (fun a m => attributesIn m a) (false, false))
+    | _, _ => none
+  let simps ← run getSimpTheorems
+  -- the written declarations
+  let mut decls : Array (Name × ConstantInfo × DeclarationRange) := #[]
+  for (n, ci) in env.constants.map₂.toList do
+    if ((privateToUserName? n).getD n).isInternalDetail then continue
+    if isAuxRecursor env n || isNoConfusion env n || ci matches .recInfo _ | .ctorInfo _ | .quotInfo _ then continue
+    -- a `notation`, `macro` or `elab` command also makes definitions
+    if [``ParserDescr, ``TrailingParserDescr, ``Macro, `Lean.PrettyPrinter.Unexpander,
+        `Lean.PrettyPrinter.Delaborator.Delab].any (ci.type.getAppFn.constName? == some ·) then continue
+    if let some r ← run (findDeclarationRanges? n) then decls := decls.push (n, ci, r.selectionRange)
+  -- `attribute [simp] foo`, where `foo` is imported, or the attribute is `local` or `scoped`: the
+  -- fact is placed at the command (`@[simp]` on a declaration is read below)
+  for (line, n, restricted) in tagged do
+    if let some ci := env.find? n then
+      if ci matches .thmInfo _ then
+        if restricted || (env.getModuleIdxFor? n).isSome then
+          let fs : List (String × Json) := [("kind", "simp_attribute"), ("line", line), ("col", 0),
+            ("name", toString n), ("simp", true), ("simp_global", !restricted)]
+          emit (fs ++ (← run (simpFacts ci.type)))
+  let isLemma (n : Name) (ci : ConstantInfo) : Bool :=
+    ci matches .thmInfo _ && !generatedLemma ((privateToUserName? n).getD n) && !env.isProjectionFn n
+  -- every constant a lemma of the file mentions, in its statement or proof
+  let mut mentioned : NameSet := {}
+  let mut characterized : NameSet := {}
+  for (n, ci) in env.constants.map₂.toList do
+    unless isLemma n ci do continue
+    for c in ci.type.getUsedConstants ++ ((ci.value? (allowOpaque := true)).map (·.getUsedConstants)).getD #[] do
+      if c != n then mentioned := mentioned.insert c
+    -- `… ↔ …` or `… = …`: what either side mentions
+    let sides ← run <| forallTelescope ci.type fun _ b => do
+      if b.isAppOfArity ``Iff 2 then return b.getAppArgs
+      if b.isAppOfArity ``Eq 3 then return #[b.getArg! 1, b.getArg! 2]
+      return #[]
+    for s in sides do
+      for c in s.getUsedConstants do characterized := characterized.insert c
+  for (n, ci, r) in decls do
+    let pos := fm.ofPosition r.pos
+    let attrs := cmdAttrs.foldl (init := (false, false)) fun a (p, q, b) =>
+      if p ≤ pos && pos < q then b else a
+    let lemma? := isLemma n ci
+    let kind := match ci with
+      | .thmInfo _ => "theorem" | .defnInfo _ => "def" | .inductInfo _ => "inductive"
+      | .opaqueInfo _ => "opaque" | .axiomInfo _ => "axiom" | _ => "other"
+    let isInst ← run (isInstance n)
+    -- does its name stand there? (`@[simps]` and `@[to_additive]` make declarations of their own)
+    let written := match (privateToUserName? n).getD n with
+      | .str _ last =>
+        let ident := String.ofList <| ((String.Pos.Raw.extract fm.source pos ⟨pos.byteIdx + 400⟩).toList).takeWhile
+          fun c => !c.isWhitespace && !"({[:⦃".toList.contains c
+        ident == last || ident.endsWith ("." ++ last) || (ident.replace "«" "").replace "»" "" == last
+      | _ => false
+    let add (fs new : List (String × Json)) := fs ++ new
+    let mut fs : List (String × Json) :=
+      [("kind", "decl"), ("line", r.pos.line), ("col", r.pos.column), ("name", toString ((privateToUserName? n).getD n)),
+       ("written", written), ("decl", kind), ("private", isPrivateName n), ("instance", isInst),
+       ("projection", env.isProjectionFn n), ("lemma", lemma?), ("mentioned", mentioned.contains n)]
+    -- part of a Lean tool (`Expr`, `MetaM`, syntax): no lemma can be expected about it
+    let types := #[ci.type] ++ match ci with
+      | .inductInfo i => i.ctors.toArray.filterMap fun c => (env.find? c).map (·.type)
+      | _ => #[]
+    fs := add fs [("tool", Json.bool (types.any fun t => t.getUsedConstants.any (·.getRoot == `Lean)))]
+    fs := add fs [("class_eq", Json.bool (← run (classEquality ci.type)))]
+    if lemma? then
+      let isSimp := simps.isLemma (.decl n) || simps.isLemma (.decl n (inv := true)) ||
+        simps.isLemma (.decl n (post := false)) || attrs.1
+      if isSimp then
+        fs := add fs [("simp", true), ("simp_global", !attrs.1)]
+        let inv := simps.isLemma (.decl n (inv := true)) && !simps.isLemma (.decl n)
+        fs := add fs (← run (simpFacts ci.type inv))
+      if attrs.2 then
+        let noCoe ← run <| forallTelescope ci.type fun _ b =>
+          (ruleSides b).allM fun (l, _) => return !(← mentionsCoe l)
+        fs := add fs [("norm_cast_no_coe", noCoe)]
+    -- C583 B: a decidability assumption of a lemma that its statement does not mention
+    if ci matches .thmInfo _ then
+      let unused ← run <| forallTelescope ci.type fun xs b => do
+        let mut out := false
+        for h : i in [:xs.size] do
+          let d ← xs[i].fvarId!.getDecl
+          unless d.binderInfo.isInstImplicit && (← isClass? d.type) == some ``Decidable do continue
+          let later ← (xs.extract (i + 1) xs.size).anyM fun y => return (← inferType y).containsFVar d.fvarId
+          unless later || b.containsFVar d.fvarId do out := true
+        return out
+      fs := add fs [("decidable_unused", unused)]
+    -- C514 B: an instance assumption of a definition that neither its body nor its type uses
+    if let .defnInfo v := ci then
+      let (result, unused) ← run <| lambdaTelescope v.value fun xs b => do
+        let result ← forallTelescope ci.type fun _ t =>
+          return if t.isProp then "prop" else if t.isAppOf `Set then "set" else ""
+        let mut out := false
+        for h : i in [:xs.size] do
+          let d ← xs[i].fvarId!.getDecl
+          unless d.binderInfo.isInstImplicit do continue
+          let some c ← isClass? d.type | continue
+          unless [``Decidable, `Finite, `Fintype, ``Nonempty, ``Inhabited].contains c do continue
+          let later ← (xs.extract (i + 1) xs.size).anyM fun y => return (← inferType y).containsFVar d.fvarId
+          let inType := (← inferType b).containsFVar d.fvarId
+          unless later || inType || b.containsFVar d.fvarId do out := true
+        return (result, out)
+      let reducible := (← run (getReducibilityStatus n)) matches .reducible
+      fs := add fs [("result", result), ("abbrev", reducible), ("characterized", characterized.contains n),
+                   ("instance_unused", unused && v.safety == .safe)]
+    if ci matches .inductInfo _ then
+      fs := add fs [("structure", Json.bool (isStructure env n))]
+      -- C588 B: a class with fields, all of them proofs, that is not itself a proposition
+      if isClass env n && isStructure env n then
+        let fields := getStructureFieldsFlattened env n (includeSubobjectFields := false)
+        let propValued ← run <| forallTelescope ci.type fun _ t => return t.isProp
+        let allProofs ← run <| forallTelescope ci.type fun xs _ => do
+          let us := ci.levelParams.map mkLevelParam
+          withLocalDeclD `self (mkAppN (.const n us) xs) fun self =>
+            fields.allM fun f => do
+              try isProof (← mkProjection self f) catch _ => return false
+        fs := add fs [("prop_class", !propValued && !fields.isEmpty && allProofs)]
+    -- C129: the instance that makes a structure of this file usable as a function
+    if isInst then
+      let target ← run <| forallTelescope ci.type fun _ t => do
+        let t ← instantiateMVars t
+        unless [`FunLike, `DFunLike, ``CoeFun].any (t.isAppOf ·) && t.getAppNumArgs > 0 do return ""
+        return match (t.getArg! 0).getAppFn.constName? with | some s => toString s | none => ""
+      if target != "" then fs := add fs [("function_instance_of", target)]
+    emit fs
+
+/-- C14, C486: the places in the file where a declaration of the file is written by name (not where
+it is declared). -/
+partial def writtenRefs (env : Environment) (fm : FileMap) (acc : Std.HashSet (Name × Nat × Nat)) :
+    InfoTree → Std.HashSet (Name × Nat × Nat)
+  | .context _ t => writtenRefs env fm acc t
+  | .hole _ => acc
+  | .node i children =>
+    let acc := match i with
+      | .ofTermInfo ti => match ti.isBinder, ti.stx.getHeadInfo, ti.expr.getAppFn.constName? with
+        | false, .original _ p _ _, some n =>
+          if ti.stx.isIdent && (env.getModuleIdxFor? n).isNone then
+            let q := fm.toPosition p; acc.insert (n, q.line, q.column)
+          else acc
+        | _, _, _ => acc
+      | _ => acc
+    children.foldl (writtenRefs env fm) acc
+
+/-- C14: the places where local names are bound and used: (variable, line, column, bound here?). -/
+partial def localPlaces (fm : FileMap) (acc : Array (FVarId × Nat × Nat × Bool)) :
+    InfoTree → Array (FVarId × Nat × Nat × Bool)
+  | .context _ t => localPlaces fm acc t
+  | .hole _ => acc
+  | .node i children =>
+    let acc := match i with
+      | .ofTermInfo ti => match ti.expr, lineCol fm ti.stx with
+        | .fvar x, some (l, c) => acc.push (x, l, c, ti.isBinder)
+        | _, _ => acc
+      | _ => acc
+    children.foldl (localPlaces fm) acc
+
+/-- C14: one "used_once" fact per place that binds a local name used at exactly one other place. One
+place can bind several variables (a tactic that changes `h` makes a new one): their uses are joined. -/
+def usedOnce (places : Array (FVarId × Nat × Nat × Bool)) : IO Unit := do
+  let mut uses : Std.HashMap FVarId (Array (Nat × Nat)) := {}
+  let mut binds : Std.HashMap (Nat × Nat) (Array FVarId) := {}
+  for (x, l, c, bound) in places do
+    if bound then binds := binds.insert (l, c) ((binds.getD (l, c) #[]).push x)
+    else uses := uses.insert x ((uses.getD x #[]).push (l, c))
+  for ((l, c), xs) in binds.toList do
+    let at_ := xs.toList.eraseDups.foldl (fun (s : Std.HashSet (Nat × Nat)) x => s.insertMany (uses.getD x #[])) {}
+    if (at_.erase (l, c)).size == 1 then emit [("kind", "used_once"), ("line", l), ("col", c)]
+
+/-! ### Equalities of instances written inside proofs (C91) -/
+
+/-- Every `have`-family binding or written equality whose type is, or whose term is, an equality
+between terms of a class. -/
+partial def classEqualities (fm : FileMap) (ci? : Option ContextInfo) (seen : IO.Ref (Std.HashSet Nat)) :
+    InfoTree → IO Unit
+  | .context pci t => classEqualities fm (pci.mergeIntoOuter? ci?) seen t
+  | .hole _ => pure ()
+  | .node info children => do
+    if let (some ci, .ofTermInfo ti) := (ci?, info) then
+      if let some (line, col) := lineCol fm ti.stx then
+        unless (← seen.get).contains line do
+          let bad ← (try ci.runMetaM ti.lctx do
+              let e ← instantiateMVars ti.expr
+              let isEq (t : Expr) : MetaM Bool := do
+                unless t.isAppOfArity ``Eq 3 || t.isAppOfArity ``Ne 3 || t.isAppOfArity ``HEq 4 do return false
+                return (← isClass? (← instantiateMVars (t.getArg! 0))).isSome
+              if ← isEq e then return true
+              if ti.isBinder && e.isFVar then return ← classEquality (← instantiateMVars (← inferType e))
+              return false
+            catch _ => pure false)
+          if bad then
+            seen.modify (·.insert line)
+            emit [("kind", "class_eq"), ("line", line), ("col", col)]
+    for c in children do classEqualities fm ci? seen c
+
+/-! ### Binders already in scope (C246): read from the parsed syntax -/
+
+/-- One binder as written: its name (none for an anonymous instance `[Group α]`), its bracket, its
+type's text (spaces made single) and its line. -/
+structure WrittenBinder where
+  name : Option Name
+  bracket : String
+  type : String
+  words : Array Name
+  line : Nat
+  deriving Inhabited
+
+partial def identsOf (stx : Syntax) (acc : Array Name := #[]) : Array Name :=
+  match stx with
+  | .ident _ _ n _ => acc.push n
+  | .node _ _ args => args.foldl (fun a s => identsOf s a) acc
+  | _ => acc
+
+def textOf (stx : Syntax) : String :=
+  " ".intercalate (((stx.reprint.getD "").split (·.isWhitespace)).toList.map (·.toString) |>.filter (· != ""))
+
+def writtenBinders (fm : FileMap) (b : Syntax) : Array WrittenBinder :=
+  let line := ((lineCol fm b).map (·.1)).getD 0
+  let k := b.getKind
+  if k == ``Lean.Parser.Term.instBinder then
+    let named := b[1].getNumArgs > 0
+    #[{ name := if named then some b[1][0].getId else none, bracket := "[", type := textOf b[2],
+        words := identsOf b[2], line }]
+  else if [``Lean.Parser.Term.explicitBinder, ``Lean.Parser.Term.implicitBinder,
+           ``Lean.Parser.Term.strictImplicitBinder].contains k then
+    if b[2].getNumArgs < 2 then #[] else       -- no type written: `variable (x)` only changes brackets
+      b[1].getArgs.map fun x =>
+        { name := some x.getId, bracket := b[0].getAtomVal, type := textOf b[2][1],
+          words := identsOf b[2][1], line := ((lineCol fm x).map (·.1)).getD line }
+  else #[]
+
+partial def findSig? (stx : Syntax) : Option Syntax :=
+  if [``Lean.Parser.Command.declSig, ``Lean.Parser.Command.optDeclSig].contains stx.getKind then some stx
+  else stx.getArgs.findSome? findSig?
+
+/-- One "redeclared" fact per binder of a declaration that repeats, letter for letter, a `variable`
+in scope there: same name, same bracket, same type (an anonymous instance: same class). Not counted:
+a binder whose type mentions a name the declaration has bound anew, differently (then it is about
+another object), and a `variable` left out with `omit`. -/
+partial def redeclared (fm : FileMap) (cmds : Array Syntax) : IO Unit := do
+  let scopes ← IO.mkRef (#[#[]] : Array (Array WrittenBinder))
+  let rec go (c : Syntax) : IO Unit := do
+    let k := c.getKind
+    if k == ``Lean.Parser.Command.in then
+      let old ← scopes.get
+      go c[0]; go c[2]
+      scopes.set old
+    else if k == ``Lean.Parser.Command.namespace || k == ``Lean.Parser.Command.section then
+      -- `namespace A.B` is closed by one `end A.B`
+      scopes.modify (·.push #[])
+    else if k == ``Lean.Parser.Command.end then
+      scopes.modify fun s => if s.size > 1 then s.pop else s
+    else if k == ``Lean.Parser.Command.variable then
+      let bs := c[1].getArgs.flatMap (writtenBinders fm)
+      scopes.modify fun s => s.modify (s.size - 1) (· ++ bs)
+      -- `variable (x)`: the bracket of `x` changes
+      for b in c[1].getArgs do
+        if b[2].getNumArgs < 2 && b.getKind != ``Lean.Parser.Term.instBinder then
+          let names := identsOf b
+          scopes.modify (·.map (·.map fun w =>
+            if w.name.any names.contains then { w with bracket := b[0].getAtomVal } else w))
+    else if k == ``Lean.Parser.Command.omit then
+      let gone := c[1].getArgs.map textOf
+      scopes.modify (·.map (·.filter fun w => !gone.contains s!"[{w.type}]"))
+    else if let some sig := findSig? c then
+      let inScope := (← scopes.get).flatten
+      let mut anew : Array Name := #[]
+      for w in sig[0].getArgs.flatMap (writtenBinders fm) do
+        let last := inScope.filter (fun v => v.name == w.name && (w.name.isSome || v.type == w.type)) |>.back?
+        let same := match last with
+          | some v => v.type == w.type && v.bracket == w.bracket && !w.words.any anew.contains
+          | none => false
+        if same then
+          emit [("kind", "redeclared"), ("line", w.line), ("col", 0),
+                ("name", (w.name.map toString).getD s!"[{w.type}]")]
+        else if let some n := w.name then anew := anew.push n
+  for c in cmds do go c
+
+/-! ### `synthInstance` in a loop (C783): read from the parsed syntax -/
+
+/-- Names a piece of `do` code binds or changes: what is written before `:=`, `←`, `=>` in every
+`let`, reassignment, `for`, `fun` or `match` alternative. -/
+partial def boundNames (stx : Syntax) (acc : Std.HashSet Name := {}) : Std.HashSet Name := Id.run do
+  let k := stx.getKind.toString
+  let mut acc := acc
+  if ["letIdDecl", "letIdDeclNoBinders", "letPatDecl", "letEqnsDecl", "haveIdDecl", "doIdDecl",
+      "doPatDecl", "doForDecl", "matchAlt", "basicFun"].any (k.endsWith ·) then
+    for a in stx.getArgs do
+      if a.isAtom && [":=", "←", "<-", "=>", "↦", "in"].contains a.getAtomVal then break
+      acc := acc.insertMany (identsOf a)
+  for a in stx.getArgs do acc := boundNames a acc
+  return acc
+
+/-- One "loop_synth" fact per `synthInstance`/`synthInstanceQ` call written in the body of a `for`
+loop whose arguments mention no name the loop binds or changes. -/
+partial def loopSynth (fm : FileMap) (inLoop : Option (Std.HashSet Name)) (stx : Syntax) : IO Unit := do
+  let mut inLoop := inLoop
+  if stx.getKind == ``Lean.Parser.Term.doFor then
+    -- every enclosing loop's names count: only the innermost loop must not matter, so take its own
+    inLoop := some (boundNames stx)
+  if let some names := inLoop then
+    if stx.getKind == ``Lean.Parser.Term.app then
+      if let .str _ f := stx[0].getId then
+        if ["synthInstance", "synthInstanceQ"].contains f
+            && !(identsOf stx[1]).any (fun n => names.contains n || names.contains n.getRoot) then
+          if let some (line, col) := lineCol fm stx then
+            emit [("kind", "loop_synth"), ("line", line), ("col", col)]
+  for c in stx.getArgs do loopSynth fm inLoop c
+
+/-! ### Backticked spans that are not Lean (C399) -/
+
+/-- Can `s` be read as Lean in this environment? As a term; or, to be safe, as something that is
+Lean but not a term by itself: a tactic, a command, binders, a typing `x : α`, a rewrite list, a
+goal, function arguments, a `match` alternative, or anything starting with a tactic or command word. -/
+def readsAsLean (env : Environment) (s : String) : Bool :=
+  let ok (cat : Name) (t : String) := (Parser.runParserCategory env cat t).toBool
+  let first := String.ofList (s.toList.takeWhile fun c => !c.isWhitespace && !"[(⟨{".toList.contains c)
+  let starts (cat : Name) := match Parser.getCategory (Parser.parserExtension.getState env).categories cat with
+    | some c => c.tables.leadingTable.contains (.mkSimple first)
+    | none => false
+  ok `term s || ok `term s!"({s})" || ok `tactic s || ok `command s || ok `term s!"∀ {s}, True"
+    || ok `term s!"fun {s}" || ok `term s!"f {s}" || ok `tactic s!"rw [{s}]" || ok `tactic s!"simp {s}"
+    || ok `term s!"x {s}" || ok `term s!"{s} x" || ok `command s!"@{s} example : True := trivial"
+    || ok `command s!"example {s} := x" || starts `tactic || starts `command
+    || s.startsWith "⊢" || s.startsWith "|" || s.startsWith "@["
+
+/-- Does `s` use a symbol that no notation of this environment has (`∑` without the import)? Then
+Lean cannot tell whether `s` is valid, and nothing is reported. -/
+def unknownSymbol (env : Environment) (s : String) : Bool :=
+  let tokens := Parser.getTokenTable env
+  s.toList.any fun c => c.toNat > 127 && !isLetterLike c && !isSubScriptAlnum c &&
+    (tokens.matchPrefix c.toString 0).isNone && !(tokens.findPrefix c.toString).size > 0
+
+/-- The spans to check, one JSON list `[line, col, text]` per line of the file `args[1]`
+(info_checks.py finds them). A span is reported only if it cannot be read in any of these
+environments: at the end of the file, with every scoped notation of the imports switched on, or at
+the command that follows its comment (local notation). -/
+def unreadableSpans (fm : FileMap) (env : Environment) (envs : Array (Nat × Environment))
+    (spans : String) : IO Unit := do
+  let all := (Parser.parserExtension.ext.toEnvExtension.getState env).state.scopedEntries.map.toList.foldl
+    (fun e (ns, _) => Parser.parserExtension.activateScoped e ns) env
+  for l in spans.splitOn "\n" do
+    if l.isEmpty then continue
+    let j ← IO.ofExcept (Json.parse l)
+    let line ← IO.ofExcept ((← IO.ofExcept (j.getArrVal? 0)).getNat?)
+    let col ← IO.ofExcept ((← IO.ofExcept (j.getArrVal? 1)).getNat?)
+    let s ← IO.ofExcept ((← IO.ofExcept (j.getArrVal? 2)).getStr?)
+    let next := (envs.find? (·.1 ≥ line)).map (·.2)
+    let before := (envs.filter (·.1 < line)).back?.map (·.2)
+    unless unknownSymbol all s || readsAsLean all s || readsAsLean env s || (next.any (readsAsLean · s)) ||
+        (before.any (readsAsLean · s)) do
+      emit [("kind", "unreadable"), ("line", line), ("col", col), ("text", s)]
+  let _ := fm
+
 unsafe def main (args : List String) : IO Unit := do
   let path := args[0]!
   let input ← IO.FS.readFile path
@@ -676,8 +1296,24 @@ unsafe def main (args : List String) : IO Unit := do
     if let some stx := commandStx? t then
       uses := syntaxUses s.commandState.env fm uses stx
   indirectUses path fm s.commandState.env uses
-  -- structures declared in this file: their fields, and whether each is a proof
   let env := s.commandState.env
+  let trees := s.commandState.infoState.trees.toArray
+  let cmds := trees.filterMap commandStx?
+  declFacts path fm env cmds (trees.flatMap (simpAttributeLemmas fm))
+  let refs := trees.foldl (writtenRefs env fm) {}
+  for (n, line, col) in refs.toList do
+    emit [("kind", "ref"), ("line", line), ("col", col), ("name", toString ((privateToUserName? n).getD n))]
+  usedOnce (trees.foldl (localPlaces fm) #[])
+  let seenEq ← IO.mkRef ({} : Std.HashSet Nat)
+  for t in trees do classEqualities fm none seenEq t
+  redeclared fm cmds
+  for c in cmds do loopSynth fm none c
+  if let some spanFile := (args[1]? : Option String) then
+    let envs := trees.filterMap fun t => match t with
+      | .context (.commandCtx c) t' => (commandStx? t').bind (lineCol fm ·) |>.map fun (l, _) => (l, c.env)
+      | _ => none
+    unreadableSpans fm env envs (← IO.FS.readFile spanFile)
+  -- structures declared in this file: their fields, and whether each is a proof
   for (n, _) in env.constants.map₂.toList do
     if isStructure env n then
       -- line: where Lean recorded the structure's name (not its doc comment); 0 if unknown

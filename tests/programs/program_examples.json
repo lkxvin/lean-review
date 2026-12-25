@@ -4,27 +4,16 @@
   "program_checks.py runs): made-up examples with the exact lines it must flag ([] = none; 0 = the",
   "whole file). Each example is a Lean file (text) plus any made-up Lean output it needs: decls",
   "(declaration export), info_facts (info tree), linter_warnings and lint (Lean linters, #lint),",
-  "trials_compile (trial edits that still compile); also file, other_files, ext_types. Read by",
+  "trials_compile (trial edits that still compile), shake (`lake shake` output); also file, other_files, ext_types. Read by",
   "test_programs.py, which runs each example as a review runs the file, with Lean replaced by this",
   "made-up output. ai_only: the slots with no program (the review marks them unsupported and the AI",
   "alone judges them); they have no examples."
  ],
  "ai_only": [
-  "C14 A",
   "C42 B",
   "C80 B",
-  "C91 A",
-  "C106 A",
-  "C106 B",
-  "C108 B",
-  "C129 B",
-  "C131 B",
-  "C134 B",
   "C139 B",
-  "C140 B",
-  "C142 B",
   "C223 B",
-  "C246 B",
   "C262 full",
   "C275 A",
   "C309 B",
@@ -32,35 +21,23 @@
   "C318 B",
   "C340 A",
   "C376 B",
-  "C399 B",
-  "C400 B",
   "C412 A",
   "C435 full",
   "C454 A",
-  "C486 A",
-  "C514 B",
   "C519 A",
-  "C527 B",
   "C532 A",
   "C557 B",
   "C566 B",
   "C573 B",
-  "C583 B",
-  "C588 B",
   "C595 B",
   "C617 B",
   "C635 A",
   "C650 B",
-  "C693 B",
-  "C723 B",
-  "C730 B",
-  "C732 B",
   "C741 A",
   "C746 B",
   "C747 full",
   "C765 B",
-  "C781 full",
-  "C783 B"
+  "C781 full"
  ],
  "examples": {
   "C8": {
@@ -125,6 +102,190 @@
      "text": "def double (n : ℕ) : ℕ := 2 * n\n\ntheorem double_def (n : ℕ) : double n = 2 * n := rfl\n\ntheorem double_pos (n : ℕ) (h : 0 < n) : 0 < double n := by\n  -- no need to unfold double here\n  rw [double_def]\n  omega\n",
      "flags": [],
      "why": "good: a named lemma; `unfold` only in a comment"
+    }
+   ]
+  },
+  "C14": {
+   "A": [
+    {
+     "text": "import Mathlib.Algebra.Order.Group.Nat\nimport Mathlib.Data.Nat.Cast.Basic\n\ntheorem a (x : ℕ) (h : x = 1) : x = 1 := by\n  have h1 : x = 1 := h\n  exact h1\n",
+     "info_facts": [
+      {
+       "class_eq": false,
+       "col": 8,
+       "decidable_unused": false,
+       "decl": "theorem",
+       "instance": false,
+       "kind": "decl",
+       "lemma": true,
+       "line": 4,
+       "mentioned": false,
+       "name": "a",
+       "private": false,
+       "projection": false,
+       "tool": false,
+       "written": true
+      },
+      {
+       "col": 7,
+       "kind": "used_once",
+       "line": 5
+      },
+      {
+       "col": 19,
+       "kind": "used_once",
+       "line": 4
+      }
+     ],
+     "flags": [
+      5
+     ],
+     "why": "`h1` is used once"
+    },
+    {
+     "text": "import Mathlib.Algebra.Order.Group.Nat\nimport Mathlib.Data.Nat.Cast.Basic\n\ntheorem a (x : ℕ) (h : x = 1) : x = 1 ∧ x = 1 := by\n  have h1 : x = 1 := h\n  exact ⟨h1, h1⟩\n",
+     "info_facts": [
+      {
+       "class_eq": false,
+       "col": 8,
+       "decidable_unused": false,
+       "decl": "theorem",
+       "instance": false,
+       "kind": "decl",
+       "lemma": true,
+       "line": 4,
+       "mentioned": false,
+       "name": "a",
+       "private": false,
+       "projection": false,
+       "tool": false,
+       "written": true
+      },
+      {
+       "col": 19,
+       "kind": "used_once",
+       "line": 4
+      }
+     ],
+     "flags": [],
+     "why": "good: `h1` is used twice (and nothing uses `a`)"
+    },
+    {
+     "text": "import Mathlib.Algebra.Order.Group.Nat\nimport Mathlib.Data.Nat.Cast.Basic\n\ntheorem helper (x : ℕ) : x + 0 = x := rfl\n\ntheorem a (x : ℕ) : x + 0 = x := helper x\n",
+     "info_facts": [
+      {
+       "class_eq": false,
+       "col": 8,
+       "decidable_unused": false,
+       "decl": "theorem",
+       "instance": false,
+       "kind": "decl",
+       "lemma": true,
+       "line": 6,
+       "mentioned": false,
+       "name": "a",
+       "private": false,
+       "projection": false,
+       "tool": false,
+       "written": true
+      },
+      {
+       "class_eq": false,
+       "col": 8,
+       "decidable_unused": false,
+       "decl": "theorem",
+       "instance": false,
+       "kind": "decl",
+       "lemma": true,
+       "line": 4,
+       "mentioned": true,
+       "name": "helper",
+       "private": false,
+       "projection": false,
+       "tool": false,
+       "written": true
+      },
+      {
+       "col": 33,
+       "kind": "ref",
+       "line": 6,
+       "name": "helper"
+      }
+     ],
+     "flags": [
+      4
+     ],
+     "why": "the lemma `helper` is used once"
+    },
+    {
+     "text": "import Mathlib.Algebra.Order.Group.Nat\nimport Mathlib.Data.Nat.Cast.Basic\n\ntheorem a (x : ℕ) (h : x = 1) : x = 1 := by\n  have : x = 1 := h\n  exact this\n",
+     "info_facts": [
+      {
+       "class_eq": false,
+       "col": 8,
+       "decidable_unused": false,
+       "decl": "theorem",
+       "instance": false,
+       "kind": "decl",
+       "lemma": true,
+       "line": 4,
+       "mentioned": false,
+       "name": "a",
+       "private": false,
+       "projection": false,
+       "tool": false,
+       "written": true
+      },
+      {
+       "col": 7,
+       "kind": "used_once",
+       "line": 5
+      },
+      {
+       "col": 19,
+       "kind": "used_once",
+       "line": 4
+      }
+     ],
+     "flags": [
+      5
+     ],
+     "why": "a `have` without a name is `this`"
+    },
+    {
+     "text": "import Mathlib.Algebra.Order.Group.Nat\nimport Mathlib.Data.Nat.Cast.Basic\n\ntheorem a (x : ℕ) (h : x + 0 = 1) : x = 1 := by\n  have h1 : x + 0 = 1 := h\n  simp at h1\n  exact h1\n",
+     "info_facts": [
+      {
+       "class_eq": false,
+       "col": 8,
+       "decidable_unused": false,
+       "decl": "theorem",
+       "instance": false,
+       "kind": "decl",
+       "lemma": true,
+       "line": 4,
+       "mentioned": false,
+       "name": "a",
+       "private": false,
+       "projection": false,
+       "tool": false,
+       "written": true
+      },
+      {
+       "col": 7,
+       "kind": "used_once",
+       "line": 5
+      },
+      {
+       "col": 19,
+       "kind": "used_once",
+       "line": 4
+      }
+     ],
+     "flags": [
+      5
+     ],
+     "why": "`h1` is named twice, but what was proved is used once (by `simp`)"
     }
    ]
   },
@@ -1956,6 +2117,69 @@
     }
    ]
   },
+  "C91": {
+   "A": [
+    {
+     "text": "import Mathlib.Algebra.Group.Basic\nimport Mathlib.Data.Fintype.Card\n\ntheorem a (i j : Group ℤ) (h : i = j) : j = i := by\n  have h2 : j = i := h.symm\n  exact h2\n",
+     "info_facts": [
+      {
+       "class_eq": true,
+       "col": 8,
+       "decidable_unused": false,
+       "decl": "theorem",
+       "instance": false,
+       "kind": "decl",
+       "lemma": true,
+       "line": 4,
+       "mentioned": false,
+       "name": "a",
+       "private": false,
+       "projection": false,
+       "tool": false,
+       "written": true
+      },
+      {
+       "col": 31,
+       "kind": "class_eq",
+       "line": 4
+      },
+      {
+       "col": 12,
+       "kind": "class_eq",
+       "line": 5
+      }
+     ],
+     "flags": [
+      4,
+      5
+     ],
+     "why": "`Group ℤ` is a class: the statement and the `have` are equalities of instances"
+    },
+    {
+     "text": "import Mathlib.Algebra.Group.Basic\nimport Mathlib.Data.Fintype.Card\n\ntheorem a (i j : ℤ) (h : i = j) : j = i := by\n  have h2 : j = i := h.symm\n  exact h2\n",
+     "info_facts": [
+      {
+       "class_eq": false,
+       "col": 8,
+       "decidable_unused": false,
+       "decl": "theorem",
+       "instance": false,
+       "kind": "decl",
+       "lemma": true,
+       "line": 4,
+       "mentioned": false,
+       "name": "a",
+       "private": false,
+       "projection": false,
+       "tool": false,
+       "written": true
+      }
+     ],
+     "flags": [],
+     "why": "good: equality of integers"
+    }
+   ]
+  },
   "C93": {
    "A": [
     {
@@ -2387,6 +2611,265 @@
     }
    ]
   },
+  "C106": {
+   "A": [
+    {
+     "text": "import Mathlib.Algebra.Order.Group.Nat\nimport Mathlib.Data.Nat.Cast.Basic\n\ndef double (a : ℕ) : ℕ := a + a\n\n@[simp] theorem a (x y : ℕ) (_h : x ≤ y) : double x = x + x := rfl\n",
+     "info_facts": [
+      {
+       "absent": true,
+       "class_eq": false,
+       "coe_again": false,
+       "col": 16,
+       "decidable_unused": false,
+       "decl": "theorem",
+       "free": true,
+       "grows": true,
+       "instance": false,
+       "kind": "decl",
+       "lemma": true,
+       "line": 6,
+       "mentioned": false,
+       "name": "a",
+       "perm": false,
+       "private": false,
+       "projection": false,
+       "simp": true,
+       "simp_global": true,
+       "tool": false,
+       "written": true
+      },
+      {
+       "abbrev": false,
+       "characterized": true,
+       "class_eq": false,
+       "col": 4,
+       "decl": "def",
+       "instance": false,
+       "instance_unused": false,
+       "kind": "decl",
+       "lemma": false,
+       "line": 4,
+       "mentioned": true,
+       "name": "double",
+       "private": false,
+       "projection": false,
+       "result": "",
+       "tool": false,
+       "written": true
+      },
+      {
+       "col": 43,
+       "kind": "ref",
+       "line": 6,
+       "name": "double"
+      }
+     ],
+     "flags": [
+      6
+     ],
+     "why": "`simp` cannot find `y` from `double x`"
+    },
+    {
+     "text": "import Mathlib.Algebra.Order.Group.Nat\nimport Mathlib.Data.Nat.Cast.Basic\n\ndef double (a : ℕ) : ℕ := a + a\n\n@[simp] theorem a (x : ℕ) (_h : x ≤ 5) : double x = x + x := rfl\ntheorem b (x y : ℕ) (_h : x ≤ y) : double x = x + x := rfl\n",
+     "info_facts": [
+      {
+       "absent": false,
+       "class_eq": false,
+       "coe_again": false,
+       "col": 16,
+       "decidable_unused": false,
+       "decl": "theorem",
+       "free": false,
+       "grows": true,
+       "instance": false,
+       "kind": "decl",
+       "lemma": true,
+       "line": 6,
+       "mentioned": false,
+       "name": "a",
+       "perm": false,
+       "private": false,
+       "projection": false,
+       "simp": true,
+       "simp_global": true,
+       "tool": false,
+       "written": true
+      },
+      {
+       "abbrev": false,
+       "characterized": true,
+       "class_eq": false,
+       "col": 4,
+       "decl": "def",
+       "instance": false,
+       "instance_unused": false,
+       "kind": "decl",
+       "lemma": false,
+       "line": 4,
+       "mentioned": true,
+       "name": "double",
+       "private": false,
+       "projection": false,
+       "result": "",
+       "tool": false,
+       "written": true
+      },
+      {
+       "class_eq": false,
+       "col": 8,
+       "decidable_unused": false,
+       "decl": "theorem",
+       "instance": false,
+       "kind": "decl",
+       "lemma": true,
+       "line": 7,
+       "mentioned": false,
+       "name": "b",
+       "private": false,
+       "projection": false,
+       "tool": false,
+       "written": true
+      },
+      {
+       "col": 41,
+       "kind": "ref",
+       "line": 6,
+       "name": "double"
+      },
+      {
+       "col": 35,
+       "kind": "ref",
+       "line": 7,
+       "name": "double"
+      }
+     ],
+     "flags": [],
+     "why": "good: `x` is found; `b` is not a simp lemma"
+    },
+    {
+     "text": "import Mathlib.Algebra.Order.Group.Nat\nimport Mathlib.Data.Nat.Cast.Basic\n\n@[simp] theorem a (f : ℕ → ℕ) (h : ∀ n, f n = n) (x : ℕ) : f x = x := h x\n",
+     "info_facts": [
+      {
+       "absent": false,
+       "class_eq": false,
+       "coe_again": false,
+       "col": 16,
+       "decidable_unused": false,
+       "decl": "theorem",
+       "free": true,
+       "grows": false,
+       "instance": false,
+       "kind": "decl",
+       "lemma": true,
+       "line": 4,
+       "mentioned": false,
+       "name": "a",
+       "perm": false,
+       "private": false,
+       "projection": false,
+       "simp": true,
+       "simp_global": true,
+       "tool": false,
+       "written": true
+      }
+     ],
+     "flags": [
+      4
+     ],
+     "why": "the left-hand side starts with a variable"
+    }
+   ],
+   "B": [
+    {
+     "text": "import Mathlib.Algebra.Order.Group.Nat\nimport Mathlib.Data.Nat.Cast.Basic\n\ndef double (a : ℕ) : ℕ := a + a\n\n@[simp] theorem a (x y : ℕ) (_h : x ≤ y) : double x = x + x := rfl\n",
+     "info_facts": [
+      {
+       "absent": true,
+       "class_eq": false,
+       "coe_again": false,
+       "col": 16,
+       "decidable_unused": false,
+       "decl": "theorem",
+       "free": true,
+       "grows": true,
+       "instance": false,
+       "kind": "decl",
+       "lemma": true,
+       "line": 6,
+       "mentioned": false,
+       "name": "a",
+       "perm": false,
+       "private": false,
+       "projection": false,
+       "simp": true,
+       "simp_global": true,
+       "tool": false,
+       "written": true
+      },
+      {
+       "abbrev": false,
+       "characterized": true,
+       "class_eq": false,
+       "col": 4,
+       "decl": "def",
+       "instance": false,
+       "instance_unused": false,
+       "kind": "decl",
+       "lemma": false,
+       "line": 4,
+       "mentioned": true,
+       "name": "double",
+       "private": false,
+       "projection": false,
+       "result": "",
+       "tool": false,
+       "written": true
+      },
+      {
+       "col": 43,
+       "kind": "ref",
+       "line": 6,
+       "name": "double"
+      }
+     ],
+     "flags": [
+      6
+     ],
+     "why": "`y` is not on the left-hand side"
+    },
+    {
+     "text": "import Mathlib.Algebra.Order.Group.Nat\nimport Mathlib.Data.Nat.Cast.Basic\n\n@[simp] theorem a (f : ℕ → ℕ) (h : ∀ n, f n = n) (x : ℕ) : f x = x := h x\n",
+     "info_facts": [
+      {
+       "absent": false,
+       "class_eq": false,
+       "coe_again": false,
+       "col": 16,
+       "decidable_unused": false,
+       "decl": "theorem",
+       "free": true,
+       "grows": false,
+       "instance": false,
+       "kind": "decl",
+       "lemma": true,
+       "line": 4,
+       "mentioned": false,
+       "name": "a",
+       "perm": false,
+       "private": false,
+       "projection": false,
+       "simp": true,
+       "simp_global": true,
+       "tool": false,
+       "written": true
+      }
+     ],
+     "flags": [],
+     "why": "not certain: every parameter is on the left-hand side (part A flags it)"
+    }
+   ]
+  },
   "C107": {
    "full": [
     {
@@ -2452,6 +2935,207 @@
      "text": "@[simp] theorem t (n : ℕ) : myf n = n := rfl\n",
      "flags": [],
      "why": "a simp lemma #lint does not report"
+    }
+   ]
+  },
+  "C108": {
+   "B": [
+    {
+     "text": "import Mathlib.Algebra.Order.Group.Nat\nimport Mathlib.Data.Nat.Cast.Basic\n\ndef double (a : ℕ) : ℕ := a + a\n\n@[simp] theorem a (x : ℕ) : x + 1 = x + 1 + (x - x) := by omega\n",
+     "info_facts": [
+      {
+       "absent": false,
+       "class_eq": false,
+       "coe_again": false,
+       "col": 16,
+       "decidable_unused": false,
+       "decl": "theorem",
+       "free": false,
+       "grows": true,
+       "instance": false,
+       "kind": "decl",
+       "lemma": true,
+       "line": 6,
+       "mentioned": false,
+       "name": "a",
+       "perm": false,
+       "private": false,
+       "projection": false,
+       "simp": true,
+       "simp_global": true,
+       "tool": false,
+       "written": true
+      },
+      {
+       "abbrev": false,
+       "characterized": false,
+       "class_eq": false,
+       "col": 4,
+       "decl": "def",
+       "instance": false,
+       "instance_unused": false,
+       "kind": "decl",
+       "lemma": false,
+       "line": 4,
+       "mentioned": false,
+       "name": "double",
+       "private": false,
+       "projection": false,
+       "result": "",
+       "tool": false,
+       "written": true
+      }
+     ],
+     "flags": [
+      6
+     ],
+     "why": "`x` once on the left, three times on the right"
+    },
+    {
+     "text": "import Mathlib.Algebra.Order.Group.Nat\nimport Mathlib.Data.Nat.Cast.Basic\n\ndef double (a : ℕ) : ℕ := a + a\n\n@[simp] theorem a (x : ℕ) : double x = double x + 0 := rfl\n",
+     "info_facts": [
+      {
+       "absent": false,
+       "class_eq": false,
+       "coe_again": false,
+       "col": 16,
+       "decidable_unused": false,
+       "decl": "theorem",
+       "free": false,
+       "grows": true,
+       "instance": false,
+       "kind": "decl",
+       "lemma": true,
+       "line": 6,
+       "mentioned": false,
+       "name": "a",
+       "perm": false,
+       "private": false,
+       "projection": false,
+       "simp": true,
+       "simp_global": true,
+       "tool": false,
+       "written": true
+      },
+      {
+       "abbrev": false,
+       "characterized": true,
+       "class_eq": false,
+       "col": 4,
+       "decl": "def",
+       "instance": false,
+       "instance_unused": false,
+       "kind": "decl",
+       "lemma": false,
+       "line": 4,
+       "mentioned": true,
+       "name": "double",
+       "private": false,
+       "projection": false,
+       "result": "",
+       "tool": false,
+       "written": true
+      },
+      {
+       "col": 28,
+       "kind": "ref",
+       "line": 6,
+       "name": "double"
+      },
+      {
+       "col": 39,
+       "kind": "ref",
+       "line": 6,
+       "name": "double"
+      }
+     ],
+     "flags": [
+      6
+     ],
+     "why": "the right-hand side contains the left-hand side"
+    },
+    {
+     "text": "import Mathlib.Algebra.Order.Group.Nat\nimport Mathlib.Data.Nat.Cast.Basic\n\ndef double (a : ℕ) : ℕ := a + a\n\n@[simp] theorem a (x : ℕ) : double x - x = x := by unfold double; omega\ntheorem b (x : ℕ) : double x = x + x := rfl\n",
+     "info_facts": [
+      {
+       "absent": false,
+       "class_eq": false,
+       "coe_again": false,
+       "col": 16,
+       "decidable_unused": false,
+       "decl": "theorem",
+       "free": false,
+       "grows": false,
+       "instance": false,
+       "kind": "decl",
+       "lemma": true,
+       "line": 6,
+       "mentioned": false,
+       "name": "a",
+       "perm": false,
+       "private": false,
+       "projection": false,
+       "simp": true,
+       "simp_global": true,
+       "tool": false,
+       "written": true
+      },
+      {
+       "abbrev": false,
+       "characterized": true,
+       "class_eq": false,
+       "col": 4,
+       "decl": "def",
+       "instance": false,
+       "instance_unused": false,
+       "kind": "decl",
+       "lemma": false,
+       "line": 4,
+       "mentioned": true,
+       "name": "double",
+       "private": false,
+       "projection": false,
+       "result": "",
+       "tool": false,
+       "written": true
+      },
+      {
+       "class_eq": false,
+       "col": 8,
+       "decidable_unused": false,
+       "decl": "theorem",
+       "instance": false,
+       "kind": "decl",
+       "lemma": true,
+       "line": 7,
+       "mentioned": false,
+       "name": "b",
+       "private": false,
+       "projection": false,
+       "tool": false,
+       "written": true
+      },
+      {
+       "col": 20,
+       "kind": "ref",
+       "line": 7,
+       "name": "double"
+      },
+      {
+       "col": 28,
+       "kind": "ref",
+       "line": 6,
+       "name": "double"
+      },
+      {
+       "col": 58,
+       "kind": "ref",
+       "line": 6,
+       "name": "double"
+      }
+     ],
+     "flags": [],
+     "why": "good: `x` gets fewer; `b` is not a simp lemma"
     }
    ]
   },
@@ -2723,6 +3407,172 @@
     }
    ]
   },
+  "C129": {
+   "B": [
+    {
+     "text": "import Mathlib.Data.FunLike.Basic\nimport Mathlib.Tactic.Simps.Basic\n\nstructure Hom where\n  toFun : Nat → Nat\n\ninitialize_simps_projections Hom (toFun → apply)\n\ninstance : CoeFun Hom fun _ => Nat → Nat := ⟨Hom.toFun⟩\n",
+     "info_facts": [
+      {
+       "class_eq": false,
+       "col": 10,
+       "decl": "inductive",
+       "instance": false,
+       "kind": "decl",
+       "lemma": false,
+       "line": 4,
+       "mentioned": false,
+       "name": "Hom",
+       "private": false,
+       "projection": false,
+       "structure": true,
+       "tool": false,
+       "written": true
+      },
+      {
+       "abbrev": true,
+       "characterized": false,
+       "class_eq": false,
+       "col": 2,
+       "decl": "def",
+       "instance": false,
+       "instance_unused": false,
+       "kind": "decl",
+       "lemma": false,
+       "line": 5,
+       "mentioned": false,
+       "name": "Hom.toFun",
+       "private": false,
+       "projection": true,
+       "result": "",
+       "tool": false,
+       "written": true
+      },
+      {
+       "abbrev": false,
+       "characterized": false,
+       "class_eq": false,
+       "col": 0,
+       "decl": "def",
+       "function_instance_of": "Hom",
+       "instance": true,
+       "instance_unused": false,
+       "kind": "decl",
+       "lemma": false,
+       "line": 9,
+       "mentioned": false,
+       "name": "instCoeFunHomForallNat",
+       "private": false,
+       "projection": false,
+       "result": "",
+       "tool": false,
+       "written": false
+      },
+      {
+       "col": 18,
+       "kind": "ref",
+       "line": 9,
+       "name": "Hom"
+      },
+      {
+       "col": 45,
+       "kind": "ref",
+       "line": 9,
+       "name": "Hom.toFun"
+      },
+      {
+       "col": 29,
+       "kind": "ref",
+       "line": 7,
+       "name": "Hom"
+      }
+     ],
+     "flags": [
+      7
+     ],
+     "why": "before the `CoeFun` instance"
+    },
+    {
+     "text": "import Mathlib.Data.FunLike.Basic\nimport Mathlib.Tactic.Simps.Basic\n\nstructure Hom where\n  toFun : Nat → Nat\n\ninstance : CoeFun Hom fun _ => Nat → Nat := ⟨Hom.toFun⟩\n\ninitialize_simps_projections Hom (toFun → apply)\n",
+     "info_facts": [
+      {
+       "class_eq": false,
+       "col": 10,
+       "decl": "inductive",
+       "instance": false,
+       "kind": "decl",
+       "lemma": false,
+       "line": 4,
+       "mentioned": false,
+       "name": "Hom",
+       "private": false,
+       "projection": false,
+       "structure": true,
+       "tool": false,
+       "written": true
+      },
+      {
+       "abbrev": true,
+       "characterized": false,
+       "class_eq": false,
+       "col": 2,
+       "decl": "def",
+       "instance": false,
+       "instance_unused": false,
+       "kind": "decl",
+       "lemma": false,
+       "line": 5,
+       "mentioned": false,
+       "name": "Hom.toFun",
+       "private": false,
+       "projection": true,
+       "result": "",
+       "tool": false,
+       "written": true
+      },
+      {
+       "abbrev": false,
+       "characterized": false,
+       "class_eq": false,
+       "col": 0,
+       "decl": "def",
+       "function_instance_of": "Hom",
+       "instance": true,
+       "instance_unused": false,
+       "kind": "decl",
+       "lemma": false,
+       "line": 7,
+       "mentioned": false,
+       "name": "instCoeFunHomForallNat",
+       "private": false,
+       "projection": false,
+       "result": "",
+       "tool": false,
+       "written": false
+      },
+      {
+       "col": 18,
+       "kind": "ref",
+       "line": 7,
+       "name": "Hom"
+      },
+      {
+       "col": 29,
+       "kind": "ref",
+       "line": 9,
+       "name": "Hom"
+      },
+      {
+       "col": 45,
+       "kind": "ref",
+       "line": 7,
+       "name": "Hom.toFun"
+      }
+     ],
+     "flags": [],
+     "why": "good: after it"
+    }
+   ]
+  },
   "C130": {
    "A": [
     {
@@ -2832,6 +3682,157 @@
     }
    ]
   },
+  "C131": {
+   "B": [
+    {
+     "text": "import Mathlib.Algebra.Order.Group.Nat\nimport Mathlib.Data.Nat.Cast.Basic\n\n@[simp] theorem a (x y : ℕ) : x + y = y + x := Nat.add_comm x y\n@[simp] theorem b (x y z : ℕ) : x + y + z = x + (y + z) := Nat.add_assoc x y z\n",
+     "info_facts": [
+      {
+       "absent": false,
+       "class_eq": false,
+       "coe_again": false,
+       "col": 16,
+       "decidable_unused": false,
+       "decl": "theorem",
+       "free": false,
+       "grows": false,
+       "instance": false,
+       "kind": "decl",
+       "lemma": true,
+       "line": 4,
+       "mentioned": false,
+       "name": "a",
+       "perm": true,
+       "private": false,
+       "projection": false,
+       "simp": true,
+       "simp_global": true,
+       "tool": false,
+       "written": true
+      },
+      {
+       "absent": false,
+       "class_eq": false,
+       "coe_again": false,
+       "col": 16,
+       "decidable_unused": false,
+       "decl": "theorem",
+       "free": false,
+       "grows": false,
+       "instance": false,
+       "kind": "decl",
+       "lemma": true,
+       "line": 5,
+       "mentioned": false,
+       "name": "b",
+       "perm": true,
+       "private": false,
+       "projection": false,
+       "simp": true,
+       "simp_global": true,
+       "tool": false,
+       "written": true
+      }
+     ],
+     "flags": [
+      4,
+      5
+     ],
+     "why": "commutativity and associativity"
+    },
+    {
+     "text": "import Mathlib.Algebra.Order.Group.Nat\nimport Mathlib.Data.Nat.Cast.Basic\n\nattribute [simp] Nat.mul_comm\n",
+     "info_facts": [
+      {
+       "absent": false,
+       "coe_again": false,
+       "col": 0,
+       "free": false,
+       "grows": false,
+       "kind": "simp_attribute",
+       "line": 4,
+       "name": "Nat.mul_comm",
+       "perm": true,
+       "simp": true,
+       "simp_global": true
+      }
+     ],
+     "flags": [
+      4
+     ],
+     "why": "an imported lemma tagged here"
+    },
+    {
+     "text": "import Mathlib.Algebra.Order.Group.Nat\nimport Mathlib.Data.Nat.Cast.Basic\n\ntheorem a (x y : ℕ) : x + y = y + x := Nat.add_comm x y\n@[local simp] theorem b (x y : ℕ) : x + y = y + x := Nat.add_comm x y\n@[simp] theorem c (x : ℕ) : x + 0 = x := rfl\n",
+     "info_facts": [
+      {
+       "class_eq": false,
+       "col": 8,
+       "decidable_unused": false,
+       "decl": "theorem",
+       "instance": false,
+       "kind": "decl",
+       "lemma": true,
+       "line": 4,
+       "mentioned": false,
+       "name": "a",
+       "private": false,
+       "projection": false,
+       "tool": false,
+       "written": true
+      },
+      {
+       "absent": false,
+       "class_eq": false,
+       "coe_again": false,
+       "col": 22,
+       "decidable_unused": false,
+       "decl": "theorem",
+       "free": false,
+       "grows": false,
+       "instance": false,
+       "kind": "decl",
+       "lemma": true,
+       "line": 5,
+       "mentioned": false,
+       "name": "b",
+       "perm": true,
+       "private": false,
+       "projection": false,
+       "simp": true,
+       "simp_global": false,
+       "tool": false,
+       "written": true
+      },
+      {
+       "absent": false,
+       "class_eq": false,
+       "coe_again": false,
+       "col": 16,
+       "decidable_unused": false,
+       "decl": "theorem",
+       "free": false,
+       "grows": false,
+       "instance": false,
+       "kind": "decl",
+       "lemma": true,
+       "line": 6,
+       "mentioned": false,
+       "name": "c",
+       "perm": false,
+       "private": false,
+       "projection": false,
+       "simp": true,
+       "simp_global": true,
+       "tool": false,
+       "written": true
+      }
+     ],
+     "flags": [],
+     "why": "good: not simp; only local; not a rearrangement"
+    }
+   ]
+  },
   "C133": {
    "A": [
     {
@@ -2889,6 +3890,79 @@
      "info_facts": [],
      "flags": [],
      "why": "near miss: deleting `simp` compiles, but Lean does not report the state unchanged (B needs the identical state)"
+    }
+   ]
+  },
+  "C134": {
+   "B": [
+    {
+     "text": "import Mathlib.Algebra.Order.Group.Nat\nimport Mathlib.Data.Nat.Cast.Basic\n\n@[norm_cast] theorem a (x : ℕ) : x + 0 = x := rfl\n",
+     "info_facts": [
+      {
+       "class_eq": false,
+       "col": 21,
+       "decidable_unused": false,
+       "decl": "theorem",
+       "instance": false,
+       "kind": "decl",
+       "lemma": true,
+       "line": 4,
+       "mentioned": false,
+       "name": "a",
+       "norm_cast_no_coe": true,
+       "private": false,
+       "projection": false,
+       "tool": false,
+       "written": true
+      }
+     ],
+     "flags": [
+      4
+     ],
+     "why": "no coercion on the left-hand side (Lean's own check refuses this lemma today, so the fact is made up)"
+    },
+    {
+     "text": "import Mathlib.Algebra.Order.Group.Nat\nimport Mathlib.Data.Nat.Cast.Basic\n\ndef double (a : ℕ) : ℕ := a + a\n\n@[norm_cast] theorem a (x y : ℕ) : ((x + y : ℕ) : ℤ) = (x : ℤ) + y := Int.natCast_add x y\n",
+     "info_facts": [
+      {
+       "class_eq": false,
+       "col": 21,
+       "decidable_unused": false,
+       "decl": "theorem",
+       "instance": false,
+       "kind": "decl",
+       "lemma": true,
+       "line": 6,
+       "mentioned": false,
+       "name": "a",
+       "norm_cast_no_coe": false,
+       "private": false,
+       "projection": false,
+       "tool": false,
+       "written": true
+      },
+      {
+       "abbrev": false,
+       "characterized": false,
+       "class_eq": false,
+       "col": 4,
+       "decl": "def",
+       "instance": false,
+       "instance_unused": false,
+       "kind": "decl",
+       "lemma": false,
+       "line": 4,
+       "mentioned": false,
+       "name": "double",
+       "private": false,
+       "projection": false,
+       "result": "",
+       "tool": false,
+       "written": true
+      }
+     ],
+     "flags": [],
+     "why": "good: the left-hand side has the coercion ℕ → ℤ"
     }
    ]
   },
@@ -3012,6 +4086,283 @@
      "text": "theorem t (h : a = b) (h2 : f b = c) : f a = c := by\n  rw [h]\n  exact h2\n",
      "flags": [],
      "why": "`rw` for the single rewrite"
+    }
+   ]
+  },
+  "C140": {
+   "B": [
+    {
+     "text": "import Mathlib.Algebra.Order.Group.Nat\nimport Mathlib.Data.Nat.Cast.Basic\n\ndef IsSmall (x : ℕ) : Prop := x < 5\n\ndef IsBig (x : ℕ) : Prop := 5 < x\n\ntheorem isBig_iff (x : ℕ) : IsBig x ↔ 5 < x := Iff.rfl\n",
+     "info_facts": [
+      {
+       "class_eq": false,
+       "col": 8,
+       "decidable_unused": false,
+       "decl": "theorem",
+       "instance": false,
+       "kind": "decl",
+       "lemma": true,
+       "line": 8,
+       "mentioned": false,
+       "name": "isBig_iff",
+       "private": false,
+       "projection": false,
+       "tool": false,
+       "written": true
+      },
+      {
+       "abbrev": false,
+       "characterized": true,
+       "class_eq": false,
+       "col": 4,
+       "decl": "def",
+       "instance": false,
+       "instance_unused": false,
+       "kind": "decl",
+       "lemma": false,
+       "line": 6,
+       "mentioned": true,
+       "name": "IsBig",
+       "private": false,
+       "projection": false,
+       "result": "prop",
+       "tool": false,
+       "written": true
+      },
+      {
+       "abbrev": false,
+       "characterized": false,
+       "class_eq": false,
+       "col": 4,
+       "decl": "def",
+       "instance": false,
+       "instance_unused": false,
+       "kind": "decl",
+       "lemma": false,
+       "line": 4,
+       "mentioned": false,
+       "name": "IsSmall",
+       "private": false,
+       "projection": false,
+       "result": "prop",
+       "tool": false,
+       "written": true
+      },
+      {
+       "col": 28,
+       "kind": "ref",
+       "line": 8,
+       "name": "IsBig"
+      }
+     ],
+     "flags": [
+      4
+     ],
+     "why": "`IsSmall` has no `↔` lemma, `IsBig` has one"
+    },
+    {
+     "text": "import Mathlib.Data.Set.Basic\n\ndef small : Set Nat := {n | n < 5}\n\ntheorem mem_small (n : Nat) : n ∈ small ↔ n < 5 := Iff.rfl\n",
+     "info_facts": [
+      {
+       "class_eq": false,
+       "col": 8,
+       "decidable_unused": false,
+       "decl": "theorem",
+       "instance": false,
+       "kind": "decl",
+       "lemma": true,
+       "line": 5,
+       "mentioned": false,
+       "name": "mem_small",
+       "private": false,
+       "projection": false,
+       "tool": false,
+       "written": true
+      },
+      {
+       "abbrev": false,
+       "characterized": true,
+       "class_eq": false,
+       "col": 4,
+       "decl": "def",
+       "instance": false,
+       "instance_unused": false,
+       "kind": "decl",
+       "lemma": false,
+       "line": 3,
+       "mentioned": true,
+       "name": "small",
+       "private": false,
+       "projection": false,
+       "result": "set",
+       "tool": false,
+       "written": true
+      },
+      {
+       "col": 34,
+       "kind": "ref",
+       "line": 5,
+       "name": "small"
+      }
+     ],
+     "flags": [],
+     "why": "good: a membership lemma"
+    },
+    {
+     "text": "import Mathlib.Data.Set.Basic\n\ndef small : Set Nat := {n | n < 5}\n",
+     "info_facts": [
+      {
+       "abbrev": false,
+       "characterized": false,
+       "class_eq": false,
+       "col": 4,
+       "decl": "def",
+       "instance": false,
+       "instance_unused": false,
+       "kind": "decl",
+       "lemma": false,
+       "line": 3,
+       "mentioned": false,
+       "name": "small",
+       "private": false,
+       "projection": false,
+       "result": "set",
+       "tool": false,
+       "written": true
+      }
+     ],
+     "flags": [
+      3
+     ],
+     "why": "no membership lemma"
+    }
+   ]
+  },
+  "C142": {
+   "B": [
+    {
+     "text": "import Mathlib.Algebra.Order.Group.Nat\nimport Mathlib.Data.Nat.Cast.Basic\n\ndef double (a : ℕ) : ℕ := a + a\n\n@[simp] theorem a (x : ℕ) : ((double x : ℕ) : ℤ) = ((double x : ℕ) : ℤ) + 0 := by simp\n",
+     "info_facts": [
+      {
+       "absent": false,
+       "class_eq": false,
+       "coe_again": true,
+       "col": 16,
+       "decidable_unused": false,
+       "decl": "theorem",
+       "free": false,
+       "grows": true,
+       "instance": false,
+       "kind": "decl",
+       "lemma": true,
+       "line": 6,
+       "mentioned": false,
+       "name": "a",
+       "perm": false,
+       "private": false,
+       "projection": false,
+       "simp": true,
+       "simp_global": true,
+       "tool": false,
+       "written": true
+      },
+      {
+       "abbrev": false,
+       "characterized": true,
+       "class_eq": false,
+       "col": 4,
+       "decl": "def",
+       "instance": false,
+       "instance_unused": false,
+       "kind": "decl",
+       "lemma": false,
+       "line": 4,
+       "mentioned": true,
+       "name": "double",
+       "private": false,
+       "projection": false,
+       "result": "",
+       "tool": false,
+       "written": true
+      },
+      {
+       "col": 53,
+       "kind": "ref",
+       "line": 6,
+       "name": "double"
+      },
+      {
+       "col": 30,
+       "kind": "ref",
+       "line": 6,
+       "name": "double"
+      }
+     ],
+     "flags": [
+      6
+     ],
+     "why": "the coerced `double x` comes back on the right"
+    },
+    {
+     "text": "import Mathlib.Algebra.Order.Group.Nat\nimport Mathlib.Data.Nat.Cast.Basic\n\ndef double (a : ℕ) : ℕ := a + a\n\n@[simp] theorem a (x : ℕ) : ((double x : ℕ) : ℤ) = (x : ℤ) + x := by simp [double]\n",
+     "info_facts": [
+      {
+       "absent": false,
+       "class_eq": false,
+       "coe_again": false,
+       "col": 16,
+       "decidable_unused": false,
+       "decl": "theorem",
+       "free": false,
+       "grows": true,
+       "instance": false,
+       "kind": "decl",
+       "lemma": true,
+       "line": 6,
+       "mentioned": false,
+       "name": "a",
+       "perm": false,
+       "private": false,
+       "projection": false,
+       "simp": true,
+       "simp_global": true,
+       "tool": false,
+       "written": true
+      },
+      {
+       "abbrev": false,
+       "characterized": true,
+       "class_eq": false,
+       "col": 4,
+       "decl": "def",
+       "instance": false,
+       "instance_unused": false,
+       "kind": "decl",
+       "lemma": false,
+       "line": 4,
+       "mentioned": true,
+       "name": "double",
+       "private": false,
+       "projection": false,
+       "result": "",
+       "tool": false,
+       "written": true
+      },
+      {
+       "col": 75,
+       "kind": "ref",
+       "line": 6,
+       "name": "double"
+      },
+      {
+       "col": 30,
+       "kind": "ref",
+       "line": 6,
+       "name": "double"
+      }
+     ],
+     "flags": [],
+     "why": "good: the coercion moves inwards"
     }
    ]
   },
@@ -5769,6 +7120,44 @@
     }
    ]
   },
+  "C235": {
+   "full": [
+    {
+     "text": "theorem t (n : ℕ) : n * 0 = 0 := by\n  induction n with\n  | zero => rfl\n  | succ k ih => simp\n",
+     "trials_compile": [
+      2
+     ],
+     "flags": [
+      2
+     ],
+     "why": "a `cases` copy (dropping `ih`) compiles: the induction hypothesis is not needed"
+    },
+    {
+     "text": "theorem t (n : ℕ) : n * 0 = 0 := by\n  induction' n with k ih <;> simp\n",
+     "trials_compile": [
+      2
+     ],
+     "flags": [
+      2
+     ],
+     "why": "`induction'` -> `cases'` compiles"
+    },
+    {
+     "text": "theorem t (l : List ℕ) : (l.map id).length = l.length := by\n  induction l with\n  | nil => rfl\n  | cons x xs ih => simp only [List.map_cons, List.length_cons, ih]\n",
+     "trials_compile": [],
+     "flags": [],
+     "why": "no `cases` copy compiles: the proof uses `ih`"
+    },
+    {
+     "text": "theorem t (s : Finset ℕ) : True := by\n  induction s using Finset.induction_on with\n  | empty => trivial\n  | insert => trivial\n",
+     "trials_compile": [
+      2
+     ],
+     "flags": [],
+     "why": "near miss: `induction … using` a custom principle is not tried"
+    }
+   ]
+  },
   "C236": {
    "A": [
     {
@@ -5975,6 +7364,125 @@
      "text": "theorem foo (h : a ≤ b) : f a ≤ f b := by\n  exact hf.imp (f := f) h\n",
      "flags": [],
      "why": "named argument"
+    }
+   ]
+  },
+  "C246": {
+   "B": [
+    {
+     "text": "import Mathlib.Algebra.Group.Basic\nimport Mathlib.Data.Fintype.Card\n\nvariable {α : Type*} [Group α]\n\ntheorem a {α : Type*} [Group α] (x : α) : x = x := rfl\n",
+     "info_facts": [
+      {
+       "class_eq": false,
+       "col": 8,
+       "decidable_unused": false,
+       "decl": "theorem",
+       "instance": false,
+       "kind": "decl",
+       "lemma": true,
+       "line": 6,
+       "mentioned": false,
+       "name": "a",
+       "private": false,
+       "projection": false,
+       "tool": false,
+       "written": true
+      },
+      {
+       "col": 0,
+       "kind": "redeclared",
+       "line": 6,
+       "name": "α"
+      },
+      {
+       "col": 0,
+       "kind": "redeclared",
+       "line": 6,
+       "name": "[Group α]"
+      }
+     ],
+     "flags": [
+      6
+     ],
+     "why": "`α` and `[Group α]` are already there"
+    },
+    {
+     "text": "import Mathlib.Algebra.Group.Basic\nimport Mathlib.Data.Fintype.Card\n\nvariable {α : Type*} [Group α]\n\ntheorem a {α : Type} [Group α] (x : α) : x = x := rfl\ntheorem b (α : Type*) (x : α) : x = x := rfl\ntheorem c {β : Type*} [Group β] (x : β) : x = x := rfl\n",
+     "info_facts": [
+      {
+       "class_eq": false,
+       "col": 8,
+       "decidable_unused": false,
+       "decl": "theorem",
+       "instance": false,
+       "kind": "decl",
+       "lemma": true,
+       "line": 6,
+       "mentioned": false,
+       "name": "a",
+       "private": false,
+       "projection": false,
+       "tool": false,
+       "written": true
+      },
+      {
+       "class_eq": false,
+       "col": 8,
+       "decidable_unused": false,
+       "decl": "theorem",
+       "instance": false,
+       "kind": "decl",
+       "lemma": true,
+       "line": 7,
+       "mentioned": false,
+       "name": "b",
+       "private": false,
+       "projection": false,
+       "tool": false,
+       "written": true
+      },
+      {
+       "class_eq": false,
+       "col": 8,
+       "decidable_unused": false,
+       "decl": "theorem",
+       "instance": false,
+       "kind": "decl",
+       "lemma": true,
+       "line": 8,
+       "mentioned": false,
+       "name": "c",
+       "private": false,
+       "projection": false,
+       "tool": false,
+       "written": true
+      }
+     ],
+     "flags": [],
+     "why": "good: another type, another bracket, another name"
+    },
+    {
+     "text": "import Mathlib.Algebra.Group.Basic\nimport Mathlib.Data.Fintype.Card\n\nsection\nvariable {α : Type*}\nend\n\ntheorem a {α : Type*} (x : α) : x = x := rfl\n",
+     "info_facts": [
+      {
+       "class_eq": false,
+       "col": 8,
+       "decidable_unused": false,
+       "decl": "theorem",
+       "instance": false,
+       "kind": "decl",
+       "lemma": true,
+       "line": 8,
+       "mentioned": false,
+       "name": "a",
+       "private": false,
+       "projection": false,
+       "tool": false,
+       "written": true
+      }
+     ],
+     "flags": [],
+     "why": "good: the section has ended"
     }
    ]
   },
@@ -11152,6 +12660,233 @@
     }
    ]
   },
+  "C399": {
+   "B": [
+    {
+     "text": "import Mathlib.Algebra.Order.Group.Nat\nimport Mathlib.Data.Nat.Cast.Basic\n\n/-- For `x + * y` and `for all x in ℕ`. -/\ntheorem a : True := trivial\n\n-- see `the sum x`y\n",
+     "info_facts": [
+      {
+       "class_eq": false,
+       "col": 8,
+       "decidable_unused": false,
+       "decl": "theorem",
+       "instance": false,
+       "kind": "decl",
+       "lemma": true,
+       "line": 5,
+       "mentioned": false,
+       "name": "a",
+       "private": false,
+       "projection": false,
+       "tool": false,
+       "written": true
+      },
+      {
+       "col": 9,
+       "kind": "unreadable",
+       "line": 4,
+       "text": "x + * y"
+      },
+      {
+       "col": 23,
+       "kind": "unreadable",
+       "line": 4,
+       "text": "for all x in ℕ"
+      }
+     ],
+     "flags": [
+      4
+     ],
+     "why": "not Lean"
+    },
+    {
+     "text": "import Mathlib.Algebra.Order.Group.Nat\nimport Mathlib.Data.Nat.Cast.Basic\n\n/-- `x + y`, `x : ℕ`, `rw [foo] at h`, `∀ x, x = x`, `@[simp] lemma`, `Nat.add_comm x`. -/\ntheorem a : True := trivial\n\n/-!\n```\n`x + * y`\n```\n-/\n",
+     "info_facts": [
+      {
+       "class_eq": false,
+       "col": 8,
+       "decidable_unused": false,
+       "decl": "theorem",
+       "instance": false,
+       "kind": "decl",
+       "lemma": true,
+       "line": 5,
+       "mentioned": false,
+       "name": "a",
+       "private": false,
+       "projection": false,
+       "tool": false,
+       "written": true
+      }
+     ],
+     "flags": [],
+     "why": "good: terms, a typing, a tactic, an attribute; a code block is not read"
+    }
+   ]
+  },
+  "C400": {
+   "B": [
+    {
+     "text": "import Mathlib.Algebra.Order.Group.Nat\nimport Mathlib.Data.Nat.Cast.Basic\n\ndef foo (x : ℕ) : ℕ := x + 1\n\ndef bar (x : ℕ) : ℕ := x + 2\n\ntheorem bar_def (x : ℕ) : bar x = x + 2 := rfl\n",
+     "info_facts": [
+      {
+       "class_eq": false,
+       "col": 8,
+       "decidable_unused": false,
+       "decl": "theorem",
+       "instance": false,
+       "kind": "decl",
+       "lemma": true,
+       "line": 8,
+       "mentioned": false,
+       "name": "bar_def",
+       "private": false,
+       "projection": false,
+       "tool": false,
+       "written": true
+      },
+      {
+       "abbrev": false,
+       "characterized": true,
+       "class_eq": false,
+       "col": 4,
+       "decl": "def",
+       "instance": false,
+       "instance_unused": false,
+       "kind": "decl",
+       "lemma": false,
+       "line": 6,
+       "mentioned": true,
+       "name": "bar",
+       "private": false,
+       "projection": false,
+       "result": "",
+       "tool": false,
+       "written": true
+      },
+      {
+       "abbrev": false,
+       "characterized": false,
+       "class_eq": false,
+       "col": 4,
+       "decl": "def",
+       "instance": false,
+       "instance_unused": false,
+       "kind": "decl",
+       "lemma": false,
+       "line": 4,
+       "mentioned": false,
+       "name": "foo",
+       "private": false,
+       "projection": false,
+       "result": "",
+       "tool": false,
+       "written": true
+      },
+      {
+       "col": 26,
+       "kind": "ref",
+       "line": 8,
+       "name": "bar"
+      }
+     ],
+     "flags": [
+      4
+     ],
+     "why": "no lemma mentions `foo`"
+    },
+    {
+     "text": "import Mathlib.Algebra.Order.Group.Nat\nimport Mathlib.Data.Nat.Cast.Basic\n\ndef foo (x : ℕ) : ℕ := x + 1\n",
+     "info_facts": [
+      {
+       "abbrev": false,
+       "characterized": false,
+       "class_eq": false,
+       "col": 4,
+       "decl": "def",
+       "instance": false,
+       "instance_unused": false,
+       "kind": "decl",
+       "lemma": false,
+       "line": 4,
+       "mentioned": false,
+       "name": "foo",
+       "private": false,
+       "projection": false,
+       "result": "",
+       "tool": false,
+       "written": true
+      }
+     ],
+     "other_files": {
+      "U.lean": "import T\n\ntheorem foo_def (x : ℕ) : foo x = x + 1 := rfl\n"
+     },
+     "flags": [],
+     "why": "good: a file that imports this one mentions `foo`"
+    },
+    {
+     "text": "import Lean\n\nopen Lean Meta\n\ndef mkFoo (e : Expr) : MetaM Expr := return e\n\nstructure S where\n  a : Nat\n",
+     "info_facts": [
+      {
+       "class_eq": false,
+       "col": 10,
+       "decl": "inductive",
+       "instance": false,
+       "kind": "decl",
+       "lemma": false,
+       "line": 7,
+       "mentioned": false,
+       "name": "S",
+       "private": false,
+       "projection": false,
+       "structure": true,
+       "tool": false,
+       "written": true
+      },
+      {
+       "abbrev": false,
+       "characterized": false,
+       "class_eq": false,
+       "col": 4,
+       "decl": "def",
+       "instance": false,
+       "instance_unused": false,
+       "kind": "decl",
+       "lemma": false,
+       "line": 5,
+       "mentioned": false,
+       "name": "mkFoo",
+       "private": false,
+       "projection": false,
+       "result": "",
+       "tool": true,
+       "written": true
+      },
+      {
+       "abbrev": true,
+       "characterized": false,
+       "class_eq": false,
+       "col": 2,
+       "decl": "def",
+       "instance": false,
+       "instance_unused": false,
+       "kind": "decl",
+       "lemma": false,
+       "line": 8,
+       "mentioned": false,
+       "name": "S.a",
+       "private": false,
+       "projection": true,
+       "result": "",
+       "tool": false,
+       "written": true
+      }
+     ],
+     "flags": [],
+     "why": "good: a Lean tool, about which there are no lemmas; a structure is not a `def`"
+    }
+   ]
+  },
   "C401": {
    "B": [
     {
@@ -12400,6 +14135,162 @@
     }
    ]
   },
+  "C486": {
+   "A": [
+    {
+     "text": "import Mathlib.Algebra.Order.Group.Nat\nimport Mathlib.Data.Nat.Cast.Basic\n\ntheorem helper (x : ℕ) : x + 0 = x := rfl\n\ntheorem a (x : ℕ) : x + 0 = x := helper x\n",
+     "info_facts": [
+      {
+       "class_eq": false,
+       "col": 8,
+       "decidable_unused": false,
+       "decl": "theorem",
+       "instance": false,
+       "kind": "decl",
+       "lemma": true,
+       "line": 6,
+       "mentioned": false,
+       "name": "a",
+       "private": false,
+       "projection": false,
+       "tool": false,
+       "written": true
+      },
+      {
+       "class_eq": false,
+       "col": 8,
+       "decidable_unused": false,
+       "decl": "theorem",
+       "instance": false,
+       "kind": "decl",
+       "lemma": true,
+       "line": 4,
+       "mentioned": true,
+       "name": "helper",
+       "private": false,
+       "projection": false,
+       "tool": false,
+       "written": true
+      },
+      {
+       "col": 33,
+       "kind": "ref",
+       "line": 6,
+       "name": "helper"
+      }
+     ],
+     "flags": [
+      4
+     ],
+     "why": "`helper` is used once, `a` never"
+    },
+    {
+     "text": "import Mathlib.Algebra.Order.Group.Nat\nimport Mathlib.Data.Nat.Cast.Basic\n\ntheorem helper (x : ℕ) : x + 0 = x := rfl\n\ntheorem a (x : ℕ) : x + 0 = x ∧ x + 0 = x := ⟨helper x, helper x⟩\n",
+     "info_facts": [
+      {
+       "class_eq": false,
+       "col": 8,
+       "decidable_unused": false,
+       "decl": "theorem",
+       "instance": false,
+       "kind": "decl",
+       "lemma": true,
+       "line": 6,
+       "mentioned": false,
+       "name": "a",
+       "private": false,
+       "projection": false,
+       "tool": false,
+       "written": true
+      },
+      {
+       "class_eq": false,
+       "col": 8,
+       "decidable_unused": false,
+       "decl": "theorem",
+       "instance": false,
+       "kind": "decl",
+       "lemma": true,
+       "line": 4,
+       "mentioned": true,
+       "name": "helper",
+       "private": false,
+       "projection": false,
+       "tool": false,
+       "written": true
+      },
+      {
+       "col": 56,
+       "kind": "ref",
+       "line": 6,
+       "name": "helper"
+      },
+      {
+       "col": 46,
+       "kind": "ref",
+       "line": 6,
+       "name": "helper"
+      }
+     ],
+     "flags": [],
+     "why": "good: used twice"
+    },
+    {
+     "text": "import Mathlib.Algebra.Order.Group.Nat\nimport Mathlib.Data.Nat.Cast.Basic\n\ntheorem helper (x : ℕ) : x + 0 = x := rfl\n",
+     "info_facts": [
+      {
+       "class_eq": false,
+       "col": 8,
+       "decidable_unused": false,
+       "decl": "theorem",
+       "instance": false,
+       "kind": "decl",
+       "lemma": true,
+       "line": 4,
+       "mentioned": false,
+       "name": "helper",
+       "private": false,
+       "projection": false,
+       "tool": false,
+       "written": true
+      }
+     ],
+     "other_files": {
+      "U.lean": "import T\n\ntheorem u : 1 + 0 = 1 := helper 1\n"
+     },
+     "flags": [
+      4
+     ],
+     "why": "the one use is in a file that imports this one"
+    },
+    {
+     "text": "import Mathlib.Algebra.Order.Group.Nat\nimport Mathlib.Data.Nat.Cast.Basic\n\ntheorem helper (x : ℕ) : x + 0 = x := rfl\n",
+     "info_facts": [
+      {
+       "class_eq": false,
+       "col": 8,
+       "decidable_unused": false,
+       "decl": "theorem",
+       "instance": false,
+       "kind": "decl",
+       "lemma": true,
+       "line": 4,
+       "mentioned": false,
+       "name": "helper",
+       "private": false,
+       "projection": false,
+       "tool": false,
+       "written": true
+      }
+     ],
+     "other_files": {
+      "U.lean": "theorem u : 1 + 0 = 1 := helper 1\n"
+     },
+     "flags": [],
+     "why": "good: the other file does not import this one, so its `helper` is another one"
+    }
+   ]
+  },
   "C490": {
    "A": [
     {
@@ -12815,6 +14706,80 @@
     }
    ]
   },
+  "C514": {
+   "B": [
+    {
+     "text": "import Mathlib.Algebra.Group.Basic\nimport Mathlib.Data.Fintype.Card\n\ndef foo {α : Type*} [Fintype α] (x : α) : α := x\n",
+     "info_facts": [
+      {
+       "abbrev": false,
+       "characterized": false,
+       "class_eq": false,
+       "col": 4,
+       "decl": "def",
+       "instance": false,
+       "instance_unused": true,
+       "kind": "decl",
+       "lemma": false,
+       "line": 4,
+       "mentioned": false,
+       "name": "foo",
+       "private": false,
+       "projection": false,
+       "result": "",
+       "tool": false,
+       "written": true
+      }
+     ],
+     "flags": [
+      4
+     ],
+     "why": "`[Fintype α]` is never used"
+    },
+    {
+     "text": "import Mathlib.Algebra.Group.Basic\nimport Mathlib.Data.Fintype.Card\n\ndef foo (α : Type*) [Fintype α] : ℕ := Fintype.card α\n\ntheorem a {α : Type*} [Fintype α] (x : α) : x = x := rfl\n",
+     "info_facts": [
+      {
+       "class_eq": false,
+       "col": 8,
+       "decidable_unused": false,
+       "decl": "theorem",
+       "instance": false,
+       "kind": "decl",
+       "lemma": true,
+       "line": 6,
+       "mentioned": false,
+       "name": "a",
+       "private": false,
+       "projection": false,
+       "tool": false,
+       "written": true
+      },
+      {
+       "abbrev": false,
+       "characterized": false,
+       "class_eq": false,
+       "col": 4,
+       "decl": "def",
+       "instance": false,
+       "instance_unused": false,
+       "kind": "decl",
+       "lemma": false,
+       "line": 4,
+       "mentioned": false,
+       "name": "foo",
+       "private": false,
+       "projection": false,
+       "result": "",
+       "tool": false,
+       "written": true
+      }
+     ],
+     "flags": [],
+     "why": "good: used; `a` is not a definition"
+    }
+   ]
+  },
   "C515": {
    "B": [
     {
@@ -13126,6 +15091,150 @@
      ],
      "flags": [],
      "why": "a single conclusion"
+    }
+   ]
+  },
+  "C527": {
+   "B": [
+    {
+     "text": "import Mathlib.Algebra.Order.Group.Nat\nimport Mathlib.Data.Nat.Cast.Basic\n\nstructure S where\n  a : ℕ\n\ndef foo (x : ℕ) : ℕ := x + 1\n",
+     "info_facts": [
+      {
+       "class_eq": false,
+       "col": 10,
+       "decl": "inductive",
+       "instance": false,
+       "kind": "decl",
+       "lemma": false,
+       "line": 4,
+       "mentioned": false,
+       "name": "S",
+       "private": false,
+       "projection": false,
+       "structure": true,
+       "tool": false,
+       "written": true
+      },
+      {
+       "abbrev": true,
+       "characterized": false,
+       "class_eq": false,
+       "col": 2,
+       "decl": "def",
+       "instance": false,
+       "instance_unused": false,
+       "kind": "decl",
+       "lemma": false,
+       "line": 5,
+       "mentioned": false,
+       "name": "S.a",
+       "private": false,
+       "projection": true,
+       "result": "",
+       "tool": false,
+       "written": true
+      },
+      {
+       "abbrev": false,
+       "characterized": false,
+       "class_eq": false,
+       "col": 4,
+       "decl": "def",
+       "instance": false,
+       "instance_unused": false,
+       "kind": "decl",
+       "lemma": false,
+       "line": 7,
+       "mentioned": false,
+       "name": "foo",
+       "private": false,
+       "projection": false,
+       "result": "",
+       "tool": false,
+       "written": true
+      }
+     ],
+     "flags": [
+      4,
+      7
+     ],
+     "why": "no lemma mentions the structure or the definition"
+    },
+    {
+     "text": "import Mathlib.Algebra.Order.Group.Nat\nimport Mathlib.Data.Nat.Cast.Basic\n\nstructure S where\n  a : ℕ\n\ntheorem S.a_eq (s : S) : s.a = s.a := rfl\n",
+     "info_facts": [
+      {
+       "class_eq": false,
+       "col": 10,
+       "decl": "inductive",
+       "instance": false,
+       "kind": "decl",
+       "lemma": false,
+       "line": 4,
+       "mentioned": true,
+       "name": "S",
+       "private": false,
+       "projection": false,
+       "structure": true,
+       "tool": false,
+       "written": true
+      },
+      {
+       "abbrev": true,
+       "characterized": true,
+       "class_eq": false,
+       "col": 2,
+       "decl": "def",
+       "instance": false,
+       "instance_unused": false,
+       "kind": "decl",
+       "lemma": false,
+       "line": 5,
+       "mentioned": true,
+       "name": "S.a",
+       "private": false,
+       "projection": true,
+       "result": "",
+       "tool": false,
+       "written": true
+      },
+      {
+       "class_eq": false,
+       "col": 8,
+       "decidable_unused": false,
+       "decl": "theorem",
+       "instance": false,
+       "kind": "decl",
+       "lemma": true,
+       "line": 7,
+       "mentioned": false,
+       "name": "S.a_eq",
+       "private": false,
+       "projection": false,
+       "tool": false,
+       "written": true
+      },
+      {
+       "col": 31,
+       "kind": "ref",
+       "line": 7,
+       "name": "S.a"
+      },
+      {
+       "col": 20,
+       "kind": "ref",
+       "line": 7,
+       "name": "S"
+      },
+      {
+       "col": 25,
+       "kind": "ref",
+       "line": 7,
+       "name": "S.a"
+      }
+     ],
+     "flags": [],
+     "why": "good"
     }
    ]
   },
@@ -14128,6 +16237,196 @@
      ],
      "flags": [],
      "why": "a Prop without noncomputable"
+    }
+   ]
+  },
+  "C583": {
+   "B": [
+    {
+     "text": "import Mathlib.Algebra.Group.Basic\nimport Mathlib.Data.Fintype.Card\n\ntheorem a {α : Type*} [DecidableEq α] (x : α) : x = x := rfl\n",
+     "info_facts": [
+      {
+       "class_eq": false,
+       "col": 8,
+       "decidable_unused": true,
+       "decl": "theorem",
+       "instance": false,
+       "kind": "decl",
+       "lemma": true,
+       "line": 4,
+       "mentioned": false,
+       "name": "a",
+       "private": false,
+       "projection": false,
+       "tool": false,
+       "written": true
+      }
+     ],
+     "flags": [
+      4
+     ],
+     "why": "the statement does not use `[DecidableEq α]`"
+    },
+    {
+     "text": "import Mathlib.Algebra.Group.Basic\nimport Mathlib.Data.Fintype.Card\n\ntheorem a {α : Type*} [DecidableEq α] (x : α) : (if x = x then 1 else 2) = 1 := if_pos rfl\ntheorem b {α : Type*} [Nontrivial α] : True := trivial\n",
+     "info_facts": [
+      {
+       "class_eq": false,
+       "col": 8,
+       "decidable_unused": false,
+       "decl": "theorem",
+       "instance": false,
+       "kind": "decl",
+       "lemma": true,
+       "line": 4,
+       "mentioned": false,
+       "name": "a",
+       "private": false,
+       "projection": false,
+       "tool": false,
+       "written": true
+      },
+      {
+       "class_eq": false,
+       "col": 8,
+       "decidable_unused": false,
+       "decl": "theorem",
+       "instance": false,
+       "kind": "decl",
+       "lemma": true,
+       "line": 5,
+       "mentioned": false,
+       "name": "b",
+       "private": false,
+       "projection": false,
+       "tool": false,
+       "written": true
+      }
+     ],
+     "flags": [],
+     "why": "good: the `if` uses it; `Nontrivial` is not flagged (the statement may be false without it)"
+    }
+   ]
+  },
+  "C588": {
+   "B": [
+    {
+     "text": "import Mathlib.Algebra.Order.Group.Nat\nimport Mathlib.Data.Nat.Cast.Basic\n\nclass IsComm (α : Type*) [Mul α] : Type where\n  comm : ∀ a b : α, a * b = b * a\n",
+     "info_facts": [
+      {
+       "class_eq": false,
+       "col": 6,
+       "decl": "inductive",
+       "instance": false,
+       "kind": "decl",
+       "lemma": false,
+       "line": 4,
+       "mentioned": false,
+       "name": "IsComm",
+       "private": false,
+       "projection": false,
+       "prop_class": true,
+       "structure": true,
+       "tool": false,
+       "written": true
+      },
+      {
+       "class_eq": false,
+       "col": 2,
+       "decidable_unused": false,
+       "decl": "theorem",
+       "instance": false,
+       "kind": "decl",
+       "lemma": false,
+       "line": 5,
+       "mentioned": false,
+       "name": "IsComm.comm",
+       "private": false,
+       "projection": true,
+       "tool": false,
+       "written": true
+      }
+     ],
+     "flags": [
+      4
+     ],
+     "why": "only a law, but not `: Prop`"
+    },
+    {
+     "text": "import Mathlib.Algebra.Order.Group.Nat\nimport Mathlib.Data.Nat.Cast.Basic\n\nclass IsComm (α : Type*) [Mul α] : Prop where\n  comm : ∀ a b : α, a * b = b * a\n\nclass Pointed (α : Type*) where\n  pt : α\n",
+     "info_facts": [
+      {
+       "class_eq": false,
+       "col": 6,
+       "decl": "inductive",
+       "instance": false,
+       "kind": "decl",
+       "lemma": false,
+       "line": 7,
+       "mentioned": false,
+       "name": "Pointed",
+       "private": false,
+       "projection": false,
+       "prop_class": false,
+       "structure": true,
+       "tool": false,
+       "written": true
+      },
+      {
+       "class_eq": false,
+       "col": 6,
+       "decl": "inductive",
+       "instance": false,
+       "kind": "decl",
+       "lemma": false,
+       "line": 4,
+       "mentioned": false,
+       "name": "IsComm",
+       "private": false,
+       "projection": false,
+       "prop_class": false,
+       "structure": true,
+       "tool": false,
+       "written": true
+      },
+      {
+       "abbrev": false,
+       "characterized": false,
+       "class_eq": false,
+       "col": 2,
+       "decl": "def",
+       "instance": false,
+       "instance_unused": false,
+       "kind": "decl",
+       "lemma": false,
+       "line": 8,
+       "mentioned": false,
+       "name": "Pointed.pt",
+       "private": false,
+       "projection": true,
+       "result": "",
+       "tool": false,
+       "written": true
+      },
+      {
+       "class_eq": false,
+       "col": 2,
+       "decidable_unused": false,
+       "decl": "theorem",
+       "instance": false,
+       "kind": "decl",
+       "lemma": false,
+       "line": 5,
+       "mentioned": false,
+       "name": "IsComm.comm",
+       "private": false,
+       "projection": true,
+       "tool": false,
+       "written": true
+      }
+     ],
+     "flags": [],
+     "why": "good: a proposition; a class with data"
     }
    ]
   },
@@ -15748,6 +18047,30 @@
     }
    ]
   },
+  "C693": {
+   "B": [
+    {
+     "text": "module\n\npublic import Mathlib.Data.Nat.Basic\npublic import Mathlib.Data.Set.Basic\n\ntheorem a : True := trivial\n",
+     "shake": "T.lean:3:0: warning: unused import (use `lake shake --fix` to fix this, or `lake shake --update` to ignore)\nT.lean:\n  remove #[public import Mathlib.Data.Nat.Basic]\n",
+     "flags": [
+      3
+     ],
+     "why": "`lake shake` reports the import on line 3"
+    },
+    {
+     "text": "module\n\npublic import Mathlib.Data.Nat.Basic\npublic import Mathlib.Data.Set.Basic\n\ntheorem a : True := trivial\n",
+     "shake": "T.lean:3:0: warning: unused import (use `lake shake --fix` to fix this, or `lake shake --update` to ignore)\nT.lean:\n  remove #[public import Mathlib.Data.Nat.Basic]\n  add #[import Mathlib.Data.Nat.Basic]\n",
+     "flags": [],
+     "why": "good: the import stays, only without `public`"
+    },
+    {
+     "text": "module\n\npublic import Mathlib.Data.Nat.Basic\npublic import Mathlib.Data.Set.Basic\n\ntheorem a : True := trivial\n",
+     "shake": "U.lean:3:0: warning: unused import (use `lake shake --fix` to fix this, or `lake shake --update` to ignore)\n",
+     "flags": [],
+     "why": "good: the import it reports is another file's"
+    }
+   ]
+  },
   "C694": {
    "B": [
     {
@@ -15846,6 +18169,99 @@
      "text": "structure Pt (α : Type) where\n  x : α\n\ninstance {α : Type} [Inhabited α] : Inhabited (Pt α) := ⟨⟨default⟩⟩\n",
      "flags": [],
      "why": "a needed instance with binders"
+    }
+   ]
+  },
+  "C722": {
+   "full": [
+    {
+     "text": "import Mathlib.Algebra.Group.Int.Defs\nimport Mathlib.Algebra.Group.Even\n\ntheorem c (n : ℤ) : n = n := by\n  rfl\n\ntheorem d (n : Int) : n - n = 0 := by\n  exact sub_self n\n",
+     "info_facts": [
+      {
+       "kind": "indirect",
+       "line": 4,
+       "col": 0,
+       "name": "termℤ",
+       "module": "Mathlib.Data.Int.Notation",
+       "what": "syntax"
+      },
+      {
+       "kind": "indirect",
+       "line": 8,
+       "col": 0,
+       "name": "sub_self",
+       "module": "Mathlib.Algebra.Group.Defs",
+       "what": "name"
+      }
+     ],
+     "flags": [
+      4,
+      8
+     ],
+     "why": "the notation `ℤ` and the lemma `sub_self` come from modules the file does not import itself"
+    },
+    {
+     "text": "import Mathlib.Algebra.Order.Ring.Int\nimport Mathlib.Tactic.Ring\n\ntheorem a (x y : Int) (h : x ≤ y) : x + 1 ≤ y + 1 := by\n  gcongr\n",
+     "info_facts": [
+      {
+       "kind": "indirect",
+       "line": 4,
+       "col": 0,
+       "name": "Int.instAddLeftMono",
+       "module": "Mathlib.Algebra.Order.Monoid.Unbundled.Basic",
+       "what": "instance"
+      },
+      {
+       "kind": "indirect",
+       "line": 4,
+       "col": 0,
+       "name": "PartialOrder.toPreorder",
+       "module": "Mathlib.Order.Defs.PartialOrder",
+       "what": "instance"
+      },
+      {
+       "kind": "indirect",
+       "line": 5,
+       "col": 0,
+       "name": "Mathlib.Tactic.GCongr.gcongr",
+       "module": "Mathlib.Tactic.GCongr.Core",
+       "what": "syntax"
+      }
+     ],
+     "flags": [
+      4,
+      5
+     ],
+     "why": "instances (placed at the declaration that uses them; two on one line are one flag) and the tactic `gcongr`"
+    },
+    {
+     "text": "import Mathlib.Algebra.Group.Even\n\ntheorem b (n : Int) (h : Even n) : Even n := by\n  exact h\n",
+     "flags": [],
+     "why": "good: `Even` comes from a module the file imports itself (Lean prints no `indirect` fact)"
+    }
+   ]
+  },
+  "C723": {
+   "B": [
+    {
+     "text": "module\n\npublic import Mathlib.Data.Nat.Basic\npublic import Mathlib.Data.Set.Basic\n\ntheorem a : True := trivial\n",
+     "shake": "T.lean:3:0: warning: unused import (use `lake shake --fix` to fix this, or `lake shake --update` to ignore)\nT.lean:\n  remove #[public import Mathlib.Data.Nat.Basic]\n",
+     "flags": [
+      3
+     ],
+     "why": "`lake shake` reports the import on line 3"
+    },
+    {
+     "text": "module\n\npublic import Mathlib.Data.Nat.Basic\npublic import Mathlib.Data.Set.Basic\n\ntheorem a : True := trivial\n",
+     "shake": "T.lean:3:0: warning: unused import (use `lake shake --fix` to fix this, or `lake shake --update` to ignore)\nT.lean:\n  remove #[public import Mathlib.Data.Nat.Basic]\n  add #[import Mathlib.Data.Nat.Basic]\n",
+     "flags": [],
+     "why": "good: the import stays, only without `public`"
+    },
+    {
+     "text": "module\n\npublic import Mathlib.Data.Nat.Basic\npublic import Mathlib.Data.Set.Basic\n\ntheorem a : True := trivial\n",
+     "shake": "U.lean:3:0: warning: unused import (use `lake shake --fix` to fix this, or `lake shake --update` to ignore)\n",
+     "flags": [],
+     "why": "good: the import it reports is another file's"
     }
    ]
   },
@@ -15954,6 +18370,22 @@
     }
    ]
   },
+  "C730": {
+   "B": [
+    {
+     "text": "theorem b : True := trivial\n\nprivate theorem foo_aux : True := trivial\n\n#align foo_aux foo_aux\n#align b b\n",
+     "flags": [
+      5
+     ],
+     "why": "the target `foo_aux` is private"
+    },
+    {
+     "text": "theorem foo_aux : True := trivial\n\n#align foo_aux foo_aux\n",
+     "flags": [],
+     "why": "good: not private"
+    }
+   ]
+  },
   "C731": {
    "B": [
     {
@@ -16015,6 +18447,30 @@
      "ext_types": "K\tNat.add_zero\n",
      "flags": [],
      "why": "a new statement"
+    }
+   ]
+  },
+  "C732": {
+   "B": [
+    {
+     "text": "module\n\npublic import Mathlib.Data.Nat.Basic\npublic import Mathlib.Data.Set.Basic\n\ntheorem a : True := trivial\n",
+     "shake": "T.lean:3:0: warning: unused import (use `lake shake --fix` to fix this, or `lake shake --update` to ignore)\nT.lean:\n  remove #[public import Mathlib.Data.Nat.Basic]\n",
+     "flags": [
+      3
+     ],
+     "why": "`lake shake` reports the import on line 3"
+    },
+    {
+     "text": "module\n\npublic import Mathlib.Data.Nat.Basic\npublic import Mathlib.Data.Set.Basic\n\ntheorem a : True := trivial\n",
+     "shake": "T.lean:3:0: warning: unused import (use `lake shake --fix` to fix this, or `lake shake --update` to ignore)\nT.lean:\n  remove #[public import Mathlib.Data.Nat.Basic]\n  add #[import Mathlib.Data.Nat.Basic]\n",
+     "flags": [],
+     "why": "good: the import stays, only without `public`"
+    },
+    {
+     "text": "module\n\npublic import Mathlib.Data.Nat.Basic\npublic import Mathlib.Data.Set.Basic\n\ntheorem a : True := trivial\n",
+     "shake": "U.lean:3:0: warning: unused import (use `lake shake --fix` to fix this, or `lake shake --update` to ignore)\n",
+     "flags": [],
+     "why": "good: the import it reports is another file's"
     }
    ]
   },
@@ -16478,6 +18934,69 @@
     }
    ]
   },
+  "C783": {
+   "B": [
+    {
+     "text": "import Lean\n\nopen Lean Meta\n\ndef f (xs : Array Expr) (t : Expr) : MetaM Unit := do\n  for _ in xs do\n    let _ ← synthInstance t\n",
+     "info_facts": [
+      {
+       "abbrev": false,
+       "characterized": false,
+       "class_eq": false,
+       "col": 4,
+       "decl": "def",
+       "instance": false,
+       "instance_unused": false,
+       "kind": "decl",
+       "lemma": false,
+       "line": 5,
+       "mentioned": false,
+       "name": "f",
+       "private": false,
+       "projection": false,
+       "result": "",
+       "tool": true,
+       "written": true
+      },
+      {
+       "col": 12,
+       "kind": "loop_synth",
+       "line": 7
+      }
+     ],
+     "flags": [
+      7
+     ],
+     "why": "`t` does not change in the loop"
+    },
+    {
+     "text": "import Lean\n\nopen Lean Meta\n\ndef f (xs : Array Expr) (t : Expr) : MetaM Unit := do\n  let _ ← synthInstance t\n  for x in xs do\n    let y := x\n    let _ ← synthInstance y\n",
+     "info_facts": [
+      {
+       "abbrev": false,
+       "characterized": false,
+       "class_eq": false,
+       "col": 4,
+       "decl": "def",
+       "instance": false,
+       "instance_unused": false,
+       "kind": "decl",
+       "lemma": false,
+       "line": 5,
+       "mentioned": false,
+       "name": "f",
+       "private": false,
+       "projection": false,
+       "result": "",
+       "tool": true,
+       "written": true
+      }
+     ],
+     "flags": [],
+     "why": "good: before the loop; `y` is made in the loop"
+    }
+   ]
+  },
   "C786": {
    "A": [
     {
@@ -16491,113 +19010,6 @@
      "text": "def mkPair (u v : Level) (α β a b : Expr) : Expr :=\n  mkAppN (mkConst ``Prod.mk [u, v]) #[α, β, a, b]\n",
      "flags": [],
      "why": "direct construction"
-    }
-   ]
-  },
-  "C235": {
-   "full": [
-    {
-     "text": "theorem t (n : ℕ) : n * 0 = 0 := by\n  induction n with\n  | zero => rfl\n  | succ k ih => simp\n",
-     "trials_compile": [
-      2
-     ],
-     "flags": [
-      2
-     ],
-     "why": "a `cases` copy (dropping `ih`) compiles: the induction hypothesis is not needed"
-    },
-    {
-     "text": "theorem t (n : ℕ) : n * 0 = 0 := by\n  induction' n with k ih <;> simp\n",
-     "trials_compile": [
-      2
-     ],
-     "flags": [
-      2
-     ],
-     "why": "`induction'` -> `cases'` compiles"
-    },
-    {
-     "text": "theorem t (l : List ℕ) : (l.map id).length = l.length := by\n  induction l with\n  | nil => rfl\n  | cons x xs ih => simp only [List.map_cons, List.length_cons, ih]\n",
-     "trials_compile": [],
-     "flags": [],
-     "why": "no `cases` copy compiles: the proof uses `ih`"
-    },
-    {
-     "text": "theorem t (s : Finset ℕ) : True := by\n  induction s using Finset.induction_on with\n  | empty => trivial\n  | insert => trivial\n",
-     "trials_compile": [
-      2
-     ],
-     "flags": [],
-     "why": "near miss: `induction … using` a custom principle is not tried"
-    }
-   ]
-  },
-  "C722": {
-   "full": [
-    {
-     "text": "import Mathlib.Algebra.Group.Int.Defs\nimport Mathlib.Algebra.Group.Even\n\ntheorem c (n : ℤ) : n = n := by\n  rfl\n\ntheorem d (n : Int) : n - n = 0 := by\n  exact sub_self n\n",
-     "info_facts": [
-      {
-       "kind": "indirect",
-       "line": 4,
-       "col": 0,
-       "name": "termℤ",
-       "module": "Mathlib.Data.Int.Notation",
-       "what": "syntax"
-      },
-      {
-       "kind": "indirect",
-       "line": 8,
-       "col": 0,
-       "name": "sub_self",
-       "module": "Mathlib.Algebra.Group.Defs",
-       "what": "name"
-      }
-     ],
-     "flags": [
-      4,
-      8
-     ],
-     "why": "the notation `ℤ` and the lemma `sub_self` come from modules the file does not import itself"
-    },
-    {
-     "text": "import Mathlib.Algebra.Order.Ring.Int\nimport Mathlib.Tactic.Ring\n\ntheorem a (x y : Int) (h : x ≤ y) : x + 1 ≤ y + 1 := by\n  gcongr\n",
-     "info_facts": [
-      {
-       "kind": "indirect",
-       "line": 4,
-       "col": 0,
-       "name": "Int.instAddLeftMono",
-       "module": "Mathlib.Algebra.Order.Monoid.Unbundled.Basic",
-       "what": "instance"
-      },
-      {
-       "kind": "indirect",
-       "line": 4,
-       "col": 0,
-       "name": "PartialOrder.toPreorder",
-       "module": "Mathlib.Order.Defs.PartialOrder",
-       "what": "instance"
-      },
-      {
-       "kind": "indirect",
-       "line": 5,
-       "col": 0,
-       "name": "Mathlib.Tactic.GCongr.gcongr",
-       "module": "Mathlib.Tactic.GCongr.Core",
-       "what": "syntax"
-      }
-     ],
-     "flags": [
-      4,
-      5
-     ],
-     "why": "instances (placed at the declaration that uses them; two on one line are one flag) and the tactic `gcongr`"
-    },
-    {
-     "text": "import Mathlib.Algebra.Group.Even\n\ntheorem b (n : Int) (h : Even n) : Even n := by\n  exact h\n",
-     "flags": [],
-     "why": "good: `Even` comes from a module the file imports itself (Lean prints no `indirect` fact)"
     }
    ]
   }

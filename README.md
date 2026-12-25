@@ -138,7 +138,7 @@ or "unknown". The matches are saved in `program_checks.json` (`trigger_lines`, a
 | `export_decls.py` | programs | exports the file's declarations with the study's `ExportDecls.lean` (and `ext_types.tsv`); also holds `module_name` |
 | `trial_edits.py` | programs | edits a copy and recompiles, for 38 conventions; engine `lean/TrialRunner.lean` |
 | `lean_linters.py` | programs | compiles with extra linters on and runs `#lint`; maps warnings to conventions |
-| `info_checks.py` | programs | facts from Lean's info tree and syntax (`lean/InfoFacts.lean`) plus three text checks; "refine" (C26, C166, C98, C38, C201), "exact" (C36) and "confirm" (C261) |
+| `info_checks.py` | programs | facts from Lean's info tree and syntax (`lean/InfoFacts.lean`), `lake shake` (C693, C723, C732) and four text checks; "refine" (C26, C166, C98, C38, C201), "exact" (C36) and "confirm" (C261) |
 | `program_checks.py` | programs | runs the study's programs for every bin and merges in the four results above |
 | `ai_tasks.py` | bins | applies the bin definitions: what goes to the AI (Part 1 flagged lines, Part 2 whole file) and what does not |
 | `ai_review.py` | AI | one Claude call with the conventions rubric: builds the prompt, runs `claude` with read-only tools, keeps the answer (`logs/conventions.json`) |

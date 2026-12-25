@@ -5,7 +5,8 @@ flags nothing (a good one). The examples are in program_examples.json.
 Each example is run as a review runs the file (review_file.py), with Lean replaced by made-up Lean
 output and everything else the review's own code:
   - the declaration export: the example's "decls" (made-up declarations; none if not given);
-  - info_checks.py: its Lean call (info_facts) returns the example's "info_facts";
+  - info_checks.py: its Lean call (info_facts) returns the example's "info_facts", and
+    its `lake shake` call (shake) the example's "shake";
   - lean_linters.py: its Lean calls return the example's "linter_warnings" and "lint" (#lint);
   - trial_edits.py: a trial edit "still compiles" if its line is in "trials_compile";
   - then program_checks.py with all of them, for this one convention (--only), as a review runs it.
@@ -67,7 +68,9 @@ def run(cid, example):
         lint = [tuple(x) for x in example.get("lint", [])]
         compiles = set(example.get("trials_compile", []))
         with mock.patch.object(info_checks, "info_facts",
-                               lambda repo, rel, timeout: (facts, ["infofacts: 1 trees, 0 errors"])):
+                               lambda repo, rel, timeout: (facts, ["infofacts: 1 trees, 0 errors"])), \
+                mock.patch.object(info_checks, "shake",
+                                  lambda repo, rel, timeout: (0, example.get("shake", ""))):
             _main(info_checks, [str(root), rel, "--out", str(work / "info.json")])
         with mock.patch.object(lean_linters, "compile_warnings", lambda repo, rel, timeout: (warns, 0)), \
                 mock.patch.object(lean_linters, "batteries_lint", lambda repo, module, timeout: (

@@ -33,10 +33,31 @@ from lean/InfoFacts.lean, which re-checks the file with Lean's info tree on:
           arrives through another import counts as missing, also when that import is a
           `public import`. An instance, which is not written, is placed at the declaration using it.
           Mathlib relies on such imports in nearly every file, so expect many flags.
+Programs for conventions the study left to the AI alone (decl_checks quotes each sentence and says
+how it is read; an A program must find every violation, a B flag must be a real one):
+  C14  A  a `have` or lemma that may be used exactly once          C486 A  any declaration
+  C91  A  an equality between terms of a class (instances)
+  C106 A, B  a `@[simp]` lemma with a parameter its left-hand side does not give
+  C108 B  ... that makes the expression grow     C131 B  ... that only rearranges it
+  C142 B  ... whose right-hand side brings its coercion back
+  C129 B  `initialize_simps_projections` before the `FunLike`/`CoeFun` instance
+  C134 B  `@[norm_cast]` with no coercion on the left (Lean itself refuses nearly all of these)
+  C140 B  a new predicate or set with no `↔` lemma in the file
+  C246 B  a binder repeating a `variable` in scope, letter for letter
+  C399 B  a backticked span with a space in it that Lean cannot read
+  C400 B, C527 B  a new `def` (C527: or structure) that no lemma mentions
+  C514 B  a decidability, finiteness or nonemptiness assumption a definition never uses
+  C583 B  a decidability assumption a statement does not use (`Nontrivial` and `Fact` are left to
+          the AI: without them the statement may be false)
+  C588 B  a class of laws only, not declared `: Prop`
+  C783 B  `synthInstance` in a loop on something the loop does not change
+  C693 B, C723 B, C732 B  an import `lake shake` reports as unused, with Mathlib's settings. It
+          needs a compiled project whose files start with `module`; otherwise "not run".
 Text checks (Python, no Lean):
   C238 B  `specialize h …` where `h` is used exactly once afterwards in the same declaration
   C309 B, C313 B  a structure literal setting a field `f := v.f` (the same-named field of
           another value) instead of `{ v with … }`; the value's type is not checked.
+  C730 B  an `#align` whose target is a `private` declaration of the file
 
 Output: the same shape as lean_linters.py, for program_checks.py --lint, plus "refine": locations
 Lean shows are not violations, which program_checks.py removes from an A program's flags
@@ -49,7 +70,7 @@ redundant_qualifiers).
 Lean's facts count only if InfoFacts.lean finished: its closing line `infofacts: N trees,
 E errors` is there with E = 0, and every fact line can be read (info_problem). Otherwise, or on a
 timeout or crash, every Lean slot is "not run" with the reason, and "refine", "exact" and
-"confirm" are empty; the three text checks still run.
+"confirm" are empty; the four text checks still run.
 
 Usage (inside WSL): python info_checks.py <repo> <file> [--out out.json]
 """
@@ -59,9 +80,12 @@ import pathlib
 import re
 import subprocess
 import sys
+import tempfile
+from concurrent.futures import ThreadPoolExecutor
 
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
+from export_decls import module_name, other_lean_files   # noqa: E402
 from trial_edits import RX_QUALIFIER, RX_QUALIFIER_SKIP, decl_spans, mask_code   # noqa: E402  (mask_code: the study's)
 
 SCRIPT = HERE / "lean" / "InfoFacts.lean"
@@ -71,13 +95,24 @@ SLOTS = {"C18": "B", "C26": "B", "C559": "A", "C272": "A", "C283": "A", "C133": 
          "C598": "full",
          "C609": "full",
          "C205": "A",
-         "C722": "full"}
-TEXT_CHECKS = ("C238", "C309", "C313")     # Python text checks: they do not need Lean
+         "C722": "full",
+         "C14": "A", "C91": "A", "C106": "A", "C486": "A",
+         "C108": "B", "C129": "B", "C131": "B", "C134": "B", "C140": "B", "C142": "B", "C246": "B",
+         "C399": "B", "C400": "B", "C514": "B", "C527": "B", "C583": "B", "C588": "B", "C730": "B",
+         "C783": "B", "C693": "B", "C723": "B", "C732": "B"}
+SECOND_SLOT = {"C106": ("B", "C106 B")}    # a convention with two programs here: slot, key in `lines`
+TEXT_CHECKS = ("C238", "C309", "C313", "C730")     # Python text checks: they do not need Lean
+SHAKE = ("C693", "C723", "C732")           # `lake shake` (its own Lean run, see shake)
 
 
 def info_facts(repo, rel, timeout):
-    r = subprocess.run(["lake", "env", "lean", "--run", str(SCRIPT), rel], cwd=repo,
-                       capture_output=True, text=True, timeout=timeout)
+    # the backticked spans of the comments (C399), which InfoFacts.lean tries to read as Lean
+    with tempfile.TemporaryDirectory() as tmp:
+        spans = pathlib.Path(tmp) / "spans.jsonl"
+        spans.write_text("".join(json.dumps(s, ensure_ascii=False) + "\n"
+                                 for s in backtick_spans((repo / rel).read_text())))
+        r = subprocess.run(["lake", "env", "lean", "--run", str(SCRIPT), rel, str(spans)], cwd=repo,
+                           capture_output=True, text=True, timeout=timeout)
     # every fact line must be read; one that is not raises (it used to be skipped silently)
     facts = [json.loads(ln) for ln in r.stdout.splitlines() if ln.startswith("{")]
     return facts, r.stderr.strip().splitlines()[-1:] if r.stderr.strip() else []
@@ -99,7 +134,7 @@ def info_problem(status):
 
 def text_checks(text):
     code, _ = mask_code(text)
-    hits = {"C238": set(), "C309": set(), "C313": set()}
+    hits = {"C238": set(), "C309": set(), "C313": set(), "C730": private_aligns(code)}
     decl_starts = [m.start() for m in re.finditer(r"(?m)^(?=\S)", code)] + [len(code)]
 
     def decl_end(pos):
@@ -119,6 +154,278 @@ def text_checks(text):
             hits["C309"].add(ln)
             hits["C313"].add(ln)
     return hits
+
+
+RX_TICKS = re.compile(r"`([^`\n]+)`")
+
+
+def backtick_spans(text):
+    """C399: every `span` of a comment or docstring worth reading as Lean, as [line, column, text].
+    Left out, because a failure there would not show a violation: a span without a space (a name, a
+    symbol, a file), lines inside a fenced code block, and lines whose backticks do not pair up on
+    the line (a span broken over two lines, or a doubled backtick)."""
+    code, _ = mask_code(text)              # comments and strings are blanked, positions kept
+    out, fenced = [], False
+    for i, (row, kept) in enumerate(zip(text.split("\n"), code.split("\n")), 1):
+        if row.lstrip(" -/!*").startswith("```"):
+            fenced = not fenced
+            continue
+        if fenced or "``" in row or row.count("`") % 2:
+            continue
+        for m in RX_TICKS.finditer(row):
+            s = m.group(1)
+            if " " in s.strip() and not kept[m.start():m.end()].strip() and '"' not in row[:m.start()]:
+                out.append([i, m.start() + 1, s.strip()])
+    return out
+
+
+RX_ALIGN = re.compile(r"(?m)^#align[ \t]+\S+[ \t]+(\S+)")
+RX_PRIVATE = re.compile(r"(?m)^(?:@\[[^\]]*\][ \t]*)*[^\n]*?\bprivate[ \t]+(?:\w+[ \t]+)*?"
+                        r"(?:theorem|lemma|def|abbrev|instance|structure|class|inductive|opaque)[ \t]+"
+                        r"([^\s:({\[]+)")
+
+
+def private_aligns(code):
+    """C730 B: "Flag every `#align` whose target is a `private` declaration": the lines of `#align`
+    commands whose target ends in the written name of a `private` declaration of the file, when no
+    other declaration of the file has that last name."""
+    private = set(RX_PRIVATE.findall(code))
+    out = set()
+    for m in RX_ALIGN.finditer(code):
+        t = m.group(1)
+        if any(t == p or t.endswith("." + p) for p in private):
+            out.add(code.count("\n", 0, m.start()) + 1)
+    return out
+
+
+def word(name):
+    """The last part of a declaration's name as a whole word."""
+    return re.compile(r"(?<![\w'])" + re.escape(name.split(".")[-1]) + r"(?![\w'])")
+
+
+RX_IMPORT = re.compile(r"(?m)^[ \t]*(?:(?:public|meta|private)[ \t]+)*import[ \t]+(?:all[ \t]+)?([^\s]+)")
+
+
+def files_importing(repo, rel):
+    """The text of every other .lean file of the repo that imports `rel`, directly or through other
+    files of the repo: only these can mention its declarations."""
+    texts, importers = {}, {}
+    for r, t in other_lean_files(repo, rel):
+        texts[module_name(r)] = t
+        for m in RX_IMPORT.findall(t[:t.find("/-!")] if "/-!" in t else t):
+            importers.setdefault(m, []).append(module_name(r))
+    seen, todo = set(), [module_name(rel)]
+    while todo:
+        for m in importers.get(todo.pop(), []):
+            if m not in seen:
+                seen.add(m)
+                todo.append(m)
+    return [texts[m] for m in seen]
+
+
+def used_once_haves(code):
+    """C14 A, the `have` half: "every `have` ... that is referenced exactly once". The names a `have`
+    introduces (`this` when it has none), counted in the rest of its declaration. Counting names is
+    not exact, so in doubt it is flagged (an A program must find every one): when the name is also
+    bound or used elsewhere in the declaration, one mention or more is enough."""
+    out = set()
+    starts = [m.start() for m in re.finditer(r"(?m)^(?=\S)", code)] + [len(code)]
+    for m in re.finditer(r"(?<![\w.'])have(?![\w'])[ \t]*(⟨[^:=]*?⟩|[^\s:({\[⟨]+)?", code):
+        begin = max((s for s in starts if s <= m.start()), default=0)
+        end = next(s for s in starts if s > m.start())
+        written = m.group(1) or ""
+        names = re.findall(r"[^\W\d][\w'₀-₉]*", written) if written.startswith("⟨") else \
+            [written] if re.match(r"[^\W\d]", written) else ["this"]
+        for h in names:
+            rx = rf"(?<![\w.']){re.escape(h)}(?![\w'])"
+            rest = code[m.end():end]
+            every = len(re.findall(rx, rest))
+            # `(h := x)` or a field `h := x` names something else
+            sure = every - len(re.findall(rx + r"[ \t]*:=", rest))
+            elsewhere = re.search(rx, code[begin:m.start()]) or re.search(
+                r"[({⦃∀∃λ][^\n:=]*?" + rx + r"[^\n:=]*:", rest) or re.search(
+                r"\b(?:have|let|suffices|haveI|letI|set|obtain|rcases|rintro|intro|fun|cases|induction|next|case"
+                r"|rename_i|with|by_cases)\b[^\n:=]*?" + rx, rest) or re.search(
+                r"\|[^\n:=]*?" + rx + r"|⟨[^:=]*?" + rx + r"[^:=]*?⟩[ \t]*(?::=|=>)", rest)
+            if h == "this":
+                elsewhere = elsewhere or len(re.findall(r"(?<![\w.'])have[ \t]*:", code[begin:end])) > 1
+            if every >= 1 and (sure <= 1 or elsewhere):
+                out.add(code.count("\n", 0, m.start()) + 1)
+    return out
+
+
+def decl_checks(facts, text, repo, rel):
+    """The conventions read from InfoFacts.lean's facts about whole declarations ("decl", "ref",
+    "simp_attribute", "class_eq", "redeclared", "loop_synth", "unreadable"). Each comment quotes the
+    program sentence of conventions_sorted.json."""
+    lines = {c: set() for c in SLOTS}
+    lines["C106 B"] = set()
+    code, _ = mask_code(text)
+    src = text.split("\n")
+    decls = [f for f in facts if f["kind"] == "decl"]
+    refs = {}
+    for f in facts:
+        k, ln = f["kind"], f["line"]
+        if k == "ref":
+            refs.setdefault(f["name"], set()).add((ln, f["col"]))
+        elif k == "class_eq":
+            lines["C91"].add(ln)
+        elif k == "redeclared":
+            # C246: "every declaration binder redeclaring a variable or typeclass already in scope"
+            lines["C246"].add(ln)
+        elif k == "loop_synth":
+            # C783: "every `synthInstance`/`synthInstanceQ` call inside a loop body whose arguments
+            # do not depend on the loop variable"
+            lines["C783"].add(ln)
+        elif k == "unreadable":
+            # C399: "every backticked span in docstrings and comments that fails to parse as a Lean
+            # identifier or term"
+            lines["C399"].add(ln)
+        if k in ("decl", "simp_attribute") and f.get("simp"):
+            # C106 A: "every `@[simp]` lemma with a parameter not determined by its left-hand side
+            # or with a variable head"; B: "... with an explicit data parameter absent from its
+            # left-hand side"
+            if f["free"]:
+                lines["C106"].add(ln)
+            if k == "decl" and not f["written"]:
+                continue               # made by `@[simps]` or `@[to_additive]`: only the A program
+            if f["absent"]:
+                lines["C106 B"].add(ln)
+            # C108: "every `@[simp]` lemma in which some variable occurs more often on the RHS than
+            # the LHS, or whose RHS contains its LHS"
+            if f["grows"]:
+                lines["C108"].add(ln)
+            # C131: "every global `@[simp]` lemma whose two sides are permutations of each other"
+            if f["perm"] and f["simp_global"]:
+                lines["C131"].add(ln)
+            # C142: "every coercion @[simp] lemma whose right-hand side contains an instance of its
+            # left-hand-side pattern"
+            if f["coe_again"]:
+                lines["C142"].add(ln)
+    wanted = {}                     # declarations whose uses in other files decide
+    for f in decls:
+        ln, name = f["line"], f["name"]
+        named = f["written"] or f["instance"]        # not one `@[simps]` or `@[to_additive]` made
+        if f["class_eq"]:
+            # C91: "every statement or `have` asserting equality between terms of a typeclass type"
+            lines["C91"].add(ln)
+        if f.get("norm_cast_no_coe") and named:
+            # C134: "every lemma tagged @[norm_cast] whose left-hand side contains no coercion"
+            lines["C134"].add(ln)
+        if f.get("decidable_unused") and named and not f["instance"]:
+            # C583: "every `DecidableEq`, `DecidablePred`, `Decidable`, `Nontrivial`, or `Fact`
+            # binder in a statement that does not occur in the statement's type". Only the decidable
+            # ones: `classical` always gives them inside the proof, while a theorem may be false
+            # without its `Nontrivial` or `Fact`, and then the flag would be wrong.
+            lines["C583"].add(ln)
+        if f.get("prop_class"):
+            # C588: "every `class` declared without `: Prop` whose fields are all propositions"
+            lines["C588"].add(ln)
+        # not an `alias` (a second name), nor part of a Lean tool
+        new = f["written"] and not f["tool"] and not re.search(r"\balias[ \t]+$", src[ln - 1][:f["col"]])
+        plain_def = new and f["decl"] == "def" and not (f["private"] or f["instance"] or f["projection"]
+                                                or f["abbrev"])
+        if f["decl"] == "def" and f["written"] and not f["instance"] and f["instance_unused"]:
+            # C514: "every decidability, finiteness or nonemptiness instance binder on a definition
+            # that its body never uses"
+            lines["C514"].add(ln)
+        if plain_def and f["result"] in ("prop", "set") and not f["characterized"]:
+            # C140: "every new Set-valued or Prop-valued definition with no lemma of the form
+            # x ∈ S ↔ … or foo x ↔ … in the file" (any `↔` or `=` naming it on a side counts)
+            lines["C140"].add(ln)
+        if (plain_def or (new and f.get("structure") and not f["private"])) and not f["mentioned"]:
+            # C400: "every new def that no lemma in the codebase mentions"; C527: "every new
+            # definition or structure that no lemma in the codebase mentions"
+            wanted.setdefault(name, []).append((ln, "no lemma", plain_def))
+        if not f["projection"]:
+            # C14: "every `have` or helper lemma that is referenced exactly once"; C486: "every new
+            # declaration referenced exactly once in the codebase"
+            wanted.setdefault(name, []).append((ln, "once", f["lemma"]))
+    others = files_importing(repo, rel) if wanted else []
+    for name, asks in wanted.items():
+        rx = word(name)
+        last = name.split(".")[-1]
+        elsewhere = sum(len(rx.findall(t)) for t in others if last in t)    # `in` first: much faster
+        sure = len(refs.get(name, ()))                         # uses Lean read in this file
+        here = max(sure, len(rx.findall(code)) - 1)            # the word, but for the declaration
+        for ln, what, flag in asks:
+            if what == "no lemma":
+                # the word anywhere in a file that can use it counts as a mention: fewer flags
+                if elsewhere == 0:
+                    lines["C527"].add(ln)
+                    if flag:
+                        lines["C400"].add(ln)
+            elif sure <= 1 <= here + elsewhere:
+                # the true number of uses is between `sure` and `here + elsewhere`: once is possible
+                lines["C486"].add(ln)
+                if flag:
+                    lines["C14"].add(ln)
+    if facts:
+        # both counts, so that neither can miss one: names in the text, and variables in Lean's info
+        # tree (`have h := e; simp at h; exact h` names `h` twice but uses what was proved once)
+        lines["C14"] |= used_once_haves(code)
+        rows = code.split("\n")
+        for f in facts:
+            if f["kind"] == "used_once" and f["line"] <= len(rows):
+                row, c = rows[f["line"] - 1], f["col"]
+                if re.search(r"(?<![\w.'])have[ \t]*(?:⟨[^:=]*)?$", row[:c]) or re.match(r"have\b", row[c:]):
+                    lines["C14"].add(f["line"])
+    # C129: "every `initialize_simps_projections` for a structure that precedes its FunLike/CoeFun
+    # instance" (structures of this file only: another file's may already have an instance)
+    first = {}
+    for f in decls:
+        if f.get("function_instance_of"):
+            s = f["function_instance_of"]
+            first[s] = min(first.get(s, f["line"]), f["line"])
+    here = {f["name"] for f in decls if f.get("structure")}
+    for m in re.finditer(r"(?m)^[ \t]*initialize_simps_projections\??[ \t]+([^\s(]+)", code):
+        ln = code.count("\n", 0, m.start()) + 1
+        fits = [s for s in here if s == m.group(1) or s.endswith("." + m.group(1))]
+        if len(fits) == 1 and ln < first.get(fits[0], 0):
+            lines["C129"].add(ln)
+    return lines
+
+
+# Mathlib's own settings for `lake shake` (.github/workflows/shake.yaml)
+SHAKE_OPTIONS = ["--add-public", "--keep-implied", "--keep-prefix"]
+
+
+def shake(repo, rel, timeout):
+    """`lake shake` on the file's module: (its exit code, its output)."""
+    r = subprocess.run(["lake", "shake", "--force", "--gh-style", *SHAKE_OPTIONS, module_name(rel)],
+                       cwd=repo, capture_output=True, text=True, timeout=timeout)
+    return r.returncode, r.stdout + r.stderr
+
+
+def removable_imports(repo, rel, timeout):
+    """C693, C723, C732 B: "Flag every import reported as removable by `lake exe shake`" (now
+    `lake shake`). Returns (lines of the file's removable imports, problem or None). It checks the
+    whole project below the module; only the lines of this file are read. An import it would only
+    write differently (the same module, `public` or not) is not counted."""
+    text = (repo / rel).read_text()
+    if not re.search(r"(?m)^module\b", mask_code(text)[0]):
+        return set(), "`lake shake` only works on files that start with `module`"
+    try:
+        _, out = shake(repo, rel, timeout)
+    except subprocess.TimeoutExpired:
+        return set(), f"`lake shake` ran past the {timeout} s limit"
+    if re.search(r"(?m)^(?:error|uncaught exception)", out):
+        return set(), "`lake shake` failed: " + re.search(r"(?m)^(?:error|uncaught)[^\n]*", out).group(0)[:200]
+    path, src, hits, mine, added = str(repo / rel), text.split("\n"), set(), False, set()
+    for row in out.split("\n"):
+        m = re.match(r"(.+\.lean):(\d+):\d+: warning: unused import", row)
+        if m and m.group(1) in (path, rel, "./" + rel):
+            hits.add(int(m.group(2)))
+        if re.fullmatch(r"\S.*\.lean:", row):
+            mine = row[:-1] in (path, rel, "./" + rel)
+        elif mine and row.startswith("  add #["):
+            added |= set(re.findall(r"import (?:all )?([^\s,\]]+)", row))
+    kept = set()
+    for ln in hits:
+        m = RX_IMPORT.match(src[ln - 1]) if ln <= len(src) else None
+        if m and m.group(1) not in added:
+            kept.add(ln)
+    return kept, None
 
 
 def field_line(f, text):
@@ -377,6 +684,10 @@ def main():
     # Lean slot is "not run", never "pass", and nothing is refined, replaced or confirmed; the
     # three text checks do not need Lean and still run.
     status, problem = [], a.skip or None
+    shaken, no_shake = set(), a.skip or None
+    pool = ThreadPoolExecutor(1)            # `lake shake` runs at the same time
+    if not no_shake:
+        waiting = pool.submit(removable_imports, repo, rel, a.timeout)
     try:
         if not problem:
             facts, status = info_facts(repo, rel, a.timeout)
@@ -387,22 +698,33 @@ def main():
         problem = f"crashed: {type(e).__name__}: {e}"[:300]
     if problem:
         facts = []
+    if not no_shake:
+        try:
+            shaken, no_shake = waiting.result()
+        except Exception as e:
+            no_shake = f"crashed: {type(e).__name__}: {e}"[:300]
     lines, refine = sort_facts(facts, text)
-    for c, ls in text_checks(text).items():
-        lines[c] |= ls
+    for more in (text_checks(text), decl_checks(facts, text, repo, rel)):
+        for c, ls in more.items():
+            lines.setdefault(c, set()).update(ls)
+    for c in SHAKE:
+        lines[c] = shaken
 
     out = {"file": rel, "infofacts": status, "finished": problem is None, "problem": problem or "",
            "facts": len(facts), "conventions": {}}
-    for cid, side in SLOTS.items():
-        ls = sorted(lines[cid])
+    slots = [(cid, side, cid) for cid, side in SLOTS.items()] \
+        + [(cid, side, key) for cid, (side, key) in SECOND_SLOT.items()]
+    for cid, side, key in slots:
+        ls = sorted(lines[key])
         text_only = cid in TEXT_CHECKS
-        method = "text search (new)" if text_only else "Lean info tree"
-        out["conventions"][cid] = {side: {
-            "status": "not run", "method": method, "flagged": [],
-            "reason": f"info tree step failed: {problem}"} if problem and not text_only else {
+        method = "text search (new)" if text_only else "lake shake" if cid in SHAKE else "Lean info tree"
+        failed = no_shake if cid in SHAKE else None if text_only else \
+            problem and f"info tree step failed: {problem}"
+        out["conventions"].setdefault(cid, {})[side] = {
+            "status": "not run", "method": method, "flagged": [], "reason": failed} if failed else {
             "status": "flags" if ls else "pass", "method": method,
             "flagged": [{"line": l, "col": 0} for l in ls],
-            "approx": "new check, not from the study; see lean-review/info_checks.py"}}
+            "approx": "new check, not from the study; see lean-review/info_checks.py"}
     if problem:
         out["refine"], out["exact"], out["confirm"] = {}, {}, {}
     else:
@@ -412,7 +734,7 @@ def main():
         out["confirm"] = {"C261": {"B": redundant_qualifiers(facts, text),
                                    "why": "without the qualifier the name resolves to the same "
                                           "constant and to nothing else (Lean info tree)"}}
-    js =json.dumps(out, indent=2, ensure_ascii=False)
+    js = json.dumps(out, indent=2, ensure_ascii=False)
     if a.out:
         pathlib.Path(a.out).write_text(js)
     else:
