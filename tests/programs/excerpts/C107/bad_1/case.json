@@ -4,21 +4,25 @@
   "case": "bad_1",
   "level": 1,
   "label": "bad",
-  "key_line": 1,
+  "key_line": 121,
   "changed": true,
   "edit": {
-    "test_line": 1,
+    "test_line": 121,
     "mathlib_line": 121,
     "what": "'@[simp]' -> '@[simp, nolint simpNF]'",
     "from": "@[simp]",
     "to": "@[simp, nolint simpNF]"
   },
   "edit_compiles": true,
+  "graded_lines": [
+    121,
+    122
+  ],
   "expected_flags": [
     {
       "lines": [
-        1,
-        1
+        121,
+        121
       ]
     }
   ],

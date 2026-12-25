@@ -4,21 +4,25 @@
   "case": "bad_2",
   "level": 2,
   "label": "bad",
-  "key_line": 3,
+  "key_line": 43,
   "changed": true,
   "edit": {
-    "test_line": 3,
+    "test_line": 43,
     "mathlib_line": 43,
     "what": "\"f ∘' g = f ∘ g\" -> \"id (f ∘' g) = f ∘ g\"",
     "from": "f ∘' g = f ∘ g",
     "to": "id (f ∘' g) = f ∘ g"
   },
   "edit_compiles": true,
+  "graded_lines": [
+    41,
+    43
+  ],
   "expected_flags": [
     {
       "lines": [
-        3,
-        3
+        43,
+        43
       ]
     }
   ],

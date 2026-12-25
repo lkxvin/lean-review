@@ -13,6 +13,8 @@ declarations; saved in the case folder (decls.json) while test.lean and the expo
 The bin 1 trial-edit conventions (C173, C204, C235, C300, C568) are run as a review runs them:
 trial_edits.py on test.lean, its flags for the convention; saved in the case folder
 (trial_edits.json) while test.lean and the trial-edit code are unchanged.
+C107 (bin 1) is a text program plus a Lean linter (program_checks.LINT_ADDS), so it is run like the
+bin A and bin B conventions, below.
 
 Bin A and bin B conventions (study bins 2 and 3) are run as a review runs them: the review's four
 Lean steps (declaration export, trial edits, Lean linters, info tree) on test.lean, then
@@ -404,6 +406,11 @@ def show_told(t):
 
 def run_case(cid, spec, folder):
     """Flagged lines of convention cid's full program on folder/test.lean."""
+    if pc.LINT_ADDS.get(cid) == "full":            # C107: text program + Lean linter, as in a review
+        side = review_programs(folder)[cid]["full"]
+        if side["status"] not in ("pass", "flags"):
+            raise RuntimeError(f"{folder}: the full program did not run: {side['status']}")
+        return side["lines"]
     if "unsupported" in spec and trial_edits.SIDES.get(cid) == "full":
         return sorted({f["line"] for f in trial_result(folder)["conventions"][cid]["flagged"]})
     if "unsupported" in spec and info_checks.SLOTS.get(cid) == "full":
@@ -416,12 +423,6 @@ def run_case(cid, spec, folder):
     return sorted({f["line"] for f in side["flagged"]})
 
 
-# FAILs that come from the test, not the program: shown as "FAIL (test only)",
-# not counted as FAIL. A row is relabeled only while it fails; if it passes it shows "ok".
-TEST_ONLY_FAILS = {
-    ("C107", "bad_2"): "bin 1 is graded on the text-only excerpt; C107's new check is a Lean "
-                       "linter (simpNF), which the runner never runs for bin 1",
-}
 SLOT = {1: "full", 2: "A", 3: "B", 4: "C"}
 # Bin C (study bin 4): one row per program; each side is graded as its own bin (A: no miss; B: no
 # false alarm). A side with no running program (11 of the 71 have no B program) gets no row.
@@ -453,13 +454,6 @@ def cases(only):
         case = json.loads(path.read_text())
         if not only or case["convention"] in only:
             yield path, case
-
-
-def test_only(case, result):
-    """result, or "FAIL (test only)" for a FAIL listed in TEST_ONLY_FAILS."""
-    if result == "FAIL" and (case["convention"], case["case"]) in TEST_ONLY_FAILS:
-        return "FAIL (test only)"
-    return result
 
 
 def main():
@@ -533,7 +527,7 @@ def main():
                          "expected_lines": " ".join(show_span(s) for s in spans),
                          "flagged_lines": " ".join(map(str, actual)),
                          "flagged_outside_excerpt": " ".join(map(str, outside)),
-                         "result": test_only(case, grade(spans, actual, side_name or "full")),
+                         "result": grade(spans, actual, side_name or "full"),
                          "told_ai": told if side_name else "never (bin 1)",
                          "handoff": handoff})
 
@@ -555,14 +549,13 @@ def main():
         cell.font = Font(bold=True)
     fail = PatternFill("solid", fgColor="F4CCCC")
     judge = PatternFill("solid", fgColor="FFF2CC")
-    test_gap = PatternFill("solid", fgColor="E7E6E6")
     b_missed = PatternFill("solid", fgColor="F9CB9C")
     for r in rows:
         ws.append([r[c] for c in COLUMNS])
-        if r["result"] in ("FAIL", "to judge", "FAIL (test only)", "missed (B may miss)"):
+        if r["result"] in ("FAIL", "to judge", "missed (B may miss)"):
             for cell in ws[ws.max_row]:
                 cell.fill = {"FAIL": fail, "to judge": judge,
-                             "missed (B may miss)": b_missed}.get(r["result"], test_gap)
+                             "missed (B may miss)": b_missed}[r["result"]]
     for col, width in zip("ABCDEFGHIJKLMN", [11, 7, 40, 10, 6, 6, 8, 40, 14, 14, 22, 9, 22, 30]):
         ws.column_dimensions[col].width = width
     ws.freeze_panes = "A2"
@@ -570,10 +563,9 @@ def main():
 
     n_fail = sum(r["result"] == "FAIL" for r in rows)
     n_judge = sum(r["result"] == "to judge" for r in rows)
-    n_test = sum(r["result"] == "FAIL (test only)" for r in rows)
     n_missed = sum(r["result"] == "missed (B may miss)" for r in rows)
     print(f"{len(rows)} cases, {n_fail} FAIL, {n_missed} missed (B may miss), "
-          f"{n_test} FAIL (test only), {n_judge} to judge; "
+          f"{n_judge} to judge; "
           "wrote results.csv and results.xlsx")
 
 
