@@ -246,7 +246,7 @@ def used_once_haves(code):
                 r"[({⦃∀∃λ][^\n:=]*?" + rx + r"[^\n:=]*:", rest) or re.search(
                 r"\b(?:have|let|suffices|haveI|letI|set|obtain|rcases|rintro|intro|fun|cases|induction|next|case"
                 r"|rename_i|with|by_cases)\b[^\n:=]*?" + rx, rest) or re.search(
-                r"\|[^\n:=]*?" + rx + r"|⟨[^:=]*?" + rx + r"[^:=]*?⟩[ \t]*(?::=|=>)", rest)
+                r"(?<!<)\|(?!>)[^\n:=]*?" + rx + r"|⟨[^:=]*?" + rx + r"[^:=]*?⟩[ \t]*(?::=|=>)", rest)
             if h == "this":
                 elsewhere = elsewhere or len(re.findall(r"(?<![\w.'])have[ \t]*:", code[begin:end])) > 1
             if every >= 1 and (sure <= 1 or elsewhere):
