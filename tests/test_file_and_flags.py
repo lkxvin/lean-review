@@ -169,5 +169,18 @@ class TestFlagCounts(unittest.TestCase):
         self.assertIn("| (1) fully mechanical | 1 | — | — | — | — | — |", md)
 
 
+class TestOtherLeanFiles(unittest.TestCase):
+    def test_skips_temporary_and_vanished_files(self):
+        """Another review of the same repo makes and deletes `_trial_` copies while this one reads."""
+        from export_decls import other_lean_files
+        with tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp)
+            for f in ("A/B.lean", "A/C.lean", "A/C_trial_x1.lean", ".lake/packages/D.lean", "notes.md"):
+                (root / f).parent.mkdir(parents=True, exist_ok=True)
+                (root / f).write_text("-- " + f, encoding="utf-8")
+            (root / "A/Gone.lean").symlink_to(root / "deleted.lean")     # listed, but not there to read
+            self.assertEqual(dict(other_lean_files(root, "A/B.lean")), {"A/C.lean": "-- A/C.lean"})
+
+
 if __name__ == "__main__":
     unittest.main()

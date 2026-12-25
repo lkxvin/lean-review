@@ -28,6 +28,23 @@ def module_name(rel):
     return rel.removesuffix(".lean").replace("/", ".")
 
 
+def other_lean_files(repo, rel):
+    """(path, text) of every .lean file of the repo except `rel`, `.lake` and `.git` left out.
+    Skipped: the temporary `<file>_trial_*.lean` copies that trial_edits.py makes (another review of
+    the same repo may be running), and a file that disappears before it is read."""
+    for folder, subs, names in os.walk(repo):
+        subs[:] = [s for s in subs if s not in (".lake", ".git")]
+        for name in names:
+            path = pathlib.Path(folder, name)
+            r = path.relative_to(repo).as_posix()
+            if not name.endswith(".lean") or "_trial_" in name or r == rel:
+                continue
+            try:
+                yield r, path.read_text(encoding="utf-8", errors="replace")
+            except FileNotFoundError:
+                continue
+
+
 def export(repo, rel, out, timeout=900):
     repo = pathlib.Path(repo).resolve()
     module = module_name(rel)

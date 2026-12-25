@@ -65,7 +65,7 @@ STUDY = HERE / "study"     # copy of the convention study's programs (study/READ
 sys.path.insert(0, str(STUDY))
 from cov import DeclIndex, Source, load_decls, run_program   # noqa: E402  (the study's code)
 sys.path.insert(0, str(HERE))
-from export_decls import module_name                         # noqa: E402
+from export_decls import module_name, other_lean_files       # noqa: E402
 
 MAPPING = STUDY / "violation_mapping.json"
 TRIGGERS = HERE / "triggers.json"      # came up: one search per convention (see the docstring)
@@ -112,9 +112,7 @@ def bare_public_defs(root, rel, decls_path):
             and d.get("concl", "") not in PARSER_TYPES]
     if not defs:
         return set()
-    others = [p for p in pathlib.Path(root).rglob("*.lean")
-              if ".lake" not in p.parts and p.relative_to(root).as_posix() != rel]
-    texts = [p.read_text(encoding="utf-8", errors="replace") for p in others]
+    texts = [t for _, t in other_lean_files(root, rel)]
     out = set()
     for d in defs:
         n = d["name"]
