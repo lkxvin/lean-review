@@ -1,0 +1,40 @@
+{
+  "convention": "C108",
+  "checking_for": "Avoid simp loops and expanding rewrites",
+  "case": "bad_2",
+  "level": 2,
+  "label": "bad",
+  "key_line": 107,
+  "changed": true,
+  "edit": {
+    "test_line": 107,
+    "mathlib_line": 107,
+    "what": "'y ≤ x := Iff.rfl' -> 'x ∈ principal y ∧ True :=\\n  ⟨fun h => ⟨h, trivial⟩, fun h => h.1⟩'",
+    "from": "y ≤ x := Iff.rfl",
+    "to": "x ∈ principal y ∧ True :=\n  ⟨fun h => ⟨h, trivial⟩, fun h => h.1⟩"
+  },
+  "excerpt": {
+    "choice": "level 1"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    107,
+    108
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        107,
+        108
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/PFilter.lean",
+    "lines": [
+      107,
+      107
+    ]
+  }
+}

@@ -76,6 +76,7 @@ Usage (inside WSL): python info_checks.py <repo> <file> [--out out.json]
 """
 import argparse
 import json
+import os
 import pathlib
 import re
 import subprocess
@@ -210,6 +211,8 @@ def files_importing(repo, rel):
     """The text of every other .lean file of the repo that imports `rel`, directly or through other
     files of the repo: only these can mention its declarations."""
     texts, importers = {}, {}
+    if rel.startswith(".."):               # not a file of the repo (the excerpt tests)
+        return []
     for r, t in other_lean_files(repo, rel):
         texts[module_name(r)] = t
         for m in RX_IMPORT.findall(t[:t.find("/-!")] if "/-!" in t else t):
@@ -673,6 +676,9 @@ def main():
     ap.add_argument("file")
     ap.add_argument("--out", default="")
     ap.add_argument("--timeout", type=int, default=900)
+    ap.add_argument("--shake-in", default="", metavar="DIR",
+                    help="run `lake shake` on DIR/test.lean, a compiled copy of the file in a small "
+                         "project of its own (the excerpt tests: their files are in no project)")
     ap.add_argument("--skip", default="", metavar="REASON",
                     help="do not run Lean; every Lean slot is 'not run' with this reason "
                          "(review_file.py, when `lake build` failed); the text checks still run")
@@ -687,7 +693,12 @@ def main():
     shaken, no_shake = set(), a.skip or None
     pool = ThreadPoolExecutor(1)            # `lake shake` runs at the same time
     if not no_shake:
-        waiting = pool.submit(removable_imports, repo, rel, a.timeout)
+        if a.shake_in:                      # that small project finds the packages through LEAN_PATH
+            os.environ["LEAN_PATH"] = subprocess.run(
+                ["lake", "env", "printenv", "LEAN_PATH"], cwd=repo, capture_output=True, text=True,
+                timeout=a.timeout).stdout.strip()
+        where = (pathlib.Path(a.shake_in).resolve(), "test.lean") if a.shake_in else (repo, rel)
+        waiting = pool.submit(removable_imports, *where, a.timeout)
     try:
         if not problem:
             facts, status = info_facts(repo, rel, a.timeout)

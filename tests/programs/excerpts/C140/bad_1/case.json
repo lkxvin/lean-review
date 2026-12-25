@@ -1,0 +1,37 @@
+{
+  "convention": "C140",
+  "checking_for": "Add simp-friendly membership and predicate characterization lemmas",
+  "case": "bad_1",
+  "level": 1,
+  "label": "bad",
+  "key_line": 308,
+  "changed": true,
+  "edit": {
+    "test_line": 308,
+    "mathlib_line": 308,
+    "what": "inserted '\\n/-- Open-closed circular interval -/\\ndef cIoc (a b : α) : Set α :=\\n  { x | sbtw a x b ∨ x = b }\\n' before this line",
+    "from": "",
+    "to": "\n/-- Open-closed circular interval -/\ndef cIoc (a b : α) : Set α :=\n  { x | sbtw a x b ∨ x = b }\n"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    301,
+    319
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        309,
+        311
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/Circular.lean",
+    "lines": [
+      301,
+      315
+    ]
+  }
+}

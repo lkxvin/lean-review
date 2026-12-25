@@ -1,0 +1,37 @@
+{
+  "convention": "C514",
+  "checking_for": "Keep definitions minimal; move assumptions to lemmas",
+  "case": "bad_1",
+  "level": 1,
+  "label": "bad",
+  "key_line": 74,
+  "changed": true,
+  "edit": {
+    "test_line": 74,
+    "mathlib_line": 74,
+    "what": "'def removeNoneAux (x : α)' -> 'def removeNoneAux [DecidableEq α] (x : α)'",
+    "from": "def removeNoneAux (x : α)",
+    "to": "def removeNoneAux [DecidableEq α] (x : α)"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    71,
+    82
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        71,
+        82
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Logic/Equiv/Option.lean",
+    "lines": [
+      71,
+      82
+    ]
+  }
+}

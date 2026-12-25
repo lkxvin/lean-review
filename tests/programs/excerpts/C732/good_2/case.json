@@ -1,0 +1,28 @@
+{
+  "convention": "C732",
+  "checking_for": "Use import-minimization tools during development",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 8,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 8,
+    "mathlib_line": 8,
+    "what": "the only import, and it is needed"
+  },
+  "graded_lines": [
+    6,
+    167
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/PFilter.lean",
+    "lines": [
+      6,
+      167
+    ]
+  }
+}

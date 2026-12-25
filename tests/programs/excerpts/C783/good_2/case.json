@@ -1,0 +1,28 @@
+{
+  "convention": "C783",
+  "checking_for": "Cache typeclass synthesis outside hot paths",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 127,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 127,
+    "mathlib_line": 127,
+    "what": "`synthInstance (← inst.getType)` in a loop, but `inst` is the loop variable"
+  },
+  "graded_lines": [
+    125,
+    139
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Tactic/Use.lean",
+    "lines": [
+      125,
+      139
+    ]
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "convention": "C399",
+  "checking_for": "Use backticks for Lean identifiers and valid Lean code",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 142,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 142,
+    "mathlib_line": 142,
+    "what": "`IsDirected α r` and `r a c` are Lean terms"
+  },
+  "graded_lines": [
+    142,
+    146
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/Directed.lean",
+    "lines": [
+      142,
+      146
+    ]
+  }
+}

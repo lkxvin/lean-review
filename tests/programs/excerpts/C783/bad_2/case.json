@@ -1,0 +1,40 @@
+{
+  "convention": "C783",
+  "checking_for": "Cache typeclass synthesis outside hot paths",
+  "case": "bad_2",
+  "level": 2,
+  "label": "bad",
+  "key_line": 138,
+  "changed": true,
+  "edit": {
+    "test_line": 138,
+    "mathlib_line": 138,
+    "what": "'trace[tactic.use]' -> 'let wanted := mkConst ``Nat\\n          for _ in [1, 2] do\\n            discard <| observing? (Meta.synthInstance wanted)\\n          trace[tactic.use]'",
+    "from": "trace[tactic.use]",
+    "to": "let wanted := mkConst ``Nat\n          for _ in [1, 2] do\n            discard <| observing? (Meta.synthInstance wanted)\n          trace[tactic.use]"
+  },
+  "excerpt": {
+    "choice": "level 1"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    120,
+    142
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        140,
+        140
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Tactic/Use.lean",
+    "lines": [
+      120,
+      139
+    ]
+  }
+}

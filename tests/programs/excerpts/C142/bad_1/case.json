@@ -1,0 +1,37 @@
+{
+  "convention": "C142",
+  "checking_for": "Avoid coercion simp lemmas that recurse or fight cast normalization",
+  "case": "bad_1",
+  "level": 1,
+  "label": "bad",
+  "key_line": 58,
+  "changed": true,
+  "edit": {
+    "test_line": 58,
+    "mathlib_line": 58,
+    "what": "inserted '\\n@[simp] lemma cast_mul_mul_one (m n : ℕ) : ((m * n : ℕ) : α) = ((m * n : ℕ) : α) * 1 :=\\n  (mul_one _).symm\\n' before this line",
+    "from": "",
+    "to": "\n@[simp] lemma cast_mul_mul_one (m n : ℕ) : ((m * n : ℕ) : α) = ((m * n : ℕ) : α) * 1 :=\n  (mul_one _).symm\n"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    56,
+    61
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        59,
+        60
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Data/Nat/Cast/Basic.lean",
+    "lines": [
+      56,
+      58
+    ]
+  }
+}

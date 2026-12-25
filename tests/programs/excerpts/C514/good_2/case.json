@@ -1,0 +1,28 @@
+{
+  "convention": "C514",
+  "checking_for": "Keep definitions minimal; move assumptions to lemmas",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 862,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 862,
+    "mathlib_line": 862,
+    "what": "`[DecidableEq α]` is used by the body (`decide (x = ⊤)`)"
+  },
+  "graded_lines": [
+    860,
+    866
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/Atoms.lean",
+    "lines": [
+      860,
+      866
+    ]
+  }
+}

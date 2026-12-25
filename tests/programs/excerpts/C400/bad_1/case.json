@@ -1,0 +1,37 @@
+{
+  "convention": "C400",
+  "checking_for": "Add characteristic lemmas for new definitions and operations",
+  "case": "bad_1",
+  "level": 1,
+  "label": "bad",
+  "key_line": 94,
+  "changed": true,
+  "edit": {
+    "test_line": 94,
+    "mathlib_line": 94,
+    "what": "inserted '\\n/-- The elements of a filter, as a set. -/\\ndef toSet (F : PFilter P) : Set P := F\\n' before this line",
+    "from": "",
+    "to": "\n/-- The elements of a filter, as a set. -/\ndef toSet (F : PFilter P) : Set P := F\n"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    91,
+    97
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        95,
+        96
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/PFilter.lean",
+    "lines": [
+      91,
+      94
+    ]
+  }
+}

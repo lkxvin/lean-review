@@ -1,0 +1,40 @@
+{
+  "convention": "C131",
+  "checking_for": "Do not make algebraic rearrangement lemmas global simp rules",
+  "case": "bad_2",
+  "level": 2,
+  "label": "bad",
+  "key_line": 109,
+  "changed": true,
+  "edit": {
+    "test_line": 109,
+    "mathlib_line": 109,
+    "what": "':= by simp only [symmDiff, sup_comm]' -> ':= by simp only [symmDiff, sup_comm]\\n\\nattribute [simp] symmDiff_comm'",
+    "from": ":= by simp only [symmDiff, sup_comm]",
+    "to": ":= by simp only [symmDiff, sup_comm]\n\nattribute [simp] symmDiff_comm"
+  },
+  "excerpt": {
+    "choice": "level 1"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    109,
+    111
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        109,
+        111
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/SymmDiff.lean",
+    "lines": [
+      109,
+      109
+    ]
+  }
+}

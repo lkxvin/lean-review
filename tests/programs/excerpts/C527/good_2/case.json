@@ -1,0 +1,28 @@
+{
+  "convention": "C527",
+  "checking_for": "Add foundational API for new definitions and structures",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 302,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 302,
+    "mathlib_line": 302,
+    "what": "`cIcc` has the lemma `mem_cIcc`"
+  },
+  "graded_lines": [
+    301,
+    315
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/Circular.lean",
+    "lines": [
+      301,
+      315
+    ]
+  }
+}

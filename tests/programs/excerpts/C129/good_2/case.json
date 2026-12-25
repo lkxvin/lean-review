@@ -1,0 +1,28 @@
+{
+  "convention": "C129",
+  "checking_for": "Configure simps projections after coercion setup",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 81,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 81,
+    "mathlib_line": 81,
+    "what": "`initialize_simps_projections ClosureOperator` comes after its `FunLike` instance"
+  },
+  "graded_lines": [
+    72,
+    81
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/Closure.lean",
+    "lines": [
+      72,
+      81
+    ]
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "convention": "C131",
+  "checking_for": "Do not make algebraic rearrangement lemmas global simp rules",
+  "case": "bad_1",
+  "level": 1,
+  "label": "bad",
+  "key_line": 109,
+  "changed": true,
+  "edit": {
+    "test_line": 109,
+    "mathlib_line": 109,
+    "what": "'theorem symmDiff_comm' -> '@[simp]\\ntheorem symmDiff_comm'",
+    "from": "theorem symmDiff_comm",
+    "to": "@[simp]\ntheorem symmDiff_comm"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    109,
+    110
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        109,
+        110
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/SymmDiff.lean",
+    "lines": [
+      109,
+      109
+    ]
+  }
+}

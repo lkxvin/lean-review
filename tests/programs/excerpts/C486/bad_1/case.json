@@ -1,0 +1,37 @@
+{
+  "convention": "C486",
+  "checking_for": "Inline one-off trivial helpers",
+  "case": "bad_1",
+  "level": 1,
+  "label": "bad",
+  "key_line": 79,
+  "changed": true,
+  "edit": {
+    "test_line": 79,
+    "mathlib_line": 79,
+    "what": "'theorem isPFilter : IsPFilter (F : Set P) := F.dual.isIdeal' -> 'theorem isIdeal_dual : IsPFilter (F : Set P) := F.dual.isIdeal\\n\\ntheorem isPFilter : IsPFilter (F : Set P) := isIdeal_dual F'",
+    "from": "theorem isPFilter : IsPFilter (F : Set P) := F.dual.isIdeal",
+    "to": "theorem isIdeal_dual : IsPFilter (F : Set P) := F.dual.isIdeal\n\ntheorem isPFilter : IsPFilter (F : Set P) := isIdeal_dual F"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    79,
+    83
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        79,
+        79
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/PFilter.lean",
+    "lines": [
+      79,
+      81
+    ]
+  }
+}

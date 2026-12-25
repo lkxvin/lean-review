@@ -1,0 +1,41 @@
+{
+  "convention": "C399",
+  "checking_for": "Use backticks for Lean identifiers and valid Lean code",
+  "case": "bad_2",
+  "level": 2,
+  "label": "bad",
+  "key_line": 111,
+  "changed": true,
+  "edit": {
+    "test_line": 111,
+    "mathlib_line": 111,
+    "what": "'-- defeq abuse' -> '-- defeq abuse; the map `x ↦ {y | x ≤ y` reverses the order'",
+    "from": "-- defeq abuse",
+    "to": "-- defeq abuse; the map `x ↦ {y | x ≤ y` reverses the order"
+  },
+  "excerpt": {
+    "choice": "same file",
+    "why": "the level 1 excerpt has no `--` comment"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    111,
+    114
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        111,
+        111
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/PFilter.lean",
+    "lines": [
+      111,
+      114
+    ]
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "convention": "C583",
+  "checking_for": "Keep proof-only assumptions local",
+  "case": "bad_1",
+  "level": 1,
+  "label": "bad",
+  "key_line": 602,
+  "changed": true,
+  "edit": {
+    "test_line": 602,
+    "mathlib_line": 602,
+    "what": "'theorem Ne.ne_or_ne {x y : α}' -> 'theorem Ne.ne_or_ne [DecidableEq α] {x y : α}'",
+    "from": "theorem Ne.ne_or_ne {x y : α}",
+    "to": "theorem Ne.ne_or_ne [DecidableEq α] {x y : α}"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    602,
+    603
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        602,
+        603
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Logic/Basic.lean",
+    "lines": [
+      602,
+      603
+    ]
+  }
+}

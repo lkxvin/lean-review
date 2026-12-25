@@ -1,0 +1,28 @@
+{
+  "convention": "C140",
+  "checking_for": "Add simp-friendly membership and predicate characterization lemmas",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 74,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 74,
+    "mathlib_line": 74,
+    "what": "`IsAtom` has the lemma `isAtom_iff_le_of_ge : IsAtom a ↔ ...`, whose name does not follow the usual pattern"
+  },
+  "graded_lines": [
+    72,
+    89
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/Atoms.lean",
+    "lines": [
+      72,
+      89
+    ]
+  }
+}

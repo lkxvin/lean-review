@@ -1,0 +1,40 @@
+{
+  "convention": "C14",
+  "checking_for": "Inline tiny one-use helpers",
+  "case": "bad_2",
+  "level": 2,
+  "label": "bad",
+  "key_line": 76,
+  "changed": true,
+  "edit": {
+    "test_line": 76,
+    "mathlib_line": 76,
+    "what": "'f.map_lfp' -> 'by\\n    have h : f f.lfp = f.lfp ∧ True := ⟨f.map_lfp, trivial⟩\\n    simp only [and_true] at h\\n    exact h'",
+    "from": "f.map_lfp",
+    "to": "by\n    have h : f f.lfp = f.lfp ∧ True := ⟨f.map_lfp, trivial⟩\n    simp only [and_true] at h\n    exact h"
+  },
+  "excerpt": {
+    "choice": "level 1"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    75,
+    79
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        77,
+        77
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/FixedPoints.lean",
+    "lines": [
+      75,
+      76
+    ]
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "convention": "C91",
+  "checking_for": "Avoid asserting equality of typeclass instances",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 71,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 71,
+    "mathlib_line": 71,
+    "what": "an equality between elements of a lattice: the type `α` has a class instance but is not a class"
+  },
+  "graded_lines": [
+    70,
+    73
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/FixedPoints.lean",
+    "lines": [
+      70,
+      73
+    ]
+  }
+}

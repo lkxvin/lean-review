@@ -209,6 +209,20 @@ CODE = [ROOT / n for n in ("program_checks.py", "export_decls.py", "trial_edits.
     + sorted((ROOT / "study").glob("*")) + sorted((ROOT / "rubrics").rglob("*.md"))
 
 
+def shake_project(out):
+    """A project holding only test.lean, already compiled in `out`, for `lake shake` (C693, C723,
+    C732), which reads the files of a project (info_checks.py --shake-in)."""
+    d = out / "shake"
+    d.mkdir()
+    for name in ("test.lean", "test.olean", "test.ilean"):
+        shutil.copy(out / name, d / name)
+    for extra in out.glob("test.*.*"):         # test.olean.server, test.olean.private (`module` files)
+        shutil.copy(extra, d / extra.name)
+    shutil.copy(PROJECT / "lean-toolchain", d / "lean-toolchain")
+    (d / "lakefile.toml").write_text('name = "test"\n\n[[lean_lib]]\nname = "test"\n')
+    return d
+
+
 def review_programs(folder):
     """{convention: {side: {status, method, lines}}} from the review's program step on
     folder/test.lean (review_file.py step 2b without `lake build`: test.lean is compiled as the
@@ -236,6 +250,7 @@ def review_programs(folder):
                            cwd=PROJECT, capture_output=True, text=True)
         if r.returncode != 0:
             raise RuntimeError(f"{folder}: test.lean did not compile: {(r.stdout + r.stderr)[-800:]}")
+        shake = shake_project(out)
         steps = [
             ("declaration export", [py, "-c", "import sys, export_decls; "
                                     "print(export_decls.export(*sys.argv[1:4]))",
@@ -244,7 +259,7 @@ def review_programs(folder):
             ("Lean linters", [py, str(ROOT / "lean_linters.py"), str(PROJECT), rel,
                               "--module", "test", "--out", str(out / "lint.json")]),
             ("info tree", [py, str(ROOT / "info_checks.py"), str(PROJECT), rel,
-                           "--out", str(out / "info.json")])]
+                           "--out", str(out / "info.json"), "--shake-in", str(shake)])]
         env = {**os.environ, "LEAN_PATH": str(out), "PYTHONPATH": str(ROOT)}
         with cf.ThreadPoolExecutor(len(steps)) as pool:
             done = list(pool.map(lambda s: (s[0], subprocess.run(s[1], capture_output=True, text=True,
@@ -263,9 +278,10 @@ def review_programs(folder):
                     d["module"] = module
             (out / "decls.jsonl").write_text("".join(json.dumps(d, ensure_ascii=False) + "\n"
                                                      for d in lines))
-        # the Lean steps are done with out/test.lean (compiled above); drop it so the folder holds
-        # the file once, at its real path, as a repo does (C623 searches the other files for uses)
+        # the Lean steps are done with out/test.lean (compiled above) and out/shake; drop both so the
+        # folder holds the file once, at its real path, as a repo does (C623 searches the other files)
         (out / "test.lean").unlink()
+        shutil.rmtree(shake)
         args = [py, str(ROOT / "program_checks.py"), str(out), real]
         export_ok = dict(done)["declaration export"] == 0   # as review_file.program_inputs
         if dict(done)["trial edits"] != 0 or not (out / "trial.json").exists():   # as review_file

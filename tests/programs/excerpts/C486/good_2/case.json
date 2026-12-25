@@ -1,0 +1,28 @@
+{
+  "convention": "C486",
+  "checking_for": "Inline one-off trivial helpers",
+  "case": "good_2",
+  "level": 2,
+  "label": "good",
+  "key_line": 71,
+  "changed": false,
+  "edit": null,
+  "near_miss": {
+    "test_line": 71,
+    "mathlib_line": 71,
+    "what": "`map_lfp` is used three times below it"
+  },
+  "graded_lines": [
+    70,
+    84
+  ],
+  "expected_flags": [],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/FixedPoints.lean",
+    "lines": [
+      70,
+      84
+    ]
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "convention": "C91",
+  "checking_for": "Avoid asserting equality of typeclass instances",
+  "case": "bad_2",
+  "level": 2,
+  "label": "bad",
+  "key_line": 457,
+  "changed": true,
+  "edit": {
+    "test_line": 457,
+    "mathlib_line": 457,
+    "what": "'rintro ⟨⟩ ⟨⟩ ⟨⟩; congr' -> \"intro A B h\\n  have h' : A = B := by\\n    cases A; cases B; cases h; congr\\n  exact h'\"",
+    "from": "rintro ⟨⟩ ⟨⟩ ⟨⟩; congr",
+    "to": "intro A B h\n  have h' : A = B := by\n    cases A; cases B; cases h; congr\n  exact h'"
+  },
+  "excerpt": {
+    "choice": "level 1"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    455,
+    461
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        458,
+        458
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/Basic.lean",
+    "lines": [
+      455,
+      458
+    ]
+  }
+}

@@ -127,7 +127,7 @@ and `ai_review.py --prompt-only` (the prompt). Then it reads the prompt back.
 
 ## Coverage
 
-303 conventions have test cases: bin 1, bin A (study bin 2), bin B (study bin 3) and bin C (study
+324 conventions have test cases: bin 1, bin A (study bin 2), bin B (study bin 3) and bin C (study
 bin 4), each at level 1 and, where a trickier form exists, level 2. `run_tests.py` prints and saves
 the current results; a FAIL is a program that breaks its bin's guarantee on that case.
 
@@ -142,7 +142,14 @@ remove the lemma's `@[simp]` and check whether `simp` still proves it) and C235 
 `induction` -> `cases`, check whether the proof still compiles). C722 has a program
 (`info_checks.py`: a module used but not imported directly) and no cases here: Mathlib itself relies on
 transitive imports, so plain Mathlib excerpts cannot be good cases. Not covered: C747 (import notation
-providers before use; a violation never compiles).
+providers before use; a violation never compiles), C134 (Lean itself refuses a `@[norm_cast]` lemma
+without a coercion) and C730 (`#align` no longer exists, so a violation never compiles).
+
+C693, C723 and C732 run `lake shake`, which needs a project, not a single file: `run_tests.py` puts a
+compiled copy of test.lean in a small project of its own (`info_checks.py --shake-in`). C107 is a text
+program plus a Lean linter, as in a review, so its cases are Lean cases.
+C14 and C486 may flag a declaration used more than once when Lean records only some of its uses
+(`f.map_lfp.symm`): bin A programs flag in doubt, and the AI decides.
 
 Declaration-data programs, what level 1 does not test (the study's own `approx` notes): C369 only
 checks the trailing `_`, not names that differ only by case; C605 flags an instance once, not each

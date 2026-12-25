@@ -1,0 +1,362 @@
+[
+ {
+  "conv": "C14",
+  "lean": true,
+  "file": "Mathlib/Order/FixedPoints.lean",
+  "lines": [
+   75,
+   76
+  ],
+  "line": 76,
+  "frm": "f.map_lfp",
+  "to": "by\n    have h := f.map_lfp\n    exact h",
+  "expected": [
+   [
+    77,
+    77
+   ]
+  ]
+ },
+ {
+  "conv": "C486",
+  "lean": true,
+  "file": "Mathlib/Order/PFilter.lean",
+  "lines": [
+   79,
+   81
+  ],
+  "line": 79,
+  "frm": "theorem isPFilter : IsPFilter (F : Set P) := F.dual.isIdeal",
+  "to": "theorem isIdeal_dual : IsPFilter (F : Set P) := F.dual.isIdeal\n\ntheorem isPFilter : IsPFilter (F : Set P) := isIdeal_dual F",
+  "expected": [
+   [
+    79,
+    79
+   ]
+  ]
+ },
+ {
+  "conv": "C91",
+  "lean": true,
+  "file": "Mathlib/Order/Basic.lean",
+  "lines": [
+   455,
+   458
+  ],
+  "line": 458,
+  "frm": "",
+  "to": "\ntheorem PartialOrder.eq_of_toPreorder_eq {A B : PartialOrder α} (h : A.toPreorder = B.toPreorder) :\n    A = B :=\n  PartialOrder.toPreorder_injective h\n",
+  "expected": [
+   [
+    459,
+    461
+   ]
+  ]
+ },
+ {
+  "conv": "C106",
+  "lean": true,
+  "file": "Mathlib/Order/PFilter.lean",
+  "lines": [
+   107,
+   107
+  ],
+  "line": 107,
+  "frm": "theorem mem_principal :",
+  "to": "theorem mem_principal (z : P) :",
+  "expected": [
+   [
+    107,
+    107
+   ]
+  ]
+ },
+ {
+  "conv": "C108",
+  "lean": true,
+  "file": "Mathlib/Order/PFilter.lean",
+  "lines": [
+   107,
+   107
+  ],
+  "line": 107,
+  "frm": "y ≤ x := Iff.rfl",
+  "to": "y ≤ x ∧ y ≤ x :=\n  ⟨fun h => ⟨h, h⟩, fun h => h.1⟩",
+  "expected": [
+   [
+    107,
+    108
+   ]
+  ]
+ },
+ {
+  "conv": "C131",
+  "lean": true,
+  "file": "Mathlib/Order/SymmDiff.lean",
+  "lines": [
+   109,
+   109
+  ],
+  "line": 109,
+  "frm": "theorem symmDiff_comm",
+  "to": "@[simp]\ntheorem symmDiff_comm",
+  "expected": [
+   [
+    109,
+    110
+   ]
+  ]
+ },
+ {
+  "conv": "C140",
+  "lean": true,
+  "file": "Mathlib/Order/Circular.lean",
+  "lines": [
+   301,
+   315
+  ],
+  "line": 308,
+  "frm": "",
+  "to": "\n/-- Open-closed circular interval -/\ndef cIoc (a b : α) : Set α :=\n  { x | sbtw a x b ∨ x = b }\n",
+  "expected": [
+   [
+    309,
+    311
+   ]
+  ]
+ },
+ {
+  "conv": "C142",
+  "lean": true,
+  "file": "Mathlib/Data/Nat/Cast/Basic.lean",
+  "lines": [
+   56,
+   58
+  ],
+  "line": 58,
+  "frm": "",
+  "to": "\n@[simp] lemma cast_mul_mul_one (m n : ℕ) : ((m * n : ℕ) : α) = ((m * n : ℕ) : α) * 1 :=\n  (mul_one _).symm\n",
+  "expected": [
+   [
+    59,
+    60
+   ]
+  ]
+ },
+ {
+  "conv": "C129",
+  "lean": true,
+  "file": "Mathlib/Logic/Embedding/Basic.lean",
+  "lines": [
+   31,
+   39
+  ],
+  "line": 33,
+  "frm": "",
+  "to": "\ninitialize_simps_projections Embedding (toFun → apply)\n",
+  "expected": [
+   [
+    34,
+    34
+   ]
+  ]
+ },
+ {
+  "conv": "C246",
+  "lean": true,
+  "file": "Mathlib/Order/PFilter.lean",
+  "lines": [
+   79,
+   81
+  ],
+  "line": 79,
+  "frm": "theorem isPFilter :",
+  "to": "theorem isPFilter (F : PFilter P) :",
+  "expected": [
+   [
+    79,
+    79
+   ]
+  ]
+ },
+ {
+  "conv": "C399",
+  "lean": true,
+  "file": "Mathlib/Order/PFilter.lean",
+  "lines": [
+   87,
+   89
+  ],
+  "line": 87,
+  "frm": "their underlying sets are equal.",
+  "to": "`s and t have` the same elements.",
+  "expected": [
+   [
+    87,
+    87
+   ]
+  ]
+ },
+ {
+  "conv": "C400",
+  "lean": true,
+  "file": "Mathlib/Order/PFilter.lean",
+  "lines": [
+   91,
+   94
+  ],
+  "line": 94,
+  "frm": "",
+  "to": "\n/-- The elements of a filter, as a set. -/\ndef toSet (F : PFilter P) : Set P := F\n",
+  "expected": [
+   [
+    95,
+    96
+   ]
+  ]
+ },
+ {
+  "conv": "C527",
+  "lean": true,
+  "file": "Mathlib/Order/PFilter.lean",
+  "lines": [
+   91,
+   94
+  ],
+  "line": 94,
+  "frm": "",
+  "to": "\n/-- A filter with a chosen element. -/\nstructure Pointed (Q : Type*) [Preorder Q] where\n  /-- The filter. -/\n  filter : PFilter Q\n  /-- The element. -/\n  pt : Q\n",
+  "expected": [
+   [
+    95,
+    100
+   ]
+  ]
+ },
+ {
+  "conv": "C514",
+  "lean": true,
+  "file": "Mathlib/Logic/Equiv/Option.lean",
+  "lines": [
+   71,
+   82
+  ],
+  "line": 74,
+  "frm": "def removeNoneAux (x : α)",
+  "to": "def removeNoneAux [DecidableEq α] (x : α)",
+  "expected": [
+   [
+    71,
+    82
+   ]
+  ]
+ },
+ {
+  "conv": "C583",
+  "lean": true,
+  "file": "Mathlib/Logic/Basic.lean",
+  "lines": [
+   602,
+   603
+  ],
+  "line": 602,
+  "frm": "theorem Ne.ne_or_ne {x y : α}",
+  "to": "theorem Ne.ne_or_ne [DecidableEq α] {x y : α}",
+  "expected": [
+   [
+    602,
+    603
+   ]
+  ]
+ },
+ {
+  "conv": "C588",
+  "lean": true,
+  "file": "Mathlib/Order/Basic.lean",
+  "lines": [
+   966,
+   969
+  ],
+  "line": 967,
+  "frm": ": Prop where",
+  "to": ": Type _ where",
+  "expected": [
+   [
+    966,
+    969
+   ]
+  ]
+ },
+ {
+  "conv": "C783",
+  "lean": true,
+  "file": "Mathlib/Tactic/Use.lean",
+  "lines": [
+   120,
+   139
+  ],
+  "line": 126,
+  "frm": "if !(← inst.isAssigned) then",
+  "to": "let _ ← observing? (synthInstance (mkConst ``Nat))\n      if !(← inst.isAssigned) then",
+  "expected": [
+   [
+    126,
+    126
+   ]
+  ]
+ },
+ {
+  "conv": "C693",
+  "lean": true,
+  "file": "Mathlib/Order/Iterate.lean",
+  "lines": [
+   6,
+   239
+  ],
+  "line": 10,
+  "frm": "",
+  "to": "public import Mathlib.Data.Nat.Prime.Basic\n",
+  "expected": [
+   [
+    10,
+    10
+   ]
+  ]
+ },
+ {
+  "conv": "C723",
+  "lean": true,
+  "file": "Mathlib/Order/Iterate.lean",
+  "lines": [
+   6,
+   239
+  ],
+  "line": 10,
+  "frm": "",
+  "to": "public import Mathlib.Data.Finset.Sort\n",
+  "expected": [
+   [
+    10,
+    10
+   ]
+  ]
+ },
+ {
+  "conv": "C732",
+  "lean": true,
+  "file": "Mathlib/Order/Iterate.lean",
+  "lines": [
+   6,
+   239
+  ],
+  "line": 10,
+  "frm": "",
+  "to": "public import Mathlib.Order.SymmDiff\n",
+  "expected": [
+   [
+    10,
+    10
+   ]
+  ]
+ }
+]

@@ -1,0 +1,40 @@
+{
+  "convention": "C140",
+  "checking_for": "Add simp-friendly membership and predicate characterization lemmas",
+  "case": "bad_2",
+  "level": 2,
+  "label": "bad",
+  "key_line": 308,
+  "changed": true,
+  "edit": {
+    "test_line": 308,
+    "mathlib_line": 308,
+    "what": "inserted '\\n/-- `x` is met on the way from `a` to `b`. -/\\ndef IsBetween (a b : α) : α → Prop := fun x ↦ btw a x b\\n\\ntheorem IsBetween.btw {a b x : α} (h : IsBetween a b x) : btw a x b := h\\n' before this line",
+    "from": "",
+    "to": "\n/-- `x` is met on the way from `a` to `b`. -/\ndef IsBetween (a b : α) : α → Prop := fun x ↦ btw a x b\n\ntheorem IsBetween.btw {a b x : α} (h : IsBetween a b x) : btw a x b := h\n"
+  },
+  "excerpt": {
+    "choice": "level 1"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    301,
+    320
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        309,
+        310
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/Circular.lean",
+    "lines": [
+      301,
+      315
+    ]
+  }
+}

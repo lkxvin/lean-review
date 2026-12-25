@@ -1,0 +1,40 @@
+{
+  "convention": "C106",
+  "checking_for": "Ensure a simp lemma can actually fire",
+  "case": "bad_2",
+  "level": 2,
+  "label": "bad",
+  "key_line": 107,
+  "changed": true,
+  "edit": {
+    "test_line": 107,
+    "mathlib_line": 107,
+    "what": "'theorem mem_principal :' -> 'theorem mem_principal (z : P) (_ : z ≤ y) :'",
+    "from": "theorem mem_principal :",
+    "to": "theorem mem_principal (z : P) (_ : z ≤ y) :"
+  },
+  "excerpt": {
+    "choice": "level 1"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    107,
+    107
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        107,
+        107
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/PFilter.lean",
+    "lines": [
+      107,
+      107
+    ]
+  }
+}

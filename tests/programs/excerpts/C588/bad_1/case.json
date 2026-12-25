@@ -1,0 +1,37 @@
+{
+  "convention": "C588",
+  "checking_for": "Make property classes `Prop`-valued mixins",
+  "case": "bad_1",
+  "level": 1,
+  "label": "bad",
+  "key_line": 967,
+  "changed": true,
+  "edit": {
+    "test_line": 967,
+    "mathlib_line": 967,
+    "what": "': Prop where' -> ': Type _ where'",
+    "from": ": Prop where",
+    "to": ": Type _ where"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    966,
+    969
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        966,
+        969
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Order/Basic.lean",
+    "lines": [
+      966,
+      969
+    ]
+  }
+}

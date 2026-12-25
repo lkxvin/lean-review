@@ -1,0 +1,612 @@
+[
+ {
+  "conv": "C14",
+  "level": 2,
+  "lean": true,
+  "excerpt": "level 1",
+  "file": "Mathlib/Order/FixedPoints.lean",
+  "lines": [
+   75,
+   76
+  ],
+  "line": 76,
+  "frm": "f.map_lfp",
+  "to": "by\n    have h : f f.lfp = f.lfp ∧ True := ⟨f.map_lfp, trivial⟩\n    simp only [and_true] at h\n    exact h",
+  "expected": [
+   [
+    77,
+    77
+   ]
+  ],
+  "good": {
+   "file": "Mathlib/Order/FixedPoints.lean",
+   "lines": [
+    70,
+    73
+   ],
+   "near_miss_line": 72,
+   "near_miss": "the `have h` is used twice (`h.antisymm`, `f.mono h`)"
+  },
+  "note": "`h` is written twice after the `have`, but what it proves is used once: by the `simp`"
+ },
+ {
+  "conv": "C486",
+  "level": 2,
+  "lean": true,
+  "excerpt": "level 1",
+  "file": "Mathlib/Order/PFilter.lean",
+  "lines": [
+   79,
+   81
+  ],
+  "line": 79,
+  "frm": "theorem isPFilter : IsPFilter (F : Set P)",
+  "to": "def carrier (F : PFilter P) : Set P := F\n\ntheorem isPFilter : IsPFilter (carrier F)",
+  "expected": [
+   [
+    79,
+    79
+   ]
+  ],
+  "good": {
+   "file": "Mathlib/Order/FixedPoints.lean",
+   "lines": [
+    70,
+    84
+   ],
+   "near_miss_line": 71,
+   "near_miss": "`map_lfp` is used three times below it"
+  },
+  "note": "a definition used once, not a lemma"
+ },
+ {
+  "conv": "C91",
+  "level": 2,
+  "lean": true,
+  "excerpt": "level 1",
+  "file": "Mathlib/Order/Basic.lean",
+  "lines": [
+   455,
+   458
+  ],
+  "line": 457,
+  "frm": "rintro ⟨⟩ ⟨⟩ ⟨⟩; congr",
+  "to": "intro A B h\n  have h' : A = B := by\n    cases A; cases B; cases h; congr\n  exact h'",
+  "expected": [
+   [
+    458,
+    458
+   ]
+  ],
+  "good": {
+   "file": "Mathlib/Order/FixedPoints.lean",
+   "lines": [
+    70,
+    73
+   ],
+   "near_miss_line": 71,
+   "near_miss": "an equality between elements of a lattice: the type `α` has a class instance but is not a class"
+  },
+  "note": "the equality of two orders is in a `have`, not in a statement"
+ },
+ {
+  "conv": "C106",
+  "level": 2,
+  "lean": true,
+  "excerpt": "level 1",
+  "file": "Mathlib/Order/PFilter.lean",
+  "lines": [
+   107,
+   107
+  ],
+  "line": 107,
+  "frm": "theorem mem_principal :",
+  "to": "theorem mem_principal (z : P) (_ : z ≤ y) :",
+  "expected": [
+   [
+    107,
+    107
+   ]
+  ],
+  "good": {
+   "file": "Mathlib/Order/SymmDiff.lean",
+   "lines": [
+    105,
+    107
+   ],
+   "near_miss_line": 106,
+   "near_miss": "`(a b : αᵒᵈ)` are explicit parameters, but both are on the left-hand side"
+  },
+  "note": "the parameter is used, but only in a hypothesis"
+ },
+ {
+  "conv": "C108",
+  "level": 2,
+  "lean": true,
+  "excerpt": "level 1",
+  "file": "Mathlib/Order/PFilter.lean",
+  "lines": [
+   107,
+   107
+  ],
+  "line": 107,
+  "frm": "y ≤ x := Iff.rfl",
+  "to": "x ∈ principal y ∧ True :=\n  ⟨fun h => ⟨h, trivial⟩, fun h => h.1⟩",
+  "expected": [
+   [
+    107,
+    108
+   ]
+  ],
+  "good": {
+   "file": "Mathlib/Order/Lattice.lean",
+   "lines": [
+    491,
+    492
+   ],
+   "near_miss_line": 491,
+   "near_miss": "`a` occurs once on the left and twice on the right, but the lemma is not tagged `@[simp]`"
+  },
+  "note": "the right-hand side contains the left-hand side"
+ },
+ {
+  "conv": "C131",
+  "level": 2,
+  "lean": true,
+  "excerpt": "level 1",
+  "file": "Mathlib/Order/SymmDiff.lean",
+  "lines": [
+   109,
+   109
+  ],
+  "line": 109,
+  "frm": ":= by simp only [symmDiff, sup_comm]",
+  "to": ":= by simp only [symmDiff, sup_comm]\n\nattribute [simp] symmDiff_comm",
+  "expected": [
+   [
+    109,
+    111
+   ]
+  ],
+  "good": {
+   "file": "Mathlib/Order/Lattice.lean",
+   "lines": [
+    237,
+    241
+   ],
+   "near_miss_line": 238,
+   "near_miss": "`sup_comm` is a commutativity lemma, but not tagged `@[simp]`"
+  },
+  "note": "tagged by a separate `attribute` command"
+ },
+ {
+  "conv": "C140",
+  "level": 2,
+  "lean": true,
+  "excerpt": "level 1",
+  "file": "Mathlib/Order/Circular.lean",
+  "lines": [
+   301,
+   315
+  ],
+  "line": 308,
+  "frm": "",
+  "to": "\n/-- `x` is met on the way from `a` to `b`. -/\ndef IsBetween (a b : α) : α → Prop := fun x ↦ btw a x b\n\ntheorem IsBetween.btw {a b x : α} (h : IsBetween a b x) : btw a x b := h\n",
+  "expected": [
+   [
+    309,
+    310
+   ]
+  ],
+  "good": {
+   "file": "Mathlib/Order/Atoms.lean",
+   "lines": [
+    72,
+    89
+   ],
+   "near_miss_line": 74,
+   "near_miss": "`IsAtom` has the lemma `isAtom_iff_le_of_ge : IsAtom a ↔ ...`, whose name does not follow the usual pattern"
+  },
+  "note": "the predicate is given by `α → Prop := fun x ↦ ...`, and a lemma mentions it, but none is an `↔`"
+ },
+ {
+  "conv": "C142",
+  "level": 2,
+  "lean": true,
+  "excerpt": "level 1",
+  "file": "Mathlib/Data/Nat/Cast/Basic.lean",
+  "lines": [
+   56,
+   58
+  ],
+  "line": 58,
+  "frm": "",
+  "to": "\n@[simp] lemma cast_mul_swap (m n : ℕ) : ((m * n : ℕ) : α) = ((n * m : ℕ) : α) := by\n  rw [Nat.mul_comm]\n",
+  "expected": [
+   [
+    59,
+    60
+   ]
+  ],
+  "good": {
+   "file": "Mathlib/Data/Nat/Cast/Basic.lean",
+   "lines": [
+    80,
+    83
+   ],
+   "near_miss_line": 81,
+   "near_miss": "casts on both sides, but the right-hand side casts only `m`, a smaller term"
+  },
+  "note": "the pattern comes back with its variables exchanged"
+ },
+ {
+  "conv": "C129",
+  "level": 2,
+  "lean": true,
+  "excerpt": "other file",
+  "excerpt_why": "the level 1 file has a `FunLike` instance only; this form is a `CoeFun` instance",
+  "file": "Mathlib/Order/Closure.lean",
+  "lines": [
+   306,
+   334
+  ],
+  "line": 329,
+  "frm": "",
+  "to": "\ninitialize_simps_projections LowerAdjoint (toFun → apply)\n",
+  "expected": [
+   [
+    330,
+    330
+   ]
+  ],
+  "good": {
+   "file": "Mathlib/Order/Closure.lean",
+   "lines": [
+    72,
+    81
+   ],
+   "near_miss_line": 81,
+   "near_miss": "`initialize_simps_projections ClosureOperator` comes after its `FunLike` instance"
+  },
+  "note": "the instance that must come first is a `CoeFun`"
+ },
+ {
+  "conv": "C246",
+  "level": 2,
+  "lean": true,
+  "excerpt": "level 1",
+  "file": "Mathlib/Order/PFilter.lean",
+  "lines": [
+   79,
+   81
+  ],
+  "line": 81,
+  "frm": "protected theorem nonempty :",
+  "to": "protected theorem nonempty {P : Type*} [Preorder P] (F : PFilter P) :",
+  "expected": [
+   [
+    81,
+    81
+   ]
+  ],
+  "good": {
+   "file": "Mathlib/Order/PFilter.lean",
+   "lines": [
+    83,
+    85
+   ],
+   "near_miss_line": 85,
+   "near_miss": "`{F : PFilter P}` makes the variable `(F : PFilter P)` implicit for this theorem, which is the way to do it"
+  },
+  "note": "the type, its instance and the filter are all declared again"
+ },
+ {
+  "conv": "C399",
+  "level": 2,
+  "lean": true,
+  "excerpt": "same file",
+  "excerpt_why": "the level 1 excerpt has no `--` comment",
+  "file": "Mathlib/Order/PFilter.lean",
+  "lines": [
+   111,
+   114
+  ],
+  "line": 111,
+  "frm": "-- defeq abuse",
+  "to": "-- defeq abuse; the map `x ↦ {y | x ≤ y` reverses the order",
+  "expected": [
+   [
+    111,
+    111
+   ]
+  ],
+  "good": {
+   "file": "Mathlib/Order/Directed.lean",
+   "lines": [
+    142,
+    146
+   ],
+   "near_miss_line": 142,
+   "near_miss": "`IsDirected α r` and `r a c` are Lean terms"
+  },
+  "note": "a `--` comment with a missing brace"
+ },
+ {
+  "conv": "C400",
+  "level": 2,
+  "lean": true,
+  "excerpt": "level 1",
+  "file": "Mathlib/Order/PFilter.lean",
+  "lines": [
+   91,
+   94
+  ],
+  "line": 94,
+  "frm": "",
+  "to": "\n/-- The elements of a filter, as a set. -/\ndef toSet (F : PFilter P) : Set P := F\n\n/-- The elements outside a filter. -/\ndef outside (F : PFilter P) : Set P := (toSet F)ᶜ\n",
+  "expected": [
+   [
+    95,
+    96
+   ],
+   [
+    98,
+    99
+   ]
+  ],
+  "good": {
+   "file": "Mathlib/Order/PFilter.lean",
+   "lines": [
+    95,
+    105
+   ],
+   "near_miss_line": 96,
+   "near_miss": "`principal` has a lemma (`principal_le_iff`)"
+  },
+  "note": "the first definition is used, but by a definition, not a lemma"
+ },
+ {
+  "conv": "C527",
+  "level": 2,
+  "lean": true,
+  "excerpt": "level 1",
+  "file": "Mathlib/Order/PFilter.lean",
+  "lines": [
+   91,
+   94
+  ],
+  "line": 94,
+  "frm": "",
+  "to": "\n/-- An order with a chosen element. -/\nclass HasPoint (Q : Type*) where\n  /-- The element. -/\n  pt : Q\n\n/-- The filter of the chosen element. -/\ndef ofPoint [HasPoint P] : Set P := {x | HasPoint.pt ≤ x}\n",
+  "expected": [
+   [
+    95,
+    98
+   ],
+   [
+    100,
+    101
+   ]
+  ],
+  "good": {
+   "file": "Mathlib/Order/Circular.lean",
+   "lines": [
+    301,
+    315
+   ],
+   "near_miss_line": 302,
+   "near_miss": "`cIcc` has the lemma `mem_cIcc`"
+  },
+  "note": "a class, and a definition using it, but no lemma about either"
+ },
+ {
+  "conv": "C514",
+  "level": 2,
+  "lean": true,
+  "excerpt": "level 1",
+  "file": "Mathlib/Logic/Equiv/Option.lean",
+  "lines": [
+   71,
+   82
+  ],
+  "line": 74,
+  "frm": "def removeNoneAux (x : α)",
+  "to": "def removeNoneAux (x : α) [Nonempty β]",
+  "expected": [
+   [
+    71,
+    82
+   ]
+  ],
+  "good": {
+   "file": "Mathlib/Order/Atoms.lean",
+   "lines": [
+    860,
+    866
+   ],
+   "near_miss_line": 862,
+   "near_miss": "`[DecidableEq α]` is used by the body (`decide (x = ⊤)`)"
+  },
+  "note": "nonemptiness, after the other parameter"
+ },
+ {
+  "conv": "C583",
+  "level": 2,
+  "lean": true,
+  "excerpt": "level 1",
+  "file": "Mathlib/Logic/Basic.lean",
+  "lines": [
+   602,
+   603
+  ],
+  "line": 602,
+  "frm": "(h : x ≠ y) :",
+  "to": "(h : x ≠ y) [Decidable (x = z)] :",
+  "expected": [
+   [
+    602,
+    603
+   ]
+  ],
+  "good": {
+   "file": "Mathlib/Order/Atoms.lean",
+   "lines": [
+    1232,
+    1234
+   ],
+   "near_miss_line": 1232,
+   "near_miss": "`[DecidableEq ι]` is used by the statement (`Function.update`)"
+  },
+  "note": "`Decidable` of one proposition, after the hypothesis"
+ },
+ {
+  "conv": "C588",
+  "level": 2,
+  "lean": true,
+  "excerpt": "level 1",
+  "file": "Mathlib/Order/Basic.lean",
+  "lines": [
+   966,
+   969
+  ],
+  "line": 967,
+  "frm": ": Prop where",
+  "to": ": Type _ where\n  /-- There are two comparable elements. -/\n  nontriv : ∃ a b : α, a < b",
+  "expected": [
+   [
+    966,
+    971
+   ]
+  ],
+  "good": {
+   "file": "Mathlib/Order/Defs/PartialOrder.lean",
+   "lines": [
+    41,
+    50
+   ],
+   "near_miss_line": 46,
+   "near_miss": "`Preorder` has laws, but also data (`≤`, `<`), so it is not a proposition"
+  },
+  "note": "two laws"
+ },
+ {
+  "conv": "C783",
+  "level": 2,
+  "lean": true,
+  "excerpt": "level 1",
+  "file": "Mathlib/Tactic/Use.lean",
+  "lines": [
+   120,
+   139
+  ],
+  "line": 138,
+  "frm": "trace[tactic.use]",
+  "to": "let wanted := mkConst ``Nat\n          for _ in [1, 2] do\n            discard <| observing? (Meta.synthInstance wanted)\n          trace[tactic.use]",
+  "expected": [
+   [
+    140,
+    140
+   ]
+  ],
+  "good": {
+   "file": "Mathlib/Tactic/Use.lean",
+   "lines": [
+    125,
+    139
+   ],
+   "near_miss_line": 127,
+   "near_miss": "`synthInstance (← inst.getType)` in a loop, but `inst` is the loop variable"
+  },
+  "note": "an inner loop; the argument is a `let` made before it; the full name `Meta.synthInstance`"
+ },
+ {
+  "conv": "C693",
+  "level": 2,
+  "lean": true,
+  "excerpt": "level 1",
+  "file": "Mathlib/Order/Iterate.lean",
+  "lines": [
+   6,
+   239
+  ],
+  "line": 11,
+  "frm": "",
+  "to": "import Mathlib.Data.List.Basic\n",
+  "expected": [
+   [
+    11,
+    11
+   ]
+  ],
+  "good": {
+   "file": "Mathlib/Order/PFilter.lean",
+   "lines": [
+    6,
+    167
+   ],
+   "near_miss_line": 8,
+   "near_miss": "the only import, and it is needed"
+  },
+  "note": "an import that is not `public`, after the others"
+ },
+ {
+  "conv": "C723",
+  "level": 2,
+  "lean": true,
+  "excerpt": "level 1",
+  "file": "Mathlib/Order/Iterate.lean",
+  "lines": [
+   6,
+   239
+  ],
+  "line": 11,
+  "frm": "",
+  "to": "import Mathlib.Data.Bool.Basic\n",
+  "expected": [
+   [
+    11,
+    11
+   ]
+  ],
+  "good": {
+   "file": "Mathlib/Order/PFilter.lean",
+   "lines": [
+    6,
+    167
+   ],
+   "near_miss_line": 8,
+   "near_miss": "the only import, and it is needed"
+  },
+  "note": "an import that is not `public`, after the others"
+ },
+ {
+  "conv": "C732",
+  "level": 2,
+  "lean": true,
+  "excerpt": "level 1",
+  "file": "Mathlib/Order/Iterate.lean",
+  "lines": [
+   6,
+   239
+  ],
+  "line": 11,
+  "frm": "",
+  "to": "import Mathlib.Order.Bounds.Defs\n",
+  "expected": [
+   [
+    11,
+    11
+   ]
+  ],
+  "good": {
+   "file": "Mathlib/Order/PFilter.lean",
+   "lines": [
+    6,
+    167
+   ],
+   "near_miss_line": 8,
+   "near_miss": "the only import, and it is needed"
+  },
+  "note": "an import that is not `public`, after the others"
+ }
+]

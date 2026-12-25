@@ -1,0 +1,37 @@
+{
+  "convention": "C129",
+  "checking_for": "Configure simps projections after coercion setup",
+  "case": "bad_1",
+  "level": 1,
+  "label": "bad",
+  "key_line": 33,
+  "changed": true,
+  "edit": {
+    "test_line": 33,
+    "mathlib_line": 33,
+    "what": "inserted '\\ninitialize_simps_projections Embedding (toFun → apply)\\n' before this line",
+    "from": "",
+    "to": "\ninitialize_simps_projections Embedding (toFun → apply)\n"
+  },
+  "edit_compiles": true,
+  "graded_lines": [
+    31,
+    41
+  ],
+  "expected_flags": [
+    {
+      "lines": [
+        34,
+        34
+      ]
+    }
+  ],
+  "source": {
+    "mathlib_commit": "79d0395a1825a6264ad5d269e35e60537518955e",
+    "file": "Mathlib/Logic/Embedding/Basic.lean",
+    "lines": [
+      31,
+      39
+    ]
+  }
+}
