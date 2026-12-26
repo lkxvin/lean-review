@@ -20,6 +20,7 @@ study's numbers. Each change is listed below.
 |---|---|---|
 | `ExportDecls.lean` | theorem bodies are recorded (`allowOpaque := true`), so checks that look inside a proof see it | yes: more flags (bin A) |
 | `ExportDecls.lean` | `@[simp]` on a def counts as simp | yes: more flags |
+| `violation_mapping.json` | C250: the `^` of the notation `ℝ^n` is not an operator without spaces | yes: fewer wrong flags |
 | `violation_mapping.json` | C328: `iff'` (a trailing `'`) counts as an `_iff` name | yes: fewer wrong flags |
 | `violation_mapping.json` | C299's header pattern reads a def name one way only (speed) | no (same results, checked) |
 | `violation_mapping.json` | C174 B also runs on files outside `Mathlib/`, such as a downstream project | yes: runs outside Mathlib |

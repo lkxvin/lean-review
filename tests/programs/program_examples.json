@@ -7537,6 +7537,13 @@
      "text": "theorem foo (x : ℕ) : x = x := rfl\n\ntheorem bar (x : ℕ) : x + 0 = x := rfl\n\ntheorem baz (x y : ℕ) (h : x = y) : y = x := by\n  rw [h]\n",
      "flags": [],
      "why": "good: standard spacing"
+    },
+    {
+     "text": "theorem foo (f : ℝ^n → ℝ^(n + 1)) : f = f := rfl\n\ntheorem bar (f : ℝ^n → ℝ) (x : ℝ^n) : f x^2 = f x ^ 2 := rfl\n",
+     "flags": [
+      3
+     ],
+     "why": "`ℝ^n` is a notation, not a power: not flagged; `x^2` still is"
     }
    ]
   },
