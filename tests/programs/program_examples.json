@@ -2624,7 +2624,6 @@
        "decidable_unused": false,
        "decl": "theorem",
        "free": true,
-       "grows": true,
        "instance": false,
        "kind": "decl",
        "lemma": true,
@@ -2637,7 +2636,8 @@
        "simp": true,
        "simp_global": true,
        "tool": false,
-       "written": true
+       "written": true,
+       "loops": false
       },
       {
        "abbrev": false,
@@ -2681,7 +2681,6 @@
        "decidable_unused": false,
        "decl": "theorem",
        "free": false,
-       "grows": true,
        "instance": false,
        "kind": "decl",
        "lemma": true,
@@ -2694,7 +2693,8 @@
        "simp": true,
        "simp_global": true,
        "tool": false,
-       "written": true
+       "written": true,
+       "loops": false
       },
       {
        "abbrev": false,
@@ -2758,7 +2758,6 @@
        "decidable_unused": false,
        "decl": "theorem",
        "free": true,
-       "grows": false,
        "instance": false,
        "kind": "decl",
        "lemma": true,
@@ -2771,7 +2770,8 @@
        "simp": true,
        "simp_global": true,
        "tool": false,
-       "written": true
+       "written": true,
+       "loops": false
       }
      ],
      "flags": [
@@ -2792,7 +2792,6 @@
        "decidable_unused": false,
        "decl": "theorem",
        "free": true,
-       "grows": true,
        "instance": false,
        "kind": "decl",
        "lemma": true,
@@ -2805,7 +2804,8 @@
        "simp": true,
        "simp_global": true,
        "tool": false,
-       "written": true
+       "written": true,
+       "loops": false
       },
       {
        "abbrev": false,
@@ -2849,7 +2849,6 @@
        "decidable_unused": false,
        "decl": "theorem",
        "free": true,
-       "grows": false,
        "instance": false,
        "kind": "decl",
        "lemma": true,
@@ -2862,7 +2861,8 @@
        "simp": true,
        "simp_global": true,
        "tool": false,
-       "written": true
+       "written": true,
+       "loops": false
       }
      ],
      "flags": [],
@@ -2951,7 +2951,6 @@
        "decidable_unused": false,
        "decl": "theorem",
        "free": false,
-       "grows": true,
        "instance": false,
        "kind": "decl",
        "lemma": true,
@@ -2964,7 +2963,8 @@
        "simp": true,
        "simp_global": true,
        "tool": false,
-       "written": true
+       "written": true,
+       "loops": true
       },
       {
        "abbrev": false,
@@ -2989,7 +2989,7 @@
      "flags": [
       6
      ],
-     "why": "`x` once on the left, three times on the right"
+     "why": "the right-hand side contains the left-hand side `x + 1`"
     },
     {
      "text": "import Mathlib.Algebra.Order.Group.Nat\nimport Mathlib.Data.Nat.Cast.Basic\n\ndef double (a : ℕ) : ℕ := a + a\n\n@[simp] theorem a (x : ℕ) : double x = double x + 0 := rfl\n",
@@ -3002,7 +3002,6 @@
        "decidable_unused": false,
        "decl": "theorem",
        "free": false,
-       "grows": true,
        "instance": false,
        "kind": "decl",
        "lemma": true,
@@ -3015,7 +3014,8 @@
        "simp": true,
        "simp_global": true,
        "tool": false,
-       "written": true
+       "written": true,
+       "loops": true
       },
       {
        "abbrev": false,
@@ -3065,7 +3065,6 @@
        "decidable_unused": false,
        "decl": "theorem",
        "free": false,
-       "grows": false,
        "instance": false,
        "kind": "decl",
        "lemma": true,
@@ -3078,7 +3077,8 @@
        "simp": true,
        "simp_global": true,
        "tool": false,
-       "written": true
+       "written": true,
+       "loops": false
       },
       {
        "abbrev": false,
@@ -3136,6 +3136,76 @@
      ],
      "flags": [],
      "why": "good: `x` gets fewer; `b` is not a simp lemma"
+    },
+    {
+     "text": "import Mathlib.Order.Lattice\n\n@[simp] theorem a {α : Type*} [LinearOrder α] (a b c : α) : b ⊔ c < a ↔ b < a ∧ c < a := sup_lt_iff\n",
+     "info_facts": [
+      {
+       "col": 0,
+       "kind": "indirect",
+       "line": 3,
+       "module": "Mathlib.Order.Defs.PartialOrder",
+       "name": "Preorder.toLT",
+       "what": "instance"
+      },
+      {
+       "col": 0,
+       "kind": "indirect",
+       "line": 3,
+       "module": "Mathlib.Tactic.TypeStar",
+       "name": "Lean.Elab.Term.«termType*»",
+       "what": "syntax"
+      },
+      {
+       "col": 0,
+       "kind": "indirect",
+       "line": 3,
+       "module": "Mathlib.Order.Defs.PartialOrder",
+       "name": "PartialOrder.toPreorder",
+       "what": "instance"
+      },
+      {
+       "col": 0,
+       "kind": "indirect",
+       "line": 3,
+       "module": "Mathlib.Order.Defs.LinearOrder",
+       "name": "LinearOrder",
+       "what": "name"
+      },
+      {
+       "col": 0,
+       "kind": "indirect",
+       "line": 3,
+       "module": "Mathlib.Order.Notation",
+       "name": "«term_⊔_»",
+       "what": "syntax"
+      },
+      {
+       "absent": false,
+       "class_eq": false,
+       "coe_again": false,
+       "col": 16,
+       "decidable_unused": false,
+       "decl": "theorem",
+       "free": false,
+       "instance": false,
+       "kind": "decl",
+       "lemma": true,
+       "line": 3,
+       "loops": false,
+       "mentioned": false,
+       "name": "a",
+       "perm": false,
+       "private": false,
+       "projection": false,
+       "simp": true,
+       "simp_global": true,
+       "tool": false,
+       "written": true
+      }
+     ],
+     "flags": [],
+     "why": "good: `a` occurs more often on the right, but `simp` cannot rewrite the result again"
     }
    ]
   },
@@ -3695,7 +3765,6 @@
        "decidable_unused": false,
        "decl": "theorem",
        "free": false,
-       "grows": false,
        "instance": false,
        "kind": "decl",
        "lemma": true,
@@ -3708,7 +3777,8 @@
        "simp": true,
        "simp_global": true,
        "tool": false,
-       "written": true
+       "written": true,
+       "loops": false
       },
       {
        "absent": false,
@@ -3718,7 +3788,6 @@
        "decidable_unused": false,
        "decl": "theorem",
        "free": false,
-       "grows": false,
        "instance": false,
        "kind": "decl",
        "lemma": true,
@@ -3731,7 +3800,8 @@
        "simp": true,
        "simp_global": true,
        "tool": false,
-       "written": true
+       "written": true,
+       "loops": false
       }
      ],
      "flags": [
@@ -3748,13 +3818,13 @@
        "coe_again": false,
        "col": 0,
        "free": false,
-       "grows": false,
        "kind": "simp_attribute",
        "line": 4,
        "name": "Nat.mul_comm",
        "perm": true,
        "simp": true,
-       "simp_global": true
+       "simp_global": true,
+       "loops": false
       }
      ],
      "flags": [
@@ -3789,7 +3859,6 @@
        "decidable_unused": false,
        "decl": "theorem",
        "free": false,
-       "grows": false,
        "instance": false,
        "kind": "decl",
        "lemma": true,
@@ -3802,7 +3871,8 @@
        "simp": true,
        "simp_global": false,
        "tool": false,
-       "written": true
+       "written": true,
+       "loops": false
       },
       {
        "absent": false,
@@ -3812,7 +3882,6 @@
        "decidable_unused": false,
        "decl": "theorem",
        "free": false,
-       "grows": false,
        "instance": false,
        "kind": "decl",
        "lemma": true,
@@ -3825,7 +3894,8 @@
        "simp": true,
        "simp_global": true,
        "tool": false,
-       "written": true
+       "written": true,
+       "loops": false
       }
      ],
      "flags": [],
@@ -4251,7 +4321,6 @@
        "decidable_unused": false,
        "decl": "theorem",
        "free": false,
-       "grows": true,
        "instance": false,
        "kind": "decl",
        "lemma": true,
@@ -4264,7 +4333,8 @@
        "simp": true,
        "simp_global": true,
        "tool": false,
-       "written": true
+       "written": true,
+       "loops": true
       },
       {
        "abbrev": false,
@@ -4314,7 +4384,6 @@
        "decidable_unused": false,
        "decl": "theorem",
        "free": false,
-       "grows": true,
        "instance": false,
        "kind": "decl",
        "lemma": true,
@@ -4327,7 +4396,8 @@
        "simp": true,
        "simp_global": true,
        "tool": false,
-       "written": true
+       "written": true,
+       "loops": false
       },
       {
        "abbrev": false,

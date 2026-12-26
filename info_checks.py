@@ -38,7 +38,8 @@ how it is read; an A program must find every violation, a B flag must be a real 
   C14  A  a `have` or lemma that may be used exactly once          C486 A  any declaration
   C91  A  an equality between terms of a class (instances)
   C106 A, B  a `@[simp]` lemma with a parameter its left-hand side does not give
-  C108 B  ... that makes the expression grow     C131 B  ... that only rearranges it
+  C108 B  ... whose right-hand side contains its left-hand side (a loop)
+  C131 B  ... that only rearranges it
   C142 B  ... whose right-hand side brings its coercion back
   C129 B  `initialize_simps_projections` before the `FunLike`/`CoeFun` instance
   C134 B  `@[norm_cast]` with no coercion on the left (Lean itself refuses nearly all of these)
@@ -295,8 +296,10 @@ def decl_checks(facts, text, repo, rel):
             if f["absent"]:
                 lines["C106 B"].add(ln)
             # C108: "every `@[simp]` lemma in which some variable occurs more often on the RHS than
-            # the LHS, or whose RHS contains its LHS"
-            if f["grows"]:
+            # the LHS, or whose RHS contains its LHS". Only the second half, a real loop: Mathlib has
+            # many good simp lemmas of the first kind (`b ⊔ c < a ↔ b < a ∧ c < a`), and a B flag
+            # must be a real violation. The AI judges the first kind.
+            if f["loops"]:
                 lines["C108"].add(ln)
             # C131: "every global `@[simp]` lemma whose two sides are permutations of each other"
             if f["perm"] and f["simp_global"]:

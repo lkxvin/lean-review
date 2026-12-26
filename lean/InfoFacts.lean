@@ -686,29 +686,6 @@ def argKinds (f : Expr) (n : Nat) : MetaM (Array (Bool × Bool)) := do
     | some p => (p.binderInfo == .default, p.isInstImplicit)
     | none => (true, false)
 
-/-- How often `x` occurs in `e`, instance arguments left out; with `written`, only in explicit
-arguments (what the reader sees). -/
-partial def countIn (written : Bool) (x : FVarId) (e : Expr) : MetaM Nat := do
-  match e.consumeMData with
-  | .fvar y => return if x == y then 1 else 0
-  | .lam n d b bi =>
-    let inType ← if written then pure 0 else countIn written x d
-    withLocalDecl n bi d fun y => return inType + (← countIn written x (b.instantiate1 y))
-  | .forallE n d b bi =>
-    let inType ← countIn written x d
-    withLocalDecl n bi d fun y => return inType + (← countIn written x (b.instantiate1 y))
-  | .letE n t v b _ =>
-    withLetDecl n t v fun y => return (← countIn written x v) + (← countIn written x (b.instantiate1 y))
-  | .proj _ _ b => countIn written x b
-  | e@(.app ..) =>
-    let args := e.getAppArgs
-    let kinds ← argKinds e.getAppFn args.size
-    let mut n ← countIn written x e.getAppFn
-    for a in args, (explicit, inst) in kinds do
-      if !inst && (explicit || !written) then n := n + (← countIn written x a)
-    return n
-  | _ => return 0
-
 /-- The variables among `xs` that matching the pattern `e` gives a value: a variable occurring
 outside instance arguments, except as the head of an application (`f (g x)`) whose arguments are
 not distinct bound variables, which `simp` may be unable to solve. -/
@@ -811,19 +788,18 @@ def mentionsCoe (e : Expr) : MetaM Bool := do
              not give a value, or a left-hand side whose head is a variable
   absent     an explicit data parameter that is nowhere in the left-hand side, nor in the types of
              the variables there
-  grows      a data variable occurring more often on the right than on the left, both as written
-             and counting implicit arguments; or the right-hand side contains the left-hand side
+  loops      the right-hand side contains the left-hand side, so `simp` can rewrite it again
   perm       the two sides are permutations of each other (commutativity, associativity)
   coe_again  the left-hand side has a coercion, and the right-hand side an instance of its pattern -/
 def simpFacts (type : Expr) (inv : Bool := false) : MetaM (List (String × Json)) := do
   let ruleSides (e : Expr) := if inv then (ruleSides e).map Prod.swap else ruleSides e
-  let (free, absent, grows, perm) ← forallTelescope type fun xs body => do
-    let mut (free, absent, grows, perm) := (false, false, false, false)
+  let (free, absent, loops, perm) ← forallTelescope type fun xs body => do
+    let mut (free, absent, loops, perm) := (false, false, false, false)
     for (l, r) in ruleSides body do
       let given ← withTypeVars (← matchedVars xs #[] {} l)
       let near ← withTypeVars ((collectFVars {} l).fvarIds.foldl (·.insert ·) {})
       if xs.contains l.getAppFn then free := true
-      if !l.isFVar && (r.find? (· == l)).isSome then grows := true
+      if !l.isFVar && (r.find? (· == l)).isSome then loops := true
       if l != r && reassociated l r then perm := true
       for x in xs do
         let d ← x.fvarId!.getDecl
@@ -831,10 +807,7 @@ def simpFacts (type : Expr) (inv : Bool := false) : MetaM (List (String × Json)
         let cls := (← isClass? d.type).isSome
         unless given.contains d.fvarId do free := true
         if d.binderInfo.isExplicit && !cls && !near.contains d.fvarId then absent := true
-        if cls || (d.type.isSort && !d.type.isProp) then continue
-        if (← countIn true d.fvarId r) > (← countIn true d.fvarId l)
-            && (← countIn false d.fvarId r) > (← countIn false d.fvarId l) then grows := true
-    return (free, absent, grows, perm)
+    return (free, absent, loops, perm)
   let isPerm ← withNewMCtxDepth do
     let (_, _, body) ← forallMetaTelescope type
     (ruleSides body).anyM fun (l, r) => if l == r then pure false else permuted l r
@@ -846,7 +819,7 @@ def simpFacts (type : Expr) (inv : Bool := false) : MetaM (List (String × Json)
     for (pl, _) in ps, (_, r) in rs do
       if (← NormCast.countCoes pl) > 0 && !pl.isMVar && (← hasInstance pl r) then return true
     return false
-  return [("free", free || absent), ("absent", absent), ("grows", grows), ("perm", perm || isPerm),
+  return [("free", free || absent), ("absent", absent), ("loops", loops), ("perm", perm || isPerm),
           ("coe_again", coeAgain)]
 
 /-- Does `e` contain an equality (`=`, `≠` or `HEq`) between terms whose type is a class? -/
